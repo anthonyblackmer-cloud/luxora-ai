@@ -1058,7 +1058,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String mapParkingAtStop(String level) {
-    return 'Parkdeck';
+    return 'Parken: $level';
   }
 
   @override
@@ -2080,7 +2080,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String detailParkingOutlook(String level) {
-    return 'Parkdeck';
+    return 'Parken: $level';
   }
 
   @override
@@ -3749,7 +3749,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String miamiBeachParking(String level) {
-    return 'Parkdeck';
+    return 'Parken: $level';
   }
 
   @override
@@ -3830,7 +3830,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String keysMoodRouteStart(String time) {
-    return 'Start $time';
+    return 'Beginn $time';
   }
 
   @override

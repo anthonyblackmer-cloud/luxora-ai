@@ -1392,7 +1392,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String tripStoryBeatMoods(String moods) {
-    return 'आप मूड के लिए आए हैं।';
+    return 'आप $moods के लिए आए हैं।';
   }
 
   @override
@@ -3812,7 +3812,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String keysMoodRouteStart(String time) {
-    return 'समय शुरू';
+    return 'शुरू $time';
   }
 
   @override

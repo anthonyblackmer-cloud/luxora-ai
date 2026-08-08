@@ -456,7 +456,7 @@
   "detailNearbyGems": "Geheimtipps in der Nähe",
   "detailOpenInMaps": "In Karten öffnen",
   "detailParkMap": "Parkkarte",
-  "detailParkingOutlook": "Parkdeck}",
+  "detailParkingOutlook": "Parken: {level}",
   "@detailParkingOutlook": {
     "placeholders": {
       "level": {
@@ -782,7 +782,7 @@
   "itineraryOpenTicketDeal": "Tickets buchen",
   "itinerarySameAsMapAgenda": "Der heutige Concierge-Plan – auch auf der Karte angeheftet. Teilen Sie die Tageskarte unten.",
   "itineraryTagline": "Jeder Moment verbunden: Vorfreude eingebaut, Stress ausgeschlossen.",
-  "keysMoodRouteStart": "Start {time}",
+  "keysMoodRouteStart": "Beginn {time}",
   "@keysMoodRouteStart": {
     "placeholders": {
       "time": {
@@ -889,7 +889,7 @@
   "mapHotelIntelBannerTitle": "Wählen Sie die richtige Heimatbasis",
   "mapNavLayerSubtitle": "Mehr als Entdeckung: Live-Intelligenz, ob sich ein Stopp gerade lohnt.",
   "mapNavLayerTitle": "KI-Navigationsebene (als Nächstes)",
-  "mapParkingAtStop": "Parkdeck}",
+  "mapParkingAtStop": "Parken: {level}",
   "@mapParkingAtStop": {
     "placeholders": {
       "level": {
@@ -950,7 +950,7 @@
   "miamiBeachCrowdScore": "Menge",
   "miamiBeachFamilyScore": "Familie",
   "miamiBeachIntelTitle": "Strandintelligenz",
-  "miamiBeachParking": "Parkdeck}",
+  "miamiBeachParking": "Parken: {level}",
   "@miamiBeachParking": {
     "placeholders": {
       "level": {

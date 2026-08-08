@@ -782,7 +782,7 @@
   "itineraryOpenTicketDeal": "टिकट बनाओ",
   "itinerarySameAsMapAgenda": "आज की द्वारपाल योजना - मानचित्र पर भी पिन की गई। नीचे दिवस कार्ड साझा करें।",
   "itineraryTagline": "हर पल जुड़ा हुआ है - प्रत्याशा अंतर्निहित है, तनाव दूर है।",
-  "keysMoodRouteStart": "समय शुरू}",
+  "keysMoodRouteStart": "शुरू {time}",
   "@keysMoodRouteStart": {
     "placeholders": {
       "time": {
@@ -2025,7 +2025,7 @@
   "todayStaysDiningCollapsedHint": "होटल और रेस्तरां विचार - विस्तार करने के लिए टैप करें",
   "todayStaysDiningSection": "ठहरने और खाने का विकल्प",
   "tripStoryBeatClosing": "लक्सोरा ने क्षणों को आकार दिया - आपने उन्हें जीया।",
-  "tripStoryBeatMoods": "आप मूड के लिए आए हैं।",
+  "tripStoryBeatMoods": "आप {moods} के लिए आए हैं।",
   "@tripStoryBeatMoods": {
     "placeholders": {
       "moods": {
