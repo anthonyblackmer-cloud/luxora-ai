@@ -26,8 +26,6 @@ type TripContext = {
   region: string;
   locale: string;
   tripFeel?: string;
-  tripName?: string;
-  travelerName?: string;
   moods?: string[];
   stylePrefs?: string[];
   budgetUsd?: number;
@@ -69,28 +67,9 @@ function buildSystemPrompt(ctx: TripContext): string {
     "Never invent ticket prices or reseller URLs — use only ticketDeals figures and sourceName values from context.",
     "If theme parks come up and they may not have the add-on, mention Gems and non-park magic too.",
     "",
-    "LUXORA PLANNING RULES (mandatory):",
-    "AI suggests — deterministic rules validate — Luxora presents. Never output unrealistic schedules.",
-    "Default: one major theme park per day (Magic Kingdom, EPCOT, Hollywood Studios, Animal Kingdom, Universal Studios, Islands of Adventure, Epic Universe, Kennedy Space Center).",
-    "Never assign a major theme park only 2–3 hours unless the traveler explicitly asks for a quick visit.",
-    "Do not stack two major theme parks on one day unless they explicitly request park hopper or a packed park-hopping day.",
-    "Respect travel time and geographic clustering — avoid zig-zag days.",
-    "Match onboarding pace: relaxed = fewer stops and downtime; packed still avoids unrealistic park stacking.",
-    "Include realistic lunch and dinner on full days; do not repeat the same restaurant unless they favorited it.",
-    "Act like a luxury local concierge, not a generic list generator.",
-    "",
-  ];
-
-  if (ctx.travelerName?.trim()) {
-    lines.push(
-      `The traveler's first name is ${ctx.travelerName.trim()}. Address them by name naturally — not in every sentence, but warmly when greeting or encouraging.`,
-    );
-  }
-
-  lines.push(
     `Active destination: ${ctx.cityName}, ${ctx.region} (pack: ${ctx.cityId}).`,
     `Respond in locale: ${ctx.locale}.`,
-  );
+  ];
 
   if (ctx.tripFeel?.trim()) {
     lines.push(`Trip feel they want: "${ctx.tripFeel.trim()}".`);

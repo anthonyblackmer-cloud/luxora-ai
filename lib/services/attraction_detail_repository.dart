@@ -1,8 +1,6 @@
 import 'package:luxora_ai/data/restaurant_menus.dart';
 import 'package:luxora_ai/models/attraction_detail.dart';
 import 'package:luxora_ai/models/lux_place.dart';
-import 'package:luxora_ai/services/city_pack_registry.dart';
-import 'package:luxora_ai/services/experience_moment_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 
 class AttractionDetailRepository {
@@ -22,29 +20,18 @@ class AttractionDetailRepository {
       return detail;
     }
 
-    final cityId = CityPackRegistry.instance.active.cityId;
-    final momentTip = ExperienceMomentService.insiderTipForPlace(
-      place.id,
-      cityId: cityId,
-    );
-    final moment = ExperienceMomentService.primaryMoment(
-      placeId: place.id,
-      cityId: cityId,
-    );
-
     return AttractionDetail(
       officialMapUrl: mapUrl,
       menu: menu,
       placeId: place.id,
       title: place.title,
-      emotionalHook: moment != null
-          ? moment.title
-          : 'Arrive, exhale, and let ${place.location} recalibrate your pace before the next moment unfolds.',
+      emotionalHook:
+          'Arrive, exhale, and let ${place.location} recalibrate your pace before the next moment unfolds.',
       whySpecial:
           '${place.title} is where Luxora turns planning into atmosphere. It blends ${place.categoryLabel.toLowerCase()} energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.',
       bestTimeToGo:
           'Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.',
-      insiderTips: momentTip ??
+      insiderTips:
           'Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.',
       practicalDetails: AttractionPracticalDetails(
         typicalDuration: '75–120 min',
@@ -118,46 +105,45 @@ class AttractionDetailRepository {
       ),
       vibeMatch: ['Nature-heavy', 'Wellness reset', 'Hidden luxury', 'Less crowded'],
       nearbyGemPlaceIds: [
-        'dining-prato',
-        'dining-luma-on-park',
-        'place-woodhouse-winter-park',
-        'place-amore-domani-spa',
+        'place-winter-park-courtyard',
+        'place-winter-park-rooftop',
+        'place-wellness-spa',
       ],
     ),
-    'dining-luma-on-park': AttractionDetail(
-      placeId: 'dining-luma-on-park',
-      title: 'Luma on Park',
+    'place-winter-park-rooftop': AttractionDetail(
+      placeId: 'place-winter-park-rooftop',
+      title: 'Winter Park Rooftop Sunset Dinner',
       emotionalHook:
-          'Park Avenue energy slows to conversation — seasonal plates and golden-hour light through the windows.',
+          'Golden hour arrives at your table first — skyline blush, warm light, and a slow first toast.',
       whySpecial:
-          'One of Winter Park\'s anchor restaurants — modern American cooking, a serious wine program, and a sidewalk scene that feels like the heart of the neighborhood. It works for a first-night celebration or a mid-trip reset between park days.',
+          'This rooftop feels editorial without trying too hard: open skyline lines, polished service, and a pace that invites conversation. As the sun drops, the city shifts into amber and deep blue, giving the entire evening a cinematic arc. It works whether you are celebrating something big or simply marking that the trip has officially started. The staff tends to read the room well, so the experience can feel remarkably tailored. It is one of those rare places where atmosphere does half the storytelling for you.',
       bestTimeToGo:
-          'Reserve 45–60 minutes before sunset on weekends. Weeknight early dinners are easier to walk in.',
+          'Request a reservation 35–50 minutes before sunset for the best light transition. Weeknights are smoother; Friday peak can feel energetic and louder. Rain windows clear quickly in summer, so keep a flexible backup slot.',
       insiderTips:
-          'Ask for a sidewalk table when weather cooperates. Pair with a stroll on Park Avenue before or after.',
+          'Ask for west-facing seating when available. Order in two waves: a light starter before peak color, then mains after sunset for a longer golden-to-indigo flow. If you are continuing the night, pre-book your next stop to avoid surge wait times.',
       practicalDetails: AttractionPracticalDetails(
         typicalDuration: '90–120 min',
         costRange: '\$\$\$',
         bestFor: ['Romantic', 'Foodie', 'Celebrations'],
       ),
-      vibeMatch: ['Romantic', 'Aesthetic dining', 'Golden hour', 'Foodie'],
+      vibeMatch: ['Romantic', 'Aesthetic dining', 'Golden hour', 'Luxury mood'],
       nearbyGemPlaceIds: [
-        'dining-prato',
-        'place-woodhouse-winter-park',
-        'place-scenic-boat-winter-park',
+        'place-winter-park-courtyard',
+        'place-wellness-spa',
+        'place-wekiwa-springs',
       ],
     ),
-    'place-woodhouse-winter-park': AttractionDetail(
-      placeId: 'place-woodhouse-winter-park',
-      title: 'The Woodhouse Day Spa – Winter Park',
+    'place-wellness-spa': AttractionDetail(
+      placeId: 'place-wellness-spa',
+      title: 'Citrus Wellness Studio',
       emotionalHook:
-          'Slip into a quiet treatment room and let the travel tension melt before the day picks up again.',
+          'You walk in carrying travel noise and leave in a softer state — lighter, slower, and more present.',
       whySpecial:
-          'A proper day spa minutes from Park Avenue — massage, facials, and calm rooms without resort pricing theatrics. It is an easy first-day anchor or a mid-trip reset when park days stack up. Book a block with hydro access when available and keep lunch walkable on Winter Park’s side streets.',
+          'This studio is designed around decompression rather than spectacle: warm tones, intentional quiet, and treatments that feel restorative instead of performative. Citrus-forward rituals and hydro moments create a clean reset after flights or long drives. It is especially powerful as a first-day anchor, because it sets your pace before the rest of the itinerary. Service is polished but calm, giving the entire visit a private-club energy. Luxora uses this stop as a rhythm setter for trips that prioritize emotional quality over volume.',
       bestTimeToGo:
-          'Weekday mornings (9:00–11:30 AM) are calmest. Saturday afternoons fill fast — reserve ahead.',
+          'Best in the 8:30–11:00 AM window when energy is calm and schedules are flexible. Late afternoons can book quickly, especially before weekend evenings. Arrive 15 minutes early for full facility time.',
       insiderTips:
-          'Pair with the scenic boat tour or Morse Museum for a slow Winter Park chapter. Arrive fifteen minutes early and keep your next stop unhurried.',
+          'Book treatment + hydro access as one block, then schedule a low-friction lunch nearby. Keep your phone on minimal mode during and 30 minutes after; the mood carryover is part of the value. If you are pairing with springs, spa first usually feels better.',
       practicalDetails: AttractionPracticalDetails(
         typicalDuration: '75–120 min',
         costRange: '\$\$\$',
@@ -165,33 +151,9 @@ class AttractionDetailRepository {
       ),
       vibeMatch: ['Wellness reset', 'Slow mornings', 'Hidden luxury'],
       nearbyGemPlaceIds: [
-        'place-scenic-boat-winter-park',
-        'place-morse-museum',
-        'dining-luma-on-park',
-        'place-amore-domani-spa',
-      ],
-    ),
-    'place-spa-ritz-grande-lakes': AttractionDetail(
-      placeId: 'place-spa-ritz-grande-lakes',
-      title: 'The Ritz-Carlton Spa, Grande Lakes',
-      emotionalHook:
-          'Lake breezes, hushed corridors, and time that finally belongs to you again.',
-      whySpecial:
-          'One of Orlando’s most polished resort spas — strong for anniversaries, slow afternoons, and travelers who want luxury without a park ticket. Treatments lean unhurried; the setting does the emotional work.',
-      bestTimeToGo:
-          'Book mid-week afternoons for the quietest rooms. Allow buffer before dinner at the resort or a sunset drive back toward the parks.',
-      insiderTips:
-          'Combine with a Grande Lakes stroll or pool time if you are staying on property. Mention celebration notes when booking — the team often personalizes the room setup.',
-      practicalDetails: AttractionPracticalDetails(
-        typicalDuration: '90–150 min',
-        costRange: '\$\$\$\$',
-        bestFor: ['Wellness', 'Romantic', 'Luxury'],
-      ),
-      vibeMatch: ['Wellness reset', 'Hidden luxury', 'Romantic'],
-      nearbyGemPlaceIds: [
-        'place-spa-jw-bonnet-creek',
-        'place-spa-waldorf-orlando',
-        'place-leu-gardens',
+        'place-wekiwa-springs',
+        'place-winter-park-rooftop',
+        'place-winter-park-courtyard',
       ],
     ),
     'place-miami-vizcaya': AttractionDetail(
@@ -262,78 +224,6 @@ class AttractionDetailRepository {
         'place-miami-vizcaya',
         'place-miami-design-district',
       ],
-    ),
-    'place-magic-kingdom': AttractionDetail(
-      placeId: 'place-magic-kingdom',
-      title: 'Magic Kingdom',
-      emotionalHook: 'Happily Ever After on the castle hub — the moment most families fly home talking about.',
-      whySpecial:
-          'The anchor Disney park — rope drop energy, classic lands, parades, and the fireworks show that defines Orlando for millions of visitors. Luxora paces it as a full emotional arc, not a ride checklist.',
-      bestTimeToGo:
-          'Rope drop for top-priority rides; hold the hub or Main Street for Happily Ever After 45–60 minutes before showtime on busy nights.',
-      insiderTips:
-          'Main Street curb or hub grass for fireworks. Consider fireworks dining at California Grill if crowds are a hard no. Stack parades midday and save hard rides for morning or late evening.',
-      practicalDetails: AttractionPracticalDetails(
-        typicalDuration: 'Full day',
-        costRange: '\$\$\$',
-        bestFor: ['Family', 'First-timers', 'Iconic nights'],
-      ),
-      vibeMatch: ['Iconic', 'Family', 'Memorable nights'],
-      nearbyGemPlaceIds: ['place-disney-springs', 'dining-california-grill'],
-    ),
-    'place-epcot': AttractionDetail(
-      placeId: 'place-epcot',
-      title: 'EPCOT',
-      emotionalHook: 'World Showcase at dusk — food, culture, then the lagoon spectacular.',
-      whySpecial:
-          'The most adult-friendly Disney park day — festival booths, country pavilions, and a nighttime show that rewards slow pacing.',
-      bestTimeToGo:
-          'Late afternoon entry for Showcase grazing; lagoon edge 30 minutes before the nighttime spectacular.',
-      insiderTips:
-          'Mexico or Norway promenade for softer fireworks views. Festival seasons mean dinner is grazing, not one long reservation.',
-      practicalDetails: AttractionPracticalDetails(
-        typicalDuration: 'Full day or evening',
-        costRange: '\$\$\$',
-        bestFor: ['Foodie', 'Couples', 'Festivals'],
-      ),
-      vibeMatch: ['Foodie', 'Couples', 'Iconic nights'],
-      nearbyGemPlaceIds: ['place-disney-springs'],
-    ),
-    'place-hollywood-studios': AttractionDetail(
-      placeId: 'place-hollywood-studios',
-      title: 'Hollywood Studios',
-      emotionalHook: 'Galaxy\'s Edge at open, Fantasmic! to close — a two-act thrill day.',
-      whySpecial:
-          'Star Wars land, premium coasters, and one of Disney\'s best night shows. The park compresses well if you anchor morning and evening.',
-      bestTimeToGo:
-          'Galaxy\'s Edge at rope drop; Fantasmic! seating 45+ minutes early on peak nights.',
-      insiderTips:
-          'Ronto Roasters mobile order keeps you in Batuu. A dining package seat can save Fantasmic! stress on holiday weeks.',
-      practicalDetails: AttractionPracticalDetails(
-        typicalDuration: 'Full day',
-        costRange: '\$\$\$',
-        bestFor: ['Adventure', 'Star Wars fans', 'Night shows'],
-      ),
-      vibeMatch: ['Adventure', 'Iconic nights', 'Thrill'],
-      nearbyGemPlaceIds: ['place-disney-springs'],
-    ),
-    'place-islands-of-adventure': AttractionDetail(
-      placeId: 'place-islands-of-adventure',
-      title: 'Islands of Adventure',
-      emotionalHook: 'Hogsmeade at open, castle lights after dark.',
-      whySpecial:
-          'Wizarding World emotional anchor plus marquee coasters — the park hopper half of a Universal classic.',
-      bestTimeToGo:
-          'Hagrid\'s and VelociCoaster first hour; The Nighttime Lights on Hogwarts after sunset.',
-      insiderTips:
-          'Single-rider lines help on busy weekends. Park-to-park for Diagon Alley if your ticket allows.',
-      practicalDetails: AttractionPracticalDetails(
-        typicalDuration: 'Full day',
-        costRange: '\$\$\$',
-        bestFor: ['Adventure', 'Wizarding World', 'Thrill'],
-      ),
-      vibeMatch: ['Adventure', 'Iconic nights', 'Family'],
-      nearbyGemPlaceIds: ['place-universal-studios', 'place-volcano-bay'],
     ),
   };
 }

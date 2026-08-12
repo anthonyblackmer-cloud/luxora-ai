@@ -1,43 +1,34 @@
 import 'package:flutter/foundation.dart';
-import 'package:luxora_ai/data/nyc/nyc_ticket_deals.dart';
-import 'package:luxora_ai/data/nyc/nyc_hub.dart';
-import 'package:luxora_ai/data/nyc/nyc_content.dart';
-import 'package:luxora_ai/data/destin_30a/destin_30a_ticket_deals.dart';
-import 'package:luxora_ai/data/destin_30a/destin_30a_hub.dart';
-import 'package:luxora_ai/data/destin_30a/destin_30a_content.dart';
-import 'package:luxora_ai/data/naples/naples_ticket_deals.dart';
-import 'package:luxora_ai/data/naples/naples_hub.dart';
-import 'package:luxora_ai/data/naples/naples_content.dart';
-import 'package:luxora_ai/data/st_augustine/st_augustine_ticket_deals.dart';
-import 'package:luxora_ai/data/st_augustine/st_augustine_hub.dart';
-import 'package:luxora_ai/data/st_augustine/st_augustine_content.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:luxora_ai/data/curated_places_catalog.dart';
-import 'package:luxora_ai/data/hotels_catalog.dart';
+import 'package:luxora_ai/data/destin_30a/destin_30a_content.dart';
+import 'package:luxora_ai/data/destin_30a/destin_30a_hub.dart';
+import 'package:luxora_ai/data/destin_30a/destin_30a_ticket_deals.dart';
 import 'package:luxora_ai/data/florida_keys/florida_keys_content.dart';
 import 'package:luxora_ai/data/florida_keys/florida_keys_ticket_deals.dart';
+import 'package:luxora_ai/data/hotels_catalog.dart';
 import 'package:luxora_ai/data/miami/miami_content.dart';
 import 'package:luxora_ai/data/miami/miami_ticket_deals.dart';
+import 'package:luxora_ai/data/naples/naples_content.dart';
+import 'package:luxora_ai/data/naples/naples_hub.dart';
+import 'package:luxora_ai/data/naples/naples_ticket_deals.dart';
 import 'package:luxora_ai/data/orlando_hub.dart';
+import 'package:luxora_ai/data/st_augustine/st_augustine_content.dart';
+import 'package:luxora_ai/data/st_augustine/st_augustine_hub.dart';
+import 'package:luxora_ai/data/st_augustine/st_augustine_ticket_deals.dart';
 import 'package:luxora_ai/data/tampa_bay/tampa_bay_content.dart';
 import 'package:luxora_ai/data/tampa_bay/tampa_bay_hub.dart';
 import 'package:luxora_ai/data/tampa_bay/tampa_bay_ticket_deals.dart';
-import 'package:luxora_ai/data/vegas/vegas_content.dart';
-import 'package:luxora_ai/data/vegas/vegas_hub.dart';
-import 'package:luxora_ai/data/vegas/vegas_ticket_deals.dart';
 import 'package:luxora_ai/data/ticket_deals_catalog.dart';
 import 'package:luxora_ai/models/city_pack/city_pack.dart';
 import 'package:luxora_ai/models/city_pack/district_pack.dart';
 import 'package:luxora_ai/models/city_pack/state_pack.dart';
-import 'package:luxora_ai/models/lux_hotel.dart';
-import 'package:luxora_ai/models/lux_place.dart';
-import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/services/city_pack_loader.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _activeCityKey = 'luxora_active_city_pack_id';
 
-/// Luxora Engine â†’ active State/City pack â€” destinations are data, not code forks.
+/// Luxora Engine → active State/City pack — destinations are data, not code forks.
 class CityPackRegistry extends ChangeNotifier {
   CityPackRegistry._();
 
@@ -101,8 +92,6 @@ class CityPackRegistry extends ChangeNotifier {
     _loaded = true;
 
     _registerFloridaState();
-    _registerNevadaState();
-    _registerNewYorkState();
     await _loadBundledPacks();
     _mergeOrlandoFromDartCatalog();
     _mergeMiamiFromDartCatalog();
@@ -111,8 +100,6 @@ class CityPackRegistry extends ChangeNotifier {
     _mergeStAugustineFromDartCatalog();
     _mergeNaplesFromDartCatalog();
     _mergeDestin30aFromDartCatalog();
-    _mergeVegasFromDartCatalog();
-    _mergeNycFromDartCatalog();
 
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -121,7 +108,7 @@ class CityPackRegistry extends ChangeNotifier {
         _activeCityId = stored;
       }
     } catch (_) {
-      // SharedPreferences unavailable in unit tests â€” keep default city.
+      // SharedPreferences unavailable in unit tests — keep default city.
     }
   }
 
@@ -154,23 +141,19 @@ class CityPackRegistry extends ChangeNotifier {
     _states[state.stateId] = state;
   }
 
-  bool placeBelongsToActivePack(String? cityPackId) {
-    final normalized = (cityPackId == null || cityPackId.isEmpty)
-        ? 'orlando'
-        : cityPackId;
-    return normalized == active.cityId;
-  }
+  bool placeBelongsToActivePack(String? cityPackId) =>
+      cityPackId == active.cityId;
 
   Future<void> _loadBundledPacks() async {
-    // Florida Keys is merged from [FloridaKeysContent] â€” skip JSON so stale web
+    // Florida Keys is merged from [FloridaKeysContent] — skip JSON so stale web
     // builds (hot restart without asset rebundle) do not 404 on the new file.
     const assets = [
       'assets/city_packs/city_pack_orlando.json',
       'assets/city_packs/city_pack_miami.json',
       'assets/city_packs/city_pack_tampa-bay.json',
-      'assets/city_packs/city_pack_destin-30a.json',
-      'assets/city_packs/city_pack_naples.json',
       'assets/city_packs/city_pack_st-augustine.json',
+      'assets/city_packs/city_pack_naples.json',
+      'assets/city_packs/city_pack_destin-30a.json',
       'assets/city_packs/city_pack_nyc.json',
       'assets/city_packs/city_pack_vegas.json',
       'assets/city_packs/city_pack_paris.json',
@@ -193,7 +176,15 @@ class CityPackRegistry extends ChangeNotifier {
         stateId: 'florida',
         stateName: 'Florida',
         destinationCount: 7,
-        cityIds: ['orlando', 'miami', 'florida-keys', 'tampa-bay', 'st-augustine', 'naples', 'destin-30a'],
+        cityIds: [
+          'orlando',
+          'miami',
+          'florida-keys',
+          'tampa-bay',
+          'st-augustine',
+          'naples',
+          'destin-30a',
+        ],
       ),
     );
   }
@@ -250,7 +241,7 @@ class CityPackRegistry extends ChangeNotifier {
       cityName: 'Miami',
       stateId: 'florida',
       description: existing?.description ??
-          'Luxury beaches, Wynwood art, Brickell nightlife, and Cuban culture â€” '
+          'Luxury beaches, Wynwood art, Brickell nightlife, and Cuban culture — '
           'Miami as a lifestyle concierge, not a theme-park clone.',
       heroImageUrl: existing?.heroImageUrl ?? 'JZYQ_P94T-Q',
       mapCenterLat: 25.7617,
@@ -302,7 +293,7 @@ class CityPackRegistry extends ChangeNotifier {
       cityName: 'Florida Keys',
       stateId: 'florida',
       description: existing?.description ??
-          'From Key Largo reef dives to Key West sunsets â€” island concierge for boating, '
+          'From Key Largo reef dives to Key West sunsets — island concierge for boating, '
           'snorkeling, fishing, and barefoot luxury across the Overseas Highway.',
       heroImageUrl: existing?.heroImageUrl ?? 'AK2vwEobto4',
       mapCenterLat: 24.65,
@@ -342,59 +333,6 @@ class CityPackRegistry extends ChangeNotifier {
       maxRadiusMiles: 120,
     );
     _cities['florida-keys'] = keys;
-  }
-
-  void _mergeTampaBayFromDartCatalog() {
-    final existing = _cities['tampa-bay'];
-    final bayPlaces = TampaBayContent.places;
-    final bayHotels = TampaBayContent.hotels;
-    final tampaBay = CityPack(
-      cityId: 'tampa-bay',
-      cityName: 'Tampa Bay',
-      stateId: 'florida',
-      description: existing?.description ??
-          'Waterfront lifestyle, Gulf beaches, Cuban culture, craft beer, and '
-          'sunset cruises â€” Tampa Bay as a relaxed local concierge, not theme parks.',
-      heroImageUrl: existing?.heroImageUrl ?? 'sWK9wki5zHU',
-      mapCenterLat: TampaBayHub.latitude,
-      mapCenterLng: TampaBayHub.longitude,
-      hubLabel: TampaBayHub.label,
-      supportedCategories: existing?.supportedCategories ??
-          [
-            'hotel',
-            'dining',
-            'beach',
-            'waterfront',
-            'culture',
-            'sports',
-            'brewery',
-            'adventure',
-            'wellness',
-            'foodie',
-            'family',
-          ],
-      featuredExperienceIds: bayPlaces
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
-          .toList(),
-      featuredHotelIds: bayHotels.map((h) => h.placeId).toList(),
-      featuredRestaurantIds: bayPlaces
-          .where((p) => p.category.name == 'dining')
-          .map((p) => p.id)
-          .toList(),
-      featuredTicketDealIds:
-          tampaBayTicketDealsCatalog.map((d) => d.id).toList(),
-      featuredHotelIntelIds: bayHotels.map((h) => h.id).toList(),
-      districts: TampaBayContent.districts,
-      experiences: const [],
-      feedItemPlaceIds: TampaBayContent.feedItemPlaceIds,
-      gemPlaceIds: TampaBayContent.gemPlaceIds,
-      itineraryMomentPlaceIds: TampaBayContent.itineraryMomentPlaceIds,
-      osmAssetPath: existing?.osmAssetPath,
-      defaultRadiusMiles: 35,
-      maxRadiusMiles: 75,
-    );
-    _cities['tampa-bay'] = tampaBay;
   }
 
   static List<DistrictPack> _orlandoDistricts() => [
@@ -474,6 +412,24 @@ class CityPackRegistry extends ChangeNotifier {
         mapCenterLng: OrlandoHub.longitude,
         hubLabel: OrlandoHub.label,
       );
+
+  void _mergeTampaBayFromDartCatalog() {
+    _mergeCityPack(
+      cityId: TampaBayContent.cityId,
+      cityName: 'Tampa Bay',
+      description:
+          'Waterfront lifestyle, Gulf beaches, Cuban culture, craft beer, and sunset cruises.',
+      heroImageUrl: 'sWK9wki5zHU',
+      hubLat: TampaBayHub.latitude,
+      hubLng: TampaBayHub.longitude,
+      hubLabel: TampaBayHub.label,
+      content: TampaBayContent,
+      ticketDeals: tampaBayTicketDealsCatalog,
+      defaultRadiusMiles: 35,
+      maxRadiusMiles: 75,
+    );
+  }
+
   void _mergeStAugustineFromDartCatalog() {
     _mergeCityPack(
       cityId: StAugustineContent.cityId,
@@ -484,13 +440,8 @@ class CityPackRegistry extends ChangeNotifier {
       hubLat: StAugustineHub.latitude,
       hubLng: StAugustineHub.longitude,
       hubLabel: StAugustineHub.label,
-      places: StAugustineContent.places,
-      hotels: StAugustineContent.hotels,
-      districts: StAugustineContent.districts,
-      feedItemPlaceIds: StAugustineContent.feedItemPlaceIds,
-      gemPlaceIds: StAugustineContent.gemPlaceIds,
-      itineraryMomentPlaceIds: StAugustineContent.itineraryMomentPlaceIds,
-      ticketDeals: stAugustineTicketDealsCatalog,
+      content: StAugustineContent,
+      ticketDeals: st_augustineTicketDealsCatalog,
       defaultRadiusMiles: 30,
       maxRadiusMiles: 60,
     );
@@ -506,12 +457,7 @@ class CityPackRegistry extends ChangeNotifier {
       hubLat: NaplesHub.latitude,
       hubLng: NaplesHub.longitude,
       hubLabel: NaplesHub.label,
-      places: NaplesContent.places,
-      hotels: NaplesContent.hotels,
-      districts: NaplesContent.districts,
-      feedItemPlaceIds: NaplesContent.feedItemPlaceIds,
-      gemPlaceIds: NaplesContent.gemPlaceIds,
-      itineraryMomentPlaceIds: NaplesContent.itineraryMomentPlaceIds,
+      content: NaplesContent,
       ticketDeals: naplesTicketDealsCatalog,
       defaultRadiusMiles: 25,
       maxRadiusMiles: 70,
@@ -528,13 +474,8 @@ class CityPackRegistry extends ChangeNotifier {
       hubLat: Destin30aHub.latitude,
       hubLng: Destin30aHub.longitude,
       hubLabel: Destin30aHub.label,
-      places: Destin30aContent.places,
-      hotels: Destin30aContent.hotels,
-      districts: Destin30aContent.districts,
-      feedItemPlaceIds: Destin30aContent.feedItemPlaceIds,
-      gemPlaceIds: Destin30aContent.gemPlaceIds,
-      itineraryMomentPlaceIds: Destin30aContent.itineraryMomentPlaceIds,
-      ticketDeals: destin30aTicketDealsCatalog,
+      content: Destin30aContent,
+      ticketDeals: destin_30aTicketDealsCatalog,
       defaultRadiusMiles: 35,
       maxRadiusMiles: 80,
     );
@@ -548,17 +489,14 @@ class CityPackRegistry extends ChangeNotifier {
     required double hubLat,
     required double hubLng,
     required String hubLabel,
-    required List<LuxPlace> places,
-    required List<LuxHotel> hotels,
-    required List<DistrictPack> districts,
-    required Map<String, String> feedItemPlaceIds,
-    required Map<String, String> gemPlaceIds,
-    required Map<String, String> itineraryMomentPlaceIds,
-    required List<TicketDeal> ticketDeals,
+    required dynamic content,
+    required List<dynamic> ticketDeals,
     required int defaultRadiusMiles,
     required int maxRadiusMiles,
   }) {
     final existing = _cities[cityId];
+    final places = content.places as List;
+    final hotels = content.hotels as List;
     final pack = CityPack(
       cityId: cityId,
       cityName: cityName,
@@ -579,164 +517,25 @@ class CityPackRegistry extends ChangeNotifier {
             'adventure',
           ],
       featuredExperienceIds: places
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
+          .where((p) => p.id.toString().contains('-exp-'))
+          .map((p) => p.id as String)
           .toList(),
-      featuredHotelIds: hotels.map((h) => h.placeId).toList(),
+      featuredHotelIds: hotels.map((h) => h.placeId as String).toList(),
       featuredRestaurantIds: places
-          .where((p) => p.category == LuxPlaceCategory.dining)
-          .map((p) => p.id)
+          .where((p) => p.category.name == 'dining')
+          .map((p) => p.id as String)
           .toList(),
-      featuredTicketDealIds: ticketDeals.map((d) => d.id).toList(),
-      featuredHotelIntelIds: hotels.map((h) => h.id).toList(),
-      districts: districts,
+      featuredTicketDealIds: ticketDeals.map((d) => d.id as String).toList(),
+      featuredHotelIntelIds: hotels.map((h) => h.id as String).toList(),
+      districts: content.districts,
       experiences: const [],
-      feedItemPlaceIds: feedItemPlaceIds,
-      gemPlaceIds: gemPlaceIds,
-      itineraryMomentPlaceIds: itineraryMomentPlaceIds,
+      feedItemPlaceIds: content.feedItemPlaceIds,
+      gemPlaceIds: content.gemPlaceIds,
+      itineraryMomentPlaceIds: content.itineraryMomentPlaceIds,
       osmAssetPath: existing?.osmAssetPath,
       defaultRadiusMiles: defaultRadiusMiles,
       maxRadiusMiles: maxRadiusMiles,
     );
     _cities[cityId] = pack;
-  }
-
-  void _registerNevadaState() {
-    registerStatePack(
-      const StatePack(
-        stateId: 'nevada',
-        stateName: 'Nevada',
-        heroImageUrl: 'eQ2ElhooTjc',
-        destinationCount: 1,
-        cityIds: ['vegas'],
-      ),
-    );
-  }
-
-  void _mergeVegasFromDartCatalog() {
-    final existing = _cities['vegas'];
-    final vegasPlaces = VegasContent.places;
-    final vegasHotels = VegasContent.hotels;
-    final vegas = CityPack(
-      cityId: 'vegas',
-      cityName: 'Las Vegas',
-      stateId: 'nevada',
-      description: existing?.description ??
-          'Strip spectacle, residency shows, rooftop nights, and desert escapes — '
-          'Vegas insider concierge for heat, shows, and high-energy planning.',
-      heroImageUrl: existing?.heroImageUrl ?? 'eQ2ElhooTjc',
-      mapCenterLat: VegasHub.latitude,
-      mapCenterLng: VegasHub.longitude,
-      hubLabel: VegasHub.label,
-      supportedCategories: existing?.supportedCategories ??
-          [
-            'hotel',
-            'dining',
-            'nightlife',
-            'show',
-            'casino',
-            'pool',
-            'shopping',
-            'luxury',
-            'foodie',
-            'romantic',
-            'adventure',
-            'wellness',
-          ],
-      featuredExperienceIds: vegasPlaces
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
-          .toList(),
-      featuredHotelIds: vegasHotels.map((h) => h.placeId).toList(),
-      featuredRestaurantIds: vegasPlaces
-          .where((p) => p.category.name == 'dining')
-          .map((p) => p.id)
-          .toList(),
-      featuredTicketDealIds:
-          vegasTicketDealsCatalog.map((d) => d.id).toList(),
-      featuredHotelIntelIds: vegasHotels.map((h) => h.id).toList(),
-      districts: VegasContent.districts,
-      experiences: const [],
-      feedItemPlaceIds: VegasContent.feedItemPlaceIds,
-      gemPlaceIds: VegasContent.gemPlaceIds,
-      itineraryMomentPlaceIds: VegasContent.itineraryMomentPlaceIds,
-      osmAssetPath: existing?.osmAssetPath,
-      defaultRadiusMiles: 20,
-      maxRadiusMiles: 60,
-    );
-    _cities['vegas'] = vegas;
-  }
-  void _registerNewYorkState() {
-    registerStatePack(
-      const StatePack(
-        stateId: 'new-york',
-        stateName: 'New York',
-        heroImageUrl: 'xMMA_mtJ8xM',
-        destinationCount: 1,
-        cityIds: ['nyc'],
-      ),
-    );
-  }
-
-  void _mergeNycFromDartCatalog() {
-    final existing = _cities['nyc'];
-    final nycPlaces = NycContent.places;
-    final nycHotels = NycContent.hotels;
-    final nyc = CityPack(
-      cityId: 'nyc',
-      cityName: 'New York City',
-      stateId: 'new-york',
-      description: existing?.description ??
-          'Five boroughs of walkable culture, Broadway nights, and subway-smart clusters — '
-          'New York insider concierge for crowds, weather, and efficient routing.',
-      heroImageUrl: existing?.heroImageUrl ?? 'xMMA_mtJ8xM',
-      mapCenterLat: NycHub.latitude,
-      mapCenterLng: NycHub.longitude,
-      hubLabel: NycHub.label,
-      supportedCategories: existing?.supportedCategories ??
-          [
-            'hotel',
-            'dining',
-            'nightlife',
-            'culture',
-            'adventure',
-            'luxury',
-            'foodie',
-            'romantic',
-            'family',
-            'walkable',
-            'broadway',
-            'museum',
-            'park',
-            'rooftop',
-            'historic',
-            'shopping',
-            'walking',
-            'photo',
-            'subway',
-            'market',
-          ],
-      featuredExperienceIds: nycPlaces
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
-          .toList(),
-      featuredHotelIds: nycHotels.map((h) => h.placeId).toList(),
-      featuredRestaurantIds: nycPlaces
-          .where((p) => p.category.name == 'dining')
-          .map((p) => p.id)
-          .toList(),
-      featuredTicketDealIds:
-          nycTicketDealsCatalog.map((d) => d.id).toList(),
-      featuredHotelIntelIds: nycHotels.map((h) => h.id).toList(),
-      districts: NycContent.districts,
-      experiences: const [],
-      feedItemPlaceIds: NycContent.feedItemPlaceIds,
-      gemPlaceIds: NycContent.gemPlaceIds,
-      itineraryMomentPlaceIds: NycContent.itineraryMomentPlaceIds,
-      osmAssetPath: existing?.osmAssetPath,
-      defaultRadiusMiles: 15,
-      maxRadiusMiles: 40,
-    );
-    _cities['nyc'] = nyc;
   }
 }

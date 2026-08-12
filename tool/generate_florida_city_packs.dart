@@ -19,9 +19,6 @@ class PackSpec {
     required this.secretKinds,
     required this.flagships,
     required this.supportedCategories,
-    this.stateId = 'florida',
-    this.isVegasPremium = false,
-    this.isNycPremium = false,
   });
 
   final String cityId;
@@ -40,88 +37,6 @@ class PackSpec {
   final List<(String, String)> secretKinds;
   final List<Flagship> flagships;
   final List<String> supportedCategories;
-  final String stateId;
-  final bool isVegasPremium;
-  final bool isNycPremium;
-}
-
-class _PackScale {
-  const _PackScale({
-    required this.restaurantsPerDistrict,
-    required this.attractionsPerDistrict,
-    required this.experiencesPerDistrict,
-    required this.showsPerDistrict,
-    required this.nightlifePerDistrict,
-    required this.broadwayPerDistrict,
-    required this.guidesPerDistrict,
-    required this.gemPlacesPerDistrict,
-    required this.gemsBuildPerDistrict,
-    required this.maxGemsTotal,
-    required this.maxHotels,
-    required this.secretsPerDistrict,
-  });
-
-  final int restaurantsPerDistrict;
-  final int attractionsPerDistrict;
-  final int experiencesPerDistrict;
-  final int showsPerDistrict;
-  final int nightlifePerDistrict;
-  final int broadwayPerDistrict;
-  final int guidesPerDistrict;
-  final int gemPlacesPerDistrict;
-  final int gemsBuildPerDistrict;
-  final int maxGemsTotal;
-  final int maxHotels;
-  final int secretsPerDistrict;
-}
-
-_PackScale _packScale(PackSpec s) {
-  if (s.isNycPremium) {
-    return const _PackScale(
-      restaurantsPerDistrict: 17,
-      attractionsPerDistrict: 9,
-      experiencesPerDistrict: 9,
-      showsPerDistrict: 0,
-      nightlifePerDistrict: 0,
-      broadwayPerDistrict: 3,
-      guidesPerDistrict: 2,
-      gemPlacesPerDistrict: 6,
-      gemsBuildPerDistrict: 9,
-      maxGemsTotal: 165,
-      maxHotels: 100,
-      secretsPerDistrict: 6,
-    );
-  }
-  if (s.isVegasPremium) {
-    return const _PackScale(
-      restaurantsPerDistrict: 20,
-      attractionsPerDistrict: 10,
-      experiencesPerDistrict: 15,
-      showsPerDistrict: 10,
-      nightlifePerDistrict: 8,
-      broadwayPerDistrict: 0,
-      guidesPerDistrict: 0,
-      gemPlacesPerDistrict: 6,
-      gemsBuildPerDistrict: 10,
-      maxGemsTotal: 110,
-      maxHotels: 80,
-      secretsPerDistrict: 8,
-    );
-  }
-  return const _PackScale(
-    restaurantsPerDistrict: 9,
-    attractionsPerDistrict: 4,
-    experiencesPerDistrict: 6,
-    showsPerDistrict: 0,
-    nightlifePerDistrict: 0,
-    broadwayPerDistrict: 0,
-    guidesPerDistrict: 0,
-    gemPlacesPerDistrict: 6,
-    gemsBuildPerDistrict: 6,
-    maxGemsTotal: 105,
-    maxHotels: 52,
-    secretsPerDistrict: 3,
-  );
 }
 
 class DistrictSeed {
@@ -150,29 +65,11 @@ class Flagship {
   final List<String> moodTags;
 }
 
-void main(List<String> args) {
+void main() {
   final root = Directory.current;
   if (!File('pubspec.yaml').existsSync()) {
     stderr.writeln('Run from luxora_ai repo root');
     exit(1);
-  }
-  if (args.contains('--nyc')) {
-    final spec = _nyc();
-    _generatePack(spec, root);
-    _generateTest(spec, root);
-    _generateJson(spec, root);
-    _patchNycWiring(root);
-    print('Generated New York City pack.');
-    return;
-  }
-  if (args.contains('--vegas')) {
-    final spec = _vegas();
-    _generatePack(spec, root);
-    _generateTest(spec, root);
-    _generateJson(spec, root);
-    _patchVegasWiring(root);
-    print('Generated Las Vegas city pack.');
-    return;
   }
   for (final spec in _specs) {
     _generatePack(spec, root);
@@ -587,20 +484,9 @@ abstract final class ${s.classPrefix}MoodRouteService {
 }
 ''';
 
-String _conciergeCards(PackSpec s) {
-  final usesL10nTitle = s.isNycPremium || s.isVegasPremium;
-  final l10nImport = usesL10nTitle
-      ? "import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';\n"
-      : '';
-  final titleExpr = s.isNycPremium
-      ? 'l.nycMoodRoutesTitle'
-      : s.isVegasPremium
-          ? 'l.vegasMoodRoutesTitle'
-          : "'${s.displayName} mood routes'";
-  final l10nInit = usesL10nTitle ? '    final l = context.l10n;\n' : '';
-  return '''
+String _conciergeCards(PackSpec s) => '''
 import 'package:flutter/material.dart';
-${l10nImport}import 'package:luxora_ai/models/${s.dartFolder}/${s.dartFolder}_mood_route.dart';
+import 'package:luxora_ai/models/${s.dartFolder}/${s.dartFolder}_mood_route.dart';
 import 'package:luxora_ai/services/${s.dartFolder}_concierge_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 
@@ -615,7 +501,7 @@ class ${s.classPrefix}MoodRoutesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-$l10nInit    final tokens = luxThemeTokensOf(context);
+    final tokens = luxThemeTokensOf(context);
     final routes = ${s.classPrefix}MoodRouteService.routesForActive();
     if (routes.isEmpty) return const SizedBox.shrink();
 
@@ -625,7 +511,7 @@ $l10nInit    final tokens = luxThemeTokensOf(context);
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text(
-            $titleExpr,
+            '${s.displayName} mood routes',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -703,20 +589,8 @@ $l10nInit    final tokens = luxThemeTokensOf(context);
   }
 }
 ''';
-}
 
 String _contentDart(PackSpec s) {
-  final scale = _packScale(s);
-  final rpd = scale.restaurantsPerDistrict;
-  final apd = scale.attractionsPerDistrict;
-  final epd = scale.experiencesPerDistrict;
-  final spd = scale.showsPerDistrict;
-  final npd = scale.nightlifePerDistrict;
-  final bpd = scale.broadwayPerDistrict;
-  final ngpd = scale.guidesPerDistrict;
-  final gpd = scale.gemPlacesPerDistrict;
-  final gemsPerDistrict = scale.gemsBuildPerDistrict;
-  final maxGemsTotal = scale.maxGemsTotal;
   final buf = StringBuffer();
   buf.writeln("import 'package:luxora_ai/data/feed_items.dart';");
   buf.writeln("import 'package:luxora_ai/data/gem_discoveries.dart';");
@@ -748,29 +622,22 @@ String _contentDart(PackSpec s) {
   buf.writeln('  ];');
   buf.writeln();
   buf.writeln('''  static const _attractionKinds = [
-${_attractionKindsBlock(s)}
+    ('Waterfront walk', LuxPlaceCategory.adventure, ['waterfront', 'walkable', 'scenic']),
+    ('Beach park', LuxPlaceCategory.beach, ['beach', 'family', 'sunset']),
+    ('Historic landmark', LuxPlaceCategory.adventure, ['culture', 'historic', 'walkable']),
+    ('Nature preserve', LuxPlaceCategory.nature, ['nature', 'relaxing', 'photo']),
   ];
 
   static const _experienceKinds = [
-${_experienceKindsBlock(s)}
+    ('Sunset cruise', ['sunset', 'water', 'romantic', 'cruise']),
+    ('Dolphin cruise', ['wildlife', 'water', 'family', 'cruise']),
+    ('Kayak tour', ['adventure', 'water', 'nature']),
+    ('Fishing charter', ['adventure', 'water', 'local']),
+    ('Food tour', ['foodie', 'culture', 'local']),
+    ('Boat rental', ['water', 'adventure', 'family']),
+    ('Bike rental', ['bike', 'local', 'adventure']),
+    ('Snorkel trip', ['beach', 'water', 'adventure']),
   ];
-${s.isVegasPremium ? '''
-  static const _showKinds = [
-${_vegasShowKinds()}
-  ];
-
-  static const _nightlifeKinds = [
-${_vegasNightlifeKinds()}
-  ];
-''' : ''}${s.isNycPremium ? '''
-  static const _broadwayKinds = [
-${_nycBroadwayKinds()}
-  ];
-
-  static const _guideKinds = [
-${_nycGuideKinds()}
-  ];
-''' : ''}
 ''');
   buf.writeln('  static List<DistrictPack>? _districts;');
   buf.writeln('  static List<LuxPlace>? _places;');
@@ -809,214 +676,11 @@ ${_nycGuideKinds()}
     );
   }
   buf.writeln('    ];');
-  buf.writeln(_districtBuildBody(
-    s,
-    rpd: rpd,
-    apd: apd,
-    epd: epd,
-    spd: spd,
-    npd: npd,
-    bpd: bpd,
-    ngpd: ngpd,
-    gpd: gpd,
-    gemsPerDistrict: gemsPerDistrict,
-    maxGemsTotal: maxGemsTotal,
-  ));
+  buf.writeln(_districtBuildBody(s));
   return buf.toString();
 }
 
-String _attractionKindsBlock(PackSpec s) {
-  if (s.isNycPremium) return _nycAttractionKinds();
-  if (s.isVegasPremium) return _vegasAttractionKinds();
-  return _defaultAttractionKinds();
-}
-
-String _experienceKindsBlock(PackSpec s) {
-  if (s.isNycPremium) return _nycExperienceKinds();
-  if (s.isVegasPremium) return _vegasExperienceKinds();
-  return _defaultExperienceKinds();
-}
-
-String _vegasPremium(PackSpec s, String vegas, String def) =>
-    s.isVegasPremium ? vegas : def;
-
-String _defaultAttractionKinds() => '''
-    ('Waterfront walk', LuxPlaceCategory.adventure, ['waterfront', 'walkable', 'scenic']),
-    ('Beach park', LuxPlaceCategory.beach, ['beach', 'family', 'sunset']),
-    ('Historic landmark', LuxPlaceCategory.adventure, ['culture', 'historic', 'walkable']),
-    ('Nature preserve', LuxPlaceCategory.nature, ['nature', 'relaxing', 'photo']),''';
-
-String _vegasAttractionKinds() => '''
-    ('Casino resort', LuxPlaceCategory.adventure, ['casino', 'luxury', 'nightlife']),
-    ('Signature show venue', LuxPlaceCategory.adventure, ['show', 'entertainment', 'bucket-list']),
-    ('Rooftop lounge', LuxPlaceCategory.adventure, ['rooftop', 'nightlife', 'views']),
-    ('Luxury shopping atrium', LuxPlaceCategory.adventure, ['shopping', 'luxury', 'indoor']),
-    ('Pool club', LuxPlaceCategory.adventure, ['pool', 'dayclub', 'summer']),
-    ('Sportsbook lounge', LuxPlaceCategory.adventure, ['sportsbook', 'casino', 'social']),
-    ('Fine dining room', LuxPlaceCategory.dining, ['fine-dining', 'celebrity', 'luxury']),
-    ('Desert overlook', LuxPlaceCategory.nature, ['desert', 'scenic', 'photo']),''';
-
-String _defaultExperienceKinds() => '''
-    ('Sunset cruise', ['sunset', 'water', 'romantic', 'cruise']),
-    ('Dolphin cruise', ['wildlife', 'water', 'family', 'cruise']),
-    ('Kayak tour', ['adventure', 'water', 'nature']),
-    ('Fishing charter', ['adventure', 'water', 'local']),
-    ('Food tour', ['foodie', 'culture', 'local']),
-    ('Boat rental', ['water', 'adventure', 'family']),
-    ('Bike rental', ['bike', 'local', 'adventure']),
-    ('Snorkel trip', ['beach', 'water', 'adventure']),''';
-
-String _vegasExperienceKinds() => '''
-    ('Helicopter Strip flight', ['bucket-list', 'aerial', 'luxury', 'show']),
-    ('VIP nightclub table', ['nightlife', 'luxury', 'social', 'evening']),
-    ('Show ticket package', ['show', 'entertainment', 'evening', 'bucket-list']),
-    ('Speakeasy crawl', ['speakeasy', 'hidden', 'nightlife', 'local']),
-    ('Celebrity chef tasting', ['foodie', 'fine-dining', 'luxury', 'evening']),
-    ('Pool cabana day', ['pool', 'dayclub', 'summer', 'relaxing']),
-    ('Red Rock hike', ['desert', 'nature', 'adventure', 'morning']),
-    ('High-roller observation', ['views', 'luxury', 'bucket-list', 'evening']),
-    ('Slot tournament entry', ['casino', 'social', 'nightlife', 'local']),
-    ('Romantic gondola ride', ['romantic', 'luxury', 'couples', 'evening']),
-    ('Race & sports experience', ['sportsbook', 'adventure', 'social']),
-    ('Magic / comedy night', ['show', 'entertainment', 'nightlife']),''';
-
-String _vegasShowKinds() => '''
-    ('Residency headliner', ['show', 'entertainment', 'bucket-list', 'evening']),
-    ('Cirque-style spectacle', ['show', 'family', 'iconic', 'evening']),
-    ('Magic revue', ['show', 'entertainment', 'nightlife', 'evening']),
-    ('Comedy club headliner', ['show', 'nightlife', 'social', 'late-night']),
-    ('Tribute production', ['show', 'entertainment', 'budget', 'evening']),
-    ('Adult revue', ['show', 'nightlife', 'couples', 'evening']),
-    ('Live music residency', ['show', 'nightlife', 'live-music', 'evening']),
-    ('Production show', ['show', 'luxury', 'bucket-list', 'evening']),''';
-
-String _vegasNightlifeKinds() => '''
-    ('Mega nightclub', ['nightclub', 'nightlife', 'high-energy', 'late-night']),
-    ('Rooftop day club', ['dayclub', 'pool', 'luxury', 'summer']),
-    ('Sportsbook bar', ['sportsbook', 'casino', 'social', 'game-day']),
-    ('Speakeasy lounge', ['speakeasy', 'hidden', 'cocktails', 'late-night']),
-    ('Cigar & whiskey lounge', ['luxury', 'nightlife', 'couples', 'late-night']),
-    ('Dance lounge', ['nightlife', 'social', 'high-energy', 'late-night']),
-    ('Karaoke lounge', ['nightlife', 'social', 'budget', 'late-night']),
-    ('VIP host club', ['nightlife', 'luxury', 'bucket-list', 'late-night']),''';
-
-String _nycAttractionKinds() => '''
-    ('Observation deck', LuxPlaceCategory.adventure, ['views', 'iconic', 'bucket-list']),
-    ('World-class museum', LuxPlaceCategory.adventure, ['museum', 'culture', 'rainy-day']),
-    ('Historic landmark', LuxPlaceCategory.adventure, ['historic', 'walkable', 'photo']),
-    ('Urban park', LuxPlaceCategory.nature, ['park', 'walkable', 'local']),
-    ('Broadway theater district', LuxPlaceCategory.adventure, ['broadway', 'entertainment', 'evening']),
-    ('Food market hall', LuxPlaceCategory.dining, ['foodie', 'market', 'local']),
-    ('Rooftop bar', LuxPlaceCategory.adventure, ['rooftop', 'views', 'nightlife']),
-    ('Iconic pizza slice shop', LuxPlaceCategory.dining, ['pizza', 'foodie', 'local']),''';
-
-String _nycExperienceKinds() => '''
-    ('Neighborhood walking tour', ['walkable', 'local', 'culture', 'exploration']),
-    ('Subway food crawl', ['foodie', 'local', 'subway', 'value']),
-    ('Photography walk', ['photo', 'iconic', 'walkable', 'exploration']),
-    ('Broadway ticket concierge', ['broadway', 'entertainment', 'evening', 'bucket-list']),
-    ('Central Park guided stroll', ['park', 'family', 'walkable', 'morning']),
-    ('Speakeasy crawl', ['speakeasy', 'hidden', 'nightlife', 'local']),
-    ('Harbor cruise', ['waterfront', 'views', 'romantic', 'evening']),
-    ('Bagel & coffee trail', ['foodie', 'morning', 'local', 'walkable']),
-    ('Museum skip-the-line pass', ['museum', 'culture', 'rainy-day', 'efficient']),
-    ('Brooklyn bridge sunrise', ['photo', 'iconic', 'morning', 'walkable']),''';
-
-String _nycBroadwayKinds() => '''
-    ('Tony-winning musical', ['broadway', 'show', 'entertainment', 'evening']),
-    ('Intimate off-Broadway play', ['broadway', 'culture', 'local', 'evening']),
-    ('Classic revival production', ['broadway', 'historic', 'iconic', 'evening']),
-    ('Family Broadway matinee', ['broadway', 'family', 'matinee', 'weekend']),''';
-
-String _nycGuideKinds() => '''
-    ('Neighborhood walking route', ['walkable', 'local', 'cluster', 'efficient']),
-    ('Subway-efficient day plan', ['subway', 'efficient', 'local', 'no-backtrack']),''';
-
-String _generatedShowLoop(PackSpec s, int spd) => '''
-      for (var sh = 0; sh < $spd; sh++) {
-        final kind = _showKinds[(d + sh) % _showKinds.length];
-        out.add(_place(
-          id: '${s.cityId}-show-\${dist.districtId}-\$sh',
-          title: '\${dist.districtName} \${kind.\$1}',
-          category: LuxPlaceCategory.adventure,
-          lat: lat + (sh * 0.0022),
-          lng: lng - (sh * 0.0019),
-          location: '\${dist.districtName}, ${s.displayName}',
-          description:
-              'Show intelligence — \${kind.\$1.toLowerCase()} with concierge seat timing.',
-          moodTags: [...kind.\$2, 'show', '${s.cityId}'],
-          photo: _photo(idx++),
-        ));
-      }
-''';
-
-String _generatedBroadwayLoop(PackSpec s, int bpd) => '''
-      for (var b = 0; b < $bpd; b++) {
-        final kind = _broadwayKinds[(d + b) % _broadwayKinds.length];
-        out.add(_place(
-          id: '${s.cityId}-broadway-\${dist.districtId}-\$b',
-          title: '\${dist.districtName} \${kind.\$1}',
-          category: LuxPlaceCategory.adventure,
-          lat: lat + (b * 0.0018),
-          lng: lng - (b * 0.0015),
-          location: '\${dist.districtName}, ${s.displayName}',
-          description:
-              'Broadway intelligence — \${kind.\$1.toLowerCase()} with TKTS and rush-seat timing.',
-          moodTags: [...kind.\$2, 'broadway', '${s.cityId}'],
-          photo: _photo(idx++),
-        ));
-      }
-''';
-
-String _generatedGuideLoop(PackSpec s, int ngpd) => '''
-      for (var g = 0; g < $ngpd; g++) {
-        final kind = _guideKinds[(d + g) % _guideKinds.length];
-        out.add(_place(
-          id: '${s.cityId}-guide-\${dist.districtId}-\$g',
-          title: '\${dist.districtName} \${kind.\$1}',
-          category: LuxPlaceCategory.adventure,
-          lat: lat + (g * 0.0014),
-          lng: lng + (g * 0.0011),
-          location: '\${dist.districtName} · neighborhood guide',
-          description:
-              'Clustered day plan — \${kind.\$1.toLowerCase()} minimizing subway hops and backtracking.',
-          moodTags: [...kind.\$2, 'guide', '${s.cityId}'],
-          photo: _photo(idx++),
-        ));
-      }
-''';
-
-String _generatedNightlifeLoop(PackSpec s, int npd) => '''
-      for (var n = 0; n < $npd; n++) {
-        final kind = _nightlifeKinds[(d + n) % _nightlifeKinds.length];
-        out.add(_place(
-          id: '${s.cityId}-nightlife-\${dist.districtId}-\$n',
-          title: '\${dist.districtName} \${kind.\$1}',
-          category: LuxPlaceCategory.adventure,
-          lat: lat - (n * 0.0021),
-          lng: lng + (n * 0.0028),
-          location: '\${dist.districtName}, ${s.displayName}',
-          description:
-              'Nightlife intel — \${kind.\$1.toLowerCase()} with door and table timing.',
-          moodTags: [...kind.\$2, 'nightlife', '${s.cityId}'],
-          photo: _photo(idx++),
-        ));
-      }
-''';
-
-String _districtBuildBody(
-  PackSpec s, {
-  required int rpd,
-  required int apd,
-  required int epd,
-  required int spd,
-  required int npd,
-  required int bpd,
-  required int ngpd,
-  required int gpd,
-  required int gemsPerDistrict,
-  required int maxGemsTotal,
-}) => '''
+String _districtBuildBody(PackSpec s) => '''
     return [
       for (final s in seeds)
         DistrictPack(
@@ -1049,7 +713,7 @@ String _districtBuildBody(
       final lat = _districtLat(dist);
       final lng = _districtLng(dist);
 
-      for (var r = 0; r < $rpd; r++) {
+      for (var r = 0; r < 9; r++) {
         final style = _restaurantStyles[(d + r) % _restaurantStyles.length];
         out.add(_place(
           id: '${s.cityId}-dining-\${dist.districtId}-\$r',
@@ -1065,7 +729,7 @@ String _districtBuildBody(
         ));
       }
 
-      for (var a = 0; a < $apd; a++) {
+      for (var a = 0; a < 4; a++) {
         final kind = _attractionKinds[(d + a) % _attractionKinds.length];
         out.add(_place(
           id: '${s.cityId}-attr-\${dist.districtId}-\$a',
@@ -1080,7 +744,7 @@ String _districtBuildBody(
         ));
       }
 
-      for (var e = 0; e < $epd; e++) {
+      for (var e = 0; e < 6; e++) {
         final kind = _experienceKinds[(d + e) % _experienceKinds.length];
         out.add(_place(
           id: '${s.cityId}-exp-\${dist.districtId}-\$e',
@@ -1096,17 +760,16 @@ String _districtBuildBody(
         ));
       }
 
-${spd > 0 ? _generatedShowLoop(s, spd) : ''}${npd > 0 ? _generatedNightlifeLoop(s, npd) : ''}${bpd > 0 ? _generatedBroadwayLoop(s, bpd) : ''}${ngpd > 0 ? _generatedGuideLoop(s, ngpd) : ''}
-      for (var g = 0; g < $gpd; g++) {
+      for (var g = 0; g < 6; g++) {
         out.add(_place(
           id: '${s.cityId}-gem-place-\${dist.districtId}-\$g',
           title: 'Hidden \${dist.districtName} \${g + 1}',
-          category: ${s.isNycPremium ? 'LuxPlaceCategory.adventure' : s.isVegasPremium ? 'LuxPlaceCategory.adventure' : 'g.isEven ? LuxPlaceCategory.beach : LuxPlaceCategory.dining'},
+          category: g.isEven ? LuxPlaceCategory.beach : LuxPlaceCategory.dining,
           lat: lat + (g * 0.0012),
           lng: lng - (g * 0.0016),
           location: '\${dist.districtName} · local gem',
           description:
-              '${s.isNycPremium ? "Insider-only — quiet block, secret view, or neighborhood bite locals guard." : s.isVegasPremium ? "Insider-only — speakeasy angle, quiet bar, or view locals guard." : "Insider-only — secret beach, courtyard, or sunset bench worth the detour."}',
+              'Insider-only — secret beach, courtyard, or sunset bench worth the detour.',
           moodTags: ['hidden', 'local', 'gem', '${s.cityId}'],
           photo: _photo(idx++),
         ));
@@ -1119,8 +782,8 @@ ${spd > 0 ? _generatedShowLoop(s, spd) : ''}${npd > 0 ? _generatedNightlifeLoop(
   static List<HiddenGem> _buildGems() {
     final out = <HiddenGem>[...${s.dartFolder}HiddenGemsCatalog];
     for (final dist in districts) {
-      for (var g = 0; g < $gemsPerDistrict; g++) {
-        if (out.length >= $maxGemsTotal) break;
+      for (var g = 0; g < 6; g++) {
+        if (out.length >= 105) break;
         out.add(
           HiddenGem(
             id: '${s.cityId}-gem-\${dist.districtId}-\$g',
@@ -1142,25 +805,21 @@ ${spd > 0 ? _generatedShowLoop(s, spd) : ''}${npd > 0 ? _generatedNightlifeLoop(
   }
 
   static List<BeachIntelligence> _buildBeachIntel() {
-    final targets = ${s.isNycPremium
-        ? "places.where((p) => p.moodTags.contains('park') || p.moodTags.contains('museum') || p.moodTags.contains('walkable')).take(100).toList()"
-        : s.isVegasPremium
-        ? "places.where((p) => p.moodTags.contains('pool') || p.moodTags.contains('show') || p.id.contains('-nightlife-')).take(80).toList()"
-        : "places.where((p) => p.category == LuxPlaceCategory.beach).toList()"};
+    final beaches = places.where((p) => p.category == LuxPlaceCategory.beach).toList();
     return [
-      for (var i = 0; i < targets.length; i++)
+      for (var i = 0; i < beaches.length; i++)
         BeachIntelligence(
-          placeId: targets[i].id,
-          bestTimeToVisit: ${s.isNycPremium ? "i.isEven ? 'Weekday morning · lighter crowds' : 'Golden hour · rooftop season'" : s.isVegasPremium ? "i.isEven ? 'After 6 PM · cooler walks' : 'Morning before 10 AM · heat advisory'" : "i.isEven ? 'Before noon · calmer water' : 'Sunset golden hour'"},
-          familyFriendlyScore: ${s.isNycPremium ? '50 + (i * 4) % 35' : s.isVegasPremium ? '45 + (i * 5) % 35' : '55 + (i * 7) % 40'},
+          placeId: beaches[i].id,
+          bestTimeToVisit: i.isEven ? 'Before noon · calmer water' : 'Sunset golden hour',
+          familyFriendlyScore: 55 + (i * 7) % 40,
           crowdScore: 35 + (i * 9) % 50,
           photoScore: 72 + (i * 5) % 26,
-          romanceScore: ${s.isNycPremium ? '65 + (i * 5) % 30' : s.isVegasPremium ? '70 + (i * 6) % 28' : '60 + (i * 8) % 35'},
-          walkabilityScore: ${s.isNycPremium ? '88 + (i * 2) % 10' : s.isVegasPremium ? '40 + (i * 4) % 30' : '58 + (i * 6) % 38'},
-          windSensitivity: ${s.isNycPremium ? '20 + (i * 4) % 35' : s.isVegasPremium ? '15 + (i * 3) % 20' : '25 + (i * 7) % 45'},
-          sunsetValue: ${s.isNycPremium ? '75 + (i * 3) % 20' : s.isVegasPremium ? '85 + (i * 2) % 12' : '80 + (i * 3) % 18'},
-          sunriseValue: ${s.isNycPremium ? '60 + (i * 4) % 25' : s.isVegasPremium ? '30 + (i * 3) % 25' : '70 + (i * 4) % 25'},
-          parkingDifficulty: ${s.isNycPremium ? "i.isEven ? 'Walk or subway · skip driving' : 'Rain plan · subway underfoot routes'" : s.isVegasPremium ? "i.isEven ? 'Use garage comps · validate tickets' : 'Strip weekends · valet only'" : "i.isEven ? 'Moderate' : 'Difficult weekends'"},
+          romanceScore: 60 + (i * 8) % 35,
+          walkabilityScore: 58 + (i * 6) % 38,
+          windSensitivity: 25 + (i * 7) % 45,
+          sunsetValue: 80 + (i * 3) % 18,
+          sunriseValue: 70 + (i * 4) % 25,
+          parkingDifficulty: i.isEven ? 'Moderate' : 'Difficult weekends',
           nearbyRestaurantPlaceIds: places
               .where((p) => p.category == LuxPlaceCategory.dining)
               .skip(i)
@@ -1173,14 +832,9 @@ ${spd > 0 ? _generatedShowLoop(s, spd) : ''}${npd > 0 ? _generatedNightlifeLoop(
 
   static List<${s.classPrefix}MoodRoute> _buildMoodRoutes() {
     final dining = places.where((p) => p.category == LuxPlaceCategory.dining).toList();
-${s.isNycPremium ? '''    final parks = places.where((p) => p.moodTags.contains('park')).toList();
-    final museums = places.where((p) => p.moodTags.contains('museum')).toList();
-    final broadway = places.where((p) => p.id.contains('-broadway-')).toList();
-    final rooftops = places.where((p) => p.moodTags.contains('rooftop')).toList();''' : s.isVegasPremium ? '''    final shows = places.where((p) => p.id.contains('-show-')).toList();
-    final nightlife = places.where((p) => p.id.contains('-nightlife-')).toList();
-    final pools = places.where((p) => p.moodTags.contains('pool')).toList();''' : '''    final beaches = places.where((p) => p.category == LuxPlaceCategory.beach).toList();
+    final beaches = places.where((p) => p.category == LuxPlaceCategory.beach).toList();
     final culture = places.where((p) => p.moodTags.contains('culture')).toList();
-    final waterfront = places.where((p) => p.moodTags.contains('waterfront')).toList();'''}
+    final waterfront = places.where((p) => p.moodTags.contains('waterfront')).toList();
 
     String pick(List<LuxPlace> list, int i) =>
         list.isEmpty ? dining[i % dining.length].id : list[i % list.length].id;
@@ -1197,15 +851,15 @@ ${_moodRouteConstList(s)}
           description:
               'Prebuilt Luxora concierge flow — \${routes[i].\$2.join(', ')}.',
           moodTags: routes[i].\$2,
-          morningPlaceId: pick(${s.isNycPremium ? 'parks.isNotEmpty ? parks : museums' : s.isVegasPremium ? 'pools.isNotEmpty ? pools : shows' : 'beaches.isNotEmpty ? beaches : waterfront'}, i),
+          morningPlaceId: pick(beaches.isNotEmpty ? beaches : waterfront, i),
           lunchPlaceId: pick(dining, i + 1),
-          afternoonPlaceId: pick(${s.isNycPremium ? 'museums.isNotEmpty ? museums : dining' : s.isVegasPremium ? 'shows.isNotEmpty ? shows : dining' : 'culture.isNotEmpty ? culture : dining'}, i + 2),
+          afternoonPlaceId: pick(culture.isNotEmpty ? culture : dining, i + 2),
           dinnerPlaceId: pick(dining, i + 3),
-          eveningPlaceId: pick(${s.isNycPremium ? 'broadway.isNotEmpty ? broadway : rooftops' : s.isVegasPremium ? 'nightlife.isNotEmpty ? nightlife : shows' : 'waterfront.isNotEmpty ? waterfront : beaches'}, i),
-          bestStartTime: ${s.isNycPremium ? "i.isEven ? '8:30 AM · walkable cluster start' : '5:30 PM · show then dinner'" : s.isVegasPremium ? "i.isEven ? '10:00 AM · beat the heat' : '4:00 PM · pool to show'" : "i.isEven ? '8:00 AM' : '9:30 AM'"},
+          eveningPlaceId: pick(waterfront.isNotEmpty ? waterfront : beaches, i),
+          bestStartTime: i.isEven ? '8:00 AM' : '9:30 AM',
           weatherSensitive: true,
           crowdSensitive: i % 2 == 0,
-          estimatedDriveMinutes: ${s.isNycPremium ? '8 + (i * 3) % 18' : s.isVegasPremium ? '15 + (i * 4) % 25' : '20 + (i * 6) % 40'},
+          estimatedDriveMinutes: 20 + (i * 6) % 40,
         ),
     ];
   }
@@ -1297,59 +951,7 @@ String _curatedDart(PackSpec s) {
 }
 
 String _hotelsDart(PackSpec s) {
-  final scale = _packScale(s);
-  final maxHotels = scale.maxHotels;
-  final categoriesBlock = s.isNycPremium
-      ? '''
-  static const _categories = [
-    ('Midtown Luxury Tower', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.walkableDining], 95, 70, 90),
-    ('Boutique Townhouse', HotelPriceRange.luxury, [HotelBestForTag.quietEscape, HotelBestForTag.bestForCouples], 92, 55, 88),
-    ('Classic NYC Hotel', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.walkableDining], 94, 65, 85),
-    ('Family Suite Hotel', HotelPriceRange.upscale, [HotelBestForTag.familyFriendly, HotelBestForTag.walkableDining], 82, 88, 70),
-    ('Downtown Value Stay', HotelPriceRange.upscale, [HotelBestForTag.budgetFriendly, HotelBestForTag.walkableDining], 78, 75, 80),
-    ('Brooklyn Loft Hotel', HotelPriceRange.upscale, [HotelBestForTag.quietEscape, HotelBestForTag.walkableDining], 80, 70, 72),
-    ('Riverside Retreat', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.quietEscape], 90, 60, 88),
-    ('Extended Stay Studio', HotelPriceRange.moderate, [HotelBestForTag.budgetFriendly, HotelBestForTag.familyFriendly], 68, 80, 55),
-  ];'''
-      : s.isVegasPremium
-      ? '''
-  static const _categories = [
-    ('Strip Luxury Tower', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.bestForCouples], 96, 75, 92),
-    ('Boutique Casino Hotel', HotelPriceRange.luxury, [HotelBestForTag.walkableDining, HotelBestForTag.quietEscape], 90, 70, 88),
-    ('Pool & Dayclub Resort', HotelPriceRange.luxury, [HotelBestForTag.resortFeel, HotelBestForTag.luxuryStaycation], 94, 65, 85),
-    ('Family Mega Resort', HotelPriceRange.upscale, [HotelBestForTag.familyFriendly, HotelBestForTag.resortFeel], 82, 92, 70),
-    ('Downtown Classic', HotelPriceRange.upscale, [HotelBestForTag.budgetFriendly, HotelBestForTag.walkableDining], 78, 80, 60),
-    ('Off-Strip Value', HotelPriceRange.moderate, [HotelBestForTag.budgetFriendly, HotelBestForTag.quietEscape], 68, 75, 55),
-    ('Spa & Wellness Tower', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.quietEscape], 95, 60, 90),
-    ('High-Roller Suite', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.luxuryStaycation], 98, 55, 94),
-  ];'''
-      : '''
-  static const _categories = [
-    ('Luxury Waterfront', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.luxuryStaycation], 94, 88, 90),
-    ('Beach Resort', HotelPriceRange.luxury, [HotelBestForTag.resortFeel, HotelBestForTag.familyFriendly], 90, 85, 95),
-    ('Boutique Hotel', HotelPriceRange.upscale, [HotelBestForTag.walkableDining, HotelBestForTag.quietEscape], 82, 78, 70),
-    ('Family Resort', HotelPriceRange.upscale, [HotelBestForTag.familyFriendly, HotelBestForTag.resortFeel], 78, 92, 80),
-    ('Downtown Hotel', HotelPriceRange.upscale, [HotelBestForTag.walkableDining, HotelBestForTag.quietEscape], 80, 70, 55),
-    ('Romantic Escape', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.quietEscape], 92, 75, 85),
-    ('Budget Friendly', HotelPriceRange.moderate, [HotelBestForTag.budgetFriendly, HotelBestForTag.familyFriendly], 55, 80, 60),
-    ('Spa Resort', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.quietEscape], 95, 65, 75),
-  ];''';
-  final hotelDesc = s.isNycPremium
-      ? "'\\\${cat.\\\$1} in \\\${district.\\\$2} — subway-adjacent, walkable clusters, and crowd-smart timing.'"
-      : s.isVegasPremium
-      ? "'\\\${cat.\\\$1} in \\\${district.\\\$2} — Strip access, pool timing, and show-night logistics.'"
-      : "'\\\${cat.\\\$1} in \\\${district.\\\$2} — local food access and concierge-timed beach windows.'";
   final dining = s.flagships.take(2).map((f) => "'${f.id}'").join(', ');
-  final plannedTags = s.isNycPremium
-      ? "['walkable', 'subway', 'foodie']"
-      : s.isVegasPremium
-      ? "['show', 'nightlife', 'foodie']"
-      : "['local', 'foodie', 'beach']";
-  final hotelSubtitle = s.isNycPremium
-      ? 'walkable, subway-smart, and neighborhood-clustered stays.'
-      : s.isVegasPremium
-      ? 'Strip, pool, and suite intelligence.'
-      : 'beach, boutique, luxury, and family intelligence.';
   final districtSeedLines = s.districts
       .map((d) => "    ('${s.cityId}-${d.slug}', '${_esc(d.name)}', ${d.lat}, ${d.lng}),")
       .join('\n');
@@ -1359,7 +961,7 @@ import 'package:luxora_ai/data/${s.dartFolder}/${s.dartFolder}_hub.dart';
 import 'package:luxora_ai/models/lux_hotel.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 
-/// ${s.displayName} stays — $hotelSubtitle
+/// ${s.displayName} stays — beach, boutique, luxury, and family intelligence.
 abstract final class ${s.classPrefix}HotelsCatalog {
   static const cityId = ${s.classPrefix}CuratedPlaces.cityId;
 
@@ -1368,7 +970,16 @@ abstract final class ${s.classPrefix}HotelsCatalog {
     'sWK9wki5zHU', 'xEaAoizNFV8', 'RE1uPSyVuls', 'AK2vwEobto4',
   ];
 
-$categoriesBlock
+  static const _categories = [
+    ('Luxury Waterfront', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.luxuryStaycation], 94, 88, 90),
+    ('Beach Resort', HotelPriceRange.luxury, [HotelBestForTag.resortFeel, HotelBestForTag.familyFriendly], 90, 85, 95),
+    ('Boutique Hotel', HotelPriceRange.upscale, [HotelBestForTag.walkableDining, HotelBestForTag.quietEscape], 82, 78, 70),
+    ('Family Resort', HotelPriceRange.upscale, [HotelBestForTag.familyFriendly, HotelBestForTag.resortFeel], 78, 92, 80),
+    ('Downtown Hotel', HotelPriceRange.upscale, [HotelBestForTag.walkableDining, HotelBestForTag.quietEscape], 80, 70, 55),
+    ('Romantic Escape', HotelPriceRange.luxury, [HotelBestForTag.bestForCouples, HotelBestForTag.quietEscape], 92, 75, 85),
+    ('Budget Friendly', HotelPriceRange.moderate, [HotelBestForTag.budgetFriendly, HotelBestForTag.familyFriendly], 55, 80, 60),
+    ('Spa Resort', HotelPriceRange.luxury, [HotelBestForTag.luxuryStaycation, HotelBestForTag.quietEscape], 95, 65, 75),
+  ];
 
   static const _districtSeeds = [
 $districtSeedLines
@@ -1385,7 +996,7 @@ $districtSeedLines
     for (var d = 0; d < _districtSeeds.length; d++) {
       final district = _districtSeeds[d];
       for (var c = 0; c < _categories.length; c++) {
-        if (out.length >= $maxHotels) break;
+        if (out.length >= 52) break;
         final cat = _categories[c];
         final slot = c + 1;
         final id = '${s.cityId}-hotel-intel-\${district.\$1}-\$slot';
@@ -1402,14 +1013,17 @@ $districtSeedLines
             familyScore: cat.\$5,
             romanceScore: cat.\$4 - 4,
             walkabilityScore: cat.\$6,
-            nightlifeScore: ${s.isNycPremium ? '60 + (c * 2) % 25' : s.isVegasPremium ? '88 + (c * 2) % 10' : "district.\$1.contains('night') ? 88 : 55"},
-            beachAccessScore: ${s.isNycPremium ? '15 + (c * 2) % 10' : s.isVegasPremium ? '25 + (c * 3) % 15' : "district.\$1.contains('beach') ? 96 : 45"},
+            nightlifeScore: district.\$1.contains('night') ? 88 : 55,
+            beachAccessScore: district.\$1.contains('beach') ? 96 : 45,
             foodAccessScore: 75 + (c * 3) % 20,
             attractionDistances: {
-              ${s.isNycPremium ? "'Subway': '\${4 + c} min',\n              'Midtown': '\${10 + d} min',\n              'Brooklyn': '\${18 + d} min'," : s.isVegasPremium ? "'Strip': '\${8 + c} min',\n              'Downtown': '\${15 + d} min',\n              'Red Rock': '\${25 + d} min'," : "'Downtown': '\${12 + c} min',\n              'Beach': '\${18 + d} min',\n              'Harbor': '\${15 + d} min',"}
+              'Downtown': '\${12 + c} min',
+              'Beach': '\${18 + d} min',
+              'Harbor': '\${15 + d} min',
             },
             bestForTags: cat.\$3,
-            emotionalDescription: $hotelDesc,
+            emotionalDescription:
+                '\${cat.\$1} in \${district.\$2} — local food access and concierge-timed beach windows.',
             hotelWebsiteUrl: 'https://example.com/${s.cityId}/\$placeId',
             checkRatesUrl: 'https://example.com/${s.cityId}/\$placeId/rates',
             bookingPartner: 'direct',
@@ -1418,7 +1032,7 @@ $districtSeedLines
             cityPackId: cityId,
             districtId: district.\$1,
             nearbyDiningPlaceIds: const [$dining],
-            plannedAttractionTags: $plannedTags,
+            plannedAttractionTags: ['local', 'foodie', 'beach'],
           ),
         );
       }
@@ -1532,7 +1146,6 @@ String _gemDart(PackSpec s) {
 }
 
 String _localSecretsDart(PackSpec s) {
-  final secretsPerDistrict = _packScale(s).secretsPerDistrict;
   final kinds = s.secretKinds
       .map((k) => "    ('${_esc(k.$1)}', '${_esc(k.$2)}'),")
       .join('\n');
@@ -1573,7 +1186,7 @@ $kinds
     final out = <HiddenGem>[];
     var idx = 0;
     for (final dist in districts) {
-      for (var s = 0; s < $secretsPerDistrict; s++) {
+      for (var s = 0; s < 3; s++) {
         final kind = _secretKinds[(idx + s) % _secretKinds.length];
         out.add(
           HiddenGem(
@@ -1634,62 +1247,6 @@ String _ticketDart(PackSpec s) {
 void _generateTest(PackSpec spec, Directory root) {
   final className = spec.classPrefix;
   final catalogVar = '${_camelPrefix(spec.dartFolder)}TicketDealsCatalog';
-  final minDistricts = spec.isNycPremium
-      ? 18
-      : spec.isVegasPremium
-          ? 10
-          : 18;
-  final minHotels = spec.isNycPremium
-      ? 100
-      : spec.isVegasPremium
-          ? 75
-          : 50;
-  final minDining = spec.isNycPremium
-      ? 300
-      : spec.isVegasPremium
-          ? 200
-          : 150;
-  final minAttr = spec.isNycPremium
-      ? 150
-      : spec.isVegasPremium
-          ? 100
-          : 75;
-  final minExp = spec.isNycPremium
-      ? 150
-      : spec.isVegasPremium
-          ? 150
-          : 100;
-  final minGems = spec.isNycPremium
-      ? 150
-      : spec.isVegasPremium
-          ? 100
-          : 100;
-  final minSecrets = spec.isNycPremium
-      ? 100
-      : spec.isVegasPremium
-          ? 75
-          : 50;
-  final showTest = spec.isNycPremium
-      ? '''
-    expect(
-      places.where((p) => p.id.contains('-broadway-')).length,
-      greaterThanOrEqualTo(50),
-    );
-    expect(
-      places.where((p) => p.id.contains('-guide-')).length,
-      greaterThanOrEqualTo(25),
-    );'''
-      : spec.isVegasPremium
-          ? '''
-    expect(
-      places.where((p) => p.id.contains('-show-')).length,
-      greaterThanOrEqualTo(100),
-    );
-    expect(
-      places.where((p) => p.id.contains('-nightlife-')).length,
-      greaterThanOrEqualTo(75),
-    );'''
-          : '';
   File('test/${spec.dartFolder}_content_test.dart').writeAsStringSync('''
 import 'package:flutter_test/flutter_test.dart';
 import 'package:luxora_ai/data/${spec.dartFolder}/${spec.dartFolder}_content.dart';
@@ -1700,11 +1257,11 @@ void main() {
   test('${spec.displayName} city pack meets launch content targets', () {
     final places = ${className}Content.places;
 
-    expect(${className}Content.districts.length, greaterThanOrEqualTo($minDistricts));
-    expect(${className}Content.hotels.length, greaterThanOrEqualTo($minHotels));
+    expect(${className}Content.districts.length, greaterThanOrEqualTo(18));
+    expect(${className}Content.hotels.length, greaterThanOrEqualTo(50));
     expect(
       places.where((p) => p.category == LuxPlaceCategory.dining).length,
-      greaterThanOrEqualTo($minDining),
+      greaterThanOrEqualTo(150),
     );
     expect(
       places
@@ -1715,14 +1272,14 @@ void main() {
                 p.category == LuxPlaceCategory.nature,
           )
           .length,
-      greaterThanOrEqualTo($minAttr),
+      greaterThanOrEqualTo(75),
     );
     expect(
       places.where((p) => p.id.contains('-exp-')).length,
-      greaterThanOrEqualTo($minExp),
-    );$showTest
-    expect(${className}Content.gems.length, greaterThanOrEqualTo($minGems));
-    expect(${className}Content.localSecrets.length, greaterThanOrEqualTo($minSecrets));
+      greaterThanOrEqualTo(100),
+    );
+    expect(${className}Content.gems.length, greaterThanOrEqualTo(100));
+    expect(${className}Content.localSecrets.length, greaterThanOrEqualTo(50));
     expect(${className}Content.moodRoutes.length, greaterThanOrEqualTo(10));
     expect($catalogVar.length, greaterThanOrEqualTo(8));
 
@@ -1740,7 +1297,7 @@ void _generateJson(PackSpec spec, Directory root) {
 {
   "cityId": "${spec.cityId}",
   "cityName": "${spec.displayName}",
-  "stateId": "${spec.stateId}",
+  "stateId": "florida",
   "description": "${_esc(spec.tagline)}",
   "heroImageUrl": "${spec.heroPhoto}",
   "mapCenterLat": ${spec.hubLat},
@@ -2172,661 +1729,3 @@ void _patchFile(String relativePath, String Function(String) transform) {
   }
 }
 
-PackSpec _vegas() {
-  const hubLat = 36.1699;
-  const hubLng = -115.1398;
-  final districts = [
-    DistrictSeed('las-vegas-strip', 'Las Vegas Strip', 'nightlife', 'Four-mile resort corridor — casinos, shows, and spectacle at every turn.', ['luxury', 'nightlife', 'entertainment'], ['couples', 'bucket-list', 'weekend'], 36.1147, -115.1728),
-    DistrictSeed('downtown-las-vegas', 'Downtown Las Vegas', 'downtown', 'Classic Vegas energy beyond the Strip — murals, bars, and local rhythm.', ['local', 'nightlife', 'foodie'], ['foodies', 'budget', 'weekend'], 36.1673, -115.1484),
-    DistrictSeed('fremont-street', 'Fremont Street', 'nightlife', 'Neon canopy, zip lines, and vintage Vegas under the Viva Vision screen.', ['nightlife', 'entertainment', 'budget'], ['friend-groups', 'weekend', 'nightlife'], 36.1705, -115.1435),
-    DistrictSeed('arts-district', 'Arts District', 'arts', 'Gallery walks, cocktail bars, and creative dining south of downtown.', ['arts', 'foodie', 'local'], ['foodies', 'culture', 'couples'], 36.1550, -115.1520),
-    DistrictSeed('summerlin', 'Summerlin', 'suburban', 'Master-planned west-side calm — golf, spas, and Red Rock access.', ['luxury', 'relaxing', 'local'], ['couples', 'luxury', 'wellness'], 36.1490, -115.3330),
-    DistrictSeed('red-rock-area', 'Red Rock Area', 'other', 'Desert sandstone, scenic loops, and sunrise hikes minutes from the Strip.', ['desert', 'nature', 'adventure'], ['adventure', 'photo', 'wellness'], 36.1350, -115.4280),
-    DistrictSeed('henderson', 'Henderson', 'suburban', 'Green Valley dining, locals-only casinos, and quieter resort pools.', ['local', 'family', 'foodie'], ['families', 'local', 'budget'], 36.0395, -115.0350),
-    DistrictSeed('venetian-area', 'Venetian Area', 'resort', 'Grand canals, luxury shopping, and high-limit tables on the mid-Strip.', ['luxury', 'romantic', 'shopping'], ['couples', 'luxury', 'shopping'], 36.1212, -115.1697),
-    DistrictSeed('bellagio-corridor', 'Bellagio Corridor', 'resort', 'Fountains, conservatory, and fine-dining icons on the central Strip.', ['luxury', 'romantic', 'iconic'], ['couples', 'luxury', 'bucket-list'], 36.1126, -115.1767),
-    DistrictSeed('caesars-corridor', 'Caesars Corridor', 'resort', 'Roman spectacle, mega-mall energy, and show-residency central.', ['entertainment', 'luxury', 'shopping'], ['friend-groups', 'luxury', 'show'], 36.1162, -115.1745),
-  ];
-  return PackSpec(
-    cityId: 'vegas',
-    dartFolder: 'vegas',
-    classPrefix: 'Vegas',
-    displayName: 'Las Vegas',
-    hubLabel: 'Las Vegas, NV',
-    hubLat: hubLat,
-    hubLng: hubLng,
-    iapSuffix: 'vegas',
-    stateId: 'nevada',
-    isVegasPremium: true,
-    tagline: 'Strip spectacle, residency shows, rooftop nights, and desert escapes — a Vegas insider concierge, not a generic travel app.',
-    heroPhoto: 'eQ2ElhooTjc',
-    districts: districts,
-    moodRoutes: _vegasMoodRoutes(),
-    restaurantStyles: _vegasRestaurants(),
-    secretKinds: _vegasSecrets(),
-    flagships: _vegasFlagships(),
-    supportedCategories: [
-      'hotel', 'dining', 'nightlife', 'show', 'casino', 'pool', 'shopping',
-      'adventure', 'luxury', 'foodie', 'romantic', 'wellness', 'family',
-    ],
-  );
-}
-
-List<(String, List<String>)> _vegasMoodRoutes() => [
-  ('First Time Vegas', ['first-time', 'iconic', 'strip', 'bucket-list']),
-  ('Ultimate Vegas Weekend', ['weekend', 'high-energy', 'nightlife', 'show']),
-  ('Luxury Vegas Escape', ['luxury', 'spa', 'fine-dining', 'couples']),
-  ('Vegas On A Budget', ['budget', 'downtown', 'local', 'value']),
-  ('Romantic Vegas', ['romantic', 'couples', 'fountains', 'fine-dining']),
-  ('Bachelor Party Route', ['bachelor', 'nightlife', 'pool', 'high-energy']),
-  ('Bachelorette Weekend', ['bachelorette', 'pool', 'show', 'nightlife']),
-  ('Foodie Vegas', ['foodie', 'celebrity', 'fine-dining', 'local']),
-  ('Hidden Vegas', ['hidden', 'speakeasy', 'local', 'off-strip']),
-  ('Non-Gambling Vegas', ['no-casino', 'show', 'dining', 'wellness']),
-  ('Family Vegas', ['family', 'daytime', 'show', 'attraction']),
-  ('Show Lover Route', ['show', 'entertainment', 'evening', 'bucket-list']),
-];
-
-List<(String, List<String>)> _vegasRestaurants() => [
-  ('Celebrity steakhouse', ['foodie', 'luxury', 'steak', 'evening']),
-  ('Buffet icon', ['foodie', 'value', 'family', 'iconic']),
-  ('Rooftop tasting menu', ['rooftop', 'luxury', 'romantic', 'views']),
-  ('Speakeasy supper club', ['speakeasy', 'hidden', 'nightlife', 'foodie']),
-  ('Late-night diner', ['late-night', 'local', 'budget', 'comfort']),
-  ('Omakase counter', ['foodie', 'luxury', 'hidden', 'date-night']),
-  ('Poolside cabana bites', ['pool', 'dayclub', 'summer', 'social']),
-  ('Sportsbook grill', ['sportsbook', 'casual', 'social', 'game-day']),
-  ('Vegas classic prime rib', ['iconic', 'foodie', 'historic', 'local']),
-  ('Plant-based tasting', ['wellness', 'foodie', 'modern', 'local']),
-  ('Dim sum lounge', ['foodie', 'nightlife', 'social', 'late-night']),
-  ('Chef\'s table experience', ['luxury', 'foodie', 'bucket-list', 'evening']),
-];
-
-List<(String, String)> _vegasSecrets() => [
-  ('Bellagio fountain viewing', 'Stand center-lawn 15 minutes before show — avoid rail crowds at the front edge'),
-  ('Free attraction loop', 'Wildlife habitat, conservatory, and street performers — chain before 6 PM dinner rush'),
-  ('Sportsbook strategy', 'Weekday afternoons on major games — comps and seats without weekend elbow wars'),
-  ('Speakeasy entrance', 'Look for unmarked doors in Arts District alleys — reservations unlock the real room'),
-  ('Casino side entrance', 'Use parking-garage connectors — skip Strip sidewalk bottle-neck at peak hours'),
-  ('Late-night food', 'Off-Strip diners after 1 AM — locals beat Strip kitchen close times'),
-  ('Parking validation', 'Garage ticket at partner restaurant — validate before leaving the property'),
-  ('Fremont timing', 'Weeknight 9 PM canopy — full light show without Saturday shoulder crush'),
-  ('Pool day window', 'Arrive 10 AM cabana check-in — beat heat index and secure shade'),
-  ('Heat walk advisory', 'Use casino connectors Strip-to-Strip — never cross boulevard at 2 PM July'),
-  ('Hydration pivot', 'Free water at sportsbooks and bars — ask politely at any active counter'),
-  ('Desert excursion slot', 'Red Rock loop at sunrise — back before noon heat advisory kicks in'),
-];
-
-List<Flagship> _vegasFlagships() => [
-  Flagship('place-bellagio-fountains', 'bellagio-fountains', 'Bellagio Fountains', 'adventure', 'eQ2ElhooTjc', 'Bellagio Corridor', 36.1126, -115.1767, 'Synchronized water ballet — the free Strip moment everyone remembers.', ['iconic', 'romantic', 'free', 'evening']),
-  Flagship('place-fremont-street', 'fremont-street', 'Fremont Street Experience', 'adventure', 'RE1uPSyVuls', 'Fremont Street', 36.1705, -115.1435, 'Neon canopy, live bands, and vintage Vegas under one light show.', ['nightlife', 'budget', 'entertainment', 'iconic']),
-  Flagship('place-caesars-palace', 'caesars-palace', 'Caesars Palace', 'adventure', 'xEaAoizNFV8', 'Caesars Corridor', 36.1162, -115.1745, 'Roman spectacle, celebrity chef row, and residency-show central.', ['luxury', 'show', 'shopping', 'iconic']),
-  Flagship('place-the-venetian', 'the-venetian', 'The Venetian Resort', 'adventure', 'JZYQ_P94T-Q', 'Venetian Area', 36.1212, -115.1697, 'Grand canals, gondolas, and luxury shopping without leaving the Strip.', ['luxury', 'romantic', 'shopping', 'couples']),
-  Flagship('place-red-rock-canyon', 'red-rock-canyon', 'Red Rock Canyon', 'nature', 'AK2vwEobto4', 'Red Rock Area', 36.1350, -115.4280, 'Sandstone loops and desert air — the essential non-Strip reset.', ['desert', 'nature', 'adventure', 'photo']),
-  Flagship('place-high-roller', 'high-roller', 'High Roller Observation Wheel', 'adventure', 'X_LNSoZ7xeM', 'Las Vegas Strip', 36.1177, -115.1689, '550-foot views — book golden hour pods for Strip-wide color.', ['views', 'romantic', 'bucket-list', 'evening']),
-  Flagship('place-sphere-experience', 'sphere-experience', 'Sphere Immersive Experience', 'adventure', 'sWK9wki5zHU', 'Las Vegas Strip', 36.1205, -115.1655, 'Next-gen dome spectacle — concierge seat selection matters here.', ['show', 'entertainment', 'bucket-list', 'iconic']),
-  Flagship('place-arts-district-murals', 'arts-district-murals', 'Arts District Murals', 'adventure', 'M4RVCkMpb1I', 'Arts District', 36.1550, -115.1520, 'Gallery hops and mural walks — downtown\'s creative counterpoint to the Strip.', ['arts', 'local', 'walkable', 'foodie']),
-  Flagship('place-wet-republic', 'wet-republic', 'Wet Republic Ultra Pool', 'adventure', 'pXe2PzLwVgA', 'Las Vegas Strip', 36.1020, -115.1740, 'Dayclub energy with DJ residencies — cabana timing is everything.', ['pool', 'dayclub', 'luxury', 'summer']),
-  Flagship('place-downtown-circa', 'downtown-circa', 'Circa Resort & Stadium Swim', 'adventure', 'z78FxiNCA5w', 'Downtown Las Vegas', 36.1710, -115.1450, 'Stadium Swim and sportsbook scale — downtown\'s boldest new anchor.', ['sportsbook', 'pool', 'nightlife', 'entertainment']),
-];
-
-void _patchVegasWiring(Directory root) {
-  _patchFile('lib/services/city_pack_registry.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_content.dart';");
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_hub.dart';");
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_ticket_deals.dart';");
-    if (!c.contains('_registerNevadaState')) {
-      c = c.replaceFirst(
-        '_registerFloridaState();',
-        '_registerFloridaState();\n    _registerNevadaState();',
-      );
-    }
-    if (!c.contains('_mergeVegasFromDartCatalog')) {
-      c = c.replaceFirst(
-        '_mergeDestin30aFromDartCatalog();',
-        '_mergeDestin30aFromDartCatalog();\n    _mergeVegasFromDartCatalog();',
-      );
-    }
-    if (!c.contains('void _registerNevadaState')) {
-      c = c.replaceFirst(
-        RegExp(r'\n\}\s*$'),
-        _vegasRegistryMethods(),
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/data/iap_product_catalog.dart', (c) {
-    if (!c.contains("'vegas'")) {
-      c = c.replaceFirst(
-        "'destin-30a'};",
-        "'destin-30a', 'vegas'};",
-      );
-      c = c.replaceFirst(
-        "'destin-30a': '\$_prefix.city.destin_30a',",
-        "'destin-30a': '\$_prefix.city.destin_30a',\n    'vegas': '\$_prefix.city.vegas',",
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/data/city_content_catalog.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_content.dart';");
-    return _insertCityBranch(c, 'VegasContent', 'VegasContent');
-  });
-
-  _patchFile('lib/services/places_repository.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_content.dart';");
-    if (!c.contains('VegasContent.places')) {
-      c = c.replaceFirst(
-        'for (final p in TampaBayContent.places) {',
-        'for (final p in VegasContent.places) {\n      _byId[p.id] = p;\n      _bySlug[p.slug] = p;\n    }\n    for (final p in TampaBayContent.places) {',
-      );
-    }
-    return c;
-  });
-
-  for (final path in [
-    'lib/services/hotel_intelligence_service.dart',
-    'lib/services/stay_dining_catalog_service.dart',
-  ]) {
-    _patchFile(path, (c) {
-      c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_hotels_catalog.dart';");
-      if (!c.contains('VegasHotelsCatalog')) {
-        c = c.replaceFirst(
-          'final tampaBay = TampaBayHotelsCatalog.all.where((h) => ids.contains(h.id));',
-          'final vegas = VegasHotelsCatalog.all.where((h) => ids.contains(h.id));\n    final tampaBay = TampaBayHotelsCatalog.all.where((h) => ids.contains(h.id));',
-        );
-        c = c.replaceFirst(
-          'return [...orlando, ...miami, ...keys, ...stAug, ...naplesHotels, ...destin, ...tampaBay]',
-          'return [...orlando, ...miami, ...keys, ...stAug, ...naplesHotels, ...destin, ...vegas, ...tampaBay]',
-        );
-      }
-      if (path.contains('hotel_intelligence') && !c.contains('VegasHotelsCatalog.byId')) {
-        c = c.replaceFirst(
-          'TampaBayHotelsCatalog.byId(id);',
-          'VegasHotelsCatalog.byId(id) ??\n      TampaBayHotelsCatalog.byId(id);',
-        );
-      }
-      return c;
-    });
-  }
-
-  _patchFile('lib/data/ticket_deals_resolver.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/vegas/vegas_ticket_deals.dart';");
-    if (!c.contains("'vegas' => vegasTicketDealsCatalog")) {
-      c = c.replaceFirst(
-        "'tampa-bay' => tampaBayTicketDealsCatalog,",
-        "'vegas' => vegasTicketDealsCatalog,\n      'tampa-bay' => tampaBayTicketDealsCatalog,",
-      );
-    }
-    c = c.replaceFirst(
-      "for (final cityId in ['orlando', 'miami', 'florida-keys', 'tampa-bay', 'st-augustine', 'naples', 'destin-30a'])",
-      "for (final cityId in ['orlando', 'miami', 'florida-keys', 'tampa-bay', 'st-augustine', 'naples', 'destin-30a', 'vegas'])",
-    );
-    if (!c.contains('vegasTicketDealsCatalog')) {
-      c = c.replaceFirst(
-        'for (final d in tampaBayTicketDealsCatalog) {',
-        'for (final d in vegasTicketDealsCatalog) {\n      if (d.id == id) return d;\n    }\n    for (final d in tampaBayTicketDealsCatalog) {',
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/screens/map/map_screen.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/widgets/vegas/vegas_concierge_cards.dart';");
-    if (!c.contains("'vegas'")) {
-      c = c.replaceFirst(
-        "if (CityPackRegistry.instance.active.cityId == 'tampa-bay') ...[",
-        _mapPanelBlock('vegas', 'VegasMoodRoutesPanel') +
-            "if (CityPackRegistry.instance.active.cityId == 'tampa-bay') ...[",
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/widgets/attraction_detail_sheet.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/services/vegas_concierge_service.dart';");
-    if (!c.contains('VegasBeachIntelligenceService')) {
-      c = c.replaceFirst(
-        'TampaBayBeachIntelligenceService.forPlace(place.id)',
-        'VegasBeachIntelligenceService.forPlace(place.id) ??\n                    TampaBayBeachIntelligenceService.forPlace(place.id)',
-      );
-    }
-    return c;
-  });
-
-  _patchFile('pubspec.yaml', (c) {
-    if (!c.contains('city_pack_vegas.json')) {
-      c = c.replaceFirst(
-        'assets/city_packs/city_pack_tampa-bay.json',
-        'assets/city_packs/city_pack_tampa-bay.json\n    - assets/city_packs/city_pack_vegas.json',
-      );
-    }
-    return c;
-  });
-}
-
-String _vegasRegistryMethods() => '''
-
-  void _registerNevadaState() {
-    registerStatePack(
-      const StatePack(
-        stateId: 'nevada',
-        stateName: 'Nevada',
-        heroImageUrl: 'eQ2ElhooTjc',
-        destinationCount: 1,
-        cityIds: ['vegas'],
-      ),
-    );
-  }
-
-  void _mergeVegasFromDartCatalog() {
-    final existing = _cities['vegas'];
-    final vegasPlaces = VegasContent.places;
-    final vegasHotels = VegasContent.hotels;
-    final vegas = CityPack(
-      cityId: 'vegas',
-      cityName: 'Las Vegas',
-      stateId: 'nevada',
-      description: existing?.description ??
-          'Strip spectacle, residency shows, rooftop nights, and desert escapes — '
-          'Vegas insider concierge for heat, shows, and high-energy planning.',
-      heroImageUrl: existing?.heroImageUrl ?? 'eQ2ElhooTjc',
-      mapCenterLat: VegasHub.latitude,
-      mapCenterLng: VegasHub.longitude,
-      hubLabel: VegasHub.label,
-      supportedCategories: existing?.supportedCategories ??
-          [
-            'hotel',
-            'dining',
-            'nightlife',
-            'show',
-            'casino',
-            'pool',
-            'shopping',
-            'luxury',
-            'foodie',
-            'romantic',
-            'adventure',
-            'wellness',
-          ],
-      featuredExperienceIds: vegasPlaces
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
-          .toList(),
-      featuredHotelIds: vegasHotels.map((h) => h.placeId).toList(),
-      featuredRestaurantIds: vegasPlaces
-          .where((p) => p.category.name == 'dining')
-          .map((p) => p.id)
-          .toList(),
-      featuredTicketDealIds:
-          vegasTicketDealsCatalog.map((d) => d.id).toList(),
-      featuredHotelIntelIds: vegasHotels.map((h) => h.id).toList(),
-      districts: VegasContent.districts,
-      experiences: const [],
-      feedItemPlaceIds: VegasContent.feedItemPlaceIds,
-      gemPlaceIds: VegasContent.gemPlaceIds,
-      itineraryMomentPlaceIds: VegasContent.itineraryMomentPlaceIds,
-      osmAssetPath: existing?.osmAssetPath,
-      defaultRadiusMiles: 20,
-      maxRadiusMiles: 60,
-    );
-    _cities['vegas'] = vegas;
-  }
-''';
-
-PackSpec _nyc() {
-  const hubLat = 40.7128;
-  const hubLng = -74.0060;
-  final districts = [
-    DistrictSeed('midtown', 'Midtown', 'downtown', 'Theater District, museums, and classic Manhattan energy between Bryant Park and Rockefeller Center.', ['iconic', 'walkable', 'entertainment'], ['first-time', 'culture', 'shopping'], 40.7549, -73.9840),
-    DistrictSeed('times-square', 'Times Square', 'nightlife', 'Neon crossroads, TKTS, and Broadway box offices — pulse of Midtown nights.', ['broadway', 'entertainment', 'iconic'], ['first-time', 'nightlife', 'weekend'], 40.7580, -73.9855),
-    DistrictSeed('upper-east-side', 'Upper East Side', 'suburban', 'Museum Mile, brownstones, and Central Park east-side gates.', ['culture', 'luxury', 'walkable'], ['couples', 'museum', 'luxury'], 40.7736, -73.9566),
-    DistrictSeed('upper-west-side', 'Upper West Side', 'suburban', 'Lincoln Center, Riverside Park, and neighborhood bodega rhythm.', ['culture', 'local', 'walkable'], ['families', 'culture', 'local'], 40.7870, -73.9754),
-    DistrictSeed('soho', 'SoHo', 'arts', 'Cast-iron streets, gallery hops, and boutique dining below Houston.', ['shopping', 'foodie', 'walkable'], ['foodies', 'shopping', 'photo'], 40.7233, -73.9989),
-    DistrictSeed('greenwich-village', 'Greenwich Village', 'arts', 'Winding lanes, jazz clubs, and Washington Square student energy.', ['culture', 'nightlife', 'local'], ['foodies', 'culture', 'nightlife'], 40.7336, -73.9967),
-    DistrictSeed('chelsea', 'Chelsea', 'arts', 'High Line access, gallery district, and Hudson Yards skyline views.', ['walkable', 'photo', 'culture'], ['culture', 'photo', 'walkable'], 40.7465, -74.0014),
-    DistrictSeed('financial-district', 'Financial District', 'downtown', 'Wall Street history, harbor views, and ferry connections downtown.', ['historic', 'walkable', 'iconic'], ['first-time', 'historic', 'photo'], 40.7075, -74.0113),
-    DistrictSeed('tribeca', 'Tribeca', 'downtown', 'Film-festival streets, loft dining, and quiet cobblestone evenings.', ['luxury', 'foodie', 'local'], ['foodies', 'luxury', 'couples'], 40.7163, -74.0086),
-    DistrictSeed('harlem', 'Harlem', 'downtown', 'Jazz heritage, soul food institutions, and Apollo legend.', ['culture', 'foodie', 'historic'], ['culture', 'foodie', 'local'], 40.8116, -73.9465),
-    DistrictSeed('williamsburg', 'Williamsburg', 'arts', 'Brooklyn creative scene — waterfront parks, markets, and nightlife.', ['foodie', 'nightlife', 'local'], ['foodies', 'nightlife', 'local'], 40.7081, -73.9571),
-    DistrictSeed('dumbo', 'DUMBO', 'downtown', 'Brooklyn Bridge views, cobblestones, and photo-perfect waterfront.', ['photo', 'walkable', 'iconic'], ['photo', 'couples', 'first-time'], 40.7033, -73.9896),
-    DistrictSeed('brooklyn-heights', 'Brooklyn Heights', 'suburban', 'Promenade sunsets and brownstone calm above the East River.', ['walkable', 'romantic', 'local'], ['couples', 'walkable', 'local'], 40.6960, -73.9936),
-    DistrictSeed('park-slope', 'Park Slope', 'suburban', 'Prospect Park access, family dining, and brownstone Brooklyn life.', ['family', 'local', 'walkable'], ['families', 'local', 'foodie'], 40.6710, -73.9814),
-    DistrictSeed('long-island-city', 'Long Island City', 'downtown', 'Skyline views, MoMA PS1, and quick Manhattan subway hops.', ['photo', 'culture', 'walkable'], ['photo', 'culture', 'value'], 40.7447, -73.9485),
-    DistrictSeed('astoria', 'Astoria', 'suburban', 'Greek tavernas, beer gardens, and Queens neighborhood authenticity.', ['foodie', 'local', 'nightlife'], ['foodies', 'local', 'nightlife'], 40.7720, -73.9301),
-    DistrictSeed('yankee-stadium', 'Yankee Stadium Area', 'other', 'Bronx baseball culture, stadium energy, and Arthur Avenue nearby.', ['entertainment', 'local', 'historic'], ['families', 'sports', 'local'], 40.8296, -73.9262),
-    DistrictSeed('ferry-district', 'Ferry District', 'other', 'Staten Island Ferry, harbor views, and a borough apart from Manhattan rush.', ['waterfront', 'photo', 'local'], ['first-time', 'photo', 'budget'], 40.6437, -74.0737),
-  ];
-  return PackSpec(
-    cityId: 'nyc',
-    dartFolder: 'nyc',
-    classPrefix: 'Nyc',
-    displayName: 'New York City',
-    hubLabel: 'New York, NY',
-    hubLat: hubLat,
-    hubLng: hubLng,
-    iapSuffix: 'nyc',
-    stateId: 'new-york',
-    isNycPremium: true,
-    tagline: 'Five boroughs of walkable culture, Broadway nights, and subway-smart clusters — a New York insider concierge, not a generic travel app.',
-    heroPhoto: 'xMMA_mtJ8xM',
-    districts: districts,
-    moodRoutes: _nycMoodRoutes(),
-    restaurantStyles: _nycRestaurants(),
-    secretKinds: _nycSecrets(),
-    flagships: _nycFlagships(),
-    supportedCategories: [
-      'hotel', 'dining', 'nightlife', 'culture', 'adventure', 'luxury', 'foodie',
-      'romantic', 'family', 'walkable', 'broadway', 'museum', 'park', 'rooftop',
-      'historic', 'shopping', 'walking', 'photo', 'subway', 'market',
-    ],
-  );
-}
-
-List<(String, List<String>)> _nycMoodRoutes() => [
-  ('First Time NYC', ['first-time', 'iconic', 'walkable', 'bucket-list']),
-  ('Ultimate 3-Day NYC', ['efficient', 'cluster', 'subway', 'iconic']),
-  ('Ultimate 5-Day NYC', ['exploration', 'boroughs', 'culture', 'foodie']),
-  ('Romantic New York', ['romantic', 'couples', 'rooftop', 'evening']),
-  ('Luxury New York', ['luxury', 'fine-dining', 'views', 'couples']),
-  ('Foodie New York', ['foodie', 'market', 'local', 'walkable']),
-  ('Hidden NYC', ['hidden', 'speakeasy', 'local', 'off-path']),
-  ('Broadway Weekend', ['broadway', 'entertainment', 'weekend', 'evening']),
-  ('Family NYC', ['family', 'park', 'museum', 'walkable']),
-  ('Christmas in NYC', ['seasonal', 'holiday', 'iconic', 'romantic']),
-  ('Rainy Day NYC', ['rainy-day', 'museum', 'indoor', 'subway']),
-  ('Local New Yorker Route', ['local', 'subway', 'neighborhood', 'efficient']),
-];
-
-List<(String, List<String>)> _nycRestaurants() => [
-  ('Classic NY slice shop', ['pizza', 'foodie', 'local', 'iconic']),
-  ('Bagel & schmear counter', ['bagel', 'foodie', 'morning', 'local']),
-  ('Chinatown dim sum hall', ['foodie', 'local', 'walkable', 'value']),
-  ('Upscale tasting menu', ['luxury', 'foodie', 'evening', 'couples']),
-  ('Deli sandwich institution', ['foodie', 'local', 'historic', 'iconic']),
-  ('Rooftop cocktail bar', ['rooftop', 'nightlife', 'views', 'evening']),
-  ('Speakeasy hidden entrance', ['speakeasy', 'hidden', 'nightlife', 'local']),
-  ('Food hall crawl stop', ['market', 'foodie', 'walkable', 'local']),
-  ('Italian red-sauce classic', ['foodie', 'historic', 'local', 'family']),
-  ('Modern farm-to-table', ['foodie', 'local', 'walkable', 'date-night']),
-  ('Halal cart legend', ['foodie', 'local', 'budget', 'late-night']),
-  ('Jewish appetizing store', ['foodie', 'local', 'morning', 'historic']),
-  ('Greek diner institution', ['foodie', 'local', 'budget', 'comfort']),
-  ('Latin bodega comfort', ['foodie', 'local', 'budget', 'walkable']),
-  ('Michelin omakase counter', ['luxury', 'foodie', 'hidden', 'evening']),
-  ('Coal-oven Brooklyn pizza', ['pizza', 'foodie', 'local', 'iconic']),
-  ('Broadway pre-show prix fixe', ['broadway', 'foodie', 'evening', 'efficient']),
-  ('Smorgasburg-style vendor', ['market', 'foodie', 'weekend', 'local']),
-];
-
-List<(String, String)> _nycSecrets() => [
-  ('Times Square strategy', 'Enter from 7th Ave side streets — avoid crossroads crush and keep sightlines open'),
-  ('Subway express tip', 'Take express where lines overlap — skip local stops that double your cross-town time'),
-  ('Observation deck timing', 'Book last slot before sunset — golden light without midday queue heat'),
-  ('Hidden rooftop access', 'Hotel lobby elevators after 4 PM — quieter bars with skyline views locals use'),
-  ('Central Park entrance', 'Use 72nd Street transverse — faster path to Bethesda without Columbus Circle crowds'),
-  ('Broadway ticket strategy', 'TKTS same-day matinee line opens early — rush seats beat tourist markups'),
-  ('Secret food location', 'Basement counters on side streets — no signage, long local lines only'),
-  ('Tourist trap pivot', 'Walk one avenue east or west — same cuisine, half the wait and better value'),
-  ('Cross-town bus shortcut', 'M34 SBS when subway requires two transfers — often faster crosstown'),
-  ('Museum free hour', 'Pay-what-you-wish evenings — arrive 30 minutes before window closes'),
-  ('Ferry golden hour', 'Staten Island Ferry outbound at sunset — free harbor loop without tour boat fees'),
-  ('High Line sunrise', 'Gansevoort entrance at opening — empty walkway before Chelsea Market rush'),
-  ('Brooklyn Bridge photo angle', 'Washington Street DUMBO — arrive before 8 AM for empty cobblestone frame'),
-  ('Rain day subway hub', 'Grand Central food hall cluster — stay underground between museums and shows'),
-  ('Borough day efficiency', 'Cluster Brooklyn Heights + DUMBO + bridge — one subway ride, zero backtracking'),
-  ('Holiday window walk', 'Fifth Ave after 9 PM weekdays — full displays without shoulder-to-shoulder crush'),
-];
-
-List<Flagship> _nycFlagships() => [
-  Flagship('place-statue-of-liberty', 'statue-of-liberty', 'Statue of Liberty & Ellis Island', 'adventure', 'xMMA_mtJ8xM', 'Financial District', 40.6892, -74.0445, 'Harbor icon and immigration history — ferry timing is everything.', ['iconic', 'historic', 'bucket-list', 'photo']),
-  Flagship('place-empire-state', 'empire-state', 'Empire State Building', 'adventure', 'qQFzQyt2ur0', 'Midtown', 40.7484, -73.9857, 'Art Deco skyline views — concierge deck timing beats midday queues.', ['iconic', 'views', 'bucket-list', 'evening']),
-  Flagship('place-central-park', 'central-park', 'Central Park', 'nature', 'V8YLE7LEjOY', 'Upper West Side', 40.7829, -73.9654, '843 acres of urban escape — enter smart, not at Columbus Circle.', ['park', 'walkable', 'family', 'local']),
-  Flagship('place-met-museum', 'met-museum', 'The Metropolitan Museum of Art', 'adventure', 'JZYQ_P94T-Q', 'Upper East Side', 40.7794, -73.9632, 'World-class collections — rainy-day anchor with pay-what-you-wish windows.', ['museum', 'culture', 'rainy-day', 'iconic']),
-  Flagship('place-times-square', 'times-square', 'Times Square', 'adventure', 'sWK9wki5zHU', 'Times Square', 40.7580, -73.9855, 'Neon heart of Manhattan — strategy beats wandering into tourist traps.', ['iconic', 'entertainment', 'first-time', 'evening']),
-  Flagship('place-brooklyn-bridge', 'brooklyn-bridge', 'Brooklyn Bridge Walk', 'adventure', 'X_LNSoZ7xeM', 'DUMBO', 40.7061, -73.9969, 'Sunrise skyline crossing — Manhattan to DUMBO without backtracking.', ['iconic', 'walkable', 'photo', 'morning']),
-  Flagship('place-one-world-observatory', 'one-world-observatory', 'One World Observatory', 'adventure', 'xEaAoizNFV8', 'Financial District', 40.7130, -74.0132, 'Downtown views and 9/11 Memorial proximity — cluster with FiDi walks.', ['views', 'historic', 'iconic', 'bucket-list']),
-  Flagship('place-broadway-district', 'broadway-district', 'Broadway Theater District', 'adventure', 'RE1uPSyVuls', 'Times Square', 40.7590, -73.9845, 'Show-night energy — TKTS, rush seats, and pre-show dining clusters.', ['broadway', 'entertainment', 'evening', 'iconic']),
-  Flagship('place-high-line', 'high-line', 'The High Line', 'nature', 'AK2vwEobto4', 'Chelsea', 40.7480, -74.0048, 'Elevated park walk — sunrise to Chelsea Market without street congestion.', ['park', 'walkable', 'photo', 'local']),
-  Flagship('place-staten-island-ferry', 'staten-island-ferry', 'Staten Island Ferry', 'adventure', 'M4RVCkMpb1I', 'Ferry District', 40.6437, -74.0737, 'Free harbor cruise — Statue views without tour boat prices.', ['waterfront', 'budget', 'photo', 'iconic']),
-];
-
-void _patchNycWiring(Directory root) {
-  _patchFile('lib/services/city_pack_registry.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_content.dart';");
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_hub.dart';");
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_ticket_deals.dart';");
-    if (!c.contains('_registerNewYorkState')) {
-      c = c.replaceFirst(
-        '_registerNevadaState();',
-        '_registerNevadaState();\n    _registerNewYorkState();',
-      );
-    }
-    if (!c.contains('_mergeNycFromDartCatalog')) {
-      c = c.replaceFirst(
-        '_mergeVegasFromDartCatalog();',
-        '_mergeVegasFromDartCatalog();\n    _mergeNycFromDartCatalog();',
-      );
-    }
-    if (!c.contains('void _registerNewYorkState')) {
-      c = c.replaceFirst(
-        RegExp(r'\n\}\s*$'),
-        _nycRegistryMethods(),
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/data/iap_product_catalog.dart', (c) {
-    if (!c.contains("'nyc'")) {
-      c = c.replaceFirst(
-        "'vegas'};",
-        "'vegas', 'nyc'};",
-      );
-      c = c.replaceFirst(
-        "'vegas': '\$_prefix.city.vegas',",
-        "'vegas': '\$_prefix.city.vegas',\n    'nyc': '\$_prefix.city.nyc',",
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/data/city_content_catalog.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_content.dart';");
-    return _insertCityBranch(c, 'NycContent', 'NycContent');
-  });
-
-  _patchFile('lib/services/places_repository.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_content.dart';");
-    if (!c.contains('NycContent.places')) {
-      c = c.replaceFirst(
-        'for (final p in VegasContent.places) {',
-        'for (final p in NycContent.places) {\n      _byId[p.id] = p;\n      _bySlug[p.slug] = p;\n    }\n    for (final p in VegasContent.places) {',
-      );
-    }
-    return c;
-  });
-
-  for (final path in [
-    'lib/services/hotel_intelligence_service.dart',
-    'lib/services/stay_dining_catalog_service.dart',
-  ]) {
-    _patchFile(path, (c) {
-      c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_hotels_catalog.dart';");
-      if (!c.contains('NycHotelsCatalog')) {
-        c = c.replaceFirst(
-          'final vegas = VegasHotelsCatalog.all.where((h) => ids.contains(h.id));',
-          'final nyc = NycHotelsCatalog.all.where((h) => ids.contains(h.id));\n    final vegas = VegasHotelsCatalog.all.where((h) => ids.contains(h.id));',
-        );
-        c = c.replaceFirst(
-          'return [...orlando, ...miami, ...keys, ...stAug, ...naplesHotels, ...destin, ...vegas, ...tampaBay]',
-          'return [...orlando, ...miami, ...keys, ...stAug, ...naplesHotels, ...destin, ...nyc, ...vegas, ...tampaBay]',
-        );
-      }
-      if (path.contains('hotel_intelligence') && !c.contains('NycHotelsCatalog.byId')) {
-        c = c.replaceFirst(
-          'VegasHotelsCatalog.byId(id) ??',
-          'NycHotelsCatalog.byId(id) ??\n      VegasHotelsCatalog.byId(id) ??',
-        );
-      }
-      return c;
-    });
-  }
-
-  _patchFile('lib/data/ticket_deals_resolver.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/data/nyc/nyc_ticket_deals.dart';");
-    if (!c.contains("'nyc' => nycTicketDealsCatalog")) {
-      c = c.replaceFirst(
-        "'vegas' => vegasTicketDealsCatalog,",
-        "'nyc' => nycTicketDealsCatalog,\n      'vegas' => vegasTicketDealsCatalog,",
-      );
-    }
-    c = c.replaceFirst(
-      "for (final cityId in ['orlando', 'miami', 'florida-keys', 'tampa-bay', 'st-augustine', 'naples', 'destin-30a', 'vegas'])",
-      "for (final cityId in ['orlando', 'miami', 'florida-keys', 'tampa-bay', 'st-augustine', 'naples', 'destin-30a', 'nyc', 'vegas'])",
-    );
-    if (!c.contains('nycTicketDealsCatalog')) {
-      c = c.replaceFirst(
-        'for (final d in vegasTicketDealsCatalog) {',
-        'for (final d in nycTicketDealsCatalog) {\n      if (d.id == id) return d;\n    }\n    for (final d in vegasTicketDealsCatalog) {',
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/screens/map/map_screen.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/widgets/nyc/nyc_concierge_cards.dart';");
-    if (!c.contains("'nyc'")) {
-      c = c.replaceFirst(
-        "if (CityPackRegistry.instance.active.cityId == 'vegas') ...[",
-        _mapPanelBlock('nyc', 'NycMoodRoutesPanel') +
-            "if (CityPackRegistry.instance.active.cityId == 'vegas') ...[",
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/widgets/attraction_detail_sheet.dart', (c) {
-    c = _ensureImport(c, "import 'package:luxora_ai/services/nyc_concierge_service.dart';");
-    if (!c.contains('NycBeachIntelligenceService')) {
-      c = c.replaceFirst(
-        'VegasBeachIntelligenceService.forPlace(place.id) ??',
-        'NycBeachIntelligenceService.forPlace(place.id) ??\n                    VegasBeachIntelligenceService.forPlace(place.id) ??',
-      );
-    }
-    return c;
-  });
-
-  _patchFile('pubspec.yaml', (c) {
-    if (!c.contains('city_pack_nyc.json')) {
-      c = c.replaceFirst(
-        'assets/city_packs/city_pack_vegas.json',
-        'assets/city_packs/city_pack_nyc.json\n    - assets/city_packs/city_pack_vegas.json',
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/data/local_secrets_registry.dart', (c) {
-    if (!c.contains('localSecretNycTimesSquareStrategy')) {
-      c = c.replaceFirst(
-        "'fremont-street': 'localSecretVegasFremontTiming',",
-        "'fremont-street': 'localSecretVegasFremontTiming',\n    'times-square': 'localSecretNycTimesSquareStrategy',\n    'empire-state': 'localSecretNycObservationDeck',\n    'central-park': 'localSecretNycCentralParkEntrance',\n    'brooklyn-bridge': 'localSecretNycBrooklynBridgePhoto',",
-      );
-      c = c.replaceFirst(
-        "'place-the-venetian': 'localSecretVegasVenetianWalk',",
-        "'place-the-venetian': 'localSecretVegasVenetianWalk',\n    'place-times-square': 'localSecretNycTimesSquareStrategy',\n    'place-empire-state': 'localSecretNycObservationDeck',\n    'place-central-park': 'localSecretNycCentralParkEntrance',\n    'place-broadway-district': 'localSecretNycBroadwayTickets',\n    'place-brooklyn-bridge': 'localSecretNycBrooklynBridgePhoto',\n    'place-staten-island-ferry': 'localSecretNycFerryGoldenHour',",
-      );
-    }
-    return c;
-  });
-
-  _patchFile('lib/widgets/attraction_detail_sheet.dart', (c) {
-    if (!c.contains('localSecretNycTimesSquareStrategy')) {
-      c = c.replaceFirst(
-        "'localSecretVegasVenetianWalk' => l.localSecretVegasVenetianWalk,",
-        "'localSecretVegasVenetianWalk' => l.localSecretVegasVenetianWalk,\n    'localSecretNycTimesSquareStrategy' => l.localSecretNycTimesSquareStrategy,\n    'localSecretNycObservationDeck' => l.localSecretNycObservationDeck,\n    'localSecretNycCentralParkEntrance' => l.localSecretNycCentralParkEntrance,\n    'localSecretNycBroadwayTickets' => l.localSecretNycBroadwayTickets,\n    'localSecretNycBrooklynBridgePhoto' => l.localSecretNycBrooklynBridgePhoto,\n    'localSecretNycFerryGoldenHour' => l.localSecretNycFerryGoldenHour,",
-      );
-    }
-    return c;
-  });
-}
-
-String _nycRegistryMethods() => '''
-
-  void _registerNewYorkState() {
-    registerStatePack(
-      const StatePack(
-        stateId: 'new-york',
-        stateName: 'New York',
-        heroImageUrl: 'xMMA_mtJ8xM',
-        destinationCount: 1,
-        cityIds: ['nyc'],
-      ),
-    );
-  }
-
-  void _mergeNycFromDartCatalog() {
-    final existing = _cities['nyc'];
-    final nycPlaces = NycContent.places;
-    final nycHotels = NycContent.hotels;
-    final nyc = CityPack(
-      cityId: 'nyc',
-      cityName: 'New York City',
-      stateId: 'new-york',
-      description: existing?.description ??
-          'Five boroughs of walkable culture, Broadway nights, and subway-smart clusters — '
-          'New York insider concierge for crowds, weather, and efficient routing.',
-      heroImageUrl: existing?.heroImageUrl ?? 'xMMA_mtJ8xM',
-      mapCenterLat: NycHub.latitude,
-      mapCenterLng: NycHub.longitude,
-      hubLabel: NycHub.label,
-      supportedCategories: existing?.supportedCategories ??
-          [
-            'hotel',
-            'dining',
-            'nightlife',
-            'culture',
-            'adventure',
-            'luxury',
-            'foodie',
-            'romantic',
-            'family',
-            'walkable',
-            'broadway',
-            'museum',
-            'park',
-            'rooftop',
-            'historic',
-            'shopping',
-            'walking',
-            'photo',
-            'subway',
-            'market',
-          ],
-      featuredExperienceIds: nycPlaces
-          .where((p) => p.id.contains('-exp-'))
-          .map((p) => p.id)
-          .toList(),
-      featuredHotelIds: nycHotels.map((h) => h.placeId).toList(),
-      featuredRestaurantIds: nycPlaces
-          .where((p) => p.category.name == 'dining')
-          .map((p) => p.id)
-          .toList(),
-      featuredTicketDealIds:
-          nycTicketDealsCatalog.map((d) => d.id).toList(),
-      featuredHotelIntelIds: nycHotels.map((h) => h.id).toList(),
-      districts: NycContent.districts,
-      experiences: const [],
-      feedItemPlaceIds: NycContent.feedItemPlaceIds,
-      gemPlaceIds: NycContent.gemPlaceIds,
-      itineraryMomentPlaceIds: NycContent.itineraryMomentPlaceIds,
-      osmAssetPath: existing?.osmAssetPath,
-      defaultRadiusMiles: 15,
-      maxRadiusMiles: 40,
-    );
-    _cities['nyc'] = nyc;
-  }
-''';

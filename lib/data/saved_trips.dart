@@ -1,5 +1,4 @@
 import 'package:luxora_ai/models/trip_profile.dart';
-import 'package:luxora_ai/services/trip_name_generator.dart';
 import 'package:luxora_ai/util/trip_date_format.dart';
 
 /// Saved trip collections — rich status for a living dashboard.
@@ -21,7 +20,6 @@ class SavedTripSummary {
     this.timelineSnapshot,
     this.liveWeatherNote,
     this.userCreated = false,
-    this.updatedAtMs = 0,
   });
 
   final String id;
@@ -46,9 +44,6 @@ class SavedTripSummary {
   /// True when this trip was generated from a user onboarding flow (vs. a
   /// seeded showcase trip).
   final bool userCreated;
-
-  /// Milliseconds since epoch — used for cloud merge conflict resolution.
-  final int updatedAtMs;
 
   String get statusLine {
     final parts = <String>[
@@ -97,7 +92,6 @@ class SavedTripSummary {
     String? timelineSnapshot,
     String? liveWeatherNote,
     bool? userCreated,
-    int? updatedAtMs,
   }) {
     return SavedTripSummary(
       id: id ?? this.id,
@@ -116,7 +110,6 @@ class SavedTripSummary {
       timelineSnapshot: timelineSnapshot ?? this.timelineSnapshot,
       liveWeatherNote: liveWeatherNote ?? this.liveWeatherNote,
       userCreated: userCreated ?? this.userCreated,
-      updatedAtMs: updatedAtMs ?? this.updatedAtMs,
     );
   }
 
@@ -127,6 +120,8 @@ class SavedTripSummary {
     String localeName = 'en',
     required String flexibleDateLabel,
   }) {
+    final destination =
+        profile.destination.trim().isEmpty ? 'Florida' : profile.destination.trim();
     final start = profile.startDate.trim();
     final end = profile.endDate.trim();
     final dateRange = TripDateFormat.displayRange(
@@ -137,7 +132,7 @@ class SavedTripSummary {
     );
     return SavedTripSummary(
       id: id ?? idForProfile(profile),
-      title: TripNameGenerator.resolve(profile),
+      title: '$destination Escape',
       dateRange: dateRange,
       startDate: start,
       endDate: end,
@@ -146,7 +141,6 @@ class SavedTripSummary {
       timelineStatus: 'Building itinerary',
       cityId: profile.cityId,
       userCreated: true,
-      updatedAtMs: DateTime.now().millisecondsSinceEpoch,
     );
   }
 
@@ -179,7 +173,6 @@ class SavedTripSummary {
         'timelineSnapshot': timelineSnapshot,
         'liveWeatherNote': liveWeatherNote,
         'userCreated': userCreated,
-        'updatedAtMs': updatedAtMs,
       };
 
   factory SavedTripSummary.fromJson(Map<String, dynamic> json) {
@@ -202,7 +195,6 @@ class SavedTripSummary {
       timelineSnapshot: json['timelineSnapshot'] as String?,
       liveWeatherNote: json['liveWeatherNote'] as String?,
       userCreated: json['userCreated'] as bool? ?? false,
-      updatedAtMs: json['updatedAtMs'] as int? ?? 0,
     );
   }
 }

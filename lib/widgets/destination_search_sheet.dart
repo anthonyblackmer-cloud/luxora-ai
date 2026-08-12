@@ -5,7 +5,6 @@ import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/services/discover_radius_controller.dart';
-import 'package:luxora_ai/services/freemium_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/models/sponsorship_extensions.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -14,29 +13,21 @@ import 'package:luxora_ai/widgets/attraction_detail_sheet.dart';
 import 'package:luxora_ai/widgets/partner_sponsor_badge.dart';
 
 /// Opens destination search (catalog title, city, category, tags).
-Future<void> showDestinationSearchSheet(
-  BuildContext context, {
-  PlaceSearchFilter initialFilter = PlaceSearchFilter.all,
-}) {
+Future<void> showDestinationSearchSheet(BuildContext context) {
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     useSafeArea: true,
     backgroundColor: Colors.transparent,
-    builder: (ctx) => _DestinationSearchSheet(initialFilter: initialFilter),
+    builder: (ctx) => const _DestinationSearchSheet(),
   );
 }
 
 /// Tappable search affordance — opens [showDestinationSearchSheet].
 class DestinationSearchBar extends StatelessWidget {
-  const DestinationSearchBar({
-    super.key,
-    this.hint = 'Search destinations…',
-    this.initialFilter = PlaceSearchFilter.all,
-  });
+  const DestinationSearchBar({super.key, this.hint = 'Search destinations…'});
 
   final String hint;
-  final PlaceSearchFilter initialFilter;
 
   @override
   Widget build(BuildContext context) {
@@ -45,10 +36,7 @@ class DestinationSearchBar extends StatelessWidget {
       borderRadius: BorderRadius.circular(12),
       child: InkWell(
         borderRadius: BorderRadius.circular(12),
-        onTap: () => FreemiumService.openSearchOrPaywall(
-          context,
-          initialFilter: initialFilter,
-        ),
+        onTap: () => showDestinationSearchSheet(context),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
           child: Row(
@@ -83,31 +71,29 @@ class DestinationSearchBar extends StatelessWidget {
 
 /// Quick category filter for the search sheet — lets users pull a type of
 /// place on demand instead of scrolling the full catalog.
-enum PlaceSearchFilter { all, hotels, restaurants, destinations }
+enum _PlaceFilter { all, hotels, restaurants, destinations }
 
-extension PlaceSearchFilterX on PlaceSearchFilter {
+extension _PlaceFilterX on _PlaceFilter {
   String labelL10n(AppLocalizations l) => switch (this) {
-        PlaceSearchFilter.all => l.discoverFilterAll,
-        PlaceSearchFilter.hotels => l.discoverFilterHotels,
-        PlaceSearchFilter.restaurants => l.discoverFilterRestaurants,
-        PlaceSearchFilter.destinations => l.discoverFilterDestinations,
+        _PlaceFilter.all => l.discoverFilterAll,
+        _PlaceFilter.hotels => l.discoverFilterHotels,
+        _PlaceFilter.restaurants => l.discoverFilterRestaurants,
+        _PlaceFilter.destinations => l.discoverFilterDestinations,
       };
 
   bool matches(LuxPlace p) => switch (this) {
-        PlaceSearchFilter.all => true,
-        PlaceSearchFilter.hotels => p.category == LuxPlaceCategory.hotel,
-        PlaceSearchFilter.restaurants => p.category == LuxPlaceCategory.dining ||
+        _PlaceFilter.all => true,
+        _PlaceFilter.hotels => p.category == LuxPlaceCategory.hotel,
+        _PlaceFilter.restaurants => p.category == LuxPlaceCategory.dining ||
             p.category == LuxPlaceCategory.nightlife,
-        PlaceSearchFilter.destinations => p.category != LuxPlaceCategory.hotel &&
+        _PlaceFilter.destinations => p.category != LuxPlaceCategory.hotel &&
             p.category != LuxPlaceCategory.dining &&
             p.category != LuxPlaceCategory.nightlife,
       };
 }
 
 class _DestinationSearchSheet extends StatefulWidget {
-  const _DestinationSearchSheet({this.initialFilter = PlaceSearchFilter.all});
-
-  final PlaceSearchFilter initialFilter;
+  const _DestinationSearchSheet();
 
   @override
   State<_DestinationSearchSheet> createState() => _DestinationSearchSheetState();
@@ -116,12 +102,11 @@ class _DestinationSearchSheet extends StatefulWidget {
 class _DestinationSearchSheetState extends State<_DestinationSearchSheet> {
   final _controller = TextEditingController();
   final _focus = FocusNode();
-  late PlaceSearchFilter _filter;
+  _PlaceFilter _filter = _PlaceFilter.all;
 
   @override
   void initState() {
     super.initState();
-    _filter = widget.initialFilter;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _focus.requestFocus();
     });
@@ -249,7 +234,7 @@ class _DestinationSearchSheetState extends State<_DestinationSearchSheet> {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: [
-                        for (final f in PlaceSearchFilter.values)
+                        for (final f in _PlaceFilter.values)
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                             child: ChoiceChip(
@@ -303,7 +288,7 @@ class _DestinationSearchSheetState extends State<_DestinationSearchSheet> {
                       if (_controller.text.trim().isEmpty) {
                         // No query: All → curated suggestions; a category tab →
                         // pull the nearest venues of that type on demand.
-                        if (_filter == PlaceSearchFilter.all) {
+                        if (_filter == _PlaceFilter.all) {
                           return _SuggestionsList(
                             scrollController: scrollController,
                             radius: r,
@@ -330,7 +315,7 @@ class _DestinationSearchSheetState extends State<_DestinationSearchSheet> {
                           .searchPlaces(
                             _controller.text,
                             radius: r,
-                            limit: _filter == PlaceSearchFilter.all ? 40 : 150,
+                            limit: _filter == _PlaceFilter.all ? 40 : 150,
                           )
                           .where(_filter.matches)
                           .take(60)

@@ -13,7 +13,7 @@ import 'package:luxora_ai/widgets/lux_responsive_frame.dart';
 
 
 
-/// Five-tab shell — Today · Map · Concierge · Discover · More.
+/// Five-tab shell — Agenda · Map · Concierge · Trips · More.
 
 class MainShell extends StatelessWidget {
 
@@ -109,13 +109,11 @@ class MainShell extends StatelessWidget {
 
             NavigationDestination(
 
-              icon: const Icon(Icons.auto_awesome_outlined),
+              icon: const Icon(Icons.luggage_outlined),
 
-              selectedIcon: const Icon(Icons.auto_awesome_rounded),
+              selectedIcon: const Icon(Icons.luggage_rounded),
 
-              label: l.navDiscover,
-
-              tooltip: l.navDiscover,
+              label: l.navTrips,
 
             ),
 
@@ -148,3 +146,4 @@ class MainShell extends StatelessWidget {
     );
   }
 }
+

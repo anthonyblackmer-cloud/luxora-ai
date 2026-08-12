@@ -10,16 +10,17 @@ abstract final class OrlandoAddonService {
   static bool get isOrlandoActive =>
       CityPackRegistry.instance.active.cityId == OrlandoAddonCatalog.parentCityId;
 
-  static bool needsThemeParksUnlock() => !canAccessThemeParks();
+  static bool needsThemeParksUnlock() =>
+      !CityPackEntitlementStore.instance
+          .isAddonUnlocked(OrlandoAddonCatalog.themeParks);
 
-  /// Theme parks are included with the Orlando city pack. Legacy standalone
-  /// add-on purchases still grant access via [hasStoredAddonUnlock].
   static bool canAccessThemeParks() {
-    final store = CityPackEntitlementStore.instance;
-    if (store.hasStoredCityUnlock(OrlandoAddonCatalog.parentCityId)) {
-      return true;
+    if (!CityPackEntitlementStore.instance
+        .isUnlocked(OrlandoAddonCatalog.parentCityId)) {
+      return false;
     }
-    return store.hasStoredAddonUnlock(OrlandoAddonCatalog.themeParks);
+    return CityPackEntitlementStore.instance
+        .isAddonUnlocked(OrlandoAddonCatalog.themeParks);
   }
 
   static bool isPlaceAccessible(LuxPlace place) {

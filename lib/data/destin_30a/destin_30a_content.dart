@@ -1,4 +1,4 @@
-﻿import 'package:luxora_ai/data/feed_items.dart';
+import 'package:luxora_ai/data/feed_items.dart';
 import 'package:luxora_ai/data/gem_discoveries.dart';
 import 'package:luxora_ai/data/destin_30a/destin_30a_curated_places.dart';
 import 'package:luxora_ai/data/destin_30a/destin_30a_feed_items.dart';
@@ -11,7 +11,7 @@ import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/miami/beach_intelligence.dart';
 import 'package:luxora_ai/models/destin_30a/destin_30a_mood_route.dart';
 
-/// Destin & 30A city pack â€” Emerald Gulf water, Crab Island boats, and 30A bike days.
+/// Destin & 30A city pack — Emerald Gulf water, Crab Island boats, and 30A bike days.
 abstract final class Destin30aContent {
   static const cityId = 'destin-30a';
 
@@ -76,7 +76,7 @@ abstract final class Destin30aContent {
   static List<HiddenGem> get gems => _gems ??= _buildGems();
   static List<HiddenGem> get localSecrets =>
       _localSecrets ??= Destin30aLocalSecrets.buildForDistricts(districts);
-  static List<FeedItem> get feedItems => _feed ??= destin30aDiscoveryFeed;
+  static List<FeedItem> get feedItems => _feed ??= destin_30aDiscoveryFeed;
   static List<BeachIntelligence> get beachIntelligence =>
       _beachIntel ??= _buildBeachIntel();
   static List<Destin30aMoodRoute> get moodRoutes => _routes ??= _buildMoodRoutes();
@@ -101,7 +101,7 @@ abstract final class Destin30aContent {
       ('destin-30a-alys-beach', 'Alys Beach', DistrictType.resort, 'White Bermudian architecture and polished quiet luxury.', ['luxury', 'photo', 'romantic'], ['luxury', 'couples', 'photo'], 30.3415, -86.5218),
       ('destin-30a-santa-rosa-beach', 'Santa Rosa Beach', DistrictType.beach, '30A communities hub and dune lake access points.', ['beach', 'family', 'local'], ['families', 'beach', 'weekend'], 30.3455, -86.5198),
       ('destin-30a-30a-east', '30A East', DistrictType.suburban, 'Eastern 30A bike path and quieter rental corridors.', ['local', 'adventure', 'bike'], ['friend-groups', 'local', 'weekend'], 30.3535, -86.5108),
-      ('destin-30a-blue-mountain-beach', 'Blue Mountain Beach', DistrictType.beach, 'Highest dune on the Gulf â€” quiet rental enclave.', ['beach', 'hidden', 'relaxing'], ['couples', 'local', 'beach'], 30.3235, -86.5308),
+      ('destin-30a-blue-mountain-beach', 'Blue Mountain Beach', DistrictType.beach, 'Highest dune on the Gulf — quiet rental enclave.', ['beach', 'hidden', 'relaxing'], ['couples', 'local', 'beach'], 30.3235, -86.5308),
       ('destin-30a-dune-allen', 'Dune Allen', DistrictType.beach, 'Western 30A gateway and dune lake paddling.', ['nature', 'beach', 'adventure'], ['adventure', 'nature', 'family'], 30.348499999999998, -86.5158),
       ('destin-30a-destin-commons', 'Destin Commons', DistrictType.suburban, 'Shopping, dining, and rainy-day indoor backup.', ['family', 'shopping', 'rainy-day'], ['families', 'weekend', 'local'], 30.4015, -86.5008),
       ('destin-30a-crab-island', 'Crab Island', DistrictType.other, 'Sandbar party boats and pontoon day culture.', ['water', 'social', 'adventure'], ['friend-groups', 'adventure', 'summer'], 30.3985, -86.5078),
@@ -151,7 +151,7 @@ abstract final class Destin30aContent {
           lng: lng - (r * 0.0012),
           location: '${dist.districtName}, Destin & 30A',
           description:
-              'Concierge-curated ${style.$1.toLowerCase()} â€” ${dist.description}',
+              'Concierge-curated ${style.$1.toLowerCase()} — ${dist.description}',
           moodTags: [...style.$2, 'dining', 'destin-30a'],
           photo: _photo(idx++),
         ));
@@ -166,7 +166,7 @@ abstract final class Destin30aContent {
           lat: lat - (a * 0.0025),
           lng: lng + (a * 0.0018),
           location: '${dist.districtName}, Destin & 30A',
-          description: '${kind.$1} â€” ${dist.vibeTags.take(2).join(' & ')} energy.',
+          description: '${kind.$1} — ${dist.vibeTags.take(2).join(' & ')} energy.',
           moodTags: [...kind.$3, 'destin-30a'],
           photo: _photo(idx++),
         ));
@@ -182,7 +182,7 @@ abstract final class Destin30aContent {
           lng: lng + (e * 0.0025),
           location: '${dist.districtName}, Destin & 30A',
           description:
-              'Bookable experience â€” ${kind.$1.toLowerCase()} with local operators.',
+              'Bookable experience — ${kind.$1.toLowerCase()} with local operators.',
           moodTags: [...kind.$2, 'experience', 'destin-30a'],
           photo: _photo(idx++),
         ));
@@ -195,9 +195,9 @@ abstract final class Destin30aContent {
           category: g.isEven ? LuxPlaceCategory.beach : LuxPlaceCategory.dining,
           lat: lat + (g * 0.0012),
           lng: lng - (g * 0.0016),
-          location: '${dist.districtName} Â· local gem',
+          location: '${dist.districtName} · local gem',
           description:
-              'Insider-only â€” secret beach, courtyard, or sunset bench worth the detour.',
+              'Insider-only — secret beach, courtyard, or sunset bench worth the detour.',
           moodTags: ['hidden', 'local', 'gem', 'destin-30a'],
           photo: _photo(idx++),
         ));
@@ -208,7 +208,7 @@ abstract final class Destin30aContent {
   }
 
   static List<HiddenGem> _buildGems() {
-    final out = <HiddenGem>[...destin30aHiddenGemsCatalog];
+    final out = <HiddenGem>[...destin_30aHiddenGemsCatalog];
     for (final dist in districts) {
       for (var g = 0; g < 6; g++) {
         if (out.length >= 105) break;
@@ -216,15 +216,15 @@ abstract final class Destin30aContent {
           HiddenGem(
             id: 'destin-30a-gem-${dist.districtId}-$g',
             title: 'Hidden ${dist.districtName} ${g + 1}',
-            location: '${dist.districtName} Â· Destin & 30A',
+            location: '${dist.districtName} · Destin & 30A',
             whySpecial:
-                'Local-only ${dist.vibeTags.first} spot â€” photogenic, quiet, and off the tourist loop.',
-            bestTime: g.isEven ? 'Sunrise Â· weekdays' : 'Golden hour',
+                'Local-only ${dist.vibeTags.first} spot — photogenic, quiet, and off the tourist loop.',
+            bestTime: g.isEven ? 'Sunrise · weekdays' : 'Golden hour',
             crowdLevel: g.isEven ? 'Low' : 'Moderate weekends',
             insiderTip:
-                'Pair with ${dist.districtName} dinner â€” arrive 30 min before peak.',
-            localOnlyNote: 'Residents guard this one â€” not in guidebooks.',
-            gradient: destin30aHiddenGemsCatalog.first.gradient,
+                'Pair with ${dist.districtName} dinner — arrive 30 min before peak.',
+            localOnlyNote: 'Residents guard this one — not in guidebooks.',
+            gradient: destin_30aHiddenGemsCatalog.first.gradient,
           ),
         );
       }
@@ -238,7 +238,7 @@ abstract final class Destin30aContent {
       for (var i = 0; i < beaches.length; i++)
         BeachIntelligence(
           placeId: beaches[i].id,
-          bestTimeToVisit: i.isEven ? 'Before noon Â· calmer water' : 'Sunset golden hour',
+          bestTimeToVisit: i.isEven ? 'Before noon · calmer water' : 'Sunset golden hour',
           familyFriendlyScore: 55 + (i * 7) % 40,
           crowdScore: 35 + (i * 9) % 50,
           photoScore: 72 + (i * 5) % 26,
@@ -286,7 +286,7 @@ abstract final class Destin30aContent {
           routeId: 'destin-30a-route-$i',
           title: routes[i].$1,
           description:
-              'Prebuilt Luxora concierge flow â€” ${routes[i].$2.join(', ')}.',
+              'Prebuilt Luxora concierge flow — ${routes[i].$2.join(', ')}.',
           moodTags: routes[i].$2,
           morningPlaceId: pick(beaches.isNotEmpty ? beaches : waterfront, i),
           lunchPlaceId: pick(dining, i + 1),

@@ -1,0 +1,412 @@
+{
+  "cityId": "miami",
+  "cityName": "Miami",
+  "generatedAt": "2026-06-03T02:37:25.587046Z",
+  "placeSeedCount": 19,
+  "existingMomentCount": 0,
+  "newCandidateCount": 17,
+  "gapPlaceIds": [
+    "place-miami-bayside-harbor",
+    "place-miami-little-havana",
+    "place-miami-espanolola-way",
+    "place-miami-everglades",
+    "dining-miami-joes-stone-crab",
+    "place-miami-key-biscayne",
+    "place-miami-liv-nightclub",
+    "place-miami-lummus-park",
+    "place-miami-design-district",
+    "place-miami-ocean-drive",
+    "place-miami-panther-coffee",
+    "place-miami-frost-science",
+    "place-miami-perez-art",
+    "place-miami-south-pointe",
+    "dining-miami-versailles",
+    "place-miami-vizcaya",
+    "place-miami-wynwood-walls"
+  ],
+  "candidates": [
+    {
+      "placeId": "place-miami-espanolola-way",
+      "placeTitle": "Española Way",
+      "suggestedId": "moment-espa-ola-way",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Española Way headline show",
+      "conciergeLineDraft": "Evening payoff at Española Way — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Pedestrian village of pastel stucco — al fresco dinners and string-light evenings.",
+      "tags": [
+        "romantic",
+        "dining",
+        "walkable",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category dining; tags romantic, dining, walkable, nightlife"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-liv-nightclub",
+      "placeTitle": "LIV Nightclub",
+      "suggestedId": "moment-liv-nightclub",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "LIV Nightclub headline show",
+      "conciergeLineDraft": "Evening payoff at LIV Nightclub — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Fontainebleau's legendary club — celebrity DJs, bottle service, and Miami after-dark at full volume.",
+      "tags": [
+        "nightlife",
+        "luxury",
+        "social",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category nightlife; tags nightlife, luxury, social, music"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-key-biscayne",
+      "placeTitle": "Key Biscayne · Crandon Park",
+      "suggestedId": "moment-key-biscayne-crandon-park",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Key Biscayne · Crandon Park golden hour",
+      "conciergeLineDraft": "Evening payoff at Key Biscayne · Crandon Park — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Calmer turquoise water across the Rickenbacker — bike paths, picnic shade, and skyline views.",
+      "tags": [
+        "beach",
+        "family",
+        "scenic",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category beach; tags beach, family, scenic, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-lummus-park",
+      "placeTitle": "Lummus Park Beach",
+      "suggestedId": "moment-lummus-park-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Lummus Park Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Lummus Park Beach — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Wide sand, volleyball nets, and sunrise swims without leaving the South Beach energy.",
+      "tags": [
+        "beach",
+        "family",
+        "relaxing",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category beach; tags beach, family, relaxing, sunrise"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-ocean-drive",
+      "placeTitle": "Ocean Drive · Art Deco Strip",
+      "suggestedId": "moment-ocean-drive-art-deco-strip",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Ocean Drive · Art Deco Strip golden hour",
+      "conciergeLineDraft": "Evening payoff at Ocean Drive · Art Deco Strip — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Pastel art deco facades, palm-lined sidewalks, and the Atlantic at your shoulder — Miami's most iconic stroll.",
+      "tags": [
+        "beach",
+        "iconic",
+        "social",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category beach; tags beach, iconic, social, photo, nightlife"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-south-pointe",
+      "placeTitle": "South Pointe Park",
+      "suggestedId": "moment-south-pointe-park",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "South Pointe Park golden hour",
+      "conciergeLineDraft": "Evening payoff at South Pointe Park — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Pier walks, cruise-ship spotting, and the best South Beach sunset without Ocean Drive crowds.",
+      "tags": [
+        "beach",
+        "sunset",
+        "scenic",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category beach; tags beach, sunset, scenic, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-little-havana",
+      "placeTitle": "Calle Ocho · Little Havana",
+      "suggestedId": "moment-calle-ocho-little-havana",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Calle Ocho · Little Havana reservation window",
+      "conciergeLineDraft": "Evening payoff at Calle Ocho · Little Havana — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Domino parks, cigar rollers, and cafecito counters — Cuban culture in every block.",
+      "tags": [
+        "culture",
+        "local",
+        "foodie",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags culture, local, foodie, walkable"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "dining-miami-joes-stone-crab",
+      "placeTitle": "Joe's Stone Crab",
+      "suggestedId": "moment-joe-s-stone-crab",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Joe's Stone Crab reservation window",
+      "conciergeLineDraft": "Evening payoff at Joe's Stone Crab — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Seasonal stone crab claws since 1913 — the meal that defines Miami Beach indulgence.",
+      "tags": [
+        "foodie",
+        "luxury",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category dining; tags foodie, luxury, iconic, seafood"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-design-district",
+      "placeTitle": "Miami Design District",
+      "suggestedId": "moment-miami-design-district",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Miami Design District reservation window",
+      "conciergeLineDraft": "Evening payoff at Miami Design District — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Sculpture installations, luxury boutiques, and chef-driven tasting rooms in one walkable grid.",
+      "tags": [
+        "luxury",
+        "shopping",
+        "foodie",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags luxury, shopping, foodie, arts"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-panther-coffee",
+      "placeTitle": "Panther Coffee · Wynwood",
+      "suggestedId": "moment-panther-coffee-wynwood",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Panther Coffee · Wynwood reservation window",
+      "conciergeLineDraft": "Evening payoff at Panther Coffee · Wynwood — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Third-wave roastery that started the Wynwood caffeine pilgrimage — pour-over before the mural crawl.",
+      "tags": [
+        "foodie",
+        "local",
+        "hidden",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category dining; tags foodie, local, hidden, morning"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "dining-miami-versailles",
+      "placeTitle": "Versailles Restaurant",
+      "suggestedId": "moment-versailles-restaurant",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Versailles Restaurant reservation window",
+      "conciergeLineDraft": "Evening payoff at Versailles Restaurant — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "The world's most famous Cuban cafeteria — croquetas, cafecito, and political chatter at every hour.",
+      "tags": [
+        "foodie",
+        "local",
+        "culture",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category dining; tags foodie, local, culture, iconic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-bayside-harbor",
+      "placeTitle": "Bayside Marketplace · Harbor",
+      "suggestedId": "moment-bayside-marketplace-harbor",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Bayside Marketplace · Harbor signature moment",
+      "conciergeLineDraft": "Midday anchor at Bayside Marketplace · Harbor — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Boat departures, waterfront dining, and skyline views — tourist energy with real bay access.",
+      "tags": [
+        "waterfront",
+        "family",
+        "social",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags waterfront, family, social, walkable"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-everglades",
+      "placeTitle": "Everglades Airboat Adventure",
+      "suggestedId": "moment-everglades-airboat-adventure",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Everglades Airboat Adventure signature moment",
+      "conciergeLineDraft": "Midday anchor at Everglades Airboat Adventure — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Sawgrass prairie at speed — gators, herons, and the wild side of South Florida.",
+      "tags": [
+        "adventure",
+        "nature",
+        "day-trip",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags adventure, nature, day-trip, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-frost-science",
+      "placeTitle": "Phillip and Patricia Frost Museum of Science",
+      "suggestedId": "moment-phillip-and-patricia-frost-museum-of-science",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Phillip and Patricia Frost Museum of Science signature moment",
+      "conciergeLineDraft": "Midday anchor at Phillip and Patricia Frost Museum of Science — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Planetarium, aquarium, and rooftop terrace — rainy-day hero with bay breezes.",
+      "tags": [
+        "family",
+        "culture",
+        "rainy-day",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category family; tags family, culture, rainy-day, indoor"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-perez-art",
+      "placeTitle": "Pérez Art Museum Miami",
+      "suggestedId": "moment-p-rez-art-museum-miami",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Pérez Art Museum Miami signature moment",
+      "conciergeLineDraft": "Midday anchor at Pérez Art Museum Miami — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Hanging gardens over Biscayne Bay — contemporary art with a waterfront pause built in.",
+      "tags": [
+        "culture",
+        "arts",
+        "waterfront",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags culture, arts, waterfront, rainy-day"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-vizcaya",
+      "placeTitle": "Vizcaya Museum & Gardens",
+      "suggestedId": "moment-vizcaya-museum-gardens",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Vizcaya Museum & Gardens signature moment",
+      "conciergeLineDraft": "Midday anchor at Vizcaya Museum & Gardens — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Italian Renaissance villa on Biscayne Bay — gilded rooms, mangrove shoreline, and golden-hour portraits.",
+      "tags": [
+        "culture",
+        "romantic",
+        "historic",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags culture, romantic, historic, luxury, photo"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-miami-wynwood-walls",
+      "placeTitle": "Wynwood Walls",
+      "suggestedId": "moment-wynwood-walls",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Wynwood Walls signature moment",
+      "conciergeLineDraft": "Midday anchor at Wynwood Walls — a must-feel beat in your Miami itinerary, not filler between drives.",
+      "insiderTipDraft": "Open-air museum of massive murals — street art that reads like a living gallery.",
+      "tags": [
+        "arts",
+        "culture",
+        "photo",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/miami/miami_curated_places.dart",
+        "Category adventure; tags arts, culture, photo, walkable, trending"
+      ],
+      "status": "new"
+    }
+  ]
+}

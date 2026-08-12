@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/st_augustine/st_augustine_mood_route.dart';
 import 'package:luxora_ai/services/st_augustine_concierge_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -15,7 +14,6 @@ class StAugustineMoodRoutesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l = context.l10n;
     final tokens = luxThemeTokensOf(context);
     final routes = StAugustineMoodRouteService.routesForActive();
     if (routes.isEmpty) return const SizedBox.shrink();
@@ -26,7 +24,7 @@ class StAugustineMoodRoutesPanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text(
-            l.stAugustineMoodRoutesTitle,
+            'St. Augustine mood routes',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -75,7 +73,7 @@ class StAugustineMoodRoutesPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        l.miamiMoodRouteStart(route.bestStartTime),
+                        'Start ${route.bestStartTime}',
                         style: TextStyle(
                           fontSize: 12,
                           color: tokens.textMuted,

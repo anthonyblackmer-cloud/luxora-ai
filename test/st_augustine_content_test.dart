@@ -1,4 +1,4 @@
-﻿import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:luxora_ai/data/st_augustine/st_augustine_content.dart';
 import 'package:luxora_ai/data/st_augustine/st_augustine_ticket_deals.dart';
 import 'package:luxora_ai/models/lux_place.dart';
@@ -38,4 +38,3 @@ void main() {
     }
   });
 }
-

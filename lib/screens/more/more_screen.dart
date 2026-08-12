@@ -6,7 +6,6 @@ import 'package:luxora_ai/settings/luxora_language_catalog.dart';
 import 'package:luxora_ai/state/luxora_app_state.dart';
 import 'package:luxora_ai/theme/lux_breakpoints.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
-import 'package:luxora_ai/widgets/cloud/cloud_trips_more_tile.dart';
 import 'package:luxora_ai/widgets/more/luxora_more_grid_tile.dart';
 import 'package:luxora_ai/widgets/more_destination_picker.dart';
 import 'package:luxora_ai/widgets/settings/luxora_language_picker_sheet.dart';
@@ -102,21 +101,13 @@ class MoreScreen extends StatelessWidget {
                   LuxoraMoreGridTile(
                     animationIndex: 0,
                     compact: compactTiles,
-                    icon: Icons.luggage_outlined,
-                    title: l.navTrips,
-                    subtitle: l.tripsSubtitle,
-                    onTap: () => context.push('/trips'),
+                    icon: Icons.auto_awesome_outlined,
+                    title: l.navDiscover,
+                    subtitle: l.moreCardDiscoverSub,
+                    onTap: () => context.push('/experiences'),
                   ),
                   LuxoraMoreGridTile(
                     animationIndex: 1,
-                    compact: compactTiles,
-                    icon: Icons.restaurant_rounded,
-                    title: l.navRestaurants,
-                    subtitle: l.moreCardRestaurantsSub,
-                    onTap: () => context.push('/restaurants'),
-                  ),
-                  LuxoraMoreGridTile(
-                    animationIndex: 2,
                     compact: compactTiles,
                     icon: Icons.hotel_rounded,
                     title: l.navStays,
@@ -124,7 +115,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => context.push('/stays'),
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 3,
+                    animationIndex: 2,
                     compact: compactTiles,
                     icon: Icons.diamond_rounded,
                     title: l.navGems,
@@ -132,7 +123,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => context.push('/gems'),
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 4,
+                    animationIndex: 3,
                     compact: compactTiles,
                     icon: Icons.confirmation_number_rounded,
                     title: l.ticketSavingsTitle,
@@ -140,7 +131,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => context.push('/ticket-savings'),
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 5,
+                    animationIndex: 4,
                     compact: compactTiles,
                     icon: Icons.wb_sunny_rounded,
                     title: l.weatherConciergeTitle,
@@ -169,8 +160,6 @@ class MoreScreen extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 0),
               sliver: SliverList(
                 delegate: SliverChildListDelegate.fixed([
-                  CloudTripsMoreTile(compact: compactTiles),
-                  const SizedBox(height: 10),
                   LuxoraMoreListTile(
                     compact: compactTiles,
                     icon: Icons.person_outline_rounded,

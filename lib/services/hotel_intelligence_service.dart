@@ -1,13 +1,8 @@
 import 'package:latlong2/latlong.dart';
-import 'package:luxora_ai/data/destin_30a/destin_30a_hotels_catalog.dart';
 import 'package:luxora_ai/data/hotels_catalog.dart';
 import 'package:luxora_ai/data/florida_keys/florida_keys_hotels_catalog.dart';
 import 'package:luxora_ai/data/miami/miami_hotels_catalog.dart';
-import 'package:luxora_ai/data/naples/naples_hotels_catalog.dart';
-import 'package:luxora_ai/data/nyc/nyc_hotels_catalog.dart';
-import 'package:luxora_ai/data/st_augustine/st_augustine_hotels_catalog.dart';
-import 'package:luxora_ai/data/tampa_bay/tampa_bay_hotels_catalog.dart';
-import 'package:luxora_ai/data/vegas/vegas_hotels_catalog.dart';import 'package:luxora_ai/l10n/app_localizations.dart';
+import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/models/lux_hotel.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
@@ -17,7 +12,6 @@ import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/map_launcher.dart';
 import 'package:luxora_ai/services/orlando_addon_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
-import 'package:luxora_ai/services/trip_budget_mapper.dart';
 import 'package:luxora_ai/util/place_distance.dart';
 
 /// Hotel-aware concierge intelligence — matching, comparison, and reasoning.
@@ -27,34 +21,15 @@ abstract final class HotelIntelligenceService {
     final orlando = HotelsCatalog.all.where((h) => ids.contains(h.id));
     final miami = MiamiHotelsCatalog.all.where((h) => ids.contains(h.id));
     final keys = FloridaKeysHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final stAug = StAugustineHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final naplesHotels = NaplesHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final destin = Destin30aHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final nyc = NycHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final vegas = VegasHotelsCatalog.all.where((h) => ids.contains(h.id));
-    final tampaBay = TampaBayHotelsCatalog.all.where((h) => ids.contains(h.id));
-    return <LuxHotel>[
-      ...orlando,
-      ...miami,
-      ...keys,
-      ...stAug,
-      ...naplesHotels,
-      ...destin,
-      ...nyc,
-      ...vegas,
-      ...tampaBay,
-    ].where(OrlandoAddonService.isHotelAccessible).toList();  }
+    return [...orlando, ...miami, ...keys]
+        .where(OrlandoAddonService.isHotelAccessible)
+        .toList();
+  }
 
   static LuxHotel? hotelById(String id) =>
       HotelsCatalog.byId(id) ??
       MiamiHotelsCatalog.byId(id) ??
-      FloridaKeysHotelsCatalog.byId(id) ??
-      StAugustineHotelsCatalog.byId(id) ??
-      NaplesHotelsCatalog.byId(id) ??
-      Destin30aHotelsCatalog.byId(id) ??
-      NycHotelsCatalog.byId(id) ??
-      VegasHotelsCatalog.byId(id) ??
-      TampaBayHotelsCatalog.byId(id);
+      FloridaKeysHotelsCatalog.byId(id);
 
   static LuxPlace? placeFor(LuxHotel hotel) =>
       PlacesRepository.instance.byId(hotel.placeId);
@@ -134,59 +109,37 @@ abstract final class HotelIntelligenceService {
     // Trust rule: never boost by sponsor tier — scores are trip-fit only.
     var score = hotel.luxoraScore;
 
-    final targetTier = input.budget != null ? _priceTier(input.budget!) : 2;
-    final hotelTier = _priceTier(hotel.priceRange);
-    final tierDelta = hotelTier - targetTier;
-    final boostScale = tierDelta <= 0
-        ? 1.0
-        : tierDelta == 1
-            ? 0.3
-            : 0.08;
-
     if (input.budget != null) {
-      score += TripBudgetMapper.hotelBudgetFitScore(
-        hotel.priceRange,
-        input.budget!,
-      );
+      score += _budgetFit(hotel.priceRange, input.budget!) * 12;
     }
 
-    if (input.budget == HotelPriceRange.budget &&
-        hotel.priceRange == HotelPriceRange.budget) {
-      score += 18;
-    }
-    if (hotel.bestForTags.contains(HotelBestForTag.budgetFriendly) &&
-        input.budget == HotelPriceRange.budget) {
-      score += 14;
-    }
-
-    score += (input.luxuryLevel * 4 - (5 - hotelTier) * 4).clamp(-15, 20);
+    score += (input.luxuryLevel * 4 - (5 - _priceTier(hotel.priceRange)) * 4)
+        .clamp(-15, 20);
 
     if (input.hasKids) {
-      score += (((hotel.familyScore - 50) ~/ 3) * boostScale).round();
+      score += (hotel.familyScore - 50) ~/ 3;
     }
     if (input.isCouple) {
-      score += (((hotel.romanceScore - 50) ~/ 3) * boostScale).round();
+      score += (hotel.romanceScore - 50) ~/ 3;
     }
 
     var attractionHits = 0;
     for (final tag in input.plannedAttractions) {
       if (hotel.plannedAttractionTags.contains(tag)) {
-        score += (22 * boostScale).round();
+        score += 22;
         attractionHits++;
       } else if (_attractionMatchesBestFor(tag, hotel)) {
-        score += (18 * boostScale).round();
+        score += 18;
         attractionHits++;
       }
     }
     if (input.plannedAttractions.isNotEmpty && attractionHits == 0) {
-      score -= targetTier == 1 ? 8 : 28;
+      score -= 28;
     }
 
     for (final vibe in input.preferredVibes) {
       if (_vibeMatchesTag(vibe, hotel)) score += 8;
-      if (hotel.plannedAttractionTags.contains(vibe)) {
-        score += (6 * boostScale).round();
-      }
+      if (hotel.plannedAttractionTags.contains(vibe)) score += 6;
     }
 
     if (input.transport == HotelTransportPreference.walkableArea) {
@@ -271,11 +224,6 @@ abstract final class HotelIntelligenceService {
     }
     if (v.contains('quiet') &&
         hotel.bestForTags.contains(HotelBestForTag.quietEscape)) {
-      return true;
-    }
-    if (v.contains('budgetfriendly') &&
-        (hotel.bestForTags.contains(HotelBestForTag.budgetFriendly) ||
-            hotel.priceRange == HotelPriceRange.budget)) {
       return true;
     }
     return false;

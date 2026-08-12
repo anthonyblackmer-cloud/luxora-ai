@@ -2,7 +2,5 @@
   "UNSPLASH_ACCESS_KEY": "",
   "SUPABASE_URL": "",
   "SUPABASE_ANON_KEY": "",
-  "SUPABASE_CONCIERGE_FUNCTION": "bright-processor",
-  "MAPBOX_ACCESS_TOKEN": "",
-  "GOOGLE_PLACES_API_KEY": ""
+  "SUPABASE_CONCIERGE_FUNCTION": "bright-processor"
 }

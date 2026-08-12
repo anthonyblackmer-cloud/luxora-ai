@@ -1,0 +1,1637 @@
+{
+  "cityId": "orlando",
+  "cityName": "Orlando",
+  "generatedAt": "2026-06-03T02:37:23.916656Z",
+  "placeSeedCount": 84,
+  "existingMomentCount": 20,
+  "newCandidateCount": 61,
+  "gapPlaceIds": [
+    "place-adventure-island-tampa",
+    "place-anna-maria-island",
+    "place-aquatica-orlando",
+    "place-biscayne-national-park",
+    "place-blue-spring-state-park",
+    "place-bok-tower",
+    "place-busch-gardens-tampa",
+    "place-canaveral-national-seashore",
+    "place-castillo-de-san-marcos",
+    "place-clearwater-beach",
+    "place-cocoa-beach-pier",
+    "place-crayola-experience",
+    "place-crystal-river-manatees",
+    "place-daytona-beach",
+    "place-de-leon-springs",
+    "place-discovery-cove",
+    "place-dr-phillips-center",
+    "place-dry-tortugas",
+    "place-enchanted-forest",
+    "place-everglades-national-park",
+    "place-fun-spot-kissimmee",
+    "place-fun-spot-orlando",
+    "place-gatorland",
+    "place-leu-gardens",
+    "place-icon-park",
+    "place-key-west-old-town",
+    "place-amway-center",
+    "place-legoland-florida",
+    "place-lakeside-inn-mount-dora",
+    "place-madame-tussauds-orlando",
+    "place-merritt-island-nwr",
+    "place-morse-museum",
+    "place-old-town-kissimmee",
+    "place-orange-county-history-center",
+    "place-orlando-museum-of-art",
+    "place-orlando-science-center",
+    "place-orlando-vineland-outlets",
+    "place-john-pensacola-beach",
+    "place-playalinda-beach",
+    "place-port-canaveral",
+    "place-rainbow-springs",
+    "place-kelly-park-rock-springs",
+    "place-sealife-orlando",
+    "place-sanford-riverwalk",
+    "place-siesta-key",
+    "place-silver-springs",
+    "place-south-beach",
+    "place-st-augustine-historic",
+    "place-st-pete-beach",
+    "place-tampa-riverwalk",
+    "place-florida-aquarium",
+    "place-florida-mall",
+    "place-mall-at-millenia",
+    "place-epic-universe",
+    "place-vizcaya-museum",
+    "place-wekiwa-springs-state-park",
+    "place-wild-florida",
+    "place-scenic-boat-winter-park",
+    "place-wonderworks",
+    "place-world-food-trucks-kissimmee",
+    "place-zoo-tampa"
+  ],
+  "candidates": [
+    {
+      "placeId": "place-old-town-kissimmee",
+      "placeTitle": "Old Town Kissimmee",
+      "suggestedId": "moment-old-town-kissimmee",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Old Town Kissimmee headline show",
+      "conciergeLineDraft": "Evening payoff at Old Town Kissimmee — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Saturday classic car cruises and neon — low-key evening after park days.",
+      "tags": [
+        "nightlife",
+        "family",
+        "foodie",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nightlife; tags nightlife, family, foodie"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-tampa-riverwalk",
+      "placeTitle": "Tampa Riverwalk",
+      "suggestedId": "moment-tampa-riverwalk",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Tampa Riverwalk headline show",
+      "conciergeLineDraft": "Evening payoff at Tampa Riverwalk — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Museum cluster and waterfront dining — urban contrast to Orlando.",
+      "tags": [
+        "foodie",
+        "nightlife",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category dining; tags foodie, nightlife"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-world-food-trucks-kissimmee",
+      "placeTitle": "World Food Trucks",
+      "suggestedId": "moment-world-food-trucks",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "World Food Trucks headline show",
+      "conciergeLineDraft": "Evening payoff at World Food Trucks — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Open-air global food market — dozens of stalls and late-night energy near Old Town.",
+      "tags": [
+        "foodie",
+        "nightlife",
+        "trending",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category dining; tags foodie, nightlife, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-dr-phillips-center",
+      "placeTitle": "Dr. Phillips Center",
+      "suggestedId": "moment-dr-phillips-center",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Dr. Phillips Center headline show",
+      "conciergeLineDraft": "Evening payoff at Dr. Phillips Center — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Broadway touring and concerts — dress-up night downtown.",
+      "tags": [
+        "nightlife",
+        "luxury",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nightlife; tags nightlife, luxury"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-icon-park",
+      "placeTitle": "ICON Park",
+      "suggestedId": "moment-icon-park",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "ICON Park headline show",
+      "conciergeLineDraft": "Evening payoff at ICON Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Observation wheel + dinner cluster on International Drive.",
+      "tags": [
+        "nightlife",
+        "trending",
+        "foodie",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nightlife; tags nightlife, trending, foodie"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-key-west-old-town",
+      "placeTitle": "Key West Old Town",
+      "suggestedId": "moment-key-west-old-town",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Key West Old Town headline show",
+      "conciergeLineDraft": "Evening payoff at Key West Old Town — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Sunset Celebration at Mallory Square — conch fritters and live music.",
+      "tags": [
+        "nightlife",
+        "foodie",
+        "iconic",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nightlife; tags nightlife, foodie, iconic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-amway-center",
+      "placeTitle": "Kia Center (Amway Center)",
+      "suggestedId": "moment-kia-center-amway-center",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 80,
+      "titleDraft": "Kia Center (Amway Center) headline show",
+      "conciergeLineDraft": "Evening payoff at Kia Center (Amway Center) — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "NBA, concerts, and arena dining — check event calendar before you book.",
+      "tags": [
+        "nightlife",
+        "trending",
+        "show",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nightlife; tags nightlife, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-playalinda-beach",
+      "placeTitle": "Playalinda Beach",
+      "suggestedId": "moment-playalinda-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Playalinda Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Playalinda Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Launch-view beach when rockets fly — check NASA schedule before you drive.",
+      "tags": [
+        "beach",
+        "adventure",
+        "live",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category beach; tags beach, adventure, live"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-clearwater-beach",
+      "placeTitle": "Clearwater Beach",
+      "suggestedId": "moment-clearwater-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Clearwater Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Clearwater Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Wide sugar sand — sunset festival energy on the pier.",
+      "tags": [
+        "beach",
+        "trending",
+        "family",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category beach; tags beach, trending, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-cocoa-beach-pier",
+      "placeTitle": "Cocoa Beach Pier",
+      "suggestedId": "moment-cocoa-beach-pier",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Cocoa Beach Pier golden hour",
+      "conciergeLineDraft": "Evening payoff at Cocoa Beach Pier — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Atlantic surf and pier sunset — post-park beach reset.",
+      "tags": [
+        "beach",
+        "relaxing",
+        "foodie",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category beach; tags beach, relaxing, foodie"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-anna-maria-island",
+      "placeTitle": "Anna Maria Island",
+      "suggestedId": "moment-anna-maria-island",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Anna Maria Island golden hour",
+      "conciergeLineDraft": "Evening payoff at Anna Maria Island — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "No high-rises, old Florida beach town — pier sunset and grouper sandwiches.",
+      "tags": [
+        "beach",
+        "romantic",
+        "relaxing",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category beach; tags beach, romantic, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-daytona-beach",
+      "placeTitle": "Daytona Beach",
+      "suggestedId": "moment-daytona-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Daytona Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Daytona Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Drive-on sand and boardwalk — motorsport town with ocean air.",
+      "tags": [
+        "beach",
+        "adventure",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category beach; tags beach, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-st-pete-beach",
+      "placeTitle": "St. Pete Beach",
+      "suggestedId": "moment-st-pete-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "St. Pete Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at St. Pete Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Gulf blues and boutique hotels — calmer than Clearwater.",
+      "tags": [
+        "beach",
+        "romantic",
+        "relaxing",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category beach; tags beach, romantic, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-canaveral-national-seashore",
+      "placeTitle": "Canaveral National Seashore",
+      "suggestedId": "moment-canaveral-national-seashore",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Canaveral National Seashore golden hour",
+      "conciergeLineDraft": "Evening payoff at Canaveral National Seashore — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Pristine Atlantic dunes — turtle nesting season is magical and protected.",
+      "tags": [
+        "beach",
+        "nature",
+        "hidden",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category beach; tags beach, nature, hidden"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-john-pensacola-beach",
+      "placeTitle": "Pensacola Beach",
+      "suggestedId": "moment-pensacola-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Pensacola Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Pensacola Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Emerald coast whitest sand — Gulf Islands National Seashore nearby.",
+      "tags": [
+        "beach",
+        "relaxing",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category beach; tags beach, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-siesta-key",
+      "placeTitle": "Siesta Key Beach",
+      "suggestedId": "moment-siesta-key-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "Siesta Key Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at Siesta Key Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Powder quartz sand — worth the drive for beach purists.",
+      "tags": [
+        "beach",
+        "luxury",
+        "romantic",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category beach; tags beach, luxury, romantic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-south-beach",
+      "placeTitle": "South Beach",
+      "suggestedId": "moment-south-beach",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 75,
+      "titleDraft": "South Beach golden hour",
+      "conciergeLineDraft": "Evening payoff at South Beach — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Art Deco strip and Atlantic swim — nightlife after sunset on Ocean Drive.",
+      "tags": [
+        "beach",
+        "nightlife",
+        "luxury",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category beach; tags beach, nightlife, luxury, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-st-augustine-historic",
+      "placeTitle": "St. Augustine Historic District",
+      "suggestedId": "moment-st-augustine-historic-district",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "St. Augustine Historic District reservation window",
+      "conciergeLineDraft": "Evening payoff at St. Augustine Historic District — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Nation’s oldest city — cobblestones, fort, and ghost tours at twilight.",
+      "tags": [
+        "romantic",
+        "iconic",
+        "foodie",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category romantic; tags romantic, iconic, foodie"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-mall-at-millenia",
+      "placeTitle": "The Mall at Millenia",
+      "suggestedId": "moment-the-mall-at-millenia",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "The Mall at Millenia reservation window",
+      "conciergeLineDraft": "Evening payoff at The Mall at Millenia — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Luxury labels and modern architecture — upscale shopping near I-Drive.",
+      "tags": [
+        "luxury",
+        "foodie",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category dining; tags luxury, foodie"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-florida-mall",
+      "placeTitle": "The Florida Mall",
+      "suggestedId": "moment-the-florida-mall",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "The Florida Mall reservation window",
+      "conciergeLineDraft": "Evening payoff at The Florida Mall — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Largest single-site mall in Orlando — M&M’s store and rain-proof afternoon.",
+      "tags": [
+        "family",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category dining; tags family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-orlando-vineland-outlets",
+      "placeTitle": "Orlando Vineland Premium Outlets",
+      "suggestedId": "moment-orlando-vineland-premium-outlets",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Orlando Vineland Premium Outlets reservation window",
+      "conciergeLineDraft": "Evening payoff at Orlando Vineland Premium Outlets — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Designer deals near Disney — schedule before departure day luggage space.",
+      "tags": [
+        "luxury",
+        "family",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category dining; tags luxury, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-sanford-riverwalk",
+      "placeTitle": "Sanford RiverWalk",
+      "suggestedId": "moment-sanford-riverwalk",
+      "kind": "diningWindow",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Sanford RiverWalk reservation window",
+      "conciergeLineDraft": "Evening payoff at Sanford RiverWalk — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Brick streets and lakefront dining — slower than I-Drive.",
+      "tags": [
+        "foodie",
+        "hidden",
+        "romantic",
+        "iconic",
+        "night"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category dining; tags foodie, hidden, romantic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-kelly-park-rock-springs",
+      "placeTitle": "Rock Springs at Kelly Park",
+      "suggestedId": "moment-rock-springs-at-kelly-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Rock Springs at Kelly Park at open",
+      "conciergeLineDraft": "Morning at Rock Springs at Kelly Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Tube the crystal run — arrive early; capacity fills fast.",
+      "tags": [
+        "springs",
+        "family",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category springs; tags springs, family, nature, gem"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-merritt-island-nwr",
+      "placeTitle": "Merritt Island National Wildlife Refuge",
+      "suggestedId": "moment-merritt-island-national-wildlife-refuge",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Merritt Island National Wildlife Refuge at open",
+      "conciergeLineDraft": "Morning at Merritt Island National Wildlife Refuge — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Black Point Wildlife Drive and mangrove channels — herons, gators, and Space Coast quiet.",
+      "tags": [
+        "nature",
+        "wildlife",
+        "hidden",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags nature, wildlife, hidden, gem, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-leu-gardens",
+      "placeTitle": "Harry P. Leu Gardens",
+      "suggestedId": "moment-harry-p-leu-gardens",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Harry P. Leu Gardens at open",
+      "conciergeLineDraft": "Morning at Harry P. Leu Gardens — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Fifty-acre botanical escape — morning shade and photo walks.",
+      "tags": [
+        "nature",
+        "romantic",
+        "relaxing",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags nature, romantic, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-blue-spring-state-park",
+      "placeTitle": "Blue Spring State Park",
+      "suggestedId": "moment-blue-spring-state-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Blue Spring State Park at open",
+      "conciergeLineDraft": "Morning at Blue Spring State Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Manatee season refuge — boardwalk views without the crowds.",
+      "tags": [
+        "springs",
+        "nature",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category springs; tags springs, nature, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-wild-florida",
+      "placeTitle": "Wild Florida Airboats & Gator Park",
+      "suggestedId": "moment-wild-florida-airboats-gator-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Wild Florida Airboats & Gator Park at open",
+      "conciergeLineDraft": "Morning at Wild Florida Airboats & Gator Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Airboat Everglades edge and drive-through safari — half-day south of Orlando.",
+      "tags": [
+        "nature",
+        "adventure",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nature; tags nature, adventure, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-wekiwa-springs-state-park",
+      "placeTitle": "Wekiwa Springs State Park",
+      "suggestedId": "moment-wekiwa-springs-state-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Wekiwa Springs State Park at open",
+      "conciergeLineDraft": "Morning at Wekiwa Springs State Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Official springhead and trails — complements the east-bank float gem.",
+      "tags": [
+        "springs",
+        "nature",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category springs; tags springs, nature, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-bok-tower",
+      "placeTitle": "Bok Tower Gardens",
+      "suggestedId": "moment-bok-tower-gardens",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Bok Tower Gardens at open",
+      "conciergeLineDraft": "Morning at Bok Tower Gardens — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Hilltop singing tower — contemplative gardens and views.",
+      "tags": [
+        "romantic",
+        "nature",
+        "relaxing",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags romantic, nature, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-crystal-river-manatees",
+      "placeTitle": "Crystal River manatee swim",
+      "suggestedId": "moment-crystal-river-manatee-swim",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Crystal River manatee swim at open",
+      "conciergeLineDraft": "Morning at Crystal River manatee swim — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Winter manatee encounters — wetsuit morning you’ll never forget.",
+      "tags": [
+        "nature",
+        "adventure",
+        "seasonal",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags nature, adventure, seasonal"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-de-leon-springs",
+      "placeTitle": "De Leon Springs",
+      "suggestedId": "moment-de-leon-springs",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "De Leon Springs at open",
+      "conciergeLineDraft": "Morning at De Leon Springs — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Make-your-own pancakes + spring swim — quirky Florida ritual.",
+      "tags": [
+        "springs",
+        "foodie",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category springs; tags springs, foodie, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-rainbow-springs",
+      "placeTitle": "Rainbow Springs State Park",
+      "suggestedId": "moment-rainbow-springs-state-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Rainbow Springs State Park at open",
+      "conciergeLineDraft": "Morning at Rainbow Springs State Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Waterfalls and tubing — combine with Crystal River on a nature weekend.",
+      "tags": [
+        "springs",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category springs; tags springs, nature"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-everglades-national-park",
+      "placeTitle": "Everglades National Park",
+      "suggestedId": "moment-everglades-national-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Everglades National Park at open",
+      "conciergeLineDraft": "Morning at Everglades National Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "River of grass airboat tours — gators, birds, and vast silence.",
+      "tags": [
+        "nature",
+        "iconic",
+        "adventure"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nature; tags nature, iconic, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-gatorland",
+      "placeTitle": "Gatorland",
+      "suggestedId": "moment-gatorland",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Gatorland at open",
+      "conciergeLineDraft": "Morning at Gatorland — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Classic Florida wildlife — zip line over gators at golden hour.",
+      "tags": [
+        "nature",
+        "family",
+        "adventure",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags nature, family, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-enchanted-forest",
+      "placeTitle": "Enchanted Forest Sanctuary",
+      "suggestedId": "moment-enchanted-forest-sanctuary",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Enchanted Forest Sanctuary at open",
+      "conciergeLineDraft": "Morning at Enchanted Forest Sanctuary — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Boardwalks through oak hammocks — free Space Coast breather.",
+      "tags": [
+        "nature",
+        "hidden",
+        "gem",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category nature; tags nature, hidden, gem"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-biscayne-national-park",
+      "placeTitle": "Biscayne National Park",
+      "suggestedId": "moment-biscayne-national-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Biscayne National Park at open",
+      "conciergeLineDraft": "Morning at Biscayne National Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Snorkel reef trails and island boat tours — Miami’s underwater park.",
+      "tags": [
+        "nature",
+        "adventure",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category nature; tags nature, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-silver-springs",
+      "placeTitle": "Silver Springs State Park",
+      "suggestedId": "moment-silver-springs-state-park",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 70,
+      "titleDraft": "Silver Springs State Park at open",
+      "conciergeLineDraft": "Morning at Silver Springs State Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Glass-bottom boats and wild monkeys — Old Florida icon north of Orlando.",
+      "tags": [
+        "nature",
+        "iconic",
+        "family"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category springs; tags nature, iconic, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-adventure-island-tampa",
+      "placeTitle": "Adventure Island",
+      "suggestedId": "moment-adventure-island",
+      "kind": "seasonal",
+      "phase": "midday",
+      "priority": 68,
+      "titleDraft": "Adventure Island signature moment",
+      "conciergeLineDraft": "Midday anchor at Adventure Island — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Busch Gardens water park sibling — summer combo tickets are the move.",
+      "tags": [
+        "family",
+        "seasonal",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, seasonal"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-aquatica-orlando",
+      "placeTitle": "Aquatica Orlando",
+      "suggestedId": "moment-aquatica-orlando",
+      "kind": "seasonal",
+      "phase": "midday",
+      "priority": 68,
+      "titleDraft": "Aquatica Orlando signature moment",
+      "conciergeLineDraft": "Midday anchor at Aquatica Orlando — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Dolphin plunge and sandy lagoons — pairs with SeaWorld on a two-day pass.",
+      "tags": [
+        "family",
+        "seasonal",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, seasonal"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-florida-aquarium",
+      "placeTitle": "The Florida Aquarium",
+      "suggestedId": "moment-the-florida-aquarium",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "The Florida Aquarium signature moment",
+      "conciergeLineDraft": "Midday anchor at The Florida Aquarium — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Wetlands dome and shark swim programs — downtown Tampa half-day.",
+      "tags": [
+        "family",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, nature"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-crayola-experience",
+      "placeTitle": "Crayola Experience Orlando",
+      "suggestedId": "moment-crayola-experience-orlando",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Crayola Experience Orlando signature moment",
+      "conciergeLineDraft": "Midday anchor at Crayola Experience Orlando — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Hands-on color labs — ideal for ages 3–10 on a non-park day.",
+      "tags": [
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-discovery-cove",
+      "placeTitle": "Discovery Cove",
+      "suggestedId": "moment-discovery-cove",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Discovery Cove signature moment",
+      "conciergeLineDraft": "Midday anchor at Discovery Cove — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "All-inclusive dolphin & reef day — reservation-only calm.",
+      "tags": [
+        "wellness",
+        "luxury",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category wellness; tags wellness, luxury, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-lakeside-inn-mount-dora",
+      "placeTitle": "Lakeside Inn",
+      "suggestedId": "moment-lakeside-inn",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Lakeside Inn signature moment",
+      "conciergeLineDraft": "Midday anchor at Lakeside Inn — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Historic lakefront inn since 1883 — porch rocking chairs and small-town stillness.",
+      "tags": [
+        "romantic",
+        "historic",
+        "relaxing",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category romantic; tags romantic, historic, relaxing, hidden, gem"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-orange-county-history-center",
+      "placeTitle": "Orange County Regional History Center",
+      "suggestedId": "moment-orange-county-regional-history-center",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Orange County Regional History Center signature moment",
+      "conciergeLineDraft": "Midday anchor at Orange County Regional History Center — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Florida timeline in a historic courthouse — rainy downtown hour.",
+      "tags": [
+        "hidden",
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category romantic; tags hidden, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-orlando-museum-of-art",
+      "placeTitle": "Orlando Museum of Art",
+      "suggestedId": "moment-orlando-museum-of-art",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Orlando Museum of Art signature moment",
+      "conciergeLineDraft": "Midday anchor at Orlando Museum of Art — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Loch Haven cultural anchor — pair with Leu Gardens for a green day.",
+      "tags": [
+        "romantic",
+        "hidden",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category romantic; tags romantic, hidden"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-orlando-science-center",
+      "placeTitle": "Orlando Science Center",
+      "suggestedId": "moment-orlando-science-center",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Orlando Science Center signature moment",
+      "conciergeLineDraft": "Midday anchor at Orlando Science Center — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Planetarium and live demos — air-conditioned brain break near Loch Haven.",
+      "tags": [
+        "family",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, nature"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-fun-spot-kissimmee",
+      "placeTitle": "Fun Spot America Kissimmee",
+      "suggestedId": "moment-fun-spot-america-kissimmee",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Fun Spot America Kissimmee signature moment",
+      "conciergeLineDraft": "Midday anchor at Fun Spot America Kissimmee — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Home of the SkyCoaster — old-school fair energy south of the parks.",
+      "tags": [
+        "family",
+        "adventure",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags family, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-dry-tortugas",
+      "placeTitle": "Dry Tortugas National Park",
+      "suggestedId": "moment-dry-tortugas-national-park",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Dry Tortugas National Park signature moment",
+      "conciergeLineDraft": "Midday anchor at Dry Tortugas National Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Fort Jefferson day sail — turquoise isolation beyond Key West.",
+      "tags": [
+        "adventure",
+        "luxury",
+        "hidden",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags adventure, luxury, hidden"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-zoo-tampa",
+      "placeTitle": "ZooTampa at Lowry Park",
+      "suggestedId": "moment-zootampa-at-lowry-park",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "ZooTampa at Lowry Park signature moment",
+      "conciergeLineDraft": "Midday anchor at ZooTampa at Lowry Park — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Manatee hospital and Florida wildlife — gentler day than a theme park.",
+      "tags": [
+        "family",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, nature"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-port-canaveral",
+      "placeTitle": "Port Canaveral",
+      "suggestedId": "moment-port-canaveral",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Port Canaveral signature moment",
+      "conciergeLineDraft": "Midday anchor at Port Canaveral — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Cruise capital of the East Coast — pre/post sail beach and seafood.",
+      "tags": [
+        "adventure",
+        "luxury",
+        "trending",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags adventure, luxury, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-busch-gardens-tampa",
+      "placeTitle": "Busch Gardens Tampa Bay",
+      "suggestedId": "moment-busch-gardens-tampa-bay",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Busch Gardens Tampa Bay signature moment",
+      "conciergeLineDraft": "Midday anchor at Busch Gardens Tampa Bay — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Serengeti safari meets world-class coasters — full-day west coast anchor.",
+      "tags": [
+        "family",
+        "iconic",
+        "adventure"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, iconic, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-morse-museum",
+      "placeTitle": "Morse Museum — Tiffany glass",
+      "suggestedId": "moment-morse-museum-tiffany-glass",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Morse Museum — Tiffany glass signature moment",
+      "conciergeLineDraft": "Midday anchor at Morse Museum — Tiffany glass — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Quiet cultural hour — stained glass glow in air-conditioned calm.",
+      "tags": [
+        "hidden",
+        "romantic",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category romantic; tags hidden, romantic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-sealife-orlando",
+      "placeTitle": "SEA LIFE Orlando Aquarium",
+      "suggestedId": "moment-sea-life-orlando-aquarium",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "SEA LIFE Orlando Aquarium signature moment",
+      "conciergeLineDraft": "Midday anchor at SEA LIFE Orlando Aquarium — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "360° ocean tunnel at ICON Park — combine with wheel views same visit.",
+      "tags": [
+        "family",
+        "nature",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, nature"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-wonderworks",
+      "placeTitle": "WonderWorks Orlando",
+      "suggestedId": "moment-wonderworks-orlando",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "WonderWorks Orlando signature moment",
+      "conciergeLineDraft": "Midday anchor at WonderWorks Orlando — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Upside-down lab of interactive exhibits — rainy-day save on I-Drive.",
+      "tags": [
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-fun-spot-orlando",
+      "placeTitle": "Fun Spot America Orlando",
+      "suggestedId": "moment-fun-spot-america-orlando",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Fun Spot America Orlando signature moment",
+      "conciergeLineDraft": "Midday anchor at Fun Spot America Orlando — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Classic boardwalk coasters — budget-friendly night of lights and screams.",
+      "tags": [
+        "family",
+        "adventure",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags family, adventure"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-scenic-boat-winter-park",
+      "placeTitle": "Winter Park Scenic Boat Tour",
+      "suggestedId": "moment-winter-park-scenic-boat-tour",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Winter Park Scenic Boat Tour signature moment",
+      "conciergeLineDraft": "Midday anchor at Winter Park Scenic Boat Tour — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Chain-of-lakes pontoon tour — old Florida mansions and herons.",
+      "tags": [
+        "romantic",
+        "hidden",
+        "relaxing",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category romantic; tags romantic, hidden, relaxing"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-vizcaya-museum",
+      "placeTitle": "Vizcaya Museum & Gardens",
+      "suggestedId": "moment-vizcaya-museum-gardens",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Vizcaya Museum & Gardens signature moment",
+      "conciergeLineDraft": "Midday anchor at Vizcaya Museum & Gardens — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Mediterranean villa on Biscayne Bay — formal gardens and bridal energy.",
+      "tags": [
+        "romantic",
+        "luxury",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category romantic; tags romantic, luxury, iconic"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-castillo-de-san-marcos",
+      "placeTitle": "Castillo de San Marcos",
+      "suggestedId": "moment-castillo-de-san-marcos",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Castillo de San Marcos signature moment",
+      "conciergeLineDraft": "Midday anchor at Castillo de San Marcos — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Coquina fortress on the bay — cannon demos and Atlantic breezes.",
+      "tags": [
+        "iconic",
+        "family"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags iconic, family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-epic-universe",
+      "placeTitle": "Universal Epic Universe",
+      "suggestedId": "moment-universal-epic-universe",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Universal Epic Universe signature moment",
+      "conciergeLineDraft": "Midday anchor at Universal Epic Universe — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Next-gen themed worlds — anchor your trip calendar around opening windows.",
+      "tags": [
+        "family",
+        "iconic",
+        "trending"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category adventure; tags family, iconic, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-legoland-florida",
+      "placeTitle": "LEGOLAND Florida",
+      "suggestedId": "moment-legoland-florida",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "LEGOLAND Florida signature moment",
+      "conciergeLineDraft": "Midday anchor at LEGOLAND Florida — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Younger-kid sweet spot — water park add-on in summer.",
+      "tags": [
+        "family",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_attractions.dart",
+        "Category family; tags family"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-madame-tussauds-orlando",
+      "placeTitle": "Madame Tussauds Orlando",
+      "suggestedId": "moment-madame-tussauds-orlando",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 65,
+      "titleDraft": "Madame Tussauds Orlando signature moment",
+      "conciergeLineDraft": "Midday anchor at Madame Tussauds Orlando — a must-feel beat in your Orlando itinerary, not filler between drives.",
+      "insiderTipDraft": "Photo-forward wax encounters — easy combo ticket with SEA LIFE.",
+      "tags": [
+        "family",
+        "trending",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Seed from lib/data/curated_places_major_attractions.dart",
+        "Category family; tags family, trending"
+      ],
+      "status": "new"
+    },
+    {
+      "placeId": "place-magic-kingdom",
+      "placeTitle": "Magic Kingdom",
+      "suggestedId": "moment-mk-happily-ever-after",
+      "kind": "fireworks",
+      "phase": "evening",
+      "priority": 100,
+      "titleDraft": "Happily Ever After",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "iconic",
+        "trending"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-epcot",
+      "placeTitle": "EPCOT",
+      "suggestedId": "moment-epcot-luminous",
+      "kind": "fireworks",
+      "phase": "evening",
+      "priority": 100,
+      "titleDraft": "Luminous nighttime spectacular",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "foodie",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-islands-of-adventure",
+      "placeTitle": "Islands of Adventure",
+      "suggestedId": "moment-ioa-hogwarts-lights",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 98,
+      "titleDraft": "The Nighttime Lights on Hogwarts",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "adventure",
+        "family"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-kennedy-space-center",
+      "placeTitle": "Kennedy Space Center",
+      "suggestedId": "moment-kennedy-launch",
+      "kind": "seasonal",
+      "phase": "morning",
+      "priority": 88,
+      "titleDraft": "Launch viewing window",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "adventure",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-magic-kingdom",
+      "placeTitle": "Magic Kingdom",
+      "suggestedId": "moment-mk-rope-drop",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 85,
+      "titleDraft": "Rope drop on the castle",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "iconic",
+        "trending"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-islands-of-adventure",
+      "placeTitle": "Islands of Adventure",
+      "suggestedId": "moment-ioa-velocicoaster",
+      "kind": "atmosphere",
+      "phase": "morning",
+      "priority": 82,
+      "titleDraft": "Coaster stack at open",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "adventure",
+        "family"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-universal-studios",
+      "placeTitle": "Universal Studios Florida",
+      "suggestedId": "moment-usf-diagon-alley",
+      "kind": "atmosphere",
+      "phase": "midday",
+      "priority": 80,
+      "titleDraft": "Diagon Alley reveal",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "adventure",
+        "trending"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-epcot",
+      "placeTitle": "EPCOT",
+      "suggestedId": "moment-epcot-festival",
+      "kind": "seasonal",
+      "phase": "midday",
+      "priority": 75,
+      "titleDraft": "Festival tasting lap",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "foodie",
+        "iconic"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-seaworld-orlando",
+      "placeTitle": "SeaWorld Orlando",
+      "suggestedId": "moment-seaworld-orca",
+      "kind": "show",
+      "phase": "midday",
+      "priority": 75,
+      "titleDraft": "SeaWorld shows & coasters",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "nature"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-disney-springs",
+      "placeTitle": "Disney Springs",
+      "suggestedId": "moment-springs-live-music",
+      "kind": "show",
+      "phase": "evening",
+      "priority": 72,
+      "titleDraft": "Disney Springs evening stroll",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "foodie",
+        "nightlife",
+        "family"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-magic-kingdom",
+      "placeTitle": "Magic Kingdom",
+      "suggestedId": "moment-mk-parade-festival",
+      "kind": "parade",
+      "phase": "midday",
+      "priority": 70,
+      "titleDraft": "Festival of Fantasy parade",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "family",
+        "iconic",
+        "trending"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    },
+    {
+      "placeId": "place-lake-eola",
+      "placeTitle": "Lake Eola Park",
+      "suggestedId": "moment-lake-eola-swan",
+      "kind": "atmosphere",
+      "phase": "evening",
+      "priority": 65,
+      "titleDraft": "Lake Eola swan boats",
+      "conciergeLineDraft": "(existing catalog entry)",
+      "insiderTipDraft": "(existing catalog entry)",
+      "tags": [
+        "romantic",
+        "relaxing",
+        "hidden"
+      ],
+      "researchNotes": [
+        "Already in lib/data/orlando/orlando_experience_moments.dart"
+      ],
+      "status": "existing"
+    }
+  ]
+}

@@ -4,8 +4,6 @@ import 'package:luxora_ai/data/paywall_catalog.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/paywall/paywall_city_offer.dart';
 import 'package:luxora_ai/services/city_pack_entitlement_store.dart';
-import 'package:luxora_ai/services/iap_purchase_service.dart';
-import 'package:luxora_ai/services/paywall_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 
 /// Dropdown of Luxora destinations plus the Orlando theme-park add-on pack.
@@ -16,17 +14,13 @@ class CityDestinationPicker extends StatelessWidget {
     required this.onChanged,
     this.showUnlockStatus = true,
     this.label,
-    this.showOrlandoThemeParksAddon = false,
-    this.limitedCityIds,
+    this.showOrlandoThemeParksAddon = true,
   });
 
   final String selectedCityId;
   final ValueChanged<String> onChanged;
   final bool showUnlockStatus;
   final String? label;
-
-  /// When set, only these city packs appear (launch IAP listings).
-  final Set<String>? limitedCityIds;
 
   /// Lists [OrlandoAddonCatalog.themeParks] under Orlando when true.
   final bool showOrlandoThemeParksAddon;
@@ -39,13 +33,8 @@ class CityDestinationPicker extends StatelessWidget {
     final l = context.l10n;
     final tokens = luxThemeTokensOf(context);
     final scheme = Theme.of(context).colorScheme;
-    final offers = PaywallCatalog.uiSelectableOffers
-        .where(
-          (o) =>
-              limitedCityIds == null || limitedCityIds!.contains(o.cityId),
-        )
-        .toList();
-    final value = offers.any((o) => o.cityId == selectedCityId)
+    final offers = PaywallCatalog.selectableOffers;
+    final value = PaywallCatalog.isSupported(selectedCityId)
         ? selectedCityId
         : offers.first.cityId;
     final entries = _buildEntries(offers, showOrlandoThemeParksAddon);
@@ -104,11 +93,7 @@ class CityDestinationPicker extends StatelessWidget {
                             showUnlockStatus: showUnlockStatus,
                             unlockedLabel: l.cityPickerUnlocked,
                             unlockPriceLabel: l.cityPickerUnlockPrice(
-                              IapPurchaseService.instance
-                                      .localizedPriceForAddon(
-                                    OrlandoAddonCatalog.themeParks,
-                                  ) ??
-                                  OrlandoAddonCatalog.offer.formattedPrice,
+                              OrlandoAddonCatalog.offer.formattedPrice,
                             ),
                             title: l.paywallAddonThemeParksTitle,
                             subtitle: l.cityPickerThemeParksSubtitle,
@@ -118,10 +103,7 @@ class CityDestinationPicker extends StatelessWidget {
                             showUnlockStatus: showUnlockStatus,
                             unlockedLabel: l.cityPickerUnlocked,
                             unlockPriceLabel: l.cityPickerUnlockPrice(
-                              PaywallService.storePriceForCity(
-                                    entry.cityOffer!.cityId,
-                                  ) ??
-                                  entry.cityOffer!.formattedPrice,
+                              entry.cityOffer!.formattedPrice,
                             ),
                           ),
                   ),
@@ -208,7 +190,7 @@ class _CityMenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final unlocked =
-        CityPackEntitlementStore.instance.hasStoredCityUnlock(offer.cityId);
+        CityPackEntitlementStore.instance.isUnlocked(offer.cityId);
     final tokens = luxThemeTokensOf(context);
 
     return Row(
@@ -254,7 +236,7 @@ class _ThemeParksMenuRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final unlocked = CityPackEntitlementStore.instance
-        .hasStoredAddonUnlock(OrlandoAddonCatalog.themeParks);
+        .isAddonUnlocked(OrlandoAddonCatalog.themeParks);
     final tokens = luxThemeTokensOf(context);
 
     return Row(
