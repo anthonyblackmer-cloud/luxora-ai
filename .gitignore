@@ -46,3 +46,6 @@ app.*.map.json
 
 # Local API keys (copy from config/unsplash.local.json.example)
 /config/unsplash.local.json
+
+# Windows build helper (auto-downloaded by scripts/run_luxora_windows.ps1)
+/tools/nuget.exe
