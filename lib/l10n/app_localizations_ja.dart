@@ -391,11 +391,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ticketSavingsTitle => '賢くチケットを節約';
 
   @override
-  String get ticketSavingsBadgeLabel => 'プレミアム割引';
+  String get ticketSavingsBadgeLabel => '推定節約額';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora では、認定再販業者、バンドル、プロモーションを表示するので、クーポン サイトではなく、高級アドバイザーのような気分になれます。';
+      '既知のプロモーションからの概算節約額 — 価格は変更される可能性があります。購入前に必ず販売者サイトで確認してください。';
 
   @override
   String ticketSavingsBadge(int percent) {

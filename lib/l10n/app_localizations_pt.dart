@@ -406,11 +406,11 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ticketSavingsTitle => 'Economia inteligente de ingressos';
 
   @override
-  String get ticketSavingsBadgeLabel => 'ECONOMIA PREMIUM';
+  String get ticketSavingsBadgeLabel => 'ECONOMIAS ESTIMADAS';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora apresenta revendedores autorizados, pacotes e promoções para que você se sinta como um consultor de luxo - não como um site de cupons.';
+      'Economias aproximadas de promoções conhecidas — os preços podem mudar. Sempre verifique no site do vendedor antes de comprar.';
 
   @override
   String ticketSavingsBadge(int percent) {

@@ -250,8 +250,7 @@ abstract final class StayDiningCatalogService {
   }
 
   static bool _isDining(LuxPlace p) =>
-      p.category == LuxPlaceCategory.dining ||
-      p.category == LuxPlaceCategory.romantic;
+      p.category == LuxPlaceCategory.dining;
 
   static List<LuxPlace> _diningInRadius(DiscoverRadius radius) {
     return PlacesRepository.instance

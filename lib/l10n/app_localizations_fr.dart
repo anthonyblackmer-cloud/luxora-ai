@@ -410,11 +410,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get ticketSavingsTitle => 'Économies intelligentes sur les billets';
 
   @override
-  String get ticketSavingsBadgeLabel => 'ÉCONOMIES DE PRIMES';
+  String get ticketSavingsBadgeLabel => 'ÉCONOMIES ESTIMÉES';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora présente des revendeurs agréés, des offres groupées et des promotions afin que vous vous sentiez comme un conseiller en luxe et non comme un site de coupons.';
+      'Économies approximatives provenant des promotions connues — les prix peuvent changer. Vérifiez toujours sur le site du vendeur avant d\'acheter.';
 
   @override
   String ticketSavingsBadge(int percent) {

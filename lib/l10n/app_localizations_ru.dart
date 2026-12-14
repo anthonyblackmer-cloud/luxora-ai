@@ -409,11 +409,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get ticketSavingsTitle => 'Умная экономия на билетах';
 
   @override
-  String get ticketSavingsBadgeLabel => 'ПРЕМИУМ-ЭКОНОМИЯ';
+  String get ticketSavingsBadgeLabel => 'ПРИБЛИЗИТЕЛЬНАЯ ЭКОНОМИЯ';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora предлагает авторизованных реселлеров, пакеты и рекламные акции, чтобы вы чувствовали себя консультантом по роскоши, а не сайтом купонов.';
+      'Приблизительная экономия от известных акций — цены могут изменяться. Всегда проверяйте на сайте продавца перед покупкой.';
 
   @override
   String ticketSavingsBadge(int percent) {

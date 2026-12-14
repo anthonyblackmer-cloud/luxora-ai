@@ -401,11 +401,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ticketSavingsTitle => 'स्मार्ट टिकट बचत';
 
   @override
-  String get ticketSavingsBadgeLabel => 'प्रीमियम बचत';
+  String get ticketSavingsBadgeLabel => 'अनुमानित बचत';
 
   @override
   String get ticketSavingsSubtitle =>
-      'लक्सोरा अधिकृत पुनर्विक्रेताओं, बंडलों और प्रचारों को पेश करता है ताकि आप एक लक्जरी सलाहकार की तरह महसूस करें - कूपन साइट नहीं।';
+      'ज्ञात प्रचारों से अनुमानित बचत - कीमतें बदल सकती हैं। खरीदने से पहले हमेशा विक्रेता साइट पर सत्यापित करें।';
 
   @override
   String ticketSavingsBadge(int percent) {

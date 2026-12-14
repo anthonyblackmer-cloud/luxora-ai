@@ -1973,8 +1973,8 @@
       }
     }
   },
-  "ticketSavingsBadgeLabel": "프리미엄 절약",
-  "ticketSavingsSubtitle": "Luxora는 공인 리셀러, 번들 및 프로모션을 제공하므로 귀하는 쿠폰 사이트가 아닌 고급 조언자처럼 느껴질 수 있습니다.",
+  "ticketSavingsBadgeLabel": "추정 절약",
+  "ticketSavingsSubtitle": "알려진 프로모션에서의 대략적인 절약 - 가격은 변동될 수 있습니다. 구매하기 전에 항상 판매자 사이트에서 확인하세요.",
   "ticketSavingsTitle": "스마트 티켓 절약",
   "ticketSortClosest": "나에게 가장 가까운",
   "ticketSortFamilyFriendly": "가족 친화적",

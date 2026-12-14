@@ -2,12 +2,18 @@ import 'package:luxora_ai/models/partner_sponsorship.dart';
 
 /// Partner campaigns — admin dashboard will manage these later.
 abstract final class PartnerSponsorshipsCatalog {
+  /// Flip only with explicit founder approval for live partner placements.
+  static const bool kEnableDemoPartnerCampaigns = false;
+
   static final DateTime campaignEnd =
       DateTime.now().add(const Duration(days: 90));
   static final DateTime campaignStart =
       DateTime.now().subtract(const Duration(days: 7));
 
-  static List<PartnerSponsorship> get campaigns => [
+  static List<PartnerSponsorship> get campaigns =>
+      kEnableDemoPartnerCampaigns ? _demoCampaigns : const [];
+
+  static List<PartnerSponsorship> get _demoCampaigns => [
         PartnerSponsorship(
           isSponsored: true,
           sponsorTier: SponsorTier.platinum,

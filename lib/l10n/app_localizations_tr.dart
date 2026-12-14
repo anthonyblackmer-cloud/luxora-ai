@@ -407,11 +407,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ticketSavingsTitle => 'Akıllı Bilet Tasarrufu';
 
   @override
-  String get ticketSavingsBadgeLabel => 'PREMIUM TASARRUF';
+  String get ticketSavingsBadgeLabel => 'TAHMİNİ TASARRUF';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora yetkili satıcıları, paketleri ve promosyonları öne çıkarır, böylece kendinizi bir kupon sitesi değil, lüks bir danışman gibi hissedersiniz.';
+      'Bilinen promosyonlardan tahmini tasarruf — fiyatlar değişebilir. Satın almadan önce her zaman satıcı sitesinde doğrulayın.';
 
   @override
   String ticketSavingsBadge(int percent) {

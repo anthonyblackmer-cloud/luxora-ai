@@ -859,13 +859,13 @@ abstract class AppLocalizations {
   /// No description provided for @ticketSavingsBadgeLabel.
   ///
   /// In en, this message translates to:
-  /// **'PREMIUM SAVINGS'**
+  /// **'ESTIMATED SAVINGS'**
   String get ticketSavingsBadgeLabel;
 
   /// No description provided for @ticketSavingsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Luxora surfaces authorized resellers, bundles, and promotions so you feel like a luxury advisor — not a coupon site.'**
+  /// **'Approximate savings from known promotions — prices can change. Always verify on the seller site before you buy.'**
   String get ticketSavingsSubtitle;
 
   /// No description provided for @ticketSavingsBadge.

@@ -29,11 +29,13 @@ abstract final class MapTileConfig {
 
   static const int maxNativeZoom = 20;
 
-  static String mapboxStreetsUrl() =>
-      'https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken';
+  static String mapboxStreetsUrl() => hasMapboxToken
+      ? 'https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken'
+      : cartoVoyagerUrl;
 
-  static String mapboxOutdoorsUrl() =>
-      'https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken';
+  static String mapboxOutdoorsUrl() => hasMapboxToken
+      ? 'https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken'
+      : cartoVoyagerUrl;
 
   static String urlTemplateFor(MapBasemapSkin skin) => switch (skin) {
         MapBasemapSkin.voyager => cartoVoyagerUrl,

@@ -161,8 +161,8 @@
   "notificationsComingSoon": "Trip notifications are coming in a future update.",
   "partnerOffersTitle": "Partner offers",
   "ticketSavingsTitle": "Smart Ticket Savings",
-  "ticketSavingsBadgeLabel": "PREMIUM SAVINGS",
-  "ticketSavingsSubtitle": "Luxora surfaces authorized resellers, bundles, and promotions so you feel like a luxury advisor — not a coupon site.",
+  "ticketSavingsBadgeLabel": "ESTIMATED SAVINGS",
+  "ticketSavingsSubtitle": "Approximate savings from known promotions — prices can change. Always verify on the seller site before you buy.",
   "ticketSavingsBadge": "SAVE {percent}%",
   "@ticketSavingsBadge": {
     "placeholders": {

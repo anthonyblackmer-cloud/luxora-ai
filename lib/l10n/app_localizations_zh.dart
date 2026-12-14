@@ -388,11 +388,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ticketSavingsTitle => '智能门票节省';
 
   @override
-  String get ticketSavingsBadgeLabel => '超值优惠';
+  String get ticketSavingsBadgeLabel => '估计节省';
 
   @override
-  String get ticketSavingsSubtitle =>
-      'Luxora 提供授权经销商、捆绑销售和促销活动，让您感觉自己像一名奢侈品顾问，而不是一个优惠券网站。';
+  String get ticketSavingsSubtitle => '来自已知促销的估计节省 - 价格可能会变动。购买前请务必在卖家网站上确认。';
 
   @override
   String ticketSavingsBadge(int percent) {

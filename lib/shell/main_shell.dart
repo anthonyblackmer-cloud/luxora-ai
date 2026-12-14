@@ -38,13 +38,10 @@ class MainShell extends StatelessWidget {
     final navBg = tokens.bg.withValues(alpha: 0.92);
 
     final navBar = NavigationBar(
-      height: compactNav ? 68 : (tablet ? 64 : 74),
+      height: compactNav ? 72 : (tablet ? 64 : 74),
 
-          labelBehavior: compactNav
-
-              ? NavigationDestinationLabelBehavior.onlyShowSelected
-
-              : NavigationDestinationLabelBehavior.alwaysShow,
+          // Always show labels — premium travel apps never hide destination names.
+          labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
 
           labelTextStyle: WidgetStateProperty.resolveWith<TextStyle>((states) {
 

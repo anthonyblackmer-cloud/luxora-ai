@@ -392,11 +392,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ticketSavingsTitle => '스마트 티켓 절약';
 
   @override
-  String get ticketSavingsBadgeLabel => '프리미엄 절약';
+  String get ticketSavingsBadgeLabel => '추정 절약';
 
   @override
   String get ticketSavingsSubtitle =>
-      'Luxora는 공인 리셀러, 번들 및 프로모션을 제공하므로 귀하는 쿠폰 사이트가 아닌 고급 조언자처럼 느껴질 수 있습니다.';
+      '알려진 프로모션에서의 대략적인 절약 - 가격은 변동될 수 있습니다. 구매하기 전에 항상 판매자 사이트에서 확인하세요.';
 
   @override
   String ticketSavingsBadge(int percent) {

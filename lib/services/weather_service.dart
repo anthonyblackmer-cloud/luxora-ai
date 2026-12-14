@@ -123,7 +123,6 @@ class WeatherService {
       'daily': 'sunrise,sunset,precipitation_probability_max',
       'temperature_unit': 'fahrenheit',
       'wind_speed_unit': 'mph',
-      'visibility_unit': 'mile',
       'timezone': 'auto',
       'forecast_days': '2',
     });
@@ -140,6 +139,15 @@ class WeatherService {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Open-Meteo always returns visibility in meters (visibility_unit is ignored).
+  static double? _visibilityMetersToMiles(double? meters) {
+    if (meters == null || meters.isNaN || meters < 0) return null;
+    final miles = meters / 1609.344;
+    // Clear-air reports are often ~20-24 km; clamp display noise.
+    if (miles > 50) return 50;
+    return miles;
   }
 
   LuxWeather? _parse(Map<String, dynamic> json) {
@@ -181,7 +189,9 @@ class WeatherService {
       windDirectionDeg: (current['wind_direction_10m'] as num?)?.toInt(),
       uvIndex: (current['uv_index'] as num?)?.toDouble(),
       cloudCover: (current['cloud_cover'] as num?)?.toInt(),
-      visibilityMiles: (current['visibility'] as num?)?.toDouble(),
+      visibilityMiles: _visibilityMetersToMiles(
+        (current['visibility'] as num?)?.toDouble(),
+      ),
       sunrise: sunrise,
       sunset: sunset,
       rainChance: rainChance,
