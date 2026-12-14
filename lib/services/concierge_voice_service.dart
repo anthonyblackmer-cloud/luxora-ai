@@ -277,6 +277,42 @@ class ConciergeVoiceService {
     );
   }
 
+  /// Soft clarifying question while research continues (cached phrase bank).
+  Future<bool> speakConversationalFollowUp({
+    required String languageCode,
+    required String followUpId,
+    VoidCallback? onComplete,
+  }) async {
+    final phrase = ConciergeVoiceAcknowledgments.followUpPhrase(
+      languageCode,
+      followUpId,
+    );
+    if (phrase == null || phrase.isEmpty) {
+      onComplete?.call();
+      return false;
+    }
+    return speakCachedOrLive(
+      phrase,
+      languageCode: languageCode,
+      onComplete: onComplete,
+      preferCache: true,
+    );
+  }
+
+  /// Brief confirmation after a mid-research preference answer.
+  Future<bool> speakGotIt({
+    required String languageCode,
+    VoidCallback? onComplete,
+  }) async {
+    final phrase = ConciergeVoiceAcknowledgments.gotItPhrase(languageCode);
+    return speakCachedOrLive(
+      phrase,
+      languageCode: languageCode,
+      onComplete: onComplete,
+      preferCache: true,
+    );
+  }
+
   /// Pre-synthesize acknowledgment phrases for [languageCode] (best-effort).
   Future<void> warmAcknowledgmentCache({required String languageCode}) async {
     if (kIsWeb || !_settings.prefersOpenAiTts) return;

@@ -48,17 +48,19 @@
       "title": "Physical iOS/Android Concierge voice verification",
       "status": "blocked_on_devices",
       "owner": "founder",
-      "originalObjective": "Verify acknowledgment timing, continuation, no overlap/duplicates, cancel, mic, background, languages on physical devices.",
-      "expectedOperationalOutcome": "Founder-signed device checklist pass.",
+      "originalObjective": "Verify acknowledgment timing, continuation, concurrent follow-up, mid-turn preference merge, no overlap/duplicates, cancel, mic, background, languages on physical devices.",
+      "expectedOperationalOutcome": "Founder-signed device checklist pass including continuous conversational concierge.",
       "acceptanceCriteria": [
         "iOS physical pass",
         "Android physical pass",
+        "Multi-turn research + clarification observed",
         "No claim without evidence"
       ],
-      "nextAction": "Follow steps in luxora-intelligence-release-readiness-2026-12-14.md §Voice",
+      "nextAction": "Follow steps in luxora-intelligence-release-readiness-2026-12-14.md §Voice + continuous conversation",
       "operativeSurface": "mobile_devices",
       "originalObjectiveFullySatisfied": false,
-      "openedAtUtc": "2026-12-14T17:45:00.000Z"
+      "openedAtUtc": "2026-12-14T17:45:00.000Z",
+      "updatedAtUtc": "2026-12-14T17:55:00.000Z"
     }
   ]
 }

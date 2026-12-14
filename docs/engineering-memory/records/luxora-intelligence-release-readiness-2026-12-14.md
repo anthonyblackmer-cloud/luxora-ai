@@ -19,6 +19,7 @@
 | Itinerary validator + repair | **Implemented** (house `repairItinerary`) |
 | Fair comparative eval | **Verified** — **1 intel / 2 baseline / 17 ties** (20–0 rejected) |
 | Concierge voice ack-while-research | **Implemented** (cached TTS ack; answer continues) |
+| Continuous conversational concierge | **Implemented** (concurrent follow-up + mid-turn preference merge; no fabricated progress) |
 | Physical iOS/Android voice verification | **Not done** — founder device steps below |
 | Customer-verified superiority | **Not claimed** |
 | Store submission | **Blocked** pending founder OK |
@@ -59,16 +60,18 @@
 
 **Not demonstrated this session:** full interactive Flutter driver journey on a physical phone; purchase restore; tablet layout matrix.
 
-## Voice (§8)
+## Voice (§8) + continuous conversation
 
-**Implemented:** prompt spoken acknowledgment while chat/research proceeds; final reply speaks without re-asking; ack cache avoids extra paid TTS when possible.
+**Implemented:** prompt spoken acknowledgment while chat/research proceeds; optional one clarifying follow-up during complex planning; mid-turn preference answers merge without cancelling research; final reply speaks without re-asking; ack/follow-up cache avoids extra paid TTS when possible.
 
 **Not physically device-verified.** Founder steps:
 
 1. Install TestFlight / internal Play build with house base configured.
-2. Open Concierge → enable voice → ask a research-heavy question.
-3. Confirm: ack within ~1s, no overlapping speech, answer follows once, cancel mid-utterance works, background/resume does not double-speak.
+2. Open Concierge → enable voice → ask a research-heavy planning question.
+3. Confirm: ack within ~1s; optional follow-up while research continues; answer a preference (e.g. “more relaxing”); hear “got it”; final recommendation incorporates that preference; no overlapping speech; cancel mid-utterance works; background/resume does not double-speak.
 4. Repeat EN + one secondary language.
+
+Record: `luxora-continuous-conversational-concierge-2026-12-14.md`
 
 ## Fair evaluation (§10)
 

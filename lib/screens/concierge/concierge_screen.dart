@@ -15,6 +15,7 @@ import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_ai_service.dart';
 import 'package:luxora_ai/services/concierge_context_builder.dart';
 import 'package:luxora_ai/services/concierge_conversation_archive.dart';
+import 'package:luxora_ai/services/concierge_conversational_research.dart';
 import 'package:luxora_ai/services/concierge_itinerary_sync.dart';
 import 'package:luxora_ai/services/concierge_local_responder.dart';
 import 'package:luxora_ai/services/concierge_session_memory.dart';
@@ -69,7 +70,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   String? _lastItinerarySourceMessage;
   String? _researchStatusLabel;
   Timer? _progressAckTimer;
+  Timer? _followUpTimer;
   Completer<void>? _ackCompleter;
+  ConciergeConversationalResearchSession? _activeResearch;
   final _voice = ConciergeVoiceService.instance;
 
   @override
@@ -94,7 +97,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   @override
   void dispose() {
     _progressAckTimer?.cancel();
+    _followUpTimer?.cancel();
     _requestGeneration++;
+    _activeResearch = null;
     unawaited(_cancelVoiceInput());
     unawaited(_voice.stopSpeaking());
     _controller.dispose();
@@ -106,6 +111,10 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _requestGeneration++;
     _progressAckTimer?.cancel();
     _progressAckTimer = null;
+    _followUpTimer?.cancel();
+    _followUpTimer = null;
+    _activeResearch?.advance(ConciergeResearchStage.cancelled);
+    _activeResearch = null;
     if (_ackCompleter != null && !(_ackCompleter!.isCompleted)) {
       _ackCompleter!.complete();
     }
@@ -129,10 +138,17 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     required String languageCode,
   }) {
     _progressAckTimer?.cancel();
-    _progressAckTimer = Timer(const Duration(seconds: 11), () {
+    // First truthful progress only after research is actually in flight.
+    _progressAckTimer = Timer(const Duration(seconds: 8), () {
       if (!mounted) return;
       if (requestId != _requestGeneration) return;
+      final session = _activeResearch;
+      if (session == null || session.requestId != requestId) return;
       if (!_isThinking || !_isResearching) return;
+      if (session.stage != ConciergeResearchStage.researching &&
+          session.stage != ConciergeResearchStage.clarifying) {
+        return;
+      }
       if (_luxoraSpeaking && !_ackPlaying) return;
       unawaited(() async {
         if (requestId != _requestGeneration) return;
@@ -143,6 +159,121 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         }
       }());
     });
+  }
+
+  void _scheduleConversationalFollowUp({
+    required int requestId,
+    required String languageCode,
+    required String userMessage,
+  }) {
+    _followUpTimer?.cancel();
+    final session = _activeResearch;
+    if (session == null || !session.complexPlanning) return;
+
+    _followUpTimer = Timer(const Duration(milliseconds: 2800), () {
+      if (!mounted) return;
+      if (requestId != _requestGeneration) return;
+      final active = _activeResearch;
+      if (active == null || active.requestId != requestId) return;
+      if (!_isResearching || !_isThinking) return;
+      if (active.followUpSpoken) return;
+
+      final followUpId = ConciergeConversationalResearch.suggestFollowUpId(
+        userMessage: userMessage,
+        profile: _profile,
+        stylePrefs: _stylePrefs,
+        alreadyAskedIds: active.askedFollowUpIds,
+      );
+      if (followUpId == null) return;
+
+      active.pendingFollowUpId = followUpId;
+      active.askedFollowUpIds.add(followUpId);
+      active.followUpSpoken = true;
+      active.advance(ConciergeResearchStage.clarifying);
+
+      final phrase = ConciergeVoiceAcknowledgments.followUpPhrase(
+        languageCode,
+        followUpId,
+      );
+      if (phrase == null) return;
+
+      unawaited(() async {
+        if (requestId != _requestGeneration) return;
+        // Wait briefly if ack still playing to avoid overlap.
+        await _awaitAckIfNeeded(requestId);
+        if (requestId != _requestGeneration || !mounted) return;
+        if (!_isResearching) return;
+        setState(() {
+          _luxoraSpeaking = true;
+          _messages.add((user: false, text: phrase));
+          _researchStatusLabel =
+              ConciergeVoiceAcknowledgments.statusLooking(languageCode);
+        });
+        _scrollToEnd();
+        await _voice.speakConversationalFollowUp(
+          languageCode: languageCode,
+          followUpId: followUpId,
+          onComplete: () {
+            if (mounted && requestId == _requestGeneration) {
+              setState(() => _luxoraSpeaking = false);
+            }
+          },
+        );
+      }());
+    });
+  }
+
+  Future<void> _handleMidResearchClarification(
+    String trimmed, {
+    required bool fromVoice,
+  }) async {
+    final session = _activeResearch;
+    if (session == null || !session.isActive) return;
+    final locale = Localizations.localeOf(context).languageCode;
+
+    final inferred = ConciergeSessionMemory.preferenceFromUserMessage(trimmed);
+    if (inferred != null) {
+      unawaited(_addStylePref(inferred));
+    }
+    session.addPreferenceNote(
+      ConciergeConversationalResearch.preferenceNoteFromAnswer(
+        trimmed,
+        followUpId: session.pendingFollowUpId,
+      ),
+    );
+    session.pendingFollowUpId = null;
+    session.advance(ConciergeResearchStage.researching);
+
+    setState(() {
+      _messages.add((user: true, text: trimmed));
+      _controller.clear();
+    });
+    _scrollToEnd();
+
+    // Confirm without cancelling the in-flight house chat.
+    if (fromVoice) {
+      if (mounted) setState(() => _luxoraSpeaking = true);
+      await _voice.speakGotIt(
+        languageCode: locale,
+        onComplete: () {
+          if (mounted) setState(() => _luxoraSpeaking = false);
+        },
+      );
+    } else {
+      setState(() {
+        _messages.add((
+          user: false,
+          text: ConciergeVoiceAcknowledgments.gotItPhrase(locale),
+        ));
+      });
+      _scrollToEnd();
+    }
+
+    // Clarifications ride the open research turn — count lightly when quota remains.
+    if (await FreemiumService.canSendConciergeMessage()) {
+      await FreemiumService.recordConciergeUserMessage();
+      await _refreshConciergeRemaining();
+    }
   }
 
   Future<void> _awaitAckIfNeeded(int requestId) async {
@@ -393,8 +524,24 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   Future<void> _send(String text, {bool fromVoice = false}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty) return;
+
+    // Concurrent conversation: preference answers refine research without cancel.
+    final active = _activeResearch;
+    if (_isThinking &&
+        active != null &&
+        active.isActive &&
+        ConciergeConversationalResearch.looksLikeClarifyingAnswer(
+          trimmed,
+          researchActive: _isResearching,
+          pendingFollowUpId: active.pendingFollowUpId,
+        ) &&
+        !ConciergeConversationalResearch.isHardCancelOrRedirect(trimmed)) {
+      await _handleMidResearchClarification(trimmed, fromVoice: fromVoice);
+      return;
+    }
+
     if (_isThinking) {
-      // New user turn cancels the in-flight research/voice turn.
+      // Hard redirect / new topic cancels the in-flight research/voice turn.
       await _cancelInFlightRequest();
     }
     if (!await FreemiumService.canSendConciergeMessage()) {
@@ -419,7 +566,19 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
 
     final requestId = ++_requestGeneration;
     final researchLikely = needsResearchAcknowledgment(trimmed);
+    final complex = researchLikely &&
+        ConciergeConversationalResearch.isComplexPlanningRequest(trimmed);
     final wantsSpokenAck = fromVoice && researchLikely;
+
+    _activeResearch = researchLikely
+        ? ConciergeConversationalResearchSession(
+            requestId: requestId,
+            originalUserMessage: trimmed,
+            startedAtUtc: DateTime.now().toUtc(),
+            complexPlanning: complex,
+          )
+        : null;
+    _activeResearch?.advance(ConciergeResearchStage.researching);
 
     setState(() {
       _messages.add((user: true, text: trimmed));
@@ -437,6 +596,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       final ackDone = Completer<void>();
       _ackCompleter = ackDone;
       _ackPlaying = true;
+      _activeResearch?.advance(ConciergeResearchStage.acknowledging);
       if (mounted) setState(() => _luxoraSpeaking = true);
       unawaited(() async {
         try {
@@ -444,6 +604,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
             languageCode: locale,
             onComplete: () {
               if (mounted && requestId == _requestGeneration) {
+                _activeResearch?.advance(ConciergeResearchStage.researching);
                 setState(() {
                   _ackPlaying = false;
                   if (!_isThinking) _luxoraSpeaking = false;
@@ -460,6 +621,11 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         }
       }());
       _scheduleProgressAck(requestId: requestId, languageCode: locale);
+      _scheduleConversationalFollowUp(
+        requestId: requestId,
+        languageCode: locale,
+        userMessage: trimmed,
+      );
     }
 
     if (!ConciergeAiService.isConfigured) {
@@ -471,6 +637,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       );
       if (!mounted || requestId != _requestGeneration) return;
       _progressAckTimer?.cancel();
+      _followUpTimer?.cancel();
+      _activeResearch?.advance(ConciergeResearchStage.complete);
+      _activeResearch = null;
       setState(() {
         _isThinking = false;
         _isResearching = false;
@@ -507,7 +676,8 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         stylePrefs: _stylePrefs,
         localeCode: locale,
       );
-      // Research / chat runs concurrently with acknowledgment audio.
+      // Research / chat runs concurrently with acknowledgment + optional follow-up.
+      _activeResearch?.advance(ConciergeResearchStage.researching);
       final reply = await ConciergeAiService.chat(
         messages: List<ConciergeChatMessage>.from(_apiHistory),
         context: contextPayload,
@@ -516,10 +686,23 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       _apiHistory.add(ConciergeChatMessage(role: 'assistant', content: reply));
       if (!mounted) return;
       _progressAckTimer?.cancel();
+      _followUpTimer?.cancel();
+      _activeResearch?.advance(ConciergeResearchStage.synthesizing);
+
+      // Fold mid-turn preferences into the recommendation when present.
+      final sessionNotes = _activeResearch?.preferenceNotes ?? const <String>[];
+      var spokenReply = reply;
+      if (sessionNotes.isNotEmpty) {
+        spokenReply =
+            '$reply\n\nI also kept in mind what you shared while I was looking: ${sessionNotes.map((n) => n.replaceFirst(RegExp(r'^\[.*?\]\s*'), '')).join('; ')}.';
+      }
+
       // Deliver spoken answer as soon as ready (after brief ack wait if needed).
-      if (fromVoice) unawaited(_speakLuxora(reply, requestId: requestId));
+      if (fromVoice) unawaited(_speakLuxora(spokenReply, requestId: requestId));
+      final planningSeed =
+          _activeResearch?.enrichedPlanningMessage() ?? trimmed;
       final planningMessage = ConciergeAgendaChatFormat.resolvePlanningMessage(
-        currentUserMessage: trimmed,
+        currentUserMessage: planningSeed,
         assistantReply: reply,
         history: [
           for (final msg in _apiHistory)
@@ -607,11 +790,19 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         displayReply = l.conciergeAgendaSyncFailed;
       }
       if (!mounted || requestId != _requestGeneration) return;
+      var finalDisplay = displayReply;
+      if (sessionNotes.isNotEmpty &&
+          !finalDisplay.toLowerCase().contains('while i was looking')) {
+        finalDisplay =
+            '$finalDisplay\n\nI also kept in mind what you shared while I was looking: ${sessionNotes.map((n) => n.replaceFirst(RegExp(r'^\[.*?\]\s*'), '')).join('; ')}.';
+      }
+      _activeResearch?.advance(ConciergeResearchStage.complete);
+      _activeResearch = null;
       setState(() {
         _isThinking = false;
         _isResearching = false;
         _researchStatusLabel = null;
-        _messages.add((user: false, text: displayReply));
+        _messages.add((user: false, text: finalDisplay));
         if (sync != null) {
           _profile = sync.profile;
           _tripFeel = sync.profile.tripFeel;
@@ -667,10 +858,13 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           ));
         }
       });
-      // Voice path already started TTS on [reply] above.
+      // Voice path already started TTS on [spokenReply] above.
     } on ConciergeAiException catch (e) {
       if (!mounted || requestId != _requestGeneration) return;
       _progressAckTimer?.cancel();
+      _followUpTimer?.cancel();
+      _activeResearch?.advance(ConciergeResearchStage.cancelled);
+      _activeResearch = null;
       final msg = conciergeAiUserMessage(l, e);
       setState(() {
         _isThinking = false;
@@ -685,6 +879,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     } catch (_) {
       if (!mounted || requestId != _requestGeneration) return;
       _progressAckTimer?.cancel();
+      _followUpTimer?.cancel();
+      _activeResearch?.advance(ConciergeResearchStage.cancelled);
+      _activeResearch = null;
       final msg = conciergeAiUserMessage(l, Exception());
       setState(() {
         _isThinking = false;
