@@ -105,31 +105,23 @@ workflows:
         script: |
 
           set -euo pipefail
-
           # Inject team Code signing identities (Maison Distribution .p12 + Luxora .mobileprovision)
           xcode-project use-profiles --project ios/Runner.xcodeproj
+          test -f /Users/builder/export_options.plist
+          echo "export_options.plist OK"
+          cat /Users/builder/export_options.plist
 
       - name: Build IPA
 
         script: |
 
           set -euo pipefail
-
-          flutter clean
-
+          # Do NOT flutter clean here — it deletes build/dart_defines.json from the prior step.
           DEFS_JSON="${CM_BUILD_DIR:-$PWD}/build/dart_defines.json"
-
-          flutter build ipa --release \
-
-            --verbose \
-
-            --build-name="$APP_BUILD_NAME" \
-
-            --build-number="$APP_BUILD_NUMBER" \
-
-            --dart-define-from-file="$DEFS_JSON" \
-
-            --export-options-plist=/Users/builder/export_options.plist
+          test -f "$DEFS_JSON"
+          test -f /Users/builder/export_options.plist
+          # Single line: blank lines between \ continuations broke flags (export-options never applied).
+          flutter build ipa --release --build-name="$APP_BUILD_NAME" --build-number="$APP_BUILD_NUMBER" --dart-define-from-file="$DEFS_JSON" --export-options-plist=/Users/builder/export_options.plist
 
 
 
