@@ -1,0 +1,21 @@
+{
+  "schema": "discipline_implementation_fidelity_operational_truth_v1",
+  "id": "implementation_fidelity_operational_truth_v1",
+  "title": "Implementation Fidelity and Operational Truth — permanent founder directive",
+  "status": "standing",
+  "authorizedAtUtc": "2026-12-14T17:05:00.000Z",
+  "authority": "Tony Blackmer — Permanent Founder Directive 2026-12-14",
+  "appliesTo": [
+    "Discipline AI",
+    "Sentinel",
+    "Luxora Travel AI",
+    "DE Tech Solutions",
+    "all_future_projects"
+  ],
+  "mirrorOf": "leverage_position_calculator/docs/engineering-memory/contracts/implementation_fidelity_operational_truth_v1.json",
+  "luxoraCli": "node tool/verify_implementation_fidelity.mjs",
+  "summary": "Founder intent is the engineering contract. No silent substitutions. Machine-verifiable gates required. Prefer truthful incomplete reports.",
+  "ruleRef": ".cursor/rules/implementation-fidelity-operational-truth.mdc",
+  "registerPath": "docs/engineering-memory/AUTHORIZED_OBJECTIVES.json",
+  "outstandingPath": "docs/engineering-memory/OUTSTANDING_WORK.json"
+}

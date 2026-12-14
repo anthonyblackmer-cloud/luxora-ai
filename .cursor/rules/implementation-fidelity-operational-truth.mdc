@@ -1,0 +1,16 @@
+# Implementation Fidelity and Operational Truth (Tony) — Luxora
+
+**Contract:** `docs/engineering-memory/contracts/implementation_fidelity_operational_truth_v1.json`  
+**Register:** `docs/engineering-memory/AUTHORIZED_OBJECTIVES.json`  
+**Outstanding:** `docs/engineering-memory/OUTSTANDING_WORK.json`  
+**CLI:** `node tool/verify_implementation_fidelity.mjs`
+
+Founder intent is the engineering contract. No silent substitutions (catalogs for research, source for operational, prototype for customer DayFlow, etc.).
+
+Disclose material limitations in the **first paragraph**. Reopen false completions — do not rename success. Prefer truthful incomplete reports.
+
+```bash
+node tool/verify_implementation_fidelity.mjs
+```
+
+Does not authorize spend, live trading, or production cutovers.

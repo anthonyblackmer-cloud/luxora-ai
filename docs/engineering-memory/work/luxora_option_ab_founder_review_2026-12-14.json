@@ -1,0 +1,643 @@
+{
+  "schema": "luxora_intelligence_itinerary_engine_v2",
+  "atUtc": "2026-12-14T17:22:22.016Z",
+  "cityId": "orlando",
+  "profile": {
+    "travelerTypes": [
+      "couples",
+      "preferLocal"
+    ],
+    "priorities": [
+      "preferLocal",
+      "foodie",
+      "nature",
+      "photography"
+    ],
+    "avoidThemeParks": true,
+    "preferLocal": true
+  },
+  "optionA": {
+    "id": "option_a",
+    "label": "Option A — Established favorites path",
+    "personality": "Established catalog favorites and verified staples matched to your preferences — not a forced park day.",
+    "days": [
+      {
+        "title": "Day 1",
+        "rationale": "Established favorites day matched to traveler priorities.",
+        "items": [
+          {
+            "name": "Mead Botanical Garden",
+            "whySelected": "Quiet Winter Park botanical garden with boardwalks and native plantings — a calm counterpoint to theme-park intensity.",
+            "bestFor": [
+              "couples",
+              "nature",
+              "photography",
+              "low_crowd",
+              "families_with_toddlers"
+            ],
+            "notIdealFor": [
+              "thrill_seekers",
+              "theme_park_only"
+            ],
+            "practical": {
+              "area": "Winter Park",
+              "typicalDurationHours": 1.5,
+              "rainFriendly": false,
+              "carHelpful": true,
+              "costBand": "free_or_low",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:16.318Z"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": "Winter Park",
+            "sourceExperienceId": "mead_botanical_garden",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Harry P. Leu Gardens",
+            "whySelected": "Established Orlando botanical gardens from the curated catalog.",
+            "bestFor": [
+              "couples",
+              "nature",
+              "photography",
+              "families"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 2,
+              "rainFriendly": false,
+              "costBand": "low"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_leu",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Mount Dora",
+            "whySelected": "Historic hillside town north of Orlando with antique shopping, lake views, and a slower Central Florida pace — classic regional excursion.",
+            "bestFor": [
+              "couples",
+              "shopping",
+              "historic",
+              "relaxed_day"
+            ],
+            "notIdealFor": [
+              "thrill_seekers",
+              "theme_park_same_day"
+            ],
+            "practical": {
+              "area": "Mount Dora",
+              "typicalDurationHours": 4,
+              "rainFriendly": "partial",
+              "carHelpful": true,
+              "costBand": "moderate",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:19.618Z"
+            },
+            "geoClass": "regional_excursion",
+            "neighborhood": "Mount Dora",
+            "sourceExperienceId": "mount_dora",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      },
+      {
+        "title": "Day 2",
+        "rationale": "Established favorites day matched to traveler priorities.",
+        "items": [
+          {
+            "name": "Winter Park · Park Avenue favorite",
+            "whySelected": "Catalog dining / stroll corridor in Winter Park.",
+            "bestFor": [
+              "foodie",
+              "couples",
+              "preferLocal",
+              "evening"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 2,
+              "rainFriendly": true,
+              "costBand": "moderate"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_park_ave",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Kraft Azalea Garden",
+            "whySelected": "Lakeside Winter Park garden famous for seasonal azaleas and cypress reflections — short stop with high scenic payoff.",
+            "bestFor": [
+              "couples",
+              "photography",
+              "morning_light",
+              "short_visits"
+            ],
+            "notIdealFor": [
+              "full_day_plans",
+              "wheelchair_uneven_paths_risk"
+            ],
+            "practical": {
+              "area": "Winter Park",
+              "typicalDurationHours": 0.75,
+              "rainFriendly": false,
+              "carHelpful": true,
+              "costBand": "free",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:17.517Z"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": "Winter Park",
+            "sourceExperienceId": "kraft_azalea_garden",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Lake Eola Park",
+            "whySelected": "Downtown Orlando lake loop — free, central, easy evening stroll.",
+            "bestFor": [
+              "families",
+              "couples",
+              "preferLocal",
+              "short_visits"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 1.5,
+              "rainFriendly": false,
+              "costBand": "free"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_eola",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      },
+      {
+        "title": "Day 3",
+        "rationale": "Established favorites day matched to traveler priorities.",
+        "items": [
+          {
+            "name": "Winter Park Scenic Boat Tour",
+            "whySelected": "Classic Winter Park lakes tour from the existing catalog.",
+            "bestFor": [
+              "couples",
+              "families",
+              "first_timers",
+              "photography"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 1.5,
+              "rainFriendly": false,
+              "costBand": "moderate"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_boat",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "East End Market",
+            "whySelected": "Audubon Park food hall / market with local vendors — a resident favorite for casual meals without I-Drive tourist density.",
+            "bestFor": [
+              "foodie",
+              "families",
+              "locals_vibe",
+              "no_reservation"
+            ],
+            "notIdealFor": [
+              "fine_dining_only",
+              "quiet_romantic_dinner"
+            ],
+            "practical": {
+              "area": "Audubon Park / Mills 50",
+              "typicalDurationHours": 1.5,
+              "rainFriendly": true,
+              "carHelpful": true,
+              "costBand": "moderate",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:18.275Z"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": "Audubon Park / Mills 50",
+            "sourceExperienceId": "east_end_market",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "DeLeon Springs State Park",
+            "whySelected": "Day-trip spring famous for cook-your-own pancakes at the old sugar mill — distinctive local ritual experience.",
+            "bestFor": [
+              "families",
+              "brunch",
+              "outdoors",
+              "unique_local"
+            ],
+            "notIdealFor": [
+              "tight_schedules",
+              "theme_park_same_day"
+            ],
+            "practical": {
+              "area": "DeLand area (~1 hour north)",
+              "typicalDurationHours": 3.5,
+              "rainFriendly": "partial",
+              "carHelpful": true,
+              "costBand": "state_park_fee_plus_food",
+              "arriveEarly": true,
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:19.233Z"
+            },
+            "geoClass": "regional_excursion",
+            "neighborhood": "DeLand area (~1 hour north)",
+            "sourceExperienceId": "deleon_springs_state_park",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      }
+    ]
+  },
+  "optionB": {
+    "id": "option_b",
+    "label": "Option B — Discovery / local-character path",
+    "personality": "Independently researched local and regional character — still respects your park / rain / budget preferences.",
+    "days": [
+      {
+        "title": "Day 1",
+        "rationale": "Discovery / local-character day — same preference constraints as Option A.",
+        "items": [
+          {
+            "name": "Kraft Azalea Garden",
+            "whySelected": "Lakeside Winter Park garden famous for seasonal azaleas and cypress reflections — short stop with high scenic payoff.",
+            "bestFor": [
+              "couples",
+              "photography",
+              "morning_light",
+              "short_visits"
+            ],
+            "notIdealFor": [
+              "full_day_plans",
+              "wheelchair_uneven_paths_risk"
+            ],
+            "practical": {
+              "area": "Winter Park",
+              "typicalDurationHours": 0.75,
+              "rainFriendly": false,
+              "carHelpful": true,
+              "costBand": "free",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:17.517Z"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": "Winter Park",
+            "sourceExperienceId": "kraft_azalea_garden",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Winter Park · Park Avenue favorite",
+            "whySelected": "Catalog dining / stroll corridor in Winter Park.",
+            "bestFor": [
+              "foodie",
+              "couples",
+              "preferLocal",
+              "evening"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 2,
+              "rainFriendly": true,
+              "costBand": "moderate"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_park_ave",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "East End Market",
+            "whySelected": "Audubon Park food hall / market with local vendors — a resident favorite for casual meals without I-Drive tourist density.",
+            "bestFor": [
+              "foodie",
+              "families",
+              "locals_vibe",
+              "no_reservation"
+            ],
+            "notIdealFor": [
+              "fine_dining_only",
+              "quiet_romantic_dinner"
+            ],
+            "practical": {
+              "area": "Audubon Park / Mills 50",
+              "typicalDurationHours": 1.5,
+              "rainFriendly": true,
+              "carHelpful": true,
+              "costBand": "moderate",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:18.275Z"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": "Audubon Park / Mills 50",
+            "sourceExperienceId": "east_end_market",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      },
+      {
+        "title": "Day 2",
+        "rationale": "Discovery / local-character day — same preference constraints as Option A.",
+        "items": [
+          {
+            "name": "Mead Botanical Garden",
+            "whySelected": "Quiet Winter Park botanical garden with boardwalks and native plantings — a calm counterpoint to theme-park intensity.",
+            "bestFor": [
+              "couples",
+              "nature",
+              "photography",
+              "low_crowd",
+              "families_with_toddlers"
+            ],
+            "notIdealFor": [
+              "thrill_seekers",
+              "theme_park_only"
+            ],
+            "practical": {
+              "area": "Winter Park",
+              "typicalDurationHours": 1.5,
+              "rainFriendly": false,
+              "carHelpful": true,
+              "costBand": "free_or_low",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:16.318Z"
+            },
+            "geoClass": "nearby_experience",
+            "neighborhood": "Winter Park",
+            "sourceExperienceId": "mead_botanical_garden",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Harry P. Leu Gardens",
+            "whySelected": "Established Orlando botanical gardens from the curated catalog.",
+            "bestFor": [
+              "couples",
+              "nature",
+              "photography",
+              "families"
+            ],
+            "notIdealFor": [],
+            "practical": {
+              "typicalDurationHours": 2,
+              "rainFriendly": false,
+              "costBand": "low"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": null,
+            "sourceExperienceId": "cat_leu",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": null,
+            "catalogEstablished": true,
+            "operationalFactsVerified": false,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "DeLeon Springs State Park",
+            "whySelected": "Day-trip spring famous for cook-your-own pancakes at the old sugar mill — distinctive local ritual experience.",
+            "bestFor": [
+              "families",
+              "brunch",
+              "outdoors",
+              "unique_local"
+            ],
+            "notIdealFor": [
+              "tight_schedules",
+              "theme_park_same_day"
+            ],
+            "practical": {
+              "area": "DeLand area (~1 hour north)",
+              "typicalDurationHours": 3.5,
+              "rainFriendly": "partial",
+              "carHelpful": true,
+              "costBand": "state_park_fee_plus_food",
+              "arriveEarly": true,
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:19.233Z"
+            },
+            "geoClass": "regional_excursion",
+            "neighborhood": "DeLand area (~1 hour north)",
+            "sourceExperienceId": "deleon_springs_state_park",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      },
+      {
+        "title": "Day 3",
+        "rationale": "Discovery / local-character day — same preference constraints as Option A.",
+        "items": [
+          {
+            "name": "Lake Eola Park",
+            "whySelected": "Downtown Orlando's signature lake park — swan boats, skyline views, and free evening walks.",
+            "bestFor": [
+              "families",
+              "couples",
+              "short_visits",
+              "preferLocal"
+            ],
+            "notIdealFor": [
+              "wilderness_seekers"
+            ],
+            "practical": {
+              "area": "Downtown Orlando",
+              "typicalDurationHours": 1.5,
+              "rainFriendly": false,
+              "carHelpful": false,
+              "costBand": "free",
+              "hoursSnippet": null,
+              "feeSnippet": null,
+              "corroboratedAtUtc": "2026-12-14T17:21:21.836Z"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": "Downtown Orlando",
+            "sourceExperienceId": "lake_eola_park",
+            "outsideExistingCatalog": false,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          },
+          {
+            "name": "Mennello Museum of American Art",
+            "whySelected": "Compact lakeside American art museum in Loch Haven — short cultural stop with outdoor sculpture interest.",
+            "bestFor": [
+              "culture",
+              "rainy_day",
+              "short_visits",
+              "couples"
+            ],
+            "notIdealFor": [
+              "large_group_entertainment"
+            ],
+            "practical": {
+              "area": "Loch Haven Park",
+              "typicalDurationHours": 1.25,
+              "rainFriendly": true,
+              "carHelpful": true,
+              "costBand": "low_moderate",
+              "hoursSnippet": "Hours Tuesday - Saturday 10:30 a.m.",
+              "feeSnippet": "Admission Membership Levels 2027 Indie-Folkfest at the Mennello Museu",
+              "corroboratedAtUtc": "2026-12-14T17:21:19.023Z"
+            },
+            "geoClass": "primary_destination",
+            "neighborhood": "Loch Haven Park",
+            "sourceExperienceId": "mennello_museum_of_american_art",
+            "outsideExistingCatalog": true,
+            "discoveryOrigin": "independent_investigation_seed",
+            "catalogEstablished": false,
+            "operationalFactsVerified": true,
+            "sentimentVerified": false,
+            "locked": false
+          }
+        ]
+      }
+    ]
+  },
+  "distinctiveness": {
+    "sharedItemNames": [
+      "Kraft Azalea Garden",
+      "Winter Park · Park Avenue favorite",
+      "East End Market",
+      "Mead Botanical Garden",
+      "Harry P. Leu Gardens",
+      "DeLeon Springs State Park",
+      "Lake Eola Park"
+    ],
+    "optionBUsesDiscoveries": true,
+    "discoveryExperienceIdsUsed": [
+      "mead_botanical_garden",
+      "kraft_azalea_garden",
+      "east_end_market",
+      "deleon_springs_state_park",
+      "mennello_museum_of_american_art"
+    ],
+    "note": "Both options respect traveler preferences; personalities differ (iconic/established vs discovery/local)."
+  },
+  "customerOps": {
+    "smartSwap": true,
+    "wholeDaySwap": true,
+    "lockedFavorites": true,
+    "combineFromBoth": true,
+    "selectiveRegeneration": true,
+    "weatherAware": true,
+    "todayViewReady": true
+  },
+  "productionCutover": false,
+  "validation": {
+    "schema": "luxora_intelligence_itinerary_validator_v2_bundle",
+    "atUtc": "2026-12-14T17:22:22.016Z",
+    "ok": true,
+    "optionA": {
+      "schema": "luxora_intelligence_itinerary_validator_v2",
+      "atUtc": "2026-12-14T17:22:22.016Z",
+      "ok": true,
+      "failureCount": 0,
+      "warningCount": 0,
+      "failures": [],
+      "warnings": [],
+      "independentOfGenerator": true
+    },
+    "optionB": {
+      "schema": "luxora_intelligence_itinerary_validator_v2",
+      "atUtc": "2026-12-14T17:22:22.016Z",
+      "ok": true,
+      "failureCount": 0,
+      "warningCount": 0,
+      "failures": [],
+      "warnings": [],
+      "independentOfGenerator": true
+    },
+    "preferredOption": "A_or_B",
+    "distinct": true,
+    "failures": [],
+    "warnings": []
+  }
+}

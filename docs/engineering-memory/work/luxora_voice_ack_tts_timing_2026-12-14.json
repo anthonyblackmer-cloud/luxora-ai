@@ -1,0 +1,19 @@
+{
+  "schema": "luxora_voice_ack_tts_timing_v1",
+  "atUtc": "2026-12-14T17:22:46.995Z",
+  "phrase": "On it — researching that for you now.",
+  "httpStatus": 200,
+  "contentType": "audio/mpeg",
+  "bytes": 33408,
+  "latencyMs": 1958,
+  "model": "tts-1",
+  "voice": "nova",
+  "mobileDeviceConnected": false,
+  "devicesSeen": [
+    "windows",
+    "chrome",
+    "edge"
+  ],
+  "limitation": "No iOS/Android device connected — TTS path verified via house API; full mobile ack→answer continuation requires physical device",
+  "continuationContractInCode": "concierge_screen starts research concurrent with speakResearchAcknowledgment; answer TTS follows when reply ready"
+}

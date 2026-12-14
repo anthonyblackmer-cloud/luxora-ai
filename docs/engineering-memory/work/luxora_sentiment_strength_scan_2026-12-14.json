@@ -1,0 +1,78 @@
+{
+  "schema": "luxora_sentiment_strength_scan_v1",
+  "atUtc": "2026-12-14T17:22:47.942Z",
+  "byCity": {
+    "orlando": {
+      "experienceN": 72,
+      "withSentimentLayer": 0,
+      "operationalOnly": 12,
+      "itineraryReady": 10
+    },
+    "miami": {
+      "experienceN": 16,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    },
+    "florida-keys": {
+      "experienceN": 12,
+      "withSentimentLayer": 0,
+      "operationalOnly": 2,
+      "itineraryReady": 2
+    },
+    "tampa-bay": {
+      "experienceN": 15,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    },
+    "st-augustine": {
+      "experienceN": 21,
+      "withSentimentLayer": 0,
+      "operationalOnly": 1,
+      "itineraryReady": 1
+    },
+    "naples": {
+      "experienceN": 16,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    },
+    "destin-30a": {
+      "experienceN": 0,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    },
+    "vegas": {
+      "experienceN": 15,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    },
+    "nyc": {
+      "experienceN": 0,
+      "withSentimentLayer": 0,
+      "operationalOnly": 0,
+      "itineraryReady": 0
+    }
+  },
+  "totals": {
+    "experiences": 167,
+    "withSentimentLayer": 0,
+    "operationalOnly": 15,
+    "itineraryReady": 13
+  },
+  "sentimentSourceKinds": [
+    "local_publication",
+    "community_discussion",
+    "travel_forum",
+    "authorized_review_platform",
+    "restaurant_publication"
+  ],
+  "nextStrengthening": [
+    "Increase local_publication and community_discussion fetches per non-Orlando city",
+    "Do not promote operational-only places as exceptional quality without reputation layer",
+    "Continue fair eval — do not use sentiment volume as win criterion"
+  ]
+}

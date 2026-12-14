@@ -140,6 +140,7 @@ abstract final class ItineraryPlacePicker {
       )) {
         score += 8;
       }
+      score += _intelligenceVerifiedBoost(place);
 
       score -= _milesFrom(ctx.near, place) * 0.2;
       if (score <= double.negativeInfinity) continue;
@@ -216,6 +217,7 @@ abstract final class ItineraryPlacePicker {
     score += _intentBoost(place, ctx);
     score += _diversityAdjust(place, ctx);
     score += _freshnessAdjust(place, ctx);
+    score += _intelligenceVerifiedBoost(place);
     score -= _milesFrom(ctx.near, place) * 0.18;
 
     return score;
@@ -259,6 +261,7 @@ abstract final class ItineraryPlacePicker {
     )) {
       score += 8;
     }
+    score += _intelligenceVerifiedBoost(place);
     score -= _milesFrom(ctx.near, place) * 0.22;
     return score;
   }
@@ -395,6 +398,20 @@ abstract final class ItineraryPlacePicker {
     if (place.moodTags.contains('trip-cover')) return false;
     return place.category == LuxPlaceCategory.dining ||
         place.category == LuxPlaceCategory.romantic;
+  }
+
+  /// Founder 2026-12-14 — DayFlow/Agenda production cutover: prefer verified
+  /// Intelligence overlay places in the unified pool without replacing catalogs.
+  static double _intelligenceVerifiedBoost(LuxPlace place) {
+    final intel = place.moodTags.any(
+      (t) => t.toLowerCase() == 'intelligence_verified',
+    );
+    if (!intel) return 0;
+    // House intel-* overlay rows; never outrank an explicit traveler save.
+    if (place.id.startsWith('intel-') || place.slug.startsWith('intel-')) {
+      return 16;
+    }
+    return 10;
   }
 
   static double _milesFrom(LatLng from, LuxPlace place) =>

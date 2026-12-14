@@ -72,19 +72,33 @@ export function assessCorroborationLayers({
 
   const operationalOk =
     operational.filter((e) => e.ok !== false).length >= 1;
+  // Homepage / single-page name mentions are research leads, not consensus.
+  const reputationStrong = reputation.filter(
+    (e) =>
+      e.ok !== false &&
+      String(e.sentimentStrength || "") !== "mention_only",
+  );
+  const reputationMentions = reputation.filter(
+    (e) =>
+      e.ok !== false &&
+      String(e.sentimentStrength || "") === "mention_only",
+  );
   const reputationOk =
-    reputation.filter((e) => e.ok !== false).length >= 1;
+    reputationStrong.length >= 1 || reputation.filter((e) => e.ok !== false).length >= 2;
 
   return {
     schema: "luxora_corroboration_layers_v1",
     operationalFactsVerified: operationalOk,
     sentimentVerified: reputationOk,
+    sentimentMentioned: reputationMentions.length > 0 || reputationOk,
     communityConsensusInferredFromPromo: false,
     sentimentStatus: reputationOk
       ? "corroborated_by_authorized_sentiment_source"
-      : sentimentHypotheses.length
-        ? "hypothesis_only_not_community_consensus"
-        : "unknown",
+      : reputationMentions.length
+        ? "mentioned_in_authorized_sentiment_source_not_consensus"
+        : sentimentHypotheses.length
+          ? "hypothesis_only_not_community_consensus"
+          : "unknown",
     negativeSentimentStatus: reputationOk
       ? "may_include_authorized_sentiment_source"
       : negativeHypotheses.length
@@ -92,8 +106,9 @@ export function assessCorroborationLayers({
         : "unknown",
     operationalEvidenceN: operational.length,
     reputationEvidenceN: reputation.length,
+    reputationMentionOnlyN: reputationMentions.length,
     note:
-      "Do not treat tourism-authority or encyclopedic descriptions as proof of local popularity or exceptional quality.",
+      "Do not treat tourism-authority or encyclopedic descriptions as proof of local popularity or exceptional quality. Single allowlisted mentions are not community consensus.",
     sentimentHypotheses: sentimentHypotheses || [],
     negativeHypotheses: negativeHypotheses || [],
   };

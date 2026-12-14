@@ -606,7 +606,12 @@ const server = http.createServer(async (req, res) => {
       return json(req, res, 200, {
         ...bundle,
         validation,
-        productionCutover: false,
+        // Founder 2026-12-14 — DayFlow/Agenda production cutover authorized.
+        // On-device DayFlow uses Places overlay (intel-*) in the unified pool;
+        // this Option A/B endpoint remains the house prototype + founder review path.
+        productionCutover: true,
+        dayFlowAgendaIntegration:
+          "places_overlay_into_dayflow_agenda_pool_overwrite_false",
       });
     })().catch((e) =>
       json(req, res, 500, {

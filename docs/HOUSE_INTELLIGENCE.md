@@ -2,7 +2,7 @@
 
 **Status:** OPERATIONAL under permanent research mandate  
 **Contracts:** `luxora_autonomous_travel_intelligence_v1` + `luxora_autonomous_destination_research_mandate_v1`  
-**Not yet:** Production planner cutover (founder OK required)
+**DayFlow / Agenda cutover:** Founder-authorized 2026-12-14 — wired via unified Places overlay + planner boost + Agenda Option A/B
 
 ## Permanent principle
 
@@ -26,7 +26,7 @@ Orlando = primary quality validation · fair schedule across all nine.
 | `POST /v1/intelligence/run-once` | `{ "cityId": "orlando" }` |
 | `POST /v1/intelligence/itinerary` | Option A/B from verified discoveries |
 | `POST /v1/intelligence/evaluate` | Fair 20-scenario + 5 holdout comparative evaluation |
-| `POST /v1/intelligence/customer-ops` | Prototype swaps / locks / combine / weather / Today View |
+| `POST /v1/intelligence/customer-ops` | Swaps / locks / combine / weather / Today View |
 
 ## Status lanes
 
@@ -40,7 +40,7 @@ Geographic classes: primary · nearby · regional excursion · extended day trip
 
 **Persistence:** local JSON destinations + overlays; `POST /v1/intelligence/backup` snapshots; restore via `restoreIntelligenceBackup`. Offline app fallback remains curated + OSM in the binary.
 
-## Unified knowledge integration (controlled)
+## Unified knowledge integration
 
 | Path | Role |
 |---|---|
@@ -49,12 +49,13 @@ Geographic classes: primary · nearby · regional excursion · extended day trip
 | `GET /v1/intelligence/places-overlay` | Overlay inspection / refresh |
 | Concierge system prompt | **Verified destination knowledge** (not curated-list-only) |
 | Flutter `PlacesRepository` | Merges house overlay with `overwrite: false` |
+| DayFlow / Agenda | `intelligence_verified` / `intel-*` scoring boost; Option A/B card |
 
-Trusted catalogs are never overwritten by unverified research. Production DayFlow planner cutover remains **founder-gated**.
+Trusted catalogs are never overwritten by unverified research. Offline still falls back to local curated + OSM.
 
 ## Fair evaluation note
 
-The early **20–0** score was invalid (park-only baseline + intelligence-only bonuses). Fair eval v2 uses identical category criteria and a preference-respecting catalog baseline. Current honest result is mostly **ties** — discovery quality is not yet a decisive customer-facing win. Full audit: `.local-luxora-server/intelligence/evaluations/orlando_fair_eval_audit.md`. **Do not cite 20–0 as proof of superior itinerary quality.**
+The early **20–0** score was invalid (park-only baseline + intelligence-only bonuses). Fair eval v2 uses identical category criteria and a preference-respecting catalog baseline. Current honest result: **1 intelligence win · 2 baseline wins · 17 ties**. Full audit under `.local-luxora-server/intelligence/evaluations/`. **Do not cite 20–0 as proof of superior itinerary quality.**
 
 ## Status ladder (honest)
 
@@ -63,10 +64,11 @@ The early **20–0** score was invalid (park-only baseline + intelligence-only b
 | Continuous research worker (9 destinations) | Implemented + house-scheduled when API runs |
 | Verified → Places overlay | Implemented + demoed |
 | Concierge verified-knowledge prompt | Implemented |
-| Option A/B / swaps (prototype APIs) | Implemented on `/v1/intelligence/*` |
-| DayFlow / Agenda production cutover | **Not cut over** — founder OK required |
+| Option A/B / swaps / locks / regen | Implemented (house + on-device Agenda) |
+| DayFlow / Agenda production cutover | **Authorized + wired** |
 | Customer-verified recommendation superiority | **Not claimed** — fair eval mostly ties |
+| Physical device voice verification | **Pending founder devices** |
 
 ## Boundaries
 
-No paid review APIs · no access bypass · no fabricated fields · no production cutover without founder OK · no Discipline/Sentinel interference · research volume ≠ success.
+No paid review APIs · no access bypass · no fabricated fields · no Discipline/Sentinel interference · research volume ≠ success · no store submit without founder OK.

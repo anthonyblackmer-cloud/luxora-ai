@@ -1,10 +1,12 @@
 /**
- * Customer itinerary operations — prototype APIs (no production cutover).
+ * Customer itinerary operations — founder-authorized production path 2026-12-14.
  * Smart swaps, whole-day swaps, locks, combine, selective regen, weather, Today View.
+ * On-device DayFlow remains authoritative for Agenda sequencing; house Option A/B
+ * enriches Concierge / founder review without replacing offline catalogs.
  */
 import { generateOptionAB } from "./itinerary_engine.mjs";
 import { listExperiences } from "./knowledge_store.mjs";
-import { validateItinerary } from "./itinerary_validator.mjs";
+import { validateItinerary, repairItinerary } from "./itinerary_validator.mjs";
 
 const PARK_RE =
   /disney|universal|magic kingdom|epcot|islands of adventure|seaworld/i;
@@ -109,8 +111,14 @@ export function combineFromBoth(bundle, { picks = [] } = {}) {
       },
     ],
   };
-  const validation = validateItinerary(custom, { profile: bundle.profile || {} });
-  return { ok: validation.ok, op: "combine_from_both", itinerary: custom, validation };
+  const repaired = repairItinerary(custom, { profile: bundle.profile || {} });
+  return {
+    ok: repaired.ok,
+    op: "combine_from_both",
+    itinerary: repaired.itinerary,
+    validation: repaired.validation,
+    repairNotes: repaired.notes,
+  };
 }
 
 /** Regenerate one day while keeping locked items. */
@@ -159,6 +167,7 @@ export function todayViewProjection(bundle, { preferredOption = "option_b", dayI
     dateLabel: day?.title || null,
     items: day?.items || [],
     rationale: day?.rationale || null,
-    productionCutover: false,
+    productionCutover: true,
+    dayFlowAgendaAuthoritative: true,
   };
 }

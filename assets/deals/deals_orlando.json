@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "orlando",
-  "updatedAt": "2026-12-14T01:50:51.590Z",
+  "updatedAt": "2026-12-14T17:30:39.638Z",
   "deals": [
     {
       "id": "deal-disney-magic-kingdom-1d",
@@ -11,7 +11,7 @@
       "discountPriceUsd": 159,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 13,
-      "expiresAt": "2026-12-27T01:50:51.590Z",
+      "expiresAt": "2026-12-27T17:30:39.637Z",
       "placeId": "place-magic-kingdom",
       "familyFriendly": true,
       "luxury": false,
@@ -29,7 +29,7 @@
       "sourceUrl": "https://www.undercovertourist.com/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.637Z"
       }
     },
     {
@@ -40,7 +40,7 @@
       "discountPriceUsd": 399,
       "sourceName": "ParkSavers",
       "expiresInDays": 20,
-      "expiresAt": "2027-01-03T01:50:51.590Z",
+      "expiresAt": "2027-01-03T17:30:39.637Z",
       "placeId": "place-epcot",
       "familyFriendly": true,
       "luxury": false,
@@ -59,7 +59,7 @@
       "sourceUrl": "https://www.parksavers.com/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.637Z"
       }
     },
     {
@@ -70,7 +70,7 @@
       "discountPriceUsd": 299,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 9,
-      "expiresAt": "2026-12-23T01:50:51.590Z",
+      "expiresAt": "2026-12-23T17:30:39.637Z",
       "placeId": "place-universal-studios",
       "familyFriendly": true,
       "luxury": false,
@@ -86,7 +86,7 @@
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -97,7 +97,7 @@
       "discountPriceUsd": 109,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 6,
-      "expiresAt": "2026-12-20T01:50:51.590Z",
+      "expiresAt": "2026-12-20T17:30:39.638Z",
       "placeId": "place-islands-of-adventure",
       "familyFriendly": true,
       "luxury": false,
@@ -111,7 +111,7 @@
       "sourceUrl": "https://www.undercovertourist.com/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -122,7 +122,7 @@
       "discountPriceUsd": 119,
       "sourceName": "SeaWorld Authorized Partner",
       "expiresInDays": 29,
-      "expiresAt": "2027-01-12T01:50:51.590Z",
+      "expiresAt": "2027-01-12T17:30:39.638Z",
       "placeId": "place-seaworld-orlando",
       "familyFriendly": true,
       "luxury": false,
@@ -137,7 +137,7 @@
       "sourceUrl": "https://seaworld.com/orlando/",
       "verification": {
         "status": "source_blocked_or_unavailable",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -148,7 +148,7 @@
       "discountPriceUsd": 164,
       "sourceName": "ParkSavers",
       "expiresInDays": 17,
-      "expiresAt": "2026-12-31T01:50:51.590Z",
+      "expiresAt": "2026-12-31T17:30:39.638Z",
       "placeId": "place-aquatica-orlando",
       "familyFriendly": true,
       "luxury": false,
@@ -164,7 +164,7 @@
       "sourceUrl": "https://www.parksavers.com/",
       "verification": {
         "status": "source_blocked_or_unavailable",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -175,7 +175,7 @@
       "discountPriceUsd": 104,
       "sourceName": "LEGOLAND Authorized Reseller",
       "expiresInDays": 11,
-      "expiresAt": "2026-12-25T01:50:51.590Z",
+      "expiresAt": "2026-12-25T17:30:39.638Z",
       "placeId": "place-legoland-florida",
       "familyFriendly": true,
       "luxury": false,
@@ -189,7 +189,7 @@
       "sourceUrl": "https://www.legoland.com/florida/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -200,7 +200,7 @@
       "discountPriceUsd": 74,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 8,
-      "expiresAt": "2026-12-22T01:50:51.590Z",
+      "expiresAt": "2026-12-22T17:30:39.638Z",
       "placeId": "place-volcano-bay",
       "familyFriendly": true,
       "luxury": false,
@@ -216,7 +216,7 @@
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -227,7 +227,7 @@
       "discountPriceUsd": 32,
       "sourceName": "ICON Park Direct",
       "expiresInDays": 44,
-      "expiresAt": "2027-01-27T01:50:51.590Z",
+      "expiresAt": "2027-01-27T17:30:39.638Z",
       "placeId": "place-icon-park",
       "familyFriendly": true,
       "luxury": false,
@@ -242,7 +242,7 @@
       "sourceUrl": "https://www.iconparkorlando.com/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -253,7 +253,7 @@
       "discountPriceUsd": 69,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 19,
-      "expiresAt": "2027-01-02T01:50:51.590Z",
+      "expiresAt": "2027-01-02T17:30:39.638Z",
       "placeId": "place-typhoon-lagoon",
       "familyFriendly": true,
       "luxury": false,
@@ -267,7 +267,7 @@
       "sourceUrl": "https://www.undercovertourist.com/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -278,7 +278,7 @@
       "discountPriceUsd": 58,
       "sourceName": "Medieval Times",
       "expiresInDays": 24,
-      "expiresAt": "2027-01-07T01:50:51.590Z",
+      "expiresAt": "2027-01-07T17:30:39.638Z",
       "unsplashPhotoId": "JZYQ_P94T-Q",
       "familyFriendly": true,
       "luxury": false,
@@ -293,7 +293,7 @@
       "sourceUrl": "https://www.medievaltimes.com/orlando",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -304,7 +304,7 @@
       "discountPriceUsd": 28,
       "sourceName": "Groupon",
       "expiresInDays": 19,
-      "expiresAt": "2027-01-02T01:50:51.590Z",
+      "expiresAt": "2027-01-02T17:30:39.638Z",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 62,
@@ -317,7 +317,7 @@
       "sourceUrl": "https://www.groupon.com/local/orlando",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -328,7 +328,7 @@
       "discountPriceUsd": 219,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 4,
-      "expiresAt": "2026-12-18T01:50:51.590Z",
+      "expiresAt": "2026-12-18T17:30:39.638Z",
       "placeId": "place-epic-universe",
       "familyFriendly": true,
       "luxury": true,
@@ -343,7 +343,7 @@
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     },
     {
@@ -354,7 +354,7 @@
       "discountPriceUsd": 219,
       "sourceName": "SeaWorld Authorized Partner",
       "expiresInDays": 27,
-      "expiresAt": "2027-01-10T01:50:51.590Z",
+      "expiresAt": "2027-01-10T17:30:39.638Z",
       "placeId": "place-discovery-cove",
       "familyFriendly": true,
       "luxury": true,
@@ -369,14 +369,14 @@
       "sourceUrl": "https://seaworld.com/orlando/",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T01:50:51.590Z"
+        "checkedAt": "2026-12-14T17:30:39.638Z"
       }
     }
   ],
   "intelligence": {
-    "reason": "cli",
-    "startedAt": "2026-12-14T01:50:38.902Z",
-    "finishedAt": "2026-12-14T01:50:51.590Z",
+    "reason": "startup",
+    "startedAt": "2026-12-14T17:30:26.963Z",
+    "finishedAt": "2026-12-14T17:30:39.638Z",
     "probes": [
       {
         "dealId": "deal-disney-magic-kingdom-1d",

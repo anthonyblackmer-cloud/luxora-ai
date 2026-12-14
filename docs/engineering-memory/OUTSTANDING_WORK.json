@@ -1,0 +1,64 @@
+{
+  "schema": "discipline_outstanding_work_v1",
+  "updatedAtUtc": "2026-12-14T17:45:00.000Z",
+  "note": "Luxora outstanding after Final Integration authorization. False completions stay labeled.",
+  "entries": [
+    {
+      "id": "luxora_continuous_destination_research",
+      "title": "Luxora continuous autonomous destination research",
+      "status": "operational_continuing",
+      "owner": "luxora",
+      "originalObjective": "Luxora continuously discovers and researches destinations across supported maps — not ship-time static catalogs alone.",
+      "expectedOperationalOutcome": "Scheduled independent research with persistent knowledge on Places/DayFlow path.",
+      "acceptanceCriteria": [
+        "Scheduled research across UI-supported destinations",
+        "Persistent knowledge outside static catalogs",
+        "Verified discoveries on Places/Concierge",
+        "DayFlow production cutover with founder OK + customer-path wiring"
+      ],
+      "nextAction": "Keep worker running; deepen Miami/Tampa/etc. — researchNeverComplete.",
+      "operativeSurface": "house :8091 + luxora_ai release",
+      "priorFalseCompletion": true,
+      "originalObjectiveFullySatisfied": false,
+      "note": "Infrastructure operational; expertise depth never finished by design.",
+      "openedAtUtc": "2026-12-14T17:05:00.000Z",
+      "updatedAtUtc": "2026-12-14T17:45:00.000Z"
+    },
+    {
+      "id": "luxora_dayflow_intelligence_cutover",
+      "title": "Production DayFlow / Agenda cutover to verified Intelligence knowledge",
+      "status": "implemented_wired",
+      "owner": "luxora",
+      "originalObjective": "Customer itineraries use unified verified destination knowledge on the real app path.",
+      "expectedOperationalOutcome": "Founder-authorized production planner cutover with customer-path wiring.",
+      "acceptanceCriteria": [
+        "Founder cutover authorization",
+        "Customer execution path wiring (Places overlay + planner boost + Option A/B Agenda)",
+        "Rollback plan verified (overwrite:false + offline catalogs)"
+      ],
+      "nextAction": "Founder device FA + Codemagic build when ready; no store submit yet.",
+      "operativeSurface": "customer_app_dayflow",
+      "originalObjectiveFullySatisfied": false,
+      "note": "Wired and unit-tested; physical device journey not yet founder-verified.",
+      "openedAtUtc": "2026-12-14T17:05:00.000Z",
+      "updatedAtUtc": "2026-12-14T17:45:00.000Z"
+    },
+    {
+      "id": "luxora_physical_voice_device_verification",
+      "title": "Physical iOS/Android Concierge voice verification",
+      "status": "blocked_on_devices",
+      "owner": "founder",
+      "originalObjective": "Verify acknowledgment timing, continuation, no overlap/duplicates, cancel, mic, background, languages on physical devices.",
+      "expectedOperationalOutcome": "Founder-signed device checklist pass.",
+      "acceptanceCriteria": [
+        "iOS physical pass",
+        "Android physical pass",
+        "No claim without evidence"
+      ],
+      "nextAction": "Follow steps in luxora-intelligence-release-readiness-2026-12-14.md §Voice",
+      "operativeSurface": "mobile_devices",
+      "originalObjectiveFullySatisfied": false,
+      "openedAtUtc": "2026-12-14T17:45:00.000Z"
+    }
+  ]
+}

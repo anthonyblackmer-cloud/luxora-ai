@@ -1,0 +1,99 @@
+{
+  "schema": "discipline_authorized_objectives_v1",
+  "version": 1,
+  "updatedAtUtc": "2026-12-14T17:30:48.215Z",
+  "directiveId": "implementation_fidelity_operational_truth_v1",
+  "project": "luxora_ai",
+  "objectives": [
+    {
+      "id": "luxora_continuous_destination_research",
+      "title": "Luxora continuous autonomous destination research",
+      "authorizedObjective": "Luxora continuously discovers and researches destinations across supported maps — not ship-time static catalogs alone.",
+      "acceptanceCriteria": [
+        "Scheduled independent research across UI-supported destinations",
+        "Persistent knowledge outside static Dart catalogs",
+        "Verified discoveries on Places/Concierge path",
+        "DayFlow production cutover only after founder OK + customer-path evidence"
+      ],
+      "forbiddenSubstitutions": [
+        "static_catalogs_for_autonomous_research",
+        "prototype_for_customer_facing_functionality",
+        "source_code_implementation_for_operational_functionality"
+      ],
+      "status": "IMPLEMENTED",
+      "priorFalseCompletion": true,
+      "priorCompletionClaim": "Curated+OSM+LLM-over-catalog framed as continuous destination research",
+      "whyInaccurate": "2026-12-14 audit — no continuous destination research worker before Intelligence",
+      "auditRef": "docs/engineering-memory/records/luxora-original-vs-intelligence-capabilities-audit-2026-12-14.md",
+      "currentHonestStatus": "Intelligence research OPERATIONAL across 9 destinations; Places overlay multi-city; DayFlow/Agenda cutover AUTHORIZED+wired; customer Option A/B on Agenda; fair eval 1/2/17; superiority NOT claimed; physical voice FA pending",
+      "evidenceRequired": [
+        {
+          "id": "research_worker",
+          "kind": "file_exists",
+          "path": "backend/house_api/src/luxora_intelligence/research_worker.mjs"
+        },
+        {
+          "id": "knowledge_bridge",
+          "kind": "file_exists",
+          "path": "backend/house_api/src/luxora_intelligence/knowledge_bridge.mjs"
+        },
+        {
+          "id": "customer_dayflow_cutover",
+          "kind": "explicit_met_flag",
+          "met": true,
+          "note": "Founder authorized 2026-12-14 final integration; DayFlow/Agenda use Places overlay intel-* via overwrite:false + intelligence_verified planner boost"
+        }
+      ],
+      "originalObjectiveFullySatisfied": false,
+      "customerFacing": true,
+      "autonomous": true
+    },
+    {
+      "id": "luxora_unified_knowledge_integration",
+      "title": "Unified destination knowledge → Places/Concierge",
+      "authorizedObjective": "Verified Intelligence discoveries available to PlacesRepository and Concierge without competing engines; no overwrite of trusted catalogs.",
+      "status": "IMPLEMENTED",
+      "evidenceRequired": [
+        {
+          "id": "bridge",
+          "kind": "file_exists",
+          "path": "backend/house_api/src/luxora_intelligence/knowledge_bridge.mjs"
+        },
+        {
+          "id": "demo",
+          "kind": "file_exists",
+          "path": "docs/engineering-memory/records/luxora-unified-architecture-demo-2026-12-14.md"
+        },
+        {
+          "id": "dayflow_cutover",
+          "kind": "explicit_met_flag",
+          "met": true,
+          "note": "Founder-authorized DayFlow/Agenda wiring via Places overlay + planner boost + Agenda Option A/B"
+        }
+      ],
+      "originalObjectiveFullySatisfied": false,
+      "note": "IMPLEMENTED ≠ customer DayFlow OPERATIONAL"
+    },
+    {
+      "id": "luxora_fair_eval_integrity",
+      "title": "Fair comparative evaluation integrity",
+      "authorizedObjective": "Comparative eval must use identical criteria; biased 20–0 must not be cited as proof of superior itinerary quality.",
+      "status": "VERIFIED",
+      "evidenceRequired": [
+        {
+          "id": "fair_eval_module",
+          "kind": "file_exists",
+          "path": "backend/house_api/src/luxora_intelligence/comparative_eval.mjs"
+        },
+        {
+          "id": "fair_eval_record",
+          "kind": "file_exists",
+          "path": "docs/engineering-memory/records/luxora-intelligence-fair-eval-and-continued-research-2026-12-14.md"
+        }
+      ],
+      "forbiddenSubstitutions": [
+        "biased_eval_as_proof_of_superiority"
+      ]
+    }
+  ]
+}

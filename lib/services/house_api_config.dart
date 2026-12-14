@@ -29,6 +29,15 @@ abstract final class HouseApiConfig {
 
   static Uri healthUri() => Uri.parse('$normalizedBase/health');
 
+  static Uri intelligenceItineraryUri() =>
+      Uri.parse('$normalizedBase/v1/intelligence/itinerary');
+
+  static Uri intelligenceCustomerOpsUri() =>
+      Uri.parse('$normalizedBase/v1/intelligence/customer-ops');
+
+  static Uri intelligenceEvaluateUri() =>
+      Uri.parse('$normalizedBase/v1/intelligence/evaluate');
+
   static Map<String, String> headers({bool jsonBody = false}) {
     final h = <String, String>{};
     if (jsonBody) h['Content-Type'] = 'application/json';

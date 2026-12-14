@@ -30,7 +30,11 @@ export {
   generateCatalogBaseline,
   markExperiencesUsedInItinerary,
 } from "./itinerary_engine.mjs";
-export { validateOptionBundle, validateItinerary } from "./itinerary_validator.mjs";
+export {
+  validateOptionBundle,
+  validateItinerary,
+  repairItinerary,
+} from "./itinerary_validator.mjs";
 export {
   runComparativeEvaluation,
   EVAL_SCENARIOS,

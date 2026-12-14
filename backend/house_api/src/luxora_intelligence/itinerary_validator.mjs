@@ -111,6 +111,78 @@ export function validateItinerary(itinerary, context = {}) {
   };
 }
 
+/**
+ * Repair an itinerary that failed validation — remove duplicates, strip
+ * profile-conflicting parks, drop far+park same-block clashes.
+ * Returns repaired itinerary + notes. Does not fabricate venues.
+ */
+export function repairItinerary(itinerary, context = {}) {
+  const notes = [];
+  const next = structuredClone(itinerary || { days: [] });
+  const profile = context.profile || {};
+
+  for (const day of next.days || []) {
+    const seen = new Set();
+    const kept = [];
+    for (const it of day.items || []) {
+      const key = String(it.name || "").toLowerCase();
+      if (!key || key.length < 3) {
+        notes.push(`removed_unnamed_item`);
+        continue;
+      }
+      if (seen.has(key)) {
+        notes.push(`removed_duplicate:${it.name}`);
+        continue;
+      }
+      if (
+        profile.avoidThemeParks &&
+        /disney|universal|magic kingdom|epcot|islands of adventure|seaworld/i.test(
+          it.name || "",
+        )
+      ) {
+        notes.push(`removed_theme_park_for_profile:${it.name}`);
+        continue;
+      }
+      seen.add(key);
+      kept.push(it);
+    }
+    day.items = kept;
+  }
+
+  // Geographic clash: prefer keeping parks OR far springs, not both.
+  const flat = allItems(next);
+  const hasFarSpring = flat.some((i) =>
+    /deleon|de leon|wekiwa|blue spring|kelly park|cocoa beach/i.test(i.name || ""),
+  );
+  const hasFullPark = flat.some((i) =>
+    /magic kingdom|islands of adventure|epcot|hollywood|animal kingdom/i.test(
+      i.name || "",
+    ),
+  );
+  if (hasFarSpring && hasFullPark) {
+    for (const day of next.days || []) {
+      day.items = (day.items || []).filter(
+        (i) =>
+          !/deleon|de leon|wekiwa|blue spring|kelly park|cocoa beach/i.test(
+            i.name || "",
+          ),
+      );
+    }
+    notes.push("removed_far_excursion_due_to_park_day_clash");
+  }
+
+  const validation = validateItinerary(next, context);
+  return {
+    schema: VALIDATOR_SCHEMA + "_repair",
+    atUtc: new Date().toISOString(),
+    itinerary: next,
+    notes,
+    validation,
+    repaired: notes.length > 0,
+    ok: validation.ok,
+  };
+}
+
 export function validateOptionBundle(bundle, profile = {}) {
   // Both options must respect the traveler profile — no permanent park exemption for A.
   const a = validateItinerary(bundle.optionA, { profile });

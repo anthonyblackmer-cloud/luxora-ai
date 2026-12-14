@@ -52,7 +52,7 @@ function slugify(s) {
     .slice(0, 72);
 }
 
-function experienceCoords(exp) {
+function experienceCoords(exp, cityId = null) {
   const lat =
     Number(exp.geo?.lat) ||
     Number(exp.profile?.geo?.lat) ||
@@ -79,7 +79,9 @@ function experienceCoords(exp) {
       catalogId: catalog.id || null,
     };
   }
-  const anchor = lookupVerifiedGeoAnchor(exp.name);
+  const anchor = lookupVerifiedGeoAnchor(exp.name, {
+    cityId: cityId || exp.cityId || exp.city_id || null,
+  });
   if (anchor) {
     return {
       lat: anchor.lat,
@@ -151,7 +153,7 @@ export function buildVerifiedPlacesOverlay({
         continue;
       }
 
-      const coords = experienceCoords(exp);
+      const coords = experienceCoords(exp, cityId);
       if (!coords) {
         skipped.push({
           id: exp.id,

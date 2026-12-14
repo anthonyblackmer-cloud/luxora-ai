@@ -17,8 +17,10 @@ import 'package:luxora_ai/widgets/agenda/agenda_day_dropdown.dart';
 import 'package:luxora_ai/widgets/agenda/agenda_dining_suggestions.dart';
 import 'package:luxora_ai/widgets/agenda/agenda_stay_suggestions.dart';
 import 'package:luxora_ai/services/journey_message_flags.dart';
+import 'package:luxora_ai/widgets/agenda/agenda_option_ab_card.dart';
 import 'package:luxora_ai/widgets/agenda/itinerary_ready_banner.dart';
 import 'package:luxora_ai/widgets/agenda/today_dashboard.dart';
+import 'package:luxora_ai/widgets/agenda_weather_action_bar.dart';
 import 'package:luxora_ai/widgets/lux_secondary_app_bar.dart';
 import 'package:luxora_ai/widgets/freemium/freemium_locked_days_panel.dart';
 import 'package:luxora_ai/services/freemium_service.dart';
@@ -164,6 +166,10 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
               selectedDay: selectedDay,
               profile: profile,
             ),
+            const SizedBox(height: 12),
+            const AgendaWeatherActionBar(),
+            const SizedBox(height: 12),
+            const AgendaOptionAbCard(),
             const SizedBox(height: 16),
             AgendaCollapsibleSection(
               title: l.todayStaysDiningSection,

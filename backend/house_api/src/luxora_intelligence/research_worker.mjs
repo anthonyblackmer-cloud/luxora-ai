@@ -43,6 +43,7 @@ import {
 } from "./candidate_quality.mjs";
 import {
   ORLANDO_INVESTIGATION_SEEDS,
+  CITY_INVESTIGATION_SEEDS,
   corroborateSeed,
   corroborateHtmlCandidate,
 } from "./corroboration.mjs";
@@ -139,6 +140,92 @@ function extractCandidateTitles(html, limit = 10) {
   return titles;
 }
 
+/**
+ * Probe allowlisted sentiment-capable sources for name mentions of ready experiences.
+ * Does not fabricate reviews. Mentions are mention_only — not consensus verification.
+ */
+async function probeSentimentMentions(cityId, sources, sourceResults) {
+  const sentimentSources = sources
+    .filter((s) =>
+      /local_publication|community_discussion|restaurant_publication|travel_forum/.test(
+        String(s.kind || ""),
+      ),
+    )
+    .slice(0, cityId === PRIMARY_VALIDATION_CITY_ID ? 2 : 1);
+  if (!sentimentSources.length) {
+    return { probedSources: 0, mentionHits: 0, experiencesTouched: [] };
+  }
+  const ready = listExperiences(cityId)
+    .filter(
+      (e) =>
+        !e.rejected &&
+        (e.itineraryReady === true || e.operationalFactsVerified === true) &&
+        e.sentimentVerified !== true,
+    )
+    .slice(0, cityId === PRIMARY_VALIDATION_CITY_ID ? 6 : 4);
+  if (!ready.length) {
+    return { probedSources: 0, mentionHits: 0, experiencesTouched: [] };
+  }
+
+  let mentionHits = 0;
+  const touched = new Set();
+  for (const src of sentimentSources) {
+    const fetched = await politeFetchText(src.url);
+    sourceResults.push({
+      sourceId: `sentiment_${src.id}`,
+      url: src.url,
+      kind: src.kind,
+      ok: fetched.ok === true,
+      status: fetched.status || null,
+      reason: fetched.reason || null,
+      purpose: "public_sentiment_mention_probe",
+    });
+    if (!fetched.ok) continue;
+    const plain = fetched.text
+      .replace(/<script[\s\S]*?<\/script>/gi, " ")
+      .replace(/<[^>]+>/g, " ")
+      .replace(/\s+/g, " ")
+      .toLowerCase();
+    for (const cand of ready) {
+      const name = String(cand.name || "").trim();
+      if (name.length < 4) continue;
+      const nameLc = name.toLowerCase();
+      const tokens = nameLc.split(/\s+/).filter((t) => t.length > 2);
+      const tokenHits = tokens.filter((t) => plain.includes(t)).length;
+      const hit =
+        plain.includes(nameLc) ||
+        (tokens.length >= 2 && tokenHits >= Math.ceil(tokens.length * 0.7));
+      if (!hit) continue;
+      mentionHits += 1;
+      touched.add(cand.id);
+      upsertExperience(cityId, {
+        ...cand,
+        sentimentMentioned: true,
+        // Single allowlisted mention ≠ community consensus
+        sentimentVerified: cand.sentimentVerified === true,
+        evidence: [
+          ...(cand.evidence || []),
+          {
+            kind: "allowlisted_sentiment_mention",
+            sourceId: src.id,
+            url: src.url,
+            sourceKind: src.kind,
+            ok: true,
+            sentimentStrength: "mention_only",
+            atUtc: new Date().toISOString(),
+            note: "Public mention on authorized sentiment-capable source — not fabricated; not consensus",
+          },
+        ],
+      });
+    }
+  }
+  return {
+    probedSources: sentimentSources.length,
+    mentionHits,
+    experiencesTouched: [...touched],
+  };
+}
+
 function purgeChromeExperiences(cityId) {
   const dir = path.join(cityDir(cityId), "experiences");
   if (!fs.existsSync(dir)) return { purged: 0 };
@@ -225,9 +312,30 @@ async function researchCityOnce(cityId) {
   const trailAnchors = [];
   const existingNames = listExperiences(cityId).map((e) => e.name);
 
-  // Discovery pass — more sources for Orlando quality validation
-  const fetchLimit = cityId === PRIMARY_VALIDATION_CITY_ID ? 5 : 2;
-  for (const src of sources.slice(0, fetchLimit)) {
+  // Discovery pass — Orlando gets more sources; others still include a sentiment-capable source when present.
+  const fetchLimit = cityId === PRIMARY_VALIDATION_CITY_ID ? 5 : 3;
+  const orderedSources = [
+    ...sources.filter((s) =>
+      /local_publication|community_discussion|restaurant_publication/.test(
+        String(s.kind || ""),
+      ),
+    ),
+    ...sources.filter(
+      (s) =>
+        !/local_publication|community_discussion|restaurant_publication/.test(
+          String(s.kind || ""),
+        ),
+    ),
+  ];
+  const seenSrc = new Set();
+  const fetchSources = [];
+  for (const s of orderedSources) {
+    if (seenSrc.has(s.id)) continue;
+    seenSrc.add(s.id);
+    fetchSources.push(s);
+    if (fetchSources.length >= fetchLimit) break;
+  }
+  for (const src of fetchSources) {
     const fetched = await politeFetchText(src.url);
     sourceResults.push({
       sourceId: src.id,
@@ -259,28 +367,29 @@ async function researchCityOnce(cityId) {
     }
   }
 
-  // Independent investigation seeds (Orlando regional depth model)
-  if (cityId === PRIMARY_VALIDATION_CITY_ID) {
-    for (const seed of ORLANDO_INVESTIGATION_SEEDS) {
-      const row = await corroborateSeed(seed, politeFetchText);
-      const exp = upsertExperience(cityId, row);
-      if (exp.itineraryReady || exp.operationalFactsVerified) {
-        corroborated.push(exp.id);
-        // Follow the discovery trail from corroborated anchors
-        for (const src of seed.sources || []) {
-          const page = await politeFetchText(src.url);
-          if (!page.ok) continue;
-          const related = extractRelatedMentions(page.text, seed.name, 3);
-          if (related.length) {
-            trailAnchors.push({ name: seed.name, related, url: src.url });
-          }
-          break; // one page per seed for rate limits
+  // Independent investigation seeds — Orlando depth model + multi-city seeds
+  const citySeeds =
+    cityId === PRIMARY_VALIDATION_CITY_ID
+      ? ORLANDO_INVESTIGATION_SEEDS
+      : CITY_INVESTIGATION_SEEDS[cityId] || [];
+  for (const seed of citySeeds) {
+    const row = await corroborateSeed(seed, politeFetchText);
+    const exp = upsertExperience(cityId, row);
+    if (exp.itineraryReady || exp.operationalFactsVerified) {
+      corroborated.push(exp.id);
+      for (const src of seed.sources || []) {
+        const page = await politeFetchText(src.url);
+        if (!page.ok) continue;
+        const related = extractRelatedMentions(page.text, seed.name, 3);
+        if (related.length) {
+          trailAnchors.push({ name: seed.name, related, url: src.url });
         }
-      } else if (exp.rejected) {
-        rejected.push(exp.id);
-      } else {
-        discoveries.push(exp.id);
+        break;
       }
+    } else if (exp.rejected) {
+      rejected.push(exp.id);
+    } else {
+      discoveries.push(exp.id);
     }
   }
 
@@ -357,6 +466,14 @@ async function researchCityOnce(cityId) {
     trailIds.push(exp.id);
     discoveries.push(exp.id);
   }
+
+  // Public sentiment strengthening — allowlisted local pubs / community only.
+  // Name mentions are recorded as mention_only (not community consensus).
+  const sentimentHits = await probeSentimentMentions(
+    cityId,
+    sources,
+    sourceResults,
+  );
 
   // Propose a source if a regional gap lacks allowlisted coverage (queue only)
   const region = DESTINATION_REGIONS[cityId];
@@ -451,6 +568,7 @@ async function researchCityOnce(cityId) {
     outsideCatalogReadyN: experiences.filter(
       (e) => e.itineraryReady && e.outsideExistingCatalog,
     ).length,
+    sentimentProbe: sentimentHits,
     mandate: "luxora_autonomous_destination_research_mandate_v1",
   };
 }

@@ -1,0 +1,83 @@
+[
+  {
+    "city": "orlando",
+    "ok": true,
+    "cycleCity": "orlando",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 5,
+    "at": "2026-12-14T17:21:23.886Z"
+  },
+  {
+    "city": "miami",
+    "ok": true,
+    "cycleCity": "miami",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:25.751Z"
+  },
+  {
+    "city": "florida-keys",
+    "ok": true,
+    "cycleCity": "florida-keys",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 1,
+    "at": "2026-12-14T17:21:27.001Z"
+  },
+  {
+    "city": "tampa-bay",
+    "ok": true,
+    "cycleCity": "tampa-bay",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:28.79Z"
+  },
+  {
+    "city": "st-augustine",
+    "ok": true,
+    "cycleCity": "st-augustine",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 1,
+    "at": "2026-12-14T17:21:31.162Z"
+  },
+  {
+    "city": "naples",
+    "ok": true,
+    "cycleCity": "naples",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:33.845Z"
+  },
+  {
+    "city": "destin-30a",
+    "ok": true,
+    "cycleCity": "destin-30a",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:34.31Z"
+  },
+  {
+    "city": "vegas",
+    "ok": true,
+    "cycleCity": "vegas",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:35.802Z"
+  },
+  {
+    "city": "nyc",
+    "ok": true,
+    "cycleCity": "nyc",
+    "verified": null,
+    "candidates": null,
+    "itineraryReady": 0,
+    "at": "2026-12-14T17:21:36.028Z"
+  }
+]

@@ -16,6 +16,186 @@ import { assessCorroborationLayers } from "./sentiment_corroboration.mjs";
  * underrepresented vs theme-park-heavy catalogs. Each has allowlisted
  * primary URLs for operational corroboration.
  */
+/** Per-destination investigation seeds — expand expertise beyond tourist staples. */
+export const DESTIN_30A_INVESTIGATION_SEEDS = [
+  {
+    name: "Henderson Beach State Park",
+    category: "beach_waterfront",
+    whySpecial:
+      "State-park beach with boardwalks and dunes — quieter than Harbor Boardwalk crowds when capacity allows.",
+    bestFor: ["families", "nature", "beach", "photography"],
+    notIdealFor: ["nightlife_only"],
+    geoClass: "primary_destination",
+    oneWayDriveMinFromHub: 10,
+    neighborhood: "Destin",
+    practical: {
+      area: "Destin",
+      typicalDurationHours: 3,
+      rainFriendly: false,
+      carHelpful: true,
+      costBand: "low",
+    },
+    sentimentPublicPatterns: ["praised for quieter beach day"],
+    negativePatterns: ["parking fills on peak weekends"],
+    sources: [
+      {
+        id: "wiki_henderson",
+        url: "https://en.wikipedia.org/wiki/Henderson_Beach_State_Park",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+  {
+    name: "Grayton Beach State Park",
+    category: "beach_waterfront",
+    whySpecial:
+      "Classic 30A state park with coastal dune lakes — signature South Walton nature day.",
+    bestFor: ["nature", "couples", "photography", "families"],
+    notIdealFor: ["theme_park_only"],
+    geoClass: "nearby_experience",
+    oneWayDriveMinFromHub: 25,
+    neighborhood: "Grayton Beach",
+    practical: {
+      area: "Santa Rosa Beach / 30A",
+      typicalDurationHours: 3,
+      rainFriendly: false,
+      carHelpful: true,
+      costBand: "low",
+    },
+    sentimentPublicPatterns: ["often called a 30A must for nature"],
+    negativePatterns: ["entrance gates can queue in season"],
+    sources: [
+      {
+        id: "wiki_grayton",
+        url: "https://en.wikipedia.org/wiki/Grayton_Beach_State_Park",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+  {
+    name: "Seaside",
+    category: "discovery_candidate",
+    whySpecial:
+      "Planned New Urbanist town on 30A — walkable square, beach access, and design landmark.",
+    bestFor: ["couples", "photography", "foodie", "architecture"],
+    notIdealFor: ["budget_strict"],
+    geoClass: "nearby_experience",
+    oneWayDriveMinFromHub: 30,
+    neighborhood: "Seaside",
+    practical: {
+      area: "Seaside / 30A",
+      typicalDurationHours: 3,
+      rainFriendly: true,
+      carHelpful: true,
+      costBand: "moderate_to_high",
+    },
+    sentimentPublicPatterns: ["iconic 30A town square"],
+    negativePatterns: ["busy and pricey in peak season"],
+    sources: [
+      {
+        id: "wiki_seaside",
+        url: "https://en.wikipedia.org/wiki/Seaside,_Florida",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+];
+
+export const NYC_INVESTIGATION_SEEDS = [
+  {
+    name: "Central Park",
+    category: "garden_nature",
+    whySpecial:
+      "Manhattan's primary green lung — loops, lakes, and museums on the perimeter without leaving the borough.",
+    bestFor: ["families", "couples", "photography", "nature", "first_timers"],
+    notIdealFor: [],
+    geoClass: "primary_destination",
+    oneWayDriveMinFromHub: 15,
+    neighborhood: "Manhattan — Midtown / Uptown",
+    practical: {
+      area: "Manhattan",
+      typicalDurationHours: 3,
+      rainFriendly: false,
+      carHelpful: false,
+      costBand: "free",
+    },
+    sentimentPublicPatterns: ["essential NYC outdoor day"],
+    negativePatterns: ["crowded at iconic overlooks"],
+    sources: [
+      {
+        id: "centralparknyc",
+        url: "https://www.centralparknyc.org/",
+        kind: "park_authority",
+      },
+      {
+        id: "wiki_central_park",
+        url: "https://en.wikipedia.org/wiki/Central_Park",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+  {
+    name: "The High Line",
+    category: "discovery_candidate",
+    whySpecial:
+      "Elevated park on a former rail line — walkable midtown-to-chelsea views and plantings.",
+    bestFor: ["couples", "photography", "architecture", "first_timers"],
+    notIdealFor: ["avoid_crowds_strict"],
+    geoClass: "primary_destination",
+    oneWayDriveMinFromHub: 20,
+    neighborhood: "Manhattan — Chelsea / Meatpacking",
+    practical: {
+      area: "Manhattan",
+      typicalDurationHours: 1.5,
+      rainFriendly: false,
+      carHelpful: false,
+      costBand: "free",
+    },
+    sentimentPublicPatterns: ["signature contemporary NYC walk"],
+    negativePatterns: ["peak hours feel congested"],
+    sources: [
+      {
+        id: "wiki_high_line",
+        url: "https://en.wikipedia.org/wiki/High_Line",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+  {
+    name: "Brooklyn Bridge Park",
+    category: "garden_nature",
+    whySpecial:
+      "Waterfront park with skyline views — picnic lawns and piers without a long day trip.",
+    bestFor: ["families", "couples", "photography", "preferLocal"],
+    notIdealFor: [],
+    geoClass: "nearby_experience",
+    oneWayDriveMinFromHub: 25,
+    neighborhood: "Brooklyn — DUMBO",
+    practical: {
+      area: "Brooklyn",
+      typicalDurationHours: 2,
+      rainFriendly: false,
+      carHelpful: false,
+      costBand: "free",
+    },
+    sentimentPublicPatterns: ["favorite skyline picnic spot"],
+    negativePatterns: ["windy on the piers"],
+    sources: [
+      {
+        id: "wiki_bbp",
+        url: "https://en.wikipedia.org/wiki/Brooklyn_Bridge_Park",
+        kind: "public_encyclopedia",
+      },
+    ],
+  },
+];
+
+export const CITY_INVESTIGATION_SEEDS = {
+  orlando: null, // use ORLANDO_INVESTIGATION_SEEDS
+  "destin-30a": DESTIN_30A_INVESTIGATION_SEEDS,
+  nyc: NYC_INVESTIGATION_SEEDS,
+};
+
 export const ORLANDO_INVESTIGATION_SEEDS = [
   {
     name: "Mead Botanical Garden",
