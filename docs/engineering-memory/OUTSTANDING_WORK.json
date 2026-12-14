@@ -6,7 +6,7 @@
     {
       "id": "luxora_final_release_completion",
       "title": "Final release completion — recommendation + itinerary + readiness",
-      "status": "software_complete_awaiting_codemagic_and_device_fa",
+      "status": "ready_for_founder_codemagic_start",
       "owner": "luxora",
       "originalObjective": "Ship recommendation intelligence + conversational itinerary control into one Codemagic-ready release without public store submit.",
       "expectedOperationalOutcome": "1.0.50+2005 TF/internal Play for physical FA; no Apple/Google public submit until founder OK.",
@@ -14,15 +14,29 @@
         "Recommendation scoring/memory/fatigue/overrides",
         "NL itinerary edit + undo + sync",
         "Automated tests green",
-        "Codemagic version aligned; founder build authorization"
+        "Codemagic version aligned; founder personally starts build"
       ],
-      "nextAction": "Founder authorize Codemagic ios+android workflows; then physical device checklist.",
+      "nextAction": "Founder start luxora-ios-workflow + luxora-android-workflow; run physical acceptance checklist.",
       "operativeSurface": "customer_app_release",
       "originalObjectiveFullySatisfied": false,
-      "note": "Software complete; physical FA + Codemagic start pending founder.",
+      "note": "Pre-build preparation complete 2026-12-14; agent did not start Codemagic.",
       "openedAtUtc": "2026-12-14T18:15:00.000Z",
-      "updatedAtUtc": "2026-12-14T18:15:00.000Z",
-      "evidenceRef": "docs/engineering-memory/records/luxora-final-release-completion-2026-12-14.md"
+      "updatedAtUtc": "2026-12-14T18:05:00.000Z",
+      "evidenceRef": "docs/engineering-memory/records/luxora-founder-build-readiness-2026-12-14.md"
+    },
+    {
+      "id": "luxora_github_branch_protection",
+      "title": "Enable GitHub branch protection on main/release",
+      "status": "outstanding",
+      "owner": "founder",
+      "originalObjective": "Required reviews/status checks on protected branches.",
+      "expectedOperationalOutcome": "GitHub rulesets or classic protection on main + release.",
+      "acceptanceCriteria": ["Protection visible via GitHub API", "No force-push to release"],
+      "nextAction": "Founder enable protection in GitHub settings (agents will not bypass).",
+      "operativeSurface": "github",
+      "originalObjectiveFullySatisfied": false,
+      "openedAtUtc": "2026-12-14T18:05:00.000Z",
+      "updatedAtUtc": "2026-12-14T18:05:00.000Z"
     },
     {
       "id": "luxora_conversational_itinerary_control",
