@@ -165,7 +165,9 @@ abstract final class TicketSavingsService {
         (d) => d.id == 'deal-disney-3day-pass',
         orElse: () => matches.first,
       );
-      final save = familySavingsUsd(deal: pass, adults: adults, kids: kids) * 2;
+      // One family-pass estimate — do not double-count (*2 previously caused
+      // $120 copy vs $192 computed mismatch on the insight card).
+      final save = familySavingsUsd(deal: pass, adults: adults, kids: kids);
       insights.add(TicketSavingsInsight(
         message: 'disney_pass',
         estimatedFamilySavingsUsd: save.clamp(40, 500),

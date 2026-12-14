@@ -538,11 +538,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get ticketConfidenceLimited => 'सीमित समय';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => 'लक्सोरा अनुशंसा';
 
   @override
-  String get ticketInsightDisneyPass =>
-      'आपके यात्रा कार्यक्रम के आधार पर, एक दिन के टिकट के बजाय 3-दिवसीय वॉल्ट डिज़्नी वर्ल्ड पास आपके परिवार को लगभग 120 USD बचा सकता है।';
+  String ticketInsightDisneyPass(String amount) {
+    return 'आपके यात्रा कार्यक्रम के आधार पर, एक दिन के टिकट के बजाय 3-दिवसीय वॉल्ट डिज़्नी वर्ल्ड पास आपके परिवार को लगभग 120 USD बचा सकता है।';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -704,17 +711,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return 'गंतव्यों की $count · ऑरलैंडो के $radius के भीतर';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count गंतव्य · $radius के $hub के भीतर';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count गंतव्य · सभी फ़्लोरिडा';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -931,7 +938,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'गुप्त खोजों पर स्थानीय लोग नजर रखते हैं - यह विशेष क्यों है, कब जाना है, इसमें कितनी भीड़ होती है, और युक्तियाँ जो आपको पोस्टकार्ड पर नहीं मिलेंगी।';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => 'छुपे हुए स्थान';
@@ -943,7 +950,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get gemsPillInsider => 'अंदरूनी सूत्र युक्तियाँ';
 
   @override
-  String get gemsPillCrowd => 'भीड़ बुद्धि';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1683,20 +1690,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'लक्सोरा के लाइव कंसीयज को अभी तक इस बिल्ड पर वायर्ड नहीं किया गया है - सुपाबेस यूआरएल और एनॉन कुंजी को ऐप में बेक किया जाना चाहिए, और एज फ़ंक्शन को तैनात किया जाना चाहिए। मानचित्र और यात्रा कार्यक्रम अभी भी काम करते हैं; सेटअप के लिए docs/CONCIERGE_AI.md देखें।';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'लक्सोरा ने आपकी बात सुनी, लेकिन द्वारपाल मस्तिष्क अभी तक ऑनलाइन नहीं है। एज फ़ंक्शन (उज्ज्वल-प्रोसेसर) के लिए सुपरबेस रहस्यों में OPENAI_API_KEY सेट करें, फिर पुनः प्रयास करें।';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'लक्सोरा को कंसीयज एज फ़ंक्शन \"$function\" नहीं मिल सका। इसे सुपाबेस में तैनात करें या इस बिल्ड पर SUPABASE_CONCIERGE_FUNCTION को ठीक करें।';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'लक्सोरा सुपाबेस के साथ प्रमाणित नहीं कर सका - दोबारा जांचें कि SUPABASE_ANON_KEY आपके प्रोजेक्ट से मेल खाता है।';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'एआई मानचित्र शक्तियाँ';
@@ -1706,10 +1712,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'खोज से परे - इस समय रुकना उचित है या नहीं, इस पर लाइव इंटेलिजेंस।';
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => 'निर्बाध बुकिंग (साझेदार)';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => 'मूड आधारित मार्ग';
@@ -1737,14 +1743,14 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'जहां आकाश और भीड़ के पैटर्न के आधार पर अगले 90 मिनट में गोल्डन ऑवर सबसे अच्छा होता है।';
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => 'भीड़ की भविष्यवाणी';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
   String get mapCapCrowdDesc =>
-      'जब पार्क, झरने और वायरल स्पॉट शांत हो जाएं - आपके पहुंचने से पहले।';
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => 'आस-पास छुपे हुए रत्न';
@@ -1761,11 +1767,11 @@ class AppLocalizationsHi extends AppLocalizations {
       'आपकी यात्रा का अनुभव, गति और बजट वास्तविक समय में मानचित्र को नया आकार देते हैं।';
 
   @override
-  String get mapFutureCrowdTitle => 'लाइव भीड़ गर्मी';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
   String get mapFutureCrowdDesc =>
-      'झरनों, पार्कों और वायरल छतों पर वास्तविक समय घनत्व - अभी इसके लायक है?';
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => 'पार्किंग की कठिनाई';
@@ -1786,7 +1792,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      'मौसम में बदलाव या भीड़ में बढ़ोतरी? अपने शेष दिन को नया आकार देने के लिए एक टैप।';
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1822,10 +1828,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'लाइव स्नैपशॉट के लिए यात्रा पर टैप करें - अगला पल, मौसम, सूर्यास्त और समयरेखा।';
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
-  String get tripsFooter => 'मूड कैटलॉग से यात्रा कवर · सुपाबेस सिंक चरण 2';
+  String get tripsFooter =>
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => 'नई यात्रा की योजना बनाएं';
@@ -1994,7 +2001,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'क्लाउड बैकअप के लिए सुपाबेस (डेव सेटअप) की आवश्यकता होती है';
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => 'क्लाउड ट्रिप बैकअप';
@@ -3470,7 +3477,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'मौसम द्वारपाल';
 
   @override
-  String get paywallFeatureCrowdIntel => 'भीड़ खुफिया';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'जीपीएस नेविगेशन';

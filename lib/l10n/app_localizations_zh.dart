@@ -521,11 +521,18 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ticketConfidenceLimited => '限时';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => '卢克索拉推荐';
 
   @override
-  String get ticketInsightDisneyPass =>
-      '根据您的行程，3 天华特迪士尼世界通票代替单日门票可为您的家人节省约 120 美元。';
+  String ticketInsightDisneyPass(String amount) {
+    return '根据您的行程，3 天华特迪士尼世界通票代替单日门票可为您的家人节省约 120 美元。';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -684,17 +691,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count 个目的地 · 奥兰多 $radius 范围内';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count 个目的地 · 在 $hub 的 $radius 范围内';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count 个目的地 · 全佛罗里达';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -902,7 +909,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gemsTitle => '隐藏秘境';
 
   @override
-  String get gemsSubtitle => '当地人珍藏的秘密发现：特别之处、最佳时间、人潮程度，以及明信片上找不到的建议。';
+  String get gemsSubtitle =>
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => '隐藏地点';
@@ -914,7 +922,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gemsPillInsider => '内行建议';
 
   @override
-  String get gemsPillCrowd => '人潮情报';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint => '此范围内暂时没有秘境。扩大到 50 mi 或更远，发现泉水和太空海岸秘密。';
@@ -1612,20 +1620,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora 的实时礼宾服务尚未在此版本上连接 - Supabase URL 和匿名密钥需要烘焙到应用程序中，并部署边缘功能。地图和行程仍然有效；请参阅 docs/CONCIERGE_AI.md 进行设置。';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      '卢克索拉听到了你的声音，但礼宾大脑尚未上线。在 Supabase 机密中为边缘函数（bright-processor）设置 OPENAI_API_KEY，然后重试。';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora 找不到礼宾边缘功能“$function”。将其部署在 Supabase 中或修复此版本上的 SUPABASE_CONCIERGE_FUNCTION。';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora 无法通过 Supabase 进行身份验证 - 仔细检查 SUPABASE_ANON_KEY 是否与您的项目匹配。';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'AI 地图能力';
@@ -1634,10 +1641,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mapNavLayerTitle => 'AI 导航层（下一步）';
 
   @override
-  String get mapNavLayerSubtitle => '不止发现，还能实时判断某个停靠点现在是否值得去。';
+  String get mapNavLayerSubtitle =>
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => '无缝预订（合作伙伴）';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => '按心情规划路线';
@@ -1661,13 +1669,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mapCapSunsetTitle => '此刻最佳日落';
 
   @override
-  String get mapCapSunsetDesc => '根据天空和人潮模式，找出未来 90 分钟黄金时刻最美的位置。';
+  String get mapCapSunsetDesc =>
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => '人潮预测';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
-  String get mapCapCrowdDesc => '在你抵达前，知道公园、泉水和爆红地点什么时候会安静下来。';
+  String get mapCapCrowdDesc =>
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => '附近隐藏秘境';
@@ -1682,10 +1692,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mapCapPersonalDesc => '你的旅行氛围、节奏和预算会实时重塑地图。';
 
   @override
-  String get mapFutureCrowdTitle => '实时人潮热度';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
-  String get mapFutureCrowdDesc => '泉水、公园和爆红屋顶的实时密度：现在值得去吗？';
+  String get mapFutureCrowdDesc =>
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => '停车难度';
@@ -1703,7 +1714,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mapFutureRerouteTitle => '即时改线';
 
   @override
-  String get mapFutureRerouteDesc => '天气变化或人潮激增？轻点一下重塑当天剩余行程。';
+  String get mapFutureRerouteDesc =>
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1738,10 +1750,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tripsTitle => '已保存旅行';
 
   @override
-  String get tripsSubtitle => '点按旅行查看实时快照：下一个时刻、天气、日落和行程。';
+  String get tripsSubtitle =>
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
-  String get tripsFooter => '旅行封面来自心情目录 · Supabase 同步第 2 阶段';
+  String get tripsFooter =>
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => '计划新的旅行';
@@ -1900,7 +1914,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get cloudTripsBannerCta => '设置云备份';
 
   @override
-  String get cloudTripsNotConfigured => '云备份需要 Supabase（开发设置）';
+  String get cloudTripsNotConfigured =>
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => '云旅行备份';
@@ -3310,7 +3325,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => '天气礼宾部';
 
   @override
-  String get paywallFeatureCrowdIntel => '群体情报';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'GPS导航';

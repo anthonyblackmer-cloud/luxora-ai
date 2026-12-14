@@ -537,11 +537,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketConfidenceLimited => 'Limited time';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => 'Luxora recommendation';
 
   @override
-  String get ticketInsightDisneyPass =>
-      'Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately 120 USD.';
+  String ticketInsightDisneyPass(String amount) {
+    return 'Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately $amount.';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -557,7 +564,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketInsightMiamiCulture =>
-      'Culture stops on your plan — Vizcaya and PAMM partner offers may beat gate pricing this week.';
+      'Culture stops on your plan — Vizcaya and PAMM tickets may beat gate pricing; verify current offers.';
 
   @override
   String get ticketInsightMiamiEverglades =>
@@ -702,17 +709,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count destinations · within $radius of Orlando';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count destinations · within $radius of $hub';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count destinations · all Florida';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -930,7 +937,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Secret discoveries locals guard — why it’s special, when to go, how crowded it gets, and tips you won’t find on a postcard.';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => 'Hidden places';
@@ -942,7 +949,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get gemsPillInsider => 'Insider tips';
 
   @override
-  String get gemsPillCrowd => 'Crowd intel';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1681,20 +1688,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora\'s live concierge isn\'t wired up on this build yet — Supabase URL and anon key need to be baked into the app, and the edge function deployed. Map and itinerary still work; see docs/CONCIERGE_AI.md for setup.';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora heard you, but the concierge brain isn\'t online yet. Set OPENAI_API_KEY in Supabase secrets for the edge function (bright-processor), then try again.';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora couldn\'t find the concierge edge function \"$function\". Deploy it in Supabase or fix SUPABASE_CONCIERGE_FUNCTION on this build.';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora couldn\'t authenticate with Supabase — double-check SUPABASE_ANON_KEY matches your project.';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'AI map powers';
@@ -1704,10 +1710,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Crowd, parking, and drive-stress outlook on each Plan my day stop — plus one-tap reroute.';
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => 'Seamless booking (partners)';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => 'Mood-based routes';
@@ -1735,14 +1741,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'Where golden hour hits best in the next 90 minutes based on sky and crowd patterns.';
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => 'Crowd prediction';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
   String get mapCapCrowdDesc =>
-      'When parks, springs, and viral spots quiet down — before you arrive.';
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => 'Nearby hidden gems';
@@ -1759,11 +1765,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your trip feel, pace, and budget reshape the map in real time.';
 
   @override
-  String get mapFutureCrowdTitle => 'Crowd outlook';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
   String get mapFutureCrowdDesc =>
-      'Predicted quiet-to-packed windows on each stop in Plan my day.';
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => 'Parking outlook';
@@ -1784,11 +1790,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      'Weather shift or crowd spike? One tap to reshape the rest of your day.';
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
-    return 'Reserve · $category · premium partner (soon)';
+    return 'Explore · $category · in-app booking coming later';
   }
 
   @override
@@ -1820,7 +1826,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Tap a trip for a live snapshot — next moment, weather, sunset, and timeline.';
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
   String get tripsFooter =>
@@ -1992,7 +1998,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'Cloud backup requires Supabase (dev setup)';
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => 'Cloud Trip Backup';
@@ -3467,7 +3473,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'Weather Concierge';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Crowd Intelligence';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'GPS Navigation';

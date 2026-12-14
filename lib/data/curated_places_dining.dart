@@ -164,7 +164,8 @@ const curatedPlacesDining = <LuxPlace>[
     slug: 'luma-on-park-winter-park',
     title: 'Luma on Park',
     category: LuxPlaceCategory.dining,
-    unsplashPhotoId: _Photo.cozy,
+    // Place-curated Unsplash id (not shared cozy pool — avoids AVA lookalikes).
+    unsplashPhotoId: 'BQCuGbkIPR0',
     location: '290 S Park Ave, Winter Park, FL',
     latitude: 28.5945,
     longitude: -81.3510,

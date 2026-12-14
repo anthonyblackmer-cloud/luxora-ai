@@ -21,7 +21,7 @@ enum TicketDealSort {
 }
 
 /// How strongly Luxora trusts a listed offer (authorized reseller heuristic).
-enum DealConfidence { high, verified, limited }
+enum DealConfidence { high, verified, limited, estimated, historical }
 
 /// Curated ticket / experience savings opportunity.
 class TicketDeal {
@@ -46,7 +46,7 @@ class TicketDeal {
     this.conciergeCrowd,
     this.conciergeResidentNote,
     this.bundleOpportunity,
-    this.confidence = DealConfidence.verified,
+    this.confidence = DealConfidence.estimated,
     this.sponsorship,
   });
 

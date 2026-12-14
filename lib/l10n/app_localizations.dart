@@ -1090,6 +1090,18 @@ abstract class AppLocalizations {
   /// **'Limited time'**
   String get ticketConfidenceLimited;
 
+  /// No description provided for @ticketConfidenceEstimated.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated — verify on seller'**
+  String get ticketConfidenceEstimated;
+
+  /// No description provided for @ticketConfidenceHistorical.
+  ///
+  /// In en, this message translates to:
+  /// **'Historical — not current'**
+  String get ticketConfidenceHistorical;
+
   /// No description provided for @ticketAiInsightTitle.
   ///
   /// In en, this message translates to:
@@ -1099,8 +1111,8 @@ abstract class AppLocalizations {
   /// No description provided for @ticketInsightDisneyPass.
   ///
   /// In en, this message translates to:
-  /// **'Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately 120 USD.'**
-  String get ticketInsightDisneyPass;
+  /// **'Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately {amount}.'**
+  String ticketInsightDisneyPass(String amount);
 
   /// No description provided for @ticketInsightUniversalCombo.
   ///
@@ -1123,7 +1135,7 @@ abstract class AppLocalizations {
   /// No description provided for @ticketInsightMiamiCulture.
   ///
   /// In en, this message translates to:
-  /// **'Culture stops on your plan — Vizcaya and PAMM partner offers may beat gate pricing this week.'**
+  /// **'Culture stops on your plan — Vizcaya and PAMM tickets may beat gate pricing; verify current offers.'**
   String get ticketInsightMiamiCulture;
 
   /// No description provided for @ticketInsightMiamiEverglades.
@@ -1375,19 +1387,19 @@ abstract class AppLocalizations {
   /// No description provided for @scopeDestinationsRadius.
   ///
   /// In en, this message translates to:
-  /// **'{count} destinations · within {radius} of Orlando'**
+  /// **'{count} curated destinations · within {radius} of Orlando'**
   String scopeDestinationsRadius(int count, String radius);
 
   /// No description provided for @scopeDestinationsRadiusHub.
   ///
   /// In en, this message translates to:
-  /// **'{count} destinations · within {radius} of {hub}'**
+  /// **'{count} curated destinations · within {radius} of {hub}'**
   String scopeDestinationsRadiusHub(int count, String radius, String hub);
 
   /// No description provided for @scopeDestinationsAll.
   ///
   /// In en, this message translates to:
-  /// **'{count} destinations · all Florida'**
+  /// **'{count} curated destinations · all Florida'**
   String scopeDestinationsAll(int count);
 
   /// No description provided for @radius25.
@@ -1801,7 +1813,7 @@ abstract class AppLocalizations {
   /// No description provided for @gemsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Secret discoveries locals guard — why it’s special, when to go, how crowded it gets, and tips you won’t find on a postcard.'**
+  /// **'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.'**
   String get gemsSubtitle;
 
   /// No description provided for @gemsPillHidden.
@@ -1825,7 +1837,7 @@ abstract class AppLocalizations {
   /// No description provided for @gemsPillCrowd.
   ///
   /// In en, this message translates to:
-  /// **'Crowd intel'**
+  /// **'Timing tips'**
   String get gemsPillCrowd;
 
   /// No description provided for @gemsEmptyHint.
@@ -3023,25 +3035,25 @@ abstract class AppLocalizations {
   /// No description provided for @conciergeAiNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Luxora\'s live concierge isn\'t wired up on this build yet — Supabase URL and anon key need to be baked into the app, and the edge function deployed. Map and itinerary still work; see docs/CONCIERGE_AI.md for setup.'**
+  /// **'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.'**
   String get conciergeAiNotConfigured;
 
   /// No description provided for @conciergeAiOpenAiNotReady.
   ///
   /// In en, this message translates to:
-  /// **'Luxora heard you, but the concierge brain isn\'t online yet. Set OPENAI_API_KEY in Supabase secrets for the edge function (bright-processor), then try again.'**
+  /// **'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.'**
   String get conciergeAiOpenAiNotReady;
 
   /// No description provided for @conciergeAiFunctionNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Luxora couldn\'t find the concierge edge function \"{function}\". Deploy it in Supabase or fix SUPABASE_CONCIERGE_FUNCTION on this build.'**
-  String conciergeAiFunctionNotFound(String function);
+  /// **'Luxora Concierge is temporarily unavailable. Please try again in a little while.'**
+  String get conciergeAiFunctionNotFound;
 
   /// No description provided for @conciergeAiAuthFailed.
   ///
   /// In en, this message translates to:
-  /// **'Luxora couldn\'t authenticate with Supabase — double-check SUPABASE_ANON_KEY matches your project.'**
+  /// **'Luxora couldn\'t connect securely right now. Check your connection and try again.'**
   String get conciergeAiAuthFailed;
 
   /// No description provided for @mapAiPowers.
@@ -3059,13 +3071,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapNavLayerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Crowd, parking, and drive-stress outlook on each Plan my day stop — plus one-tap reroute.'**
+  /// **'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.'**
   String get mapNavLayerSubtitle;
 
   /// No description provided for @mapBookingTitle.
   ///
   /// In en, this message translates to:
-  /// **'Seamless booking (partners)'**
+  /// **'Reservations'**
   String get mapBookingTitle;
 
   /// No description provided for @mapCapMoodTitle.
@@ -3113,19 +3125,19 @@ abstract class AppLocalizations {
   /// No description provided for @mapCapSunsetDesc.
   ///
   /// In en, this message translates to:
-  /// **'Where golden hour hits best in the next 90 minutes based on sky and crowd patterns.'**
+  /// **'Where golden hour looks best in the next 90 minutes based on sky conditions.'**
   String get mapCapSunsetDesc;
 
   /// No description provided for @mapCapCrowdTitle.
   ///
   /// In en, this message translates to:
-  /// **'Crowd prediction'**
+  /// **'Timing tips'**
   String get mapCapCrowdTitle;
 
   /// No description provided for @mapCapCrowdDesc.
   ///
   /// In en, this message translates to:
-  /// **'When parks, springs, and viral spots quiet down — before you arrive.'**
+  /// **'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.'**
   String get mapCapCrowdDesc;
 
   /// No description provided for @mapCapGemsTitle.
@@ -3155,13 +3167,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapFutureCrowdTitle.
   ///
   /// In en, this message translates to:
-  /// **'Crowd outlook'**
+  /// **'Timing outlook'**
   String get mapFutureCrowdTitle;
 
   /// No description provided for @mapFutureCrowdDesc.
   ///
   /// In en, this message translates to:
-  /// **'Predicted quiet-to-packed windows on each stop in Plan my day.'**
+  /// **'Editorial quiet-to-busy timing tips for stops in Plan my day.'**
   String get mapFutureCrowdDesc;
 
   /// No description provided for @mapFutureParkingTitle.
@@ -3197,13 +3209,13 @@ abstract class AppLocalizations {
   /// No description provided for @mapFutureRerouteDesc.
   ///
   /// In en, this message translates to:
-  /// **'Weather shift or crowd spike? One tap to reshape the rest of your day.'**
+  /// **'Weather shift? One tap to reshape the rest of your day.'**
   String get mapFutureRerouteDesc;
 
   /// No description provided for @affiliateReserve.
   ///
   /// In en, this message translates to:
-  /// **'Reserve · {category} · premium partner (soon)'**
+  /// **'Explore · {category} · in-app booking coming later'**
   String affiliateReserve(String category);
 
   /// No description provided for @affiliateHotels.
@@ -3263,7 +3275,7 @@ abstract class AppLocalizations {
   /// No description provided for @tripsSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Tap a trip for a live snapshot — next moment, weather, sunset, and timeline.'**
+  /// **'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.'**
   String get tripsSubtitle;
 
   /// No description provided for @tripsFooter.
@@ -3563,7 +3575,7 @@ abstract class AppLocalizations {
   /// No description provided for @cloudTripsNotConfigured.
   ///
   /// In en, this message translates to:
-  /// **'Cloud backup requires Supabase (dev setup)'**
+  /// **'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.'**
   String get cloudTripsNotConfigured;
 
   /// No description provided for @paywallFeatureCloudBackup.
@@ -6189,7 +6201,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallFeatureCrowdIntel.
   ///
   /// In en, this message translates to:
-  /// **'Crowd Intelligence'**
+  /// **'Timing tips'**
   String get paywallFeatureCrowdIntel;
 
   /// No description provided for @paywallFeatureGpsNav.

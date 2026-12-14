@@ -544,11 +544,18 @@ class AppLocalizationsEs extends AppLocalizations {
   String get ticketConfidenceLimited => 'tiempo limitado';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => 'Recomendación de Lúxora';
 
   @override
-  String get ticketInsightDisneyPass =>
-      'Según su itinerario, un pase de 3 días para Walt Disney World en lugar de boletos de un solo día podría ahorrarle a su familia aproximadamente 120 USD.';
+  String ticketInsightDisneyPass(String amount) {
+    return 'Según su itinerario, un pase de 3 días para Walt Disney World en lugar de boletos de un solo día podría ahorrarle a su familia aproximadamente 120 USD.';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -710,17 +717,17 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count destinos · a $radius de Orlando';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count destinos · dentro de $radius de $hub';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count destinos · toda Florida';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -942,7 +949,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Descubrimientos secretos que los locales protegen: por qué son especiales, cuándo ir, cuánta gente hay y consejos que no verás en una postal.';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => 'Lugares escondidos';
@@ -954,7 +961,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get gemsPillInsider => 'Consejos insider';
 
   @override
-  String get gemsPillCrowd => 'Info de multitudes';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1696,20 +1703,19 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'El conserje en vivo de Luxora aún no está conectado a esta compilación: la URL de Supabase y la clave anónima deben integrarse en la aplicación y se debe implementar la función perimetral. El mapa y el itinerario aún funcionan; consulte docs/CONCIERGE_AI.md para la configuración.';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora te escuchó, pero el cerebro del conserje aún no está en línea. Establezca OPENAI_API_KEY en los secretos de Supabase para la función perimetral (procesador brillante) y vuelva a intentarlo.';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora no pudo encontrar la función de conserjería \"$function\". Implementarlo en Supabase o arreglar SUPABASE_CONCIERGE_FUNCTION en esta compilación.';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora no pudo autenticarse con Supabase; verifique que SUPABASE_ANON_KEY coincida con su proyecto.';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'Poderes del mapa IA';
@@ -1719,10 +1725,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Más allá del descubrimiento: inteligencia en vivo sobre si una parada vale la pena ahora.';
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => 'Reservas sin fricción (partners)';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => 'Rutas según el ánimo';
@@ -1750,14 +1756,14 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'Dónde pega mejor la hora dorada en los próximos 90 minutos según cielo y patrones de gente.';
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => 'Predicción de multitudes';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
   String get mapCapCrowdDesc =>
-      'Cuándo parques, manantiales y lugares virales se calman, antes de que llegues.';
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => 'Joyas ocultas cercanas';
@@ -1774,11 +1780,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'La sensación, el ritmo y el presupuesto de tu viaje redibujan el mapa en tiempo real.';
 
   @override
-  String get mapFutureCrowdTitle => 'Calor de multitudes en vivo';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
   String get mapFutureCrowdDesc =>
-      'Densidad en tiempo real en manantiales, parques y terrazas virales: ¿vale la pena ahora?';
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => 'Dificultad de estacionamiento';
@@ -1799,7 +1805,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      '¿Cambio de clima o pico de gente? Un toque para rediseñar el resto del día.';
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1835,11 +1841,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Toca un viaje para ver una instantánea en vivo: próximo momento, clima, atardecer y cronología.';
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
   String get tripsFooter =>
-      'Portadas de viaje del catálogo de estados de ánimo · sincronización Supabase Fase 2';
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => 'Planifica un nuevo viaje';
@@ -2011,7 +2017,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'La copia de seguridad en la nube requiere Supabase (configuración de desarrollo)';
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup =>
@@ -3501,7 +3507,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'Conserje del tiempo';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Inteligencia de multitudes';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'Navegación GPS';

@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:luxora_ai/data/partner_sponsorships_catalog.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 
-/// Subtle placeholder for seamless booking / affiliate integration.
+/// Booking hint — only when real partner campaigns are enabled.
 class AffiliateHint extends StatelessWidget {
   const AffiliateHint({super.key, this.category = 'Experience'});
 
@@ -10,6 +11,9 @@ class AffiliateHint extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (PartnerSponsorshipsCatalog.campaigns.isEmpty) {
+      return const SizedBox.shrink();
+    }
     final l = context.l10n;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

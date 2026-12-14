@@ -1,6 +1,5 @@
-import 'dart:convert';
-
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -173,9 +172,9 @@ class TicketDealsRepository extends ChangeNotifier {
   }
 
   String? _remoteUrlForCity(String cityId) {
-    if (TicketDealsRemoteConfig.cdnBase.isNotEmpty) {
-      final base = TicketDealsRemoteConfig.cdnBase.replaceAll(RegExp(r'/+$'), '');
-      return '$base/deals_$cityId.json';
+    final houseOrCdn = TicketDealsRemoteConfig.effectiveCdnBase;
+    if (houseOrCdn != null && houseOrCdn.isNotEmpty) {
+      return '$houseOrCdn/deals_$cityId.json';
     }
     if (SupabaseConfig.isConfigured) {
       final base = SupabaseConfig.url.replaceAll(RegExp(r'/+$'), '');
@@ -186,8 +185,7 @@ class TicketDealsRepository extends ChangeNotifier {
   }
 
   bool get _hasRemoteSource =>
-      TicketDealsRemoteConfig.cdnBase.isNotEmpty ||
-      SupabaseConfig.isConfigured;
+      TicketDealsRemoteConfig.hasRemoteSource || SupabaseConfig.isConfigured;
 
   void _applyBundle(TicketDealCatalogBundle bundle, {required String source}) {
     final now = DateTime.now();

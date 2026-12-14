@@ -40,7 +40,7 @@ class FeedItem {
         FeedItemKind.newOpening => 'New opening',
         FeedItemKind.creatorPick => 'Creator pick',
         FeedItemKind.seasonal => 'Seasonal',
-        FeedItemKind.viralSpot => 'Viral aesthetic',
+        FeedItemKind.viralSpot => 'Mood spotlight',
         FeedItemKind.liveUpdate => 'Live update',
       };
 }
@@ -54,9 +54,8 @@ const discoveryFeed = [
     location: 'Orlando metro',
     headline:
         'Seasonal American on Park Avenue — reservations fill fast for sunset-adjacent tables.',
-    socialProof: '12.4K saves this week · #OrlandoSunset',
+    socialProof: 'Park Avenue favorite · sunset-adjacent tables',
     gradient: [Color(0xFFFB7185), Color(0xFFF97316), Color(0xFF4C1D95)],
-    isLive: true,
   ),
   FeedItem(
     id: 'feed-disney-after-dark',
@@ -88,7 +87,7 @@ const discoveryFeed = [
     location: 'Space Coast',
     headline:
         'Creator-favorite post-park beach reset — pier tacos, Atlantic breeze, and a slower evening pace.',
-    socialProof: 'Creator pick · 48K views',
+    socialProof: 'Creator pick · pier + Atlantic breeze',
     gradient: [Color(0xFF38BDF8), Color(0xFF14B8A6), Color(0xFF0F172A)],
   ),
   FeedItem(
@@ -110,9 +109,8 @@ const discoveryFeed = [
     location: 'Clearwater, FL',
     headline:
         'Live: west-facing sand clearing — best pier light expected 6:15–7:00 PM. Pier 60 festival Saturdays.',
-    socialProof: 'Live weather window',
+    socialProof: 'Gulf evening light · verify locally',
     gradient: [Color(0xFF64748B), Color(0xFF0EA5E9), Color(0xFF1E3A5F)],
-    isLive: true,
   ),
   FeedItem(
     id: 'feed-epcot-luminous',
@@ -166,7 +164,7 @@ const discoveryFeed = [
     location: 'Downtown Orlando',
     headline:
         'The skyline walk everyone’s posting — swan boats at 6 PM, tacos after.',
-    socialProof: '8.1K saves · #DowntownOrlando',
+    socialProof: 'Downtown classic · free skyline walk',
     gradient: [Color(0xFFF97316), Color(0xFFEC4899), Color(0xFF4C1D95)],
   ),
   FeedItem(

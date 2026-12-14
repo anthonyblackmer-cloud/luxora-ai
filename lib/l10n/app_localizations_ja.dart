@@ -525,11 +525,18 @@ class AppLocalizationsJa extends AppLocalizations {
   String get ticketConfidenceLimited => '期間限定';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => 'ルクソラのおすすめ';
 
   @override
-  String get ticketInsightDisneyPass =>
-      '旅程に基づいて、1 日チケットの代わりに 3 日間のウォルト ディズニー ワールド パスを購入すると、家族は約 120 米ドルを節約できる可能性があります。';
+  String ticketInsightDisneyPass(String amount) {
+    return '旅程に基づいて、1 日チケットの代わりに 3 日間のウォルト ディズニー ワールド パスを購入すると、家族は約 120 米ドルを節約できる可能性があります。';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -689,17 +696,17 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count か所の目的地 · オーランドから $radius 以内';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count 件の目的地 · $hub の $radius 以内';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count 件の目的地 · フロリダ州すべて';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -913,7 +920,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      '地元の人が守っている秘密の発見 - なぜ特別なのか、いつ行くべきか、混雑具合、はがきには載っていないヒントなど。';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => '隠れた場所';
@@ -925,7 +932,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gemsPillInsider => '内部情報';
 
   @override
-  String get gemsPillCrowd => 'クラウドインテリジェンス';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1645,20 +1652,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora のライブ コンシェルジュはこのビルドではまだ接続されていません。Supabase URL と anon キーをアプリに組み込み、エッジ機能をデプロイする必要があります。地図と旅程は引き続き機能します。セットアップについては docs/CONCIERGE_AI.md を参照してください。';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora はあなたの声を聞きましたが、コンシェルジュの脳はまだオンラインになっていません。エッジ機能 (bright-processor) の Supabase シークレットに OPENAI_API_KEY を設定して、再試行してください。';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora はコンシェルジュ エッジ機能「$function」を見つけられませんでした。 Supabase にデプロイするか、このビルドの SUPABASE_CONCIERGE_FUNCTION を修正してください。';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora は Supabase で認証できませんでした。SUPABASE_ANON_KEY がプロジェクトと一致していることを再確認してください。';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'AI マップの力';
@@ -1667,10 +1673,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapNavLayerTitle => 'AI ナビゲーション層 (次)';
 
   @override
-  String get mapNavLayerSubtitle => '発見を超えて - 今すぐ立ち寄る価値があるかどうかについての生きた情報。';
+  String get mapNavLayerSubtitle =>
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => 'シームレスな予約（パートナー）';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => '気分ベースのルート';
@@ -1695,13 +1702,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapCapSunsetTitle => '今が最高の夕日';
 
   @override
-  String get mapCapSunsetDesc => '空と群衆のパターンに基づいて、次の 90 分間でゴールデンアワーが最もよく当たる場所。';
+  String get mapCapSunsetDesc =>
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => '混雑予測';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
-  String get mapCapCrowdDesc => '公園、泉、流行のスポットが到着する前に静かになるとき。';
+  String get mapCapCrowdDesc =>
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => '近くの隠れた宝石';
@@ -1717,11 +1726,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapCapPersonalDesc => '旅行の気分、ペース、予算に応じて地図がリアルタイムで再形成されます。';
 
   @override
-  String get mapFutureCrowdTitle => 'ライブの観客の熱気';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
   String get mapFutureCrowdDesc =>
-      '泉、公園、ウイルスが蔓延する屋上のリアルタイムの密度 - 今すぐに価値があるでしょうか?';
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => '駐車の困難さ';
@@ -1741,7 +1750,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mapFutureRerouteTitle => '自発的な再ルート';
 
   @override
-  String get mapFutureRerouteDesc => '天候の変化か、それとも観客の急増か？ワンタップで一日の残りの時間を作り直します。';
+  String get mapFutureRerouteDesc =>
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1777,10 +1787,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      '旅行をタップすると、次の瞬間、天気、日没、タイムラインなどのライブスナップショットが表示されます。';
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
-  String get tripsFooter => 'ムードカタログからの旅行カバー · Supabase 同期フェーズ 2';
+  String get tripsFooter =>
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => '新しい旅行を計画する';
@@ -1941,7 +1952,8 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cloudTripsBannerCta => 'クラウドバックアップを設定する';
 
   @override
-  String get cloudTripsNotConfigured => 'クラウドバックアップにはSupabaseが必要です（開発セットアップ）';
+  String get cloudTripsNotConfigured =>
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => 'クラウドトリップバックアップ';
@@ -3375,7 +3387,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'お天気コンシェルジュ';
 
   @override
-  String get paywallFeatureCrowdIntel => 'クラウドインテリジェンス';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'GPSナビゲーション';

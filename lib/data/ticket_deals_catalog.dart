@@ -18,7 +18,7 @@ final ticketDealsCatalog = <TicketDeal>[
     conciergeBestDay: 'Tue–Thu for lighter crowds',
     conciergeCrowd: 'Moderate before 10 AM; peaks midday',
     bundleOpportunity: '3-day Walt Disney World base ticket',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-disney-3day-pass',
@@ -36,7 +36,7 @@ final ticketDealsCatalog = <TicketDeal>[
     conciergeBestDay: 'Spread parks across weekdays',
     conciergeCrowd: 'Avoid Magic Kingdom on Sat',
     bundleOpportunity: 'Park Hopper add-on vs single days',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-universal-2park',
@@ -54,7 +54,7 @@ final ticketDealsCatalog = <TicketDeal>[
     itineraryTags: ['universal', 'islands-of-adventure'],
     conciergeBestDay: 'Arrive 30 min before open',
     conciergeCrowd: 'Busy weekends — Express worth it',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-universal-express',
@@ -87,7 +87,7 @@ final ticketDealsCatalog = <TicketDeal>[
     itineraryTags: ['seaworld'],
     conciergeBestDay: 'Weekday mornings',
     conciergeResidentNote: 'Florida resident offers may stack seasonally',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-seaworld-aquatica-combo',
@@ -103,7 +103,7 @@ final ticketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 14,
     itineraryTags: ['seaworld', 'aquatica', 'water-park'],
     bundleOpportunity: 'Two-park combo vs separate gates',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-legoland-florida',
@@ -119,7 +119,7 @@ final ticketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 35,
     itineraryTags: ['legoland'],
     conciergeBestDay: 'Wed–Fri for younger kids',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-volcano-bay',
@@ -136,7 +136,7 @@ final ticketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 12,
     itineraryTags: ['universal', 'volcano-bay', 'water-park'],
     conciergeCrowd: 'Cabanas sell out on summer weekends',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-icon-park-combo',
@@ -152,7 +152,7 @@ final ticketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 8,
     itineraryTags: ['icon-park', 'i-drive'],
     conciergeBestDay: 'Sunset slot for the wheel',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-typhoon-lagoon',
@@ -167,7 +167,7 @@ final ticketDealsCatalog = <TicketDeal>[
     popularityScore: 75,
     milesFromOrlando: 18,
     itineraryTags: ['disney', 'water-park'],
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-medieval-times',
@@ -233,7 +233,7 @@ final ticketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 14,
     itineraryTags: ['seaworld', 'discovery-cove'],
     conciergeBestDay: 'Reserve 60+ days ahead',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
 ];
 

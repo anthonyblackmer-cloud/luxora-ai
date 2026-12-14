@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "Войдите в систему, чтобы создать резервную копию сохраненных поездок.",
   "cloudTripsMoreSubSyncing": "Синхронизация…",
-  "cloudTripsNotConfigured": "Для резервного копирования в облаке требуется Supabase (настройка разработчика)",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "Отправить код входа",
   "cloudTripsSignOut": "выход",
   "cloudTripsSubtitle": "Ваши сохраненные поездки синхронизируются на всех устройствах при входе в систему — это включено в любую разблокировку города.",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "Предложения по билетам, соответствующие вашей программе",
   "conciergeAgendaSyncFailed": "Карта и повестка дня не обновлялись. Попробуйте, например, один четкий запрос: запланируйте четырехдневную поездку в Disney и Universal.",
   "conciergeAgendaUpdatedSnack": "Ваша программа готова на карте и в повестке дня.",
-  "conciergeAiAuthFailed": "Luxora не удалось аутентифицироваться в Supabase — дважды проверьте, что SUPABASE_ANON_KEY соответствует вашему проекту.",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "Я не мог связаться с Луксорой прямо сейчас. Проверьте подключение и повторите попытку.",
   "conciergeAiErrorVoice": "Извините, мне сейчас не удалось связаться с консьержем Луксоры.",
-  "conciergeAiFunctionNotFound": "Люксоре не удалось найти функцию консьержа \"{function}\". Разверните его в Supabase или исправьте SUPABASE_CONCIERGE_FUNCTION в этой сборке.",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Живой консьерж Luxora еще не подключен к этой сборке — URL-адрес Supabase и ключ анонима должны быть встроены в приложение, а также развернута функция Edge. Карта и маршрут все еще работают; см. docs/CONCIERGE_AI.md для настройки.",
-  "conciergeAiOpenAiNotReady": "Луксора тебя услышала, но мозг консьержа еще не в сети. Установите OPENAI_API_KEY в секретах Supabase для функции Edge (яркий процессор), затем повторите попытку.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "Ваша повестка дня находится на карте и в повестке дня. Я заархивировал этот чат и начал все сначала: настройте день, найдите специальные предложения или спросите что-то новое.",
   "conciergeGreetingAfternoon": "Добрый день.",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Информация о толпе",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "Скрытые места",
   "gemsPillInsider": "Советы инсайдера",
   "gemsPillLocal": "Только для местного населения",
   "gemsSearchHint": "Ищите скрытые сокровища и направления…",
-  "gemsSubtitle": "Тайные открытия, которые охраняют местные жители — почему это особенное, когда идти, насколько здесь многолюдно и советы, которые вы не найдете на открытке.",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "Скрытые сокровища",
   "goldenHourKindBeach": "Окно заката на пляже",
   "goldenHourKindRooftop": "Золотой час на крыше",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "Заказывайте ежедневный улов, а не гамбургер — у дальнего окна очередь движется быстрее.",
   "mapAiPowers": "Силы карты ИИ",
   "mapBadge": "ИИ КАРТА",
-  "mapBookingTitle": "Бесшовное бронирование (партнеры)",
-  "mapCapCrowdDesc": "Когда парки, источники и вирусные места затихнут — еще до вашего приезда.",
-  "mapCapCrowdTitle": "Прогноз толпы",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "Интеллектуальная последовательность, позволяющая проводить время с чувствами, а не сидеть в пробке между основными моментами.",
   "mapCapDriveTitle": "Оптимизация времени в пути",
   "mapCapGemsDesc": "На вашем маршруте появлялись инсайдерские значки, а не только топ-10 туристических остановок.",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "Маршруты по настроению",
   "mapCapPersonalDesc": "Ощущение, темп и бюджет вашей поездки меняют карту в реальном времени.",
   "mapCapPersonalTitle": "Персонализация маршрута",
-  "mapCapSunsetDesc": "Где золотой час наступит лучше всего в ближайшие 90 минут, судя по небу и толпе.",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "Лучший закат прямо сейчас",
   "mapCapWeatherDesc": "Резервные маршруты от дождя и живые окна для пляжей, крыш и источников.",
   "mapCapWeatherTitle": "Предложения с учетом погоды",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Плотность источников, парков и вирусных крыш в реальном времени — стоит ли оно того прямо сейчас?",
-  "mapFutureCrowdTitle": "Живая толпа, жара",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "Оценка трения перед совершением сделки — золотая середина для парковщика, гаража или совместного использования автомобилей.",
   "mapFutureParkingTitle": "Сложность парковки",
-  "mapFutureRerouteDesc": "Смена погоды или всплеск толпы? Одно касание, чтобы изменить остальную часть вашего дня.",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "Спонтанное перенаправление",
   "mapFutureTrafficDesc": "Маршрутизация с учетом стресса — не просто минуты, а то, как будет ощущаться поездка.",
   "mapFutureTrafficTitle": "Оценка трения привода",
   "mapHotelIntelBannerBody": "Ваш отель определяет время поездки, дневной поток и то, где вы едите. Luxora поможет вам сделать выбор без давления на бронирование.",
   "mapHotelIntelBannerCta": "Изучите информацию об отеле",
   "mapHotelIntelBannerTitle": "Выберите правильную базу",
-  "mapNavLayerSubtitle": "Помимо открытий — живая информация о том, стоит ли останавливаться прямо сейчас.",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "Слой навигации AI (следующий)",
   "mapParkingAtStop": "Парковка: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "Вы уже тратите тысячи на отпуск. Не оставляйте этот опыт на волю случая.",
   "paywallFeatureAiConcierge": "ИИ-консьерж",
   "paywallFeatureCloudBackup": "Резервное копирование в облаке",
-  "paywallFeatureCrowdIntel": "Интеллект толпы",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "Рекомендации по питанию",
   "paywallFeatureGpsNav": "GPS-навигация",
   "paywallFeatureHiddenGems": "Скрытые сокровища",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "Нажмите, чтобы узнать подробности",
   "savedFavoritesEmpty": "Добавьте пункты назначения в закладки на карте или в ленте — они появятся здесь.",
   "savedFavoritesTitle": "Сохраненные избранные",
-  "scopeDestinationsAll": "{count} направлений · вся Флорида",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "Направления: {count} · в пределах {radius} от Орландо",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "Направления: {count} · в пределах {radius} от {hub}",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "Даты поездки",
   "tripsEmptyBody": "Спланируйте свою первую поездку, и она появится здесь, и вы сможете вернуться к ней в любое время.",
   "tripsEmptyTitle": "Сохраненных поездок пока нет.",
-  "tripsFooter": "Обложки поездок из каталога настроений · Supabase sync Phase 2",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "Живая погода",
   "tripsNextUp": "Дальше",
   "tripsOpenAgenda": "Открыть полную повестку дня",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "Планируйте новую поездку",
   "tripsSaveDates": "Сохранить даты",
   "tripsShare": "Делиться",
-  "tripsSubtitle": "Коснитесь поездки, чтобы просмотреть ее снимок в реальном времени — следующий момент, погоду, закат и временную шкалу.",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "Окно заката",
   "tripsTimelineSnapshot": "Снимок временной шкалы",
   "tripsTitle": "Сохраненные поездки",

@@ -211,7 +211,9 @@ class _InsightBanner extends StatelessWidget {
 
   String _insightMessage(dynamic l, TicketSavingsInsight insight) {
     return switch (insight.message) {
-      'disney_pass' => l.ticketInsightDisneyPass,
+      'disney_pass' => l.ticketInsightDisneyPass(
+        _usd(insight.estimatedFamilySavingsUsd),
+      ),
       'universal_combo' => l.ticketInsightUniversalCombo,
       'seaworld_combo' => l.ticketInsightSeaworldCombo,
       'miami_culture' => l.ticketInsightMiamiCulture,

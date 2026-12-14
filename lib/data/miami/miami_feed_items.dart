@@ -11,9 +11,8 @@ const miamiDiscoveryFeed = [
     location: 'Miami Beach',
     headline:
         'Hit the sand before 8 AM — empty pastel facades, soft light, and the Atlantic all yours.',
-    socialProof: '9.8K saves this week · #MiamiSunrise',
+    socialProof: 'Trending editorial pick',
     gradient: [Color(0xFF0EA5E9), Color(0xFF6366F1), Color(0xFF1E1B4B)],
-    isLive: true,
   ),
   FeedItem(
     id: 'miami-feed-wynwood-mural-crawl',
@@ -23,7 +22,7 @@ const miamiDiscoveryFeed = [
     location: 'Wynwood, Miami',
     headline:
         'Creator loop: Panther Coffee → Wynwood Walls → Design District lunch — the aesthetic day locals post.',
-    socialProof: 'Creator pick · 62K views',
+    socialProof: 'Creator pick · editorial',
     gradient: [Color(0xFFEC4899), Color(0xFF8B5CF6), Color(0xFF1C1917)],
   ),
   FeedItem(
@@ -34,9 +33,8 @@ const miamiDiscoveryFeed = [
     location: 'Brickell, Miami',
     headline:
         'Southeast Asian plates with a see-and-be-seen lounge — reserve early for Friday sunset tables.',
-    socialProof: '11.2K saves · #BrickellSunset',
+    socialProof: 'Mood spotlight · editorial',
     gradient: [Color(0xFFFB7185), Color(0xFFF97316), Color(0xFF4C1D95)],
-    isLive: true,
   ),
   FeedItem(
     id: 'miami-feed-little-havana-cafecito',
@@ -79,7 +77,7 @@ const miamiDiscoveryFeed = [
     location: 'Key Biscayne, FL',
     headline:
         'Crandon Park sand → Rickenbacker skyline views — turquoise without South Beach crowds.',
-    socialProof: 'Creator pick · 31K views',
+    socialProof: 'Creator pick · editorial',
     gradient: [Color(0xFF22D3EE), Color(0xFF059669), Color(0xFF134E4A)],
   ),
   FeedItem(
@@ -92,7 +90,6 @@ const miamiDiscoveryFeed = [
         'Live: clouds breaking east — best beach light expected 5:45–6:30 PM. Indoor PAMM backup attached.',
     socialProof: 'Live weather window',
     gradient: [Color(0xFF64748B), Color(0xFF0EA5E9), Color(0xFF1E3A5F)],
-    isLive: true,
   ),
   FeedItem(
     id: 'miami-feed-vizcaya-golden',
@@ -102,7 +99,7 @@ const miamiDiscoveryFeed = [
     location: 'Miami',
     headline:
         'The gilded terrace everyone\'s posting — arrive 45 minutes before sunset for the quiet garden arc.',
-    socialProof: '7.4K saves · #VizcayaVibes',
+    socialProof: 'Mood spotlight · editorial',
     gradient: [Color(0xFFF97316), Color(0xFFEC4899), Color(0xFF4C1D95)],
   ),
   FeedItem(

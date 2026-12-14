@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "miami",
-  "updatedAt": "2026-05-30T02:48:20.849334Z",
+  "updatedAt": "2026-12-14T01:50:51.595Z",
   "deals": [
     {
       "id": "deal-miami-vizcaya-admission",
@@ -10,13 +10,13 @@
       "officialPriceUsd": 28,
       "discountPriceUsd": 24,
       "sourceName": "Vizcaya Direct",
-      "expiresInDays": 30,
-      "expiresAt": "2026-06-29T02:48:20.849334Z",
+      "expiresInDays": 29,
+      "expiresAt": "2027-01-12T01:50:51.595Z",
       "placeId": "place-miami-vizcaya",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 88,
-      "milesFromOrlando": 3.0,
+      "milesFromOrlando": 3,
       "itineraryTags": [
         "vizcaya",
         "culture",
@@ -24,8 +24,12 @@
       ],
       "conciergeBestDay": "Wed–Fri mornings for garden light",
       "conciergeCrowd": "Weekends busier after 11 AM",
-      "confidence": "verified",
-      "sourceUrl": "https://vizcaya.org/"
+      "confidence": "historical",
+      "sourceUrl": "https://vizcaya.org/",
+      "verification": {
+        "status": "source_blocked_or_unavailable",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-pamm-admission",
@@ -34,13 +38,13 @@
       "officialPriceUsd": 18,
       "discountPriceUsd": 16,
       "sourceName": "PAMM Direct",
-      "expiresInDays": 45,
-      "expiresAt": "2026-07-14T02:48:20.849334Z",
+      "expiresInDays": 44,
+      "expiresAt": "2027-01-27T01:50:51.595Z",
       "placeId": "place-miami-perez-art",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 82,
-      "milesFromOrlando": 2.0,
+      "milesFromOrlando": 2,
       "itineraryTags": [
         "pamm",
         "culture",
@@ -48,8 +52,12 @@
         "rainy-day"
       ],
       "conciergeBestDay": "Rainy afternoons or sunset terrace",
-      "confidence": "verified",
-      "sourceUrl": "https://www.pamm.org/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.pamm.org/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-frost-science",
@@ -58,21 +66,25 @@
       "officialPriceUsd": 32,
       "discountPriceUsd": 28,
       "sourceName": "Frost Science Direct",
-      "expiresInDays": 21,
-      "expiresAt": "2026-06-20T02:48:20.849334Z",
+      "expiresInDays": 20,
+      "expiresAt": "2027-01-03T01:50:51.595Z",
       "placeId": "place-miami-frost-science",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 85,
-      "milesFromOrlando": 2.0,
+      "milesFromOrlando": 2,
       "itineraryTags": [
         "frost-science",
         "family",
         "rainy-day"
       ],
       "conciergeBestDay": "Weekday mornings",
-      "confidence": "verified",
-      "sourceUrl": "https://www.frostscience.org/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.frostscience.org/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-everglades-airboat",
@@ -81,13 +93,13 @@
       "officialPriceUsd": 45,
       "discountPriceUsd": 38,
       "sourceName": "Miami Tour Partners",
-      "expiresInDays": 14,
-      "expiresAt": "2026-06-13T02:48:20.849334Z",
+      "expiresInDays": 13,
+      "expiresAt": "2026-12-27T01:50:51.595Z",
       "placeId": "place-miami-everglades",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 90,
-      "milesFromOrlando": 35.0,
+      "milesFromOrlando": 35,
       "itineraryTags": [
         "everglades",
         "adventure",
@@ -96,7 +108,11 @@
       ],
       "conciergeBestDay": "Dry season mornings",
       "conciergeCrowd": "Book first slot for wildlife",
-      "confidence": "high"
+      "confidence": "estimated",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-biscayne-boat-tour",
@@ -105,21 +121,25 @@
       "officialPriceUsd": 38,
       "discountPriceUsd": 32,
       "sourceName": "Bayside Partners",
-      "expiresInDays": 20,
-      "expiresAt": "2026-06-19T02:48:20.849334Z",
+      "expiresInDays": 19,
+      "expiresAt": "2027-01-02T01:50:51.595Z",
       "placeId": "place-miami-bayside-harbor",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 78,
-      "milesFromOrlando": 1.0,
+      "milesFromOrlando": 1,
       "itineraryTags": [
         "biscayne",
         "waterfront",
         "scenic"
       ],
       "conciergeBestDay": "Sunset departure",
-      "confidence": "verified",
-      "sourceUrl": "https://www.baysidemarketplace.com/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.baysidemarketplace.com/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-wynwood-art-walk",
@@ -128,13 +148,13 @@
       "officialPriceUsd": 35,
       "discountPriceUsd": 29,
       "sourceName": "Wynwood Partners",
-      "expiresInDays": 18,
-      "expiresAt": "2026-06-17T02:48:20.849334Z",
+      "expiresInDays": 17,
+      "expiresAt": "2026-12-31T01:50:51.595Z",
       "placeId": "place-miami-wynwood-walls",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 86,
-      "milesFromOrlando": 5.0,
+      "milesFromOrlando": 5,
       "itineraryTags": [
         "wynwood",
         "arts",
@@ -142,8 +162,12 @@
         "walkable"
       ],
       "conciergeBestDay": "Sat 10 AM or weekday afternoons",
-      "confidence": "high",
-      "sourceUrl": "https://www.thewynwoodwalls.com/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.thewynwoodwalls.com/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-art-deco-walk",
@@ -152,13 +176,13 @@
       "officialPriceUsd": 30,
       "discountPriceUsd": 25,
       "sourceName": "MDPL Authorized Guide",
-      "expiresInDays": 25,
-      "expiresAt": "2026-06-24T02:48:20.849334Z",
+      "expiresInDays": 24,
+      "expiresAt": "2027-01-07T01:50:51.595Z",
       "placeId": "place-miami-ocean-drive",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 80,
-      "milesFromOrlando": 4.0,
+      "milesFromOrlando": 4,
       "itineraryTags": [
         "art-deco",
         "south-beach",
@@ -166,8 +190,12 @@
         "walkable"
       ],
       "conciergeBestDay": "Morning before beach heat",
-      "confidence": "verified",
-      "sourceUrl": "https://mdpl.org/"
+      "confidence": "estimated",
+      "sourceUrl": "https://mdpl.org/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-little-havana-food",
@@ -176,13 +204,13 @@
       "officialPriceUsd": 65,
       "discountPriceUsd": 55,
       "sourceName": "Miami Culinary Tours",
-      "expiresInDays": 12,
-      "expiresAt": "2026-06-11T02:48:20.849334Z",
+      "expiresInDays": 11,
+      "expiresAt": "2026-12-25T01:50:51.595Z",
       "placeId": "place-miami-little-havana",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 84,
-      "milesFromOrlando": 6.0,
+      "milesFromOrlando": 6,
       "itineraryTags": [
         "little-havana",
         "foodie",
@@ -190,8 +218,12 @@
         "local"
       ],
       "conciergeBestDay": "Weekend mornings",
-      "confidence": "high",
-      "sourceUrl": "https://www.miamiculinarytours.com/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.miamiculinarytours.com/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-seaquarium",
@@ -200,21 +232,25 @@
       "officialPriceUsd": 55,
       "discountPriceUsd": 47,
       "sourceName": "Seaquarium Authorized Partner",
-      "expiresInDays": 28,
-      "expiresAt": "2026-06-27T02:48:20.849334Z",
+      "expiresInDays": 27,
+      "expiresAt": "2027-01-10T01:50:51.595Z",
       "unsplashPhotoId": "X_LNSoZ7xeM",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 72,
-      "milesFromOrlando": 8.0,
+      "milesFromOrlando": 8,
       "itineraryTags": [
         "seaquarium",
         "family",
         "waterfront"
       ],
       "conciergeBestDay": "Weekday mornings",
-      "confidence": "verified",
-      "sourceUrl": "https://www.miamiseaquarium.com/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.miamiseaquarium.com/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-jungle-island",
@@ -223,19 +259,23 @@
       "officialPriceUsd": 42,
       "discountPriceUsd": 36,
       "sourceName": "Jungle Island Direct",
-      "expiresInDays": 22,
-      "expiresAt": "2026-06-21T02:48:20.849334Z",
+      "expiresInDays": 21,
+      "expiresAt": "2027-01-04T01:50:51.595Z",
       "unsplashPhotoId": "sWK9wki5zHU",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 68,
-      "milesFromOrlando": 4.0,
+      "milesFromOrlando": 4,
       "itineraryTags": [
         "jungle-island",
         "family"
       ],
-      "confidence": "high",
-      "sourceUrl": "https://www.jungleisland.com/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.jungleisland.com/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-zoo",
@@ -244,21 +284,25 @@
       "officialPriceUsd": 25,
       "discountPriceUsd": 22,
       "sourceName": "Zoo Miami Direct",
-      "expiresInDays": 30,
-      "expiresAt": "2026-06-29T02:48:20.849334Z",
+      "expiresInDays": 29,
+      "expiresAt": "2027-01-12T01:50:51.595Z",
       "unsplashPhotoId": "pXe2PzLwVgA",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 75,
-      "milesFromOrlando": 18.0,
+      "milesFromOrlando": 18,
       "itineraryTags": [
         "zoo",
         "family",
         "day-trip"
       ],
       "conciergeBestDay": "Weekday mornings — shade paths",
-      "confidence": "verified",
-      "sourceUrl": "https://www.zoomiami.org/"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.zoomiami.org/",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-yacht-sunset",
@@ -267,13 +311,13 @@
       "officialPriceUsd": 189,
       "discountPriceUsd": 159,
       "sourceName": "Luxora Partner Fleet",
-      "expiresInDays": 10,
-      "expiresAt": "2026-06-09T02:48:20.849334Z",
+      "expiresInDays": 9,
+      "expiresAt": "2026-12-23T01:50:51.595Z",
       "unsplashPhotoId": "JZYQ_P94T-Q",
       "familyFriendly": false,
       "luxury": true,
       "popularityScore": 91,
-      "milesFromOrlando": 2.0,
+      "milesFromOrlando": 2,
       "itineraryTags": [
         "yacht",
         "luxury",
@@ -281,7 +325,11 @@
         "romantic"
       ],
       "conciergeBestDay": "Clear evenings · Thu–Sun",
-      "confidence": "limited"
+      "confidence": "limited",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-spa-day-pass",
@@ -290,13 +338,13 @@
       "officialPriceUsd": 120,
       "discountPriceUsd": 99,
       "sourceName": "Spa Partner Network",
-      "expiresInDays": 15,
-      "expiresAt": "2026-06-14T02:48:20.849334Z",
+      "expiresInDays": 14,
+      "expiresAt": "2026-12-28T01:50:51.595Z",
       "unsplashPhotoId": "z78FxiNCA5w",
       "familyFriendly": false,
       "luxury": true,
       "popularityScore": 79,
-      "milesFromOrlando": 5.0,
+      "milesFromOrlando": 5,
       "itineraryTags": [
         "wellness",
         "spa",
@@ -304,7 +352,11 @@
         "rainy-day"
       ],
       "conciergeBestDay": "Rainy-day pivot",
-      "confidence": "high"
+      "confidence": "estimated",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     },
     {
       "id": "deal-miami-key-biscayne-bike",
@@ -313,13 +365,13 @@
       "officialPriceUsd": 35,
       "discountPriceUsd": 28,
       "sourceName": "Crandon Park Partners",
-      "expiresInDays": 20,
-      "expiresAt": "2026-06-19T02:48:20.849334Z",
+      "expiresInDays": 19,
+      "expiresAt": "2027-01-02T01:50:51.595Z",
       "placeId": "place-miami-key-biscayne",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 76,
-      "milesFromOrlando": 10.0,
+      "milesFromOrlando": 10,
       "itineraryTags": [
         "key-biscayne",
         "beach",
@@ -327,8 +379,31 @@
         "family"
       ],
       "conciergeBestDay": "Weekday afternoons",
-      "confidence": "verified",
-      "sourceUrl": "https://www.miamidade.gov/global/parks/crandon-beach-park.page"
+      "confidence": "estimated",
+      "sourceUrl": "https://www.miamidade.gov/global/parks/crandon-beach-park.page",
+      "verification": {
+        "status": "estimated_not_live_verified",
+        "checkedAt": "2026-12-14T01:50:51.595Z"
+      }
     }
-  ]
+  ],
+  "intelligence": {
+    "reason": "cli",
+    "startedAt": "2026-12-14T01:50:38.902Z",
+    "finishedAt": "2026-12-14T01:50:51.595Z",
+    "probes": [
+      {
+        "dealId": "deal-miami-vizcaya-admission",
+        "autonomous": true,
+        "mode": "polite_html_probe",
+        "ok": false,
+        "blocked": true,
+        "officialPriceUsd": null,
+        "discountPriceUsd": null,
+        "sourceUrl": "https://vizcaya.org/visit/tickets/",
+        "detail": "anti_bot_challenge"
+      }
+    ]
+  },
+  "publishedBy": "ticket_price_worker"
 }

@@ -17,7 +17,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     itineraryTags: ['vizcaya', 'culture', 'romantic'],
     conciergeBestDay: 'Wed–Fri mornings for garden light',
     conciergeCrowd: 'Weekends busier after 11 AM',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-pamm-admission',
@@ -33,7 +33,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 2,
     itineraryTags: ['pamm', 'culture', 'arts', 'rainy-day'],
     conciergeBestDay: 'Rainy afternoons or sunset terrace',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-frost-science',
@@ -49,7 +49,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 2,
     itineraryTags: ['frost-science', 'family', 'rainy-day'],
     conciergeBestDay: 'Weekday mornings',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-everglades-airboat',
@@ -66,7 +66,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     itineraryTags: ['everglades', 'adventure', 'nature', 'day-trip'],
     conciergeBestDay: 'Dry season mornings',
     conciergeCrowd: 'Book first slot for wildlife',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-biscayne-boat-tour',
@@ -82,7 +82,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 1,
     itineraryTags: ['biscayne', 'waterfront', 'scenic'],
     conciergeBestDay: 'Sunset departure',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-wynwood-art-walk',
@@ -98,7 +98,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 5,
     itineraryTags: ['wynwood', 'arts', 'culture', 'walkable'],
     conciergeBestDay: 'Sat 10 AM or weekday afternoons',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-art-deco-walk',
@@ -114,7 +114,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 4,
     itineraryTags: ['art-deco', 'south-beach', 'culture', 'walkable'],
     conciergeBestDay: 'Morning before beach heat',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-little-havana-food',
@@ -130,7 +130,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 6,
     itineraryTags: ['little-havana', 'foodie', 'culture', 'local'],
     conciergeBestDay: 'Weekend mornings',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-seaquarium',
@@ -146,7 +146,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 8,
     itineraryTags: ['seaquarium', 'family', 'waterfront'],
     conciergeBestDay: 'Weekday mornings',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-jungle-island',
@@ -161,7 +161,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     popularityScore: 68,
     milesFromOrlando: 4,
     itineraryTags: ['jungle-island', 'family'],
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-zoo',
@@ -177,7 +177,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 18,
     itineraryTags: ['zoo', 'family', 'day-trip'],
     conciergeBestDay: 'Weekday mornings — shade paths',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-yacht-sunset',
@@ -211,7 +211,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 5,
     itineraryTags: ['wellness', 'spa', 'luxury', 'rainy-day'],
     conciergeBestDay: 'Rainy-day pivot',
-    confidence: DealConfidence.high,
+    confidence: DealConfidence.estimated,
   ),
   TicketDeal(
     id: 'deal-miami-key-biscayne-bike',
@@ -227,7 +227,7 @@ final miamiTicketDealsCatalog = <TicketDeal>[
     milesFromOrlando: 10,
     itineraryTags: ['key-biscayne', 'beach', 'outdoor', 'family'],
     conciergeBestDay: 'Weekday afternoons',
-    confidence: DealConfidence.verified,
+    confidence: DealConfidence.estimated,
   ),
 ];
 

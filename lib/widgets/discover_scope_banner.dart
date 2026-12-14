@@ -14,7 +14,10 @@ class DiscoverScopeBanner extends StatelessWidget {
       listenable: DiscoverRadiusController.instance,
       builder: (context, _) {
         final radius = DiscoverRadiusController.instance.radius;
-        final count = PlacesRepository.instance.countWithinRadius(radius);
+        // Curated-only: OSM Orlando metro dump is ~2.5k venues and reads as
+        // fabricated scale if shown as "destinations" without qualification.
+        final count =
+            PlacesRepository.instance.countCuratedWithinRadius(radius);
         final l = context.l10n;
         final label = radius.isUnlimited
             ? l.scopeDestinationsAll(count)

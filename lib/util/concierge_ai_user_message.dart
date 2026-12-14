@@ -27,7 +27,7 @@ ConciergeAiUserMessage conciergeAiUserMessage(
           voiceText: l.conciergeAiErrorVoice,
         ),
       ConciergeAiFailureKind.functionNotFound => ConciergeAiUserMessage(
-          chatText: l.conciergeAiFunctionNotFound(error.functionSlug ?? ''),
+          chatText: l.conciergeAiFunctionNotFound,
           voiceText: l.conciergeAiErrorVoice,
         ),
       ConciergeAiFailureKind.unauthorized => ConciergeAiUserMessage(

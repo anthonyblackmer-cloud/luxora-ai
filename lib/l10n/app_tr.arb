@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "Kaydedilen gezileri yedeklemek için oturum açın",
   "cloudTripsMoreSubSyncing": "Senkronize ediliyor…",
-  "cloudTripsNotConfigured": "Bulut yedekleme, Supabase (geliştirme kurulumu) gerektirir",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "Oturum açma kodunu gönder",
   "cloudTripsSignOut": "oturumu Kapat",
   "cloudTripsSubtitle": "Kayıtlı gezileriniz, oturum açtığınızda cihazlar arasında senkronize edilir; tüm şehir kilit açma işlemlerine dahildir.",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "Gündeminize uygun bilet fırsatları",
   "conciergeAgendaSyncFailed": "Harita ve Gündem güncellenmedi. Açık bir isteği deneyin, örneğin: 4 günlük bir Disney ve Universal gezisi planlayın.",
   "conciergeAgendaUpdatedSnack": "Harita ve Gündemde ajandanız hazır",
-  "conciergeAiAuthFailed": "Luxora, Supabase ile kimlik doğrulaması yapamadı — SUPABASE_ANON_KEY'in projenizle eşleştiğini bir kez daha kontrol edin.",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "Şu anda Luxora'ya ulaşamadım. Bağlantınızı kontrol edip tekrar deneyin.",
   "conciergeAiErrorVoice": "Üzgünüm, şu anda Luxora'nın kapı görevlisine bağlanamadım.",
-  "conciergeAiFunctionNotFound": "Luxora, \"{function}\" konsiyerj kenar işlevini bulamadı. Bunu Supabase'de dağıtın veya bu yapıda SUPABASE_CONCIERGE_FUNCTION sorununu düzeltin.",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Luxora'nın canlı destek ekibi henüz bu yapıya bağlanmadı; Supabase URL'si ve anon anahtarının uygulamaya eklenmesi ve uç işlevinin konuşlandırılması gerekiyor. Harita ve seyahat planı hâlâ çalışıyor; kurulum için docs/CONCIERGE_AI.md adresine bakın.",
-  "conciergeAiOpenAiNotReady": "Luxora seni duydu ama kapıcı beyni henüz çevrimiçi değil. Edge işlevi (parlak işlemci) için Supabase gizli dizilerinde OPENAI_API_KEY'i ayarlayın ve tekrar deneyin.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "Gündeminiz Harita ve Gündem üzerindedir. Bu sohbeti arşivledim ve yeni bir başlangıç ​​yaptım; günü düzenleyin, fırsatlar bulun veya yeni bir şeyler sorun.",
   "conciergeGreetingAfternoon": "Tünaydın.",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Kalabalık istihbaratı",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "Gizli yerler",
   "gemsPillInsider": "İçeriden ipuçları",
   "gemsPillLocal": "Yalnızca yerel",
   "gemsSearchHint": "Gizli mücevherleri ve destinasyonları arayın…",
-  "gemsSubtitle": "Yerel halkın koruduğu gizli keşifler; neden özel olduğu, ne zaman gidileceği, ne kadar kalabalık olduğu ve kartpostallarda bulamayacağınız ipuçları.",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "Gizli Mücevher",
   "goldenHourKindBeach": "Sahil gün batımı penceresi",
   "goldenHourKindRooftop": "Çatıdaki altın saat",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "Burger değil, günlük avı sipariş edin; kuyruk uzaktaki pencerede daha hızlı hareket eder.",
   "mapAiPowers": "Yapay zeka harita güçleri",
   "mapBadge": "Yapay Zeka HARİTASI",
-  "mapBookingTitle": "Sorunsuz rezervasyon (iş ortakları)",
-  "mapCapCrowdDesc": "Parklar, kaplıcalar ve viral noktalar siz gelmeden sakinleştiğinde.",
-  "mapCapCrowdTitle": "Kalabalık tahmini",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "Akıllı sıralama, önemli anlar arasında trafikte oturmak yerine hissederek zaman geçirmenizi sağlar.",
   "mapCapDriveTitle": "Sürüş süresi optimizasyonu",
   "mapCapGemsDesc": "Sadece en iyi 10 turist durağı değil, rotanız boyunca içeriden öğrenilen bilgiler ortaya çıktı.",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "Ruh halinize dayalı rotalar",
   "mapCapPersonalDesc": "Seyahat hissiniz, hızınız ve bütçeniz haritayı gerçek zamanlı olarak yeniden şekillendirir.",
   "mapCapPersonalTitle": "Rota kişiselleştirme",
-  "mapCapSunsetDesc": "Gökyüzü ve kalabalık modellerine göre altın saatin önümüzdeki 90 dakika içinde en iyi vurduğu yer.",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "Şu anki en iyi gün batımı",
   "mapCapWeatherDesc": "Yağmur yedekleme yolları ve plajlar, çatılar ve su kaynakları için canlı pencereler.",
   "mapCapWeatherTitle": "Hava durumuna duyarlı öneriler",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Kaynaklarda, parklarda ve viral çatılarda gerçek zamanlı yoğunluk; buna değer mi?",
-  "mapFutureCrowdTitle": "Canlı kalabalık ısısı",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "Taahhüt etmeden önce sürtünme puanı - vale, garaj veya araç paylaşımı en iyi nokta.",
   "mapFutureParkingTitle": "Park etme zorluğu",
-  "mapFutureRerouteDesc": "Hava değişimi mi yoksa kalabalık artışı mı? Günün geri kalanını yeniden şekillendirmek için tek dokunuş.",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "Kendiliğinden yeniden yönlendirme",
   "mapFutureTrafficDesc": "Stres ağırlıklı yönlendirme; yalnızca dakikalar değil, sürücünün nasıl hissedeceği.",
   "mapFutureTrafficTitle": "Sürtünme puanını artırın",
   "mapHotelIntelBannerBody": "Oteliniz sürüş sürelerini, günün akışını ve nerede yemek yediğinizi şekillendirir. Luxora rezervasyon baskısı olmadan seçim yapmanıza yardımcı olur.",
   "mapHotelIntelBannerCta": "Hotel Intelligence'ı keşfedin",
   "mapHotelIntelBannerTitle": "Doğru ana üssü seçin",
-  "mapNavLayerSubtitle": "Keşfin ötesinde - şu anda durmaya değip değmeyeceğine dair canlı istihbarat.",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "Yapay zeka gezinme katmanı (sonraki)",
   "mapParkingAtStop": "Park yeri: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "Zaten tatilinize binlerce dolar harcıyorsunuz. Deneyimi şansa bırakmayın.",
   "paywallFeatureAiConcierge": "Yapay Zeka Danışmanı",
   "paywallFeatureCloudBackup": "Bulut Gezisi Yedekleme",
-  "paywallFeatureCrowdIntel": "Kalabalık İstihbaratı",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "Yemek Önerileri",
   "paywallFeatureGpsNav": "GPS Navigasyonu",
   "paywallFeatureHiddenGems": "Gizli Mücevher",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "Ayrıntılar için dokunun",
   "savedFavoritesEmpty": "Hedefleri haritada veya yayında yer imlerine ekleyin; burada görünecekler.",
   "savedFavoritesTitle": "Favoriler kaydedildi",
-  "scopeDestinationsAll": "{count} varış noktası · tüm Florida",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "Orlando'nun {radius} dahilindeki {count} varış noktası",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{hub} bölgesinin {radius} dahilindeki {count} hedef",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "Seyahat tarihleri",
   "tripsEmptyBody": "İlk seyahatinizi planlayın ve istediğiniz zaman tekrar ziyaret etmeye hazır olarak burada görünsün.",
   "tripsEmptyTitle": "Henüz kayıtlı gezi yok",
-  "tripsFooter": "Ruh hali kataloğundan gezi kapakları · Supabase senkronizasyonu Aşama 2",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "Canlı hava durumu",
   "tripsNextUp": "Sonraki",
   "tripsOpenAgenda": "Tüm gündemi aç",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "Yeni bir gezi planlayın",
   "tripsSaveDates": "Tarihleri ​​kaydet",
   "tripsShare": "Paylaşmak",
-  "tripsSubtitle": "Canlı bir anlık görüntü için bir geziye dokunun (bir sonraki an, hava durumu, gün batımı ve zaman çizelgesi).",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "Gün batımı penceresi",
   "tripsTimelineSnapshot": "Zaman çizelgesi anlık görüntüsü",
   "tripsTitle": "Kaydedilen geziler",

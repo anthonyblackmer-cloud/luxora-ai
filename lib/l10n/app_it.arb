@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "Accedi per eseguire il backup dei viaggi salvati",
   "cloudTripsMoreSubSyncing": "Sincronizzazione…",
-  "cloudTripsNotConfigured": "Il backup sul cloud richiede Supabase (configurazione di sviluppo)",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "Invia il codice di accesso",
   "cloudTripsSignOut": "disconnessione",
   "cloudTripsSubtitle": "I tuoi viaggi salvati si sincronizzano su tutti i dispositivi quando accedi, incluso con qualsiasi sblocco della città.",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "Offerte di biglietti adatte alla tua agenda",
   "conciergeAgendaSyncFailed": "La mappa e l'agenda non sono state aggiornate. Prova una richiesta chiara, ad esempio: pianifica un viaggio Disney e Universal di 4 giorni.",
   "conciergeAgendaUpdatedSnack": "La tua agenda è pronta su Mappa e Agenda",
-  "conciergeAiAuthFailed": "Luxora non è riuscita ad autenticarsi con Supabase: ricontrolla che SUPABASE_ANON_KEY corrisponda al tuo progetto.",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "Non potrei raggiungere Luxora in questo momento. Controlla la connessione e riprova.",
   "conciergeAiErrorVoice": "Mi spiace, non sono riuscito a connettermi al concierge di Luxora in questo momento.",
-  "conciergeAiFunctionNotFound": "Luxora non è riuscita a trovare la funzione concierge edge \"{function}\". Distribuiscilo in Supabase o correggi SUPABASE_CONCIERGE_FUNCTION su questa build.",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Il concierge live di Luxora non è ancora collegato a questa build: l'URL Supabase e la chiave anon devono essere inseriti nell'app e la funzione edge implementata. La mappa e l'itinerario funzionano ancora; vedere docs/CONCIERGE_AI.md per la configurazione.",
-  "conciergeAiOpenAiNotReady": "Luxora ti ha sentito, ma il cervello del concierge non è ancora online. Imposta OPENAI_API_KEY nei segreti Supabase per la funzione edge (processore luminoso), quindi riprova.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "La tua agenda è su Mappa e Agenda. Ho archiviato questa chat e ho ricominciato da capo: modifica la giornata, trova offerte o chiedi qualcosa di nuovo.",
   "conciergeGreetingAfternoon": "Buon pomeriggio.",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Informazioni sulla folla",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "Luoghi nascosti",
   "gemsPillInsider": "Consigli utili",
   "gemsPillLocal": "Solo locale",
   "gemsSearchHint": "Cerca gemme e destinazioni nascoste...",
-  "gemsSubtitle": "Scoperte segrete custodite dalla gente del posto: perché è speciale, quando andare, quanto è affollato e consigli che non troverai su una cartolina.",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "Gemme nascoste",
   "goldenHourKindBeach": "Finestra al tramonto sulla spiaggia",
   "goldenHourKindRooftop": "Ora d'oro sul tetto",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "Ordina il pescato giornaliero, non l'hamburger: la fila si muove più velocemente allo sportello più lontano.",
   "mapAiPowers": "Poteri della mappa dell'IA",
   "mapBadge": "MAPPA DELL'AI",
-  "mapBookingTitle": "Prenotazione senza soluzione di continuità (partner)",
-  "mapCapCrowdDesc": "Quando i parchi, le sorgenti e i luoghi virali si calmano, prima del tuo arrivo.",
-  "mapCapCrowdTitle": "Previsione della folla",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "Sequenze intelligenti per trascorrere il tempo con le emozioni, senza restare seduti nel traffico tra i momenti salienti.",
   "mapCapDriveTitle": "Ottimizzazione del tempo di guida",
   "mapCapGemsDesc": "Segnalazioni privilegiate sono emerse lungo il tuo percorso, non solo tra le 10 principali fermate turistiche.",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "Percorsi basati sull'umore",
   "mapCapPersonalDesc": "Le sensazioni, il ritmo e il budget del tuo viaggio rimodellano la mappa in tempo reale.",
   "mapCapPersonalTitle": "Personalizzazione del percorso",
-  "mapCapSunsetDesc": "Dove l'ora d'oro colpisce meglio nei prossimi 90 minuti in base allo schema del cielo e della folla.",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "Il miglior tramonto in questo momento",
   "mapCapWeatherDesc": "Percorsi di backup della pioggia e finestre live per spiagge, tetti e sorgenti.",
   "mapCapWeatherTitle": "Suggerimenti basati sul meteo",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Densità in tempo reale su sorgenti, parchi e tetti virali: ne vale la pena adesso?",
-  "mapFutureCrowdTitle": "Calore della folla dal vivo",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "Punteggio di attrito prima di impegnarti: parcheggiatore, garage o rideshare punto debole.",
   "mapFutureParkingTitle": "Difficoltà di parcheggio",
-  "mapFutureRerouteDesc": "Cambiamenti climatici o aumento della folla? Un tocco per rimodellare il resto della tua giornata.",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "Reindirizzamento spontaneo",
   "mapFutureTrafficDesc": "Percorsi ponderati in base allo stress: non solo minuti, ma come si sentirà la guida.",
   "mapFutureTrafficTitle": "Guida il punteggio di attrito",
   "mapHotelIntelBannerBody": "Il tuo hotel determina i tempi di guida, il flusso della giornata e dove mangi. Luxora ti aiuta a scegliere, senza pressioni sulla prenotazione.",
   "mapHotelIntelBannerCta": "Esplora l'intelligenza alberghiera",
   "mapHotelIntelBannerTitle": "Scegli la base di partenza giusta",
-  "mapNavLayerSubtitle": "Oltre la scoperta: informazioni in tempo reale per capire se vale la pena fermarsi in questo momento.",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "Livello di navigazione AI (successivo)",
   "mapParkingAtStop": "Parcheggio: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "Stai già spendendo migliaia di euro per le tue vacanze. Non lasciare l'esperienza al caso.",
   "paywallFeatureAiConcierge": "Portineria dell'AI",
   "paywallFeatureCloudBackup": "Backup del viaggio nel cloud",
-  "paywallFeatureCrowdIntel": "Intelligenza della folla",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "Consigli per i pasti",
   "paywallFeatureGpsNav": "Navigazione GPS",
   "paywallFeatureHiddenGems": "Gemme nascoste",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "Tocca per i dettagli",
   "savedFavoritesEmpty": "Aggiungi le destinazioni ai segnalibri sulla mappa o sul feed: verranno visualizzate qui.",
   "savedFavoritesTitle": "Preferiti salvati",
-  "scopeDestinationsAll": "{count} destinazioni · tutta la Florida",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} destinazioni · entro {radius} da Orlando",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} destinazioni · entro {radius} da {hub}",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "Date del viaggio",
   "tripsEmptyBody": "Pianifica il tuo primo viaggio e apparirà qui, pronto per essere rivisitato in qualsiasi momento.",
   "tripsEmptyTitle": "Nessun viaggio ancora salvato",
-  "tripsFooter": "Copertine di viaggio dal catalogo mood · Sincronizzazione Supabase Fase 2",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "Meteo in diretta",
   "tripsNextUp": "Il prossimo passo",
   "tripsOpenAgenda": "Apri l'agenda completa",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "Pianifica un nuovo viaggio",
   "tripsSaveDates": "Salva le date",
   "tripsShare": "Condividere",
-  "tripsSubtitle": "Tocca un viaggio per un'istantanea in tempo reale: momento successivo, meteo, tramonto e sequenza temporale.",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "Finestra al tramonto",
   "tripsTimelineSnapshot": "Istantanea della sequenza temporale",
   "tripsTitle": "Viaggi salvati",

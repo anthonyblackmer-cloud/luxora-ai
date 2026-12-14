@@ -252,8 +252,15 @@ class PlacesRepository extends ChangeNotifier {
     }).toList();
   }
 
+  /// Full discover pool (curated + OSM). Prefer [countCuratedWithinRadius] for
+  /// customer-facing banners — OSM metro dumps inflate counts into the thousands.
   int countWithinRadius(DiscoverRadius radius) =>
       placesWithinRadius(radius).length;
+
+  /// Editorial / curated destinations only (excludes bulk OSM imports).
+  int countCuratedWithinRadius(DiscoverRadius radius) => placesWithinRadius(radius)
+      .where((p) => p.source != LuxPlaceSource.osm)
+      .length;
 
   /// Text search over the curated catalog (title, city, tags, category).
   List<LuxPlace> searchPlaces(

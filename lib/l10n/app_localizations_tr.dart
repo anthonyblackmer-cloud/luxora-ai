@@ -544,11 +544,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ticketConfidenceLimited => 'Sınırlı süre';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => 'Luxora tavsiyesi';
 
   @override
-  String get ticketInsightDisneyPass =>
-      'Seyahat programınıza göre, tek günlük biletler yerine 3 günlük Walt Disney World pass bileti ailenize yaklaşık 120 USD tasarruf sağlayabilir.';
+  String ticketInsightDisneyPass(String amount) {
+    return 'Seyahat programınıza göre, tek günlük biletler yerine 3 günlük Walt Disney World pass bileti ailenize yaklaşık 120 USD tasarruf sağlayabilir.';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -709,17 +716,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return 'Orlando\'nun $radius dahilindeki $count varış noktası';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$hub bölgesinin $radius dahilindeki $count hedef';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count varış noktası · tüm Florida';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -936,7 +943,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Yerel halkın koruduğu gizli keşifler; neden özel olduğu, ne zaman gidileceği, ne kadar kalabalık olduğu ve kartpostallarda bulamayacağınız ipuçları.';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => 'Gizli yerler';
@@ -948,7 +955,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gemsPillInsider => 'İçeriden ipuçları';
 
   @override
-  String get gemsPillCrowd => 'Kalabalık istihbaratı';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1687,20 +1694,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora\'nın canlı destek ekibi henüz bu yapıya bağlanmadı; Supabase URL\'si ve anon anahtarının uygulamaya eklenmesi ve uç işlevinin konuşlandırılması gerekiyor. Harita ve seyahat planı hâlâ çalışıyor; kurulum için docs/CONCIERGE_AI.md adresine bakın.';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora seni duydu ama kapıcı beyni henüz çevrimiçi değil. Edge işlevi (parlak işlemci) için Supabase gizli dizilerinde OPENAI_API_KEY\'i ayarlayın ve tekrar deneyin.';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora, \"$function\" konsiyerj kenar işlevini bulamadı. Bunu Supabase\'de dağıtın veya bu yapıda SUPABASE_CONCIERGE_FUNCTION sorununu düzeltin.';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora, Supabase ile kimlik doğrulaması yapamadı — SUPABASE_ANON_KEY\'in projenizle eşleştiğini bir kez daha kontrol edin.';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'Yapay zeka harita güçleri';
@@ -1710,10 +1716,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Keşfin ötesinde - şu anda durmaya değip değmeyeceğine dair canlı istihbarat.';
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => 'Sorunsuz rezervasyon (iş ortakları)';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => 'Ruh halinize dayalı rotalar';
@@ -1741,14 +1747,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'Gökyüzü ve kalabalık modellerine göre altın saatin önümüzdeki 90 dakika içinde en iyi vurduğu yer.';
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => 'Kalabalık tahmini';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
   String get mapCapCrowdDesc =>
-      'Parklar, kaplıcalar ve viral noktalar siz gelmeden sakinleştiğinde.';
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => 'Yakındaki gizli mücevherler';
@@ -1765,11 +1771,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Seyahat hissiniz, hızınız ve bütçeniz haritayı gerçek zamanlı olarak yeniden şekillendirir.';
 
   @override
-  String get mapFutureCrowdTitle => 'Canlı kalabalık ısısı';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
   String get mapFutureCrowdDesc =>
-      'Kaynaklarda, parklarda ve viral çatılarda gerçek zamanlı yoğunluk; buna değer mi?';
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => 'Park etme zorluğu';
@@ -1790,7 +1796,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      'Hava değişimi mi yoksa kalabalık artışı mı? Günün geri kalanını yeniden şekillendirmek için tek dokunuş.';
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1826,11 +1832,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Canlı bir anlık görüntü için bir geziye dokunun (bir sonraki an, hava durumu, gün batımı ve zaman çizelgesi).';
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
   String get tripsFooter =>
-      'Ruh hali kataloğundan gezi kapakları · Supabase senkronizasyonu Aşama 2';
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => 'Yeni bir gezi planlayın';
@@ -2002,7 +2008,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'Bulut yedekleme, Supabase (geliştirme kurulumu) gerektirir';
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => 'Bulut Gezisi Yedekleme';
@@ -3486,7 +3492,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'Hava Durumu Danışmanı';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Kalabalık İstihbaratı';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'GPS Navigasyonu';

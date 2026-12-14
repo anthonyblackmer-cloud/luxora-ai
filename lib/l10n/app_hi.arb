@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "सहेजी गई यात्राओं का बैकअप लेने के लिए साइन इन करें",
   "cloudTripsMoreSubSyncing": "सिंक हो रहा है...",
-  "cloudTripsNotConfigured": "क्लाउड बैकअप के लिए सुपाबेस (डेव सेटअप) की आवश्यकता होती है",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "साइन-इन कोड भेजें",
   "cloudTripsSignOut": "साइन आउट",
   "cloudTripsSubtitle": "जब आप साइन इन करते हैं तो आपकी सहेजी गई यात्राएं सभी डिवाइसों में सिंक हो जाती हैं - किसी भी शहर अनलॉक के साथ शामिल होती हैं।",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "टिकट सौदे आपके एजेंडे से मेल खाते हैं",
   "conciergeAgendaSyncFailed": "मानचित्र व एजेंडा अपडेट नहीं हुआ। उदाहरण के लिए, एक स्पष्ट अनुरोध आज़माएँ: 4-दिवसीय डिज़्नी और यूनिवर्सल यात्रा की योजना बनाएं।",
   "conciergeAgendaUpdatedSnack": "आपका एजेंडा मानचित्र और एजेंडा पर तैयार है",
-  "conciergeAiAuthFailed": "लक्सोरा सुपाबेस के साथ प्रमाणित नहीं कर सका - दोबारा जांचें कि SUPABASE_ANON_KEY आपके प्रोजेक्ट से मेल खाता है।",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "मैं अभी लक्सोरा नहीं पहुँच सका। अपना कनेक्शन जांचें और पुनः प्रयास करें।",
   "conciergeAiErrorVoice": "क्षमा करें - मैं अभी लक्सोरा के दरबान से संपर्क नहीं कर सका।",
-  "conciergeAiFunctionNotFound": "लक्सोरा को कंसीयज एज फ़ंक्शन \"{function}\" नहीं मिल सका। इसे सुपाबेस में तैनात करें या इस बिल्ड पर SUPABASE_CONCIERGE_FUNCTION को ठीक करें।",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "लक्सोरा के लाइव कंसीयज को अभी तक इस बिल्ड पर वायर्ड नहीं किया गया है - सुपाबेस यूआरएल और एनॉन कुंजी को ऐप में बेक किया जाना चाहिए, और एज फ़ंक्शन को तैनात किया जाना चाहिए। मानचित्र और यात्रा कार्यक्रम अभी भी काम करते हैं; सेटअप के लिए docs/CONCIERGE_AI.md देखें।",
-  "conciergeAiOpenAiNotReady": "लक्सोरा ने आपकी बात सुनी, लेकिन द्वारपाल मस्तिष्क अभी तक ऑनलाइन नहीं है। एज फ़ंक्शन (उज्ज्वल-प्रोसेसर) के लिए सुपरबेस रहस्यों में OPENAI_API_KEY सेट करें, फिर पुनः प्रयास करें।",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "आपका एजेंडा मानचित्र और एजेंडा पर है. मैंने इस चैट को संग्रहीत कर लिया है और नए सिरे से शुरुआत की है - दिन में बदलाव करें, सौदे खोजें, या कुछ नया पूछें।",
   "conciergeGreetingAfternoon": "शुभ दोपहर।",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "भीड़ बुद्धि",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "छुपे हुए स्थान",
   "gemsPillInsider": "अंदरूनी सूत्र युक्तियाँ",
   "gemsPillLocal": "स्थानीय केवल",
   "gemsSearchHint": "छिपे हुए रत्न और गंतव्य खोजें...",
-  "gemsSubtitle": "गुप्त खोजों पर स्थानीय लोग नजर रखते हैं - यह विशेष क्यों है, कब जाना है, इसमें कितनी भीड़ होती है, और युक्तियाँ जो आपको पोस्टकार्ड पर नहीं मिलेंगी।",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "छुपे हुए रत्न",
   "goldenHourKindBeach": "समुद्रतट सूर्यास्त खिड़की",
   "goldenHourKindRooftop": "छत पर सुनहरा घंटा",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "दैनिक कैच का ऑर्डर करें, बर्गर का नहीं - दूर की खिड़की पर लाइन तेजी से चलती है।",
   "mapAiPowers": "एआई मानचित्र शक्तियाँ",
   "mapBadge": "एआई मानचित्र",
-  "mapBookingTitle": "निर्बाध बुकिंग (साझेदार)",
-  "mapCapCrowdDesc": "जब पार्क, झरने और वायरल स्पॉट शांत हो जाएं - आपके पहुंचने से पहले।",
-  "mapCapCrowdTitle": "भीड़ की भविष्यवाणी",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "स्मार्ट अनुक्रमण ताकि आप हाइलाइट्स के बीच ट्रैफ़िक में बैठे रहने के बजाय, महसूस करने में समय व्यतीत करें।",
   "mapCapDriveTitle": "ड्राइव-समय अनुकूलन",
   "mapCapGemsDesc": "आपके मार्ग में इनसाइडर पिन सामने आए - न कि केवल शीर्ष-10 पर्यटक स्टॉप।",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "मूड आधारित मार्ग",
   "mapCapPersonalDesc": "आपकी यात्रा का अनुभव, गति और बजट वास्तविक समय में मानचित्र को नया आकार देते हैं।",
   "mapCapPersonalTitle": "मार्ग वैयक्तिकरण",
-  "mapCapSunsetDesc": "जहां आकाश और भीड़ के पैटर्न के आधार पर अगले 90 मिनट में गोल्डन ऑवर सबसे अच्छा होता है।",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "अभी सबसे अच्छा सूर्यास्त",
   "mapCapWeatherDesc": "समुद्र तटों, छतों और झरनों के लिए वर्षा बैकअप मार्ग और लाइव विंडो।",
   "mapCapWeatherTitle": "मौसम के प्रति जागरूक सुझाव",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "झरनों, पार्कों और वायरल छतों पर वास्तविक समय घनत्व - अभी इसके लायक है?",
-  "mapFutureCrowdTitle": "लाइव भीड़ गर्मी",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "आपके प्रतिबद्ध होने से पहले घर्षण स्कोर - वैलेट, गेराज, या राइडशेयर स्वीट स्पॉट।",
   "mapFutureParkingTitle": "पार्किंग की कठिनाई",
-  "mapFutureRerouteDesc": "मौसम में बदलाव या भीड़ में बढ़ोतरी? अपने शेष दिन को नया आकार देने के लिए एक टैप।",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "स्वतःस्फूर्त पुनः मार्ग",
   "mapFutureTrafficDesc": "तनाव-भारित रूटिंग - न केवल मिनट, बल्कि ड्राइव कैसा महसूस करेगी।",
   "mapFutureTrafficTitle": "ड्राइव घर्षण स्कोर",
   "mapHotelIntelBannerBody": "आपके होटल का आकार, यात्रा का समय, दिन का प्रवाह और आप कहाँ खाते हैं। लक्सोरा आपको चुनने में मदद करता है - बुकिंग के दबाव के बिना।",
   "mapHotelIntelBannerCta": "होटल इंटेलिजेंस का अन्वेषण करें",
   "mapHotelIntelBannerTitle": "सही घरेलू आधार चुनें",
-  "mapNavLayerSubtitle": "खोज से परे - इस समय रुकना उचित है या नहीं, इस पर लाइव इंटेलिजेंस।",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "एआई नेविगेशन परत (अगला)",
   "mapParkingAtStop": "पार्किंग: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "आप पहले से ही अपनी छुट्टियों पर हजारों खर्च कर रहे हैं। अनुभव को संयोग पर मत छोड़ो।",
   "paywallFeatureAiConcierge": "ऐ दरबान",
   "paywallFeatureCloudBackup": "क्लाउड ट्रिप बैकअप",
-  "paywallFeatureCrowdIntel": "भीड़ खुफिया",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "भोजन संबंधी सिफ़ारिशें",
   "paywallFeatureGpsNav": "जीपीएस नेविगेशन",
   "paywallFeatureHiddenGems": "छुपे हुए रत्न",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "विवरण के लिए टैप करें",
   "savedFavoritesEmpty": "मानचित्र या फ़ीड पर गंतव्यों को बुकमार्क करें - वे यहां दिखाई देंगे।",
   "savedFavoritesTitle": "पसंदीदा सहेजा गया",
-  "scopeDestinationsAll": "{count} गंतव्य · सभी फ़्लोरिडा",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "गंतव्यों की {count} · ऑरलैंडो के {radius} के भीतर",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} गंतव्य · {radius} के {hub} के भीतर",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "यात्रा की तारीखें",
   "tripsEmptyBody": "अपनी पहली यात्रा की योजना बनाएं और वह यहां दिखाई देगी, किसी भी समय दोबारा आने के लिए तैयार।",
   "tripsEmptyTitle": "अभी तक कोई सहेजी गई यात्रा नहीं",
-  "tripsFooter": "मूड कैटलॉग से यात्रा कवर · सुपाबेस सिंक चरण 2",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "लाइव मौसम",
   "tripsNextUp": "अगला",
   "tripsOpenAgenda": "पूरा एजेंडा खोलें",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "नई यात्रा की योजना बनाएं",
   "tripsSaveDates": "तारीखें सहेजें",
   "tripsShare": "शेयर करना",
-  "tripsSubtitle": "लाइव स्नैपशॉट के लिए यात्रा पर टैप करें - अगला पल, मौसम, सूर्यास्त और समयरेखा।",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "सूर्यास्त खिड़की",
   "tripsTimelineSnapshot": "टाइमलाइन स्नैपशॉट",
   "tripsTitle": "सहेजी गई यात्राएँ",

@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "保存した旅行をバックアップするにはサインインしてください",
   "cloudTripsMoreSubSyncing": "同期中…",
-  "cloudTripsNotConfigured": "クラウドバックアップにはSupabaseが必要です（開発セットアップ）",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "サインインコードを送信する",
   "cloudTripsSignOut": "サインアウト",
   "cloudTripsSubtitle": "保存した旅行は、サインインするとデバイス間で同期されます。これは都市のロック解除に含まれます。",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "あなたの予定に合わせたチケット取引",
   "conciergeAgendaSyncFailed": "マップとアジェンダが更新されませんでした。明確なリクエストを 1 つ試してください。たとえば、4 日間のディズニーとユニバーサル旅行を計画してください。",
   "conciergeAgendaUpdatedSnack": "あなたの予定はマップと予定表で準備完了です",
-  "conciergeAiAuthFailed": "Luxora は Supabase で認証できませんでした。SUPABASE_ANON_KEY がプロジェクトと一致していることを再確認してください。",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "今はルクソラに行けません。接続を確認して、もう一度試してください。",
   "conciergeAiErrorVoice": "申し訳ありませんが、今 Luxora のコンシェルジュに接続できませんでした。",
-  "conciergeAiFunctionNotFound": "Luxora はコンシェルジュ エッジ機能「{function}」を見つけられませんでした。 Supabase にデプロイするか、このビルドの SUPABASE_CONCIERGE_FUNCTION を修正してください。",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Luxora のライブ コンシェルジュはこのビルドではまだ接続されていません。Supabase URL と anon キーをアプリに組み込み、エッジ機能をデプロイする必要があります。地図と旅程は引き続き機能します。セットアップについては docs/CONCIERGE_AI.md を参照してください。",
-  "conciergeAiOpenAiNotReady": "Luxora はあなたの声を聞きましたが、コンシェルジュの脳はまだオンラインになっていません。エッジ機能 (bright-processor) の Supabase シークレットに OPENAI_API_KEY を設定して、再試行してください。",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "あなたの予定は地図と予定表にあります。このチャットをアーカイブして、その日を微調整したり、取引を見つけたり、何か新しいことを質問したりして、新たに始めました。",
   "conciergeGreetingAfternoon": "こんにちは。",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "クラウドインテリジェンス",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "隠れた場所",
   "gemsPillInsider": "内部情報",
   "gemsPillLocal": "ローカルのみ",
   "gemsSearchHint": "隠された宝石や目的地を検索…",
-  "gemsSubtitle": "地元の人が守っている秘密の発見 - なぜ特別なのか、いつ行くべきか、混雑具合、はがきには載っていないヒントなど。",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "隠された宝石",
   "goldenHourKindBeach": "ビーチの夕日の窓",
   "goldenHourKindRooftop": "屋上のゴールデンアワー",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "ハンバーガーではなく、その日獲れたものを注文してください。列は、遠い窓口ほど早く進みます。",
   "mapAiPowers": "AI マップの力",
   "mapBadge": "AIマップ",
-  "mapBookingTitle": "シームレスな予約（パートナー）",
-  "mapCapCrowdDesc": "公園、泉、流行のスポットが到着する前に静かになるとき。",
-  "mapCapCrowdTitle": "混雑予測",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "スマートなシーケンスにより、ハイライト間の渋滞に巻き込まれずに、時間を感じながら過ごすことができます。",
   "mapCapDriveTitle": "運転時間の最適化",
   "mapCapGemsDesc": "トップ 10 の観光スポットだけでなく、あなたのルートに沿ってインサイダー ピンが表示されました。",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "気分ベースのルート",
   "mapCapPersonalDesc": "旅行の気分、ペース、予算に応じて地図がリアルタイムで再形成されます。",
   "mapCapPersonalTitle": "ルートのパーソナライゼーション",
-  "mapCapSunsetDesc": "空と群衆のパターンに基づいて、次の 90 分間でゴールデンアワーが最もよく当たる場所。",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "今が最高の夕日",
   "mapCapWeatherDesc": "雨のバックアップルートと、ビーチ、屋上、泉のライブウィンドウ。",
   "mapCapWeatherTitle": "天候に応じた提案",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "泉、公園、ウイルスが蔓延する屋上のリアルタイムの密度 - 今すぐに価値があるでしょうか?",
-  "mapFutureCrowdTitle": "ライブの観客の熱気",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "コミットする前の摩擦スコア - 係員付きサービス、ガレージ、またはライドシェアのスイート スポット。",
   "mapFutureParkingTitle": "駐車の困難さ",
-  "mapFutureRerouteDesc": "天候の変化か、それとも観客の急増か？ワンタップで一日の残りの時間を作り直します。",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "自発的な再ルート",
   "mapFutureTrafficDesc": "ストレスを加重したルーティング — 単なる分ではなく、ドライブの感触を考慮します。",
   "mapFutureTrafficTitle": "ドライブフリクションスコア",
   "mapHotelIntelBannerBody": "ホテルによって、車での移動時間、一日の流れ、食事場所が決まります。 Luxora は、予約にプレッシャーをかけることなく、商品選びをお手伝いします。",
   "mapHotelIntelBannerCta": "ホテル インテリジェンスを探索する",
   "mapHotelIntelBannerTitle": "適切なホームベースを選択する",
-  "mapNavLayerSubtitle": "発見を超えて - 今すぐ立ち寄る価値があるかどうかについての生きた情報。",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "AI ナビゲーション層 (次)",
   "mapParkingAtStop": "駐車場: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "あなたはすでに休暇に何千ドルも費やしています。経験を偶然に任せないでください。",
   "paywallFeatureAiConcierge": "AIコンシェルジュ",
   "paywallFeatureCloudBackup": "クラウドトリップバックアップ",
-  "paywallFeatureCrowdIntel": "クラウドインテリジェンス",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "おすすめのダイニング",
   "paywallFeatureGpsNav": "GPSナビゲーション",
   "paywallFeatureHiddenGems": "隠された宝石",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "タップすると詳細が表示されます",
   "savedFavoritesEmpty": "地図またはフィード上の目的地をブックマークします。それらはここに表示されます。",
   "savedFavoritesTitle": "保存されたお気に入り",
-  "scopeDestinationsAll": "{count} 件の目的地 · フロリダ州すべて",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} か所の目的地 · オーランドから {radius} 以内",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} 件の目的地 · {hub} の {radius} 以内",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "旅行日程",
   "tripsEmptyBody": "初めての旅行を計画するとここに表示され、いつでも再訪できます。",
   "tripsEmptyTitle": "保存された旅行はまだありません",
-  "tripsFooter": "ムードカタログからの旅行カバー · Supabase 同期フェーズ 2",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "ライブ天気",
   "tripsNextUp": "次は",
   "tripsOpenAgenda": "全ての議題を開く",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "新しい旅行を計画する",
   "tripsSaveDates": "日付を保存する",
   "tripsShare": "共有",
-  "tripsSubtitle": "旅行をタップすると、次の瞬間、天気、日没、タイムラインなどのライブスナップショットが表示されます。",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "夕焼けの窓",
   "tripsTimelineSnapshot": "タイムラインのスナップショット",
   "tripsTitle": "保存された旅行",

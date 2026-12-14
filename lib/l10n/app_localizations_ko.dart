@@ -526,11 +526,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ticketConfidenceLimited => '제한된 시간';
 
   @override
+  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+
+  @override
+  String get ticketConfidenceHistorical => 'Historical — not current';
+
+  @override
   String get ticketAiInsightTitle => '룩소라 추천';
 
   @override
-  String get ticketInsightDisneyPass =>
-      '여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 120달러를 절약할 수 있습니다.';
+  String ticketInsightDisneyPass(String amount) {
+    return '여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 120달러를 절약할 수 있습니다.';
+  }
 
   @override
   String get ticketInsightUniversalCombo =>
@@ -690,17 +697,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '목적지 $count개 · 올랜도 $radius 이내';
+    return '$count curated destinations · within $radius of Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count개의 목적지 · $hub의 $radius 이내';
+    return '$count curated destinations · within $radius of $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count개 목적지 · 플로리다 전체';
+    return '$count curated destinations · all Florida';
   }
 
   @override
@@ -913,7 +920,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      '지역 주민들이 지키는 비밀 발견 — 이곳이 왜 특별한지, 언제 가야 하는지, 얼마나 붐비는지, 엽서에서는 찾을 수 없는 팁 등이 있습니다.';
+      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
 
   @override
   String get gemsPillHidden => '숨겨진 장소';
@@ -925,7 +932,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gemsPillInsider => '내부자 팁';
 
   @override
-  String get gemsPillCrowd => '군중 정보';
+  String get gemsPillCrowd => 'Timing tips';
 
   @override
   String get gemsEmptyHint =>
@@ -1655,20 +1662,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora의 라이브 컨시어지는 아직 이 빌드에 연결되지 않았습니다. Supabase URL과 익명 키를 앱에 구워야 하고 에지 기능이 배포되어야 합니다. 지도와 여행 일정은 여전히 ​​작동합니다. 설정은 docs/CONCIERGE_AI.md를 참조하세요.';
+      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora가 당신의 말을 들었지만 컨시어지 두뇌는 아직 온라인 상태가 아닙니다. Edge 기능(브라이트 프로세서)에 대한 Supabase 비밀에 OPENAI_API_KEY를 설정한 후 다시 시도하세요.';
+      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
 
   @override
-  String conciergeAiFunctionNotFound(String function) {
-    return 'Luxora가 컨시어지 에지 함수 \"$function\"을(를) 찾을 수 없습니다. Supabase에 배포하거나 이 빌드에서 SUPABASE_CONCIERGE_FUNCTION을 수정하세요.';
-  }
+  String get conciergeAiFunctionNotFound =>
+      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora가 Supabase로 인증할 수 없습니다. SUPABASE_ANON_KEY가 프로젝트와 일치하는지 다시 확인하세요.';
+      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
 
   @override
   String get mapAiPowers => 'AI 지도의 힘';
@@ -1678,10 +1684,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      '발견 그 이상 - 지금 당장 정차할 가치가 있는지에 대한 실시간 인텔리전스입니다.';
+      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
 
   @override
-  String get mapBookingTitle => '원활한 예약(파트너)';
+  String get mapBookingTitle => 'Reservations';
 
   @override
   String get mapCapMoodTitle => '기분 기반 경로';
@@ -1707,13 +1713,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      '하늘과 군중 패턴을 기준으로 다음 90분 동안 골든 아워가 가장 잘 나타나는 곳입니다.';
+      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
 
   @override
-  String get mapCapCrowdTitle => '군중 예측';
+  String get mapCapCrowdTitle => 'Timing tips';
 
   @override
-  String get mapCapCrowdDesc => '공원, 샘, 바이러스 명소가 조용해지면 도착하기 전에.';
+  String get mapCapCrowdDesc =>
+      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
 
   @override
   String get mapCapGemsTitle => '근처의 숨겨진 보석';
@@ -1728,10 +1735,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapCapPersonalDesc => '여행 느낌, 속도 및 예산이 지도를 실시간으로 재구성합니다.';
 
   @override
-  String get mapFutureCrowdTitle => '실시간 군중 열기';
+  String get mapFutureCrowdTitle => 'Timing outlook';
 
   @override
-  String get mapFutureCrowdDesc => '샘, 공원, 바이러스 옥상의 실시간 밀도 - 지금 당장 가치가 있나요?';
+  String get mapFutureCrowdDesc =>
+      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
 
   @override
   String get mapFutureParkingTitle => '주차난이도';
@@ -1751,7 +1759,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapFutureRerouteTitle => '자발적인 경로 변경';
 
   @override
-  String get mapFutureRerouteDesc => '날씨 변화 또는 군중 급증? 탭 한 번으로 남은 하루를 바꿔보세요.';
+  String get mapFutureRerouteDesc =>
+      'Weather shift? One tap to reshape the rest of your day.';
 
   @override
   String affiliateReserve(String category) {
@@ -1786,10 +1795,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tripsTitle => '저장된 여행';
 
   @override
-  String get tripsSubtitle => '다음 순간, 날씨, 일몰, 타임라인 등 실시간 스냅샷을 보려면 여행을 탭하세요.';
+  String get tripsSubtitle =>
+      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
 
   @override
-  String get tripsFooter => '무드 카탈로그의 여행 커버 · Supabase 동기화 2단계';
+  String get tripsFooter =>
+      'Trip covers from mood catalog · Cloud backup when signed in';
 
   @override
   String get tripsPlanNew => '새로운 여행을 계획해보세요';
@@ -1949,7 +1960,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get cloudTripsBannerCta => '클라우드 백업 설정';
 
   @override
-  String get cloudTripsNotConfigured => '클라우드 백업에는 Supabase가 필요합니다(개발자 설정).';
+  String get cloudTripsNotConfigured =>
+      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
 
   @override
   String get paywallFeatureCloudBackup => '클라우드 트립 백업';
@@ -3385,7 +3397,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => '날씨 컨시어지';
 
   @override
-  String get paywallFeatureCrowdIntel => '군중 지능';
+  String get paywallFeatureCrowdIntel => 'Timing tips';
 
   @override
   String get paywallFeatureGpsNav => 'GPS 네비게이션';

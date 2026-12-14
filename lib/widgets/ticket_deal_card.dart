@@ -353,6 +353,14 @@ class _ConfidenceChip extends StatelessWidget {
       DealConfidence.high => (l.ticketConfidenceHigh, LuxColors.gold),
       DealConfidence.verified => (l.ticketConfidenceVerified, LuxColors.feedLive),
       DealConfidence.limited => (l.ticketConfidenceLimited, LuxColors.stone400),
+      DealConfidence.estimated => (
+          l.ticketConfidenceEstimated,
+          LuxColors.stone400,
+        ),
+      DealConfidence.historical => (
+          l.ticketConfidenceHistorical,
+          LuxColors.stone500,
+        ),
     };
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),

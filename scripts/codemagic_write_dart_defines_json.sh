@@ -31,6 +31,7 @@ concierge_fn = (
 ).strip()
 house_base = (os.environ.get("LUXORA_HOUSE_API_BASE") or "").strip()
 house_token = (os.environ.get("LUXORA_HOUSE_API_TOKEN") or "").strip()
+ticket_cdn = (os.environ.get("TICKET_DEALS_CDN_BASE") or "").strip()
 allow = (os.environ.get("ALLOW_MISSING_LUXORA_KEYS") or "").strip().lower() in (
     "1",
     "true",
@@ -40,6 +41,9 @@ allow = (os.environ.get("ALLOW_MISSING_LUXORA_KEYS") or "").strip().lower() in (
 # Default public house hostname when token is set but base was omitted.
 if house_token and not house_base:
     house_base = "https://luxora-api.disciplineaiapi.com"
+# Ticket deals feed on the same house API (public JSON).
+if not ticket_cdn and house_base:
+    ticket_cdn = house_base.rstrip("/") + "/v1/ticket-deals"
 
 out = os.path.join(root, "build", "dart_defines.json")
 payload = {
@@ -51,6 +55,7 @@ payload = {
     "GOOGLE_PLACES_API_KEY": google_places,
     "LUXORA_HOUSE_API_BASE": house_base,
     "LUXORA_HOUSE_API_TOKEN": house_token,
+    "TICKET_DEALS_CDN_BASE": ticket_cdn,
 }
 with open(out, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False)

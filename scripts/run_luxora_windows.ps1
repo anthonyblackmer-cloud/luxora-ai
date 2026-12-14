@@ -2,7 +2,9 @@
 param(
   [switch]$SkipPubGet,
   [switch]$Release,
-  [switch]$Chrome
+  [switch]$Chrome,
+  # Force freemium + full App Store-style paywall UI (Apple review / screenshots).
+  [switch]$PreviewPaywall
 )
 
 $ErrorActionPreference = "Stop"
@@ -121,6 +123,10 @@ try {
   $args = @("run", "-d", $device)
   if ($Release) {
     $args += "--release"
+  }
+  if ($PreviewPaywall) {
+    $args += "--dart-define=PREVIEW_PAYWALL=true"
+    Write-Host "PREVIEW_PAYWALL=true (full unlock paywall UI for every city)"
   }
   if (Test-Path $unsplashFile) {
     $args += "--dart-define-from-file=$unsplashFile"

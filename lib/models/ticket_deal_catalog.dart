@@ -94,11 +94,17 @@ abstract final class TicketDealJson {
       conciergeCrowd: map['conciergeCrowd'] as String?,
       conciergeResidentNote: map['conciergeResidentNote'] as String?,
       bundleOpportunity: map['bundleOpportunity'] as String?,
-      confidence: DealConfidence.values.byName(
-        map['confidence'] as String? ?? 'verified',
-      ),
+      confidence: _parseConfidence(map['confidence'] as String?),
       sourceUrl: map['sourceUrl'] as String?,
     );
+  }
+
+  static DealConfidence _parseConfidence(String? raw) {
+    final v = (raw ?? 'estimated').trim();
+    for (final c in DealConfidence.values) {
+      if (c.name == v) return c;
+    }
+    return DealConfidence.estimated;
   }
 
   static DateTime _parseExpiresAt(Map<String, dynamic> map) {

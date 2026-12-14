@@ -10,9 +10,8 @@ const tampaBayDiscoveryFeed = [
     location: 'Clearwater Beach, FL',
     headline:
         'Beach conditions peak before noon — swim Clearwater, then pivot indoor at the aquarium if clouds build.',
-    socialProof: '8.4K saves · #ClearwaterMorning',
+    socialProof: 'Trending editorial pick',
     gradient: [Color(0xFF0EA5E9), Color(0xFF6366F1), Color(0xFF1E1B4B)],
-    isLive: true,
   ),
   FeedItem(
     id: 'tampa-bay-feed-riverwalk-sunset',
@@ -22,7 +21,7 @@ const tampaBayDiscoveryFeed = [
     location: 'Tampa Riverwalk',
     headline:
         'Start at Sparkman Wharf, walk north to Armature Works — sunset light on the Hillsborough is underrated.',
-    socialProof: 'Creator pick · 41K views',
+    socialProof: 'Creator pick · editorial',
     gradient: [Color(0xFFF97316), Color(0xFFEC4899), Color(0xFF4C1D95)],
   ),
   FeedItem(
@@ -33,9 +32,8 @@ const tampaBayDiscoveryFeed = [
     location: 'St. Petersburg, FL',
     headline:
         'Museum morning, Beach Drive lunch, pier sunset — the locals\' weekend without crossing the bridge twice.',
-    socialProof: '10.1K saves · #StPeteWeekend',
+    socialProof: 'Mood spotlight · editorial',
     gradient: [Color(0xFFFB7185), Color(0xFFF97316), Color(0xFF4C1D95)],
-    isLive: true,
   ),
   FeedItem(
     id: 'tampa-bay-feed-ybor-night',
@@ -67,7 +65,7 @@ const tampaBayDiscoveryFeed = [
     location: 'Tarpon Springs, FL',
     headline:
         'Order grilled octopus at the dock — walk the sponge boats after, not before (fewer tour clusters).',
-    socialProof: 'Creator pick · 28K views',
+    socialProof: 'Creator pick · editorial',
     gradient: [Color(0xFF14B8A6), Color(0xFF365314), Color(0xFF134E4A)],
   ),
   FeedItem(
@@ -80,7 +78,6 @@ const tampaBayDiscoveryFeed = [
         'Live: boating suitability excellent 5:30–7:30 PM — book a bay cruise before pier crowds peak.',
     socialProof: 'Live weather window',
     gradient: [Color(0xFF64748B), Color(0xFF0EA5E9), Color(0xFF1E3A5F)],
-    isLive: true,
   ),
   FeedItem(
     id: 'tampa-bay-feed-hidden-sand-key',
@@ -90,7 +87,7 @@ const tampaBayDiscoveryFeed = [
     location: 'Clearwater, FL',
     headline:
         'Skip Pier 60 chaos — locals cross to Sand Key for calmer Gulf swims and easier parking.',
-    socialProof: '6.8K saves · #HiddenGulf',
+    socialProof: 'Mood spotlight · editorial',
     gradient: [Color(0xFF22D3EE), Color(0xFF059669), Color(0xFF134E4A)],
   ),
   FeedItem(

@@ -98,3 +98,16 @@ curl -X POST https://luxora-api.disciplineaiapi.com/v1/concierge/chat \
 ```
 
 Expect `{"ok":true,...}`, places JSON, and a Concierge `reply` with `"source":"house"`.
+
+## Ticket price intelligence (2026-12-14)
+
+| Piece | Path |
+|---|---|
+| Public feed | `GET /v1/ticket-deals/deals_{orlando\|miami}.json` |
+| Status | `GET /v1/ticket-deals/status` |
+| Worker | Scheduled inside house process (24h) + `scripts/run_luxora_ticket_price_worker.ps1` |
+| Store | `.local-luxora-server/ticket-deals/` (+ `history/`) |
+| Flutter CDN define | `TICKET_DEALS_CDN_BASE=https://luxora-api.disciplineaiapi.com/v1/ticket-deals` (Codemagic defaults from house base) |
+
+See `docs/TICKET_PRICE_INTELLIGENCE_2026-12-13.md`.
+

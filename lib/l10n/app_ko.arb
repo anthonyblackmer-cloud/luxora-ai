@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "저장된 여행을 백업하려면 로그인하세요.",
   "cloudTripsMoreSubSyncing": "동기화 중…",
-  "cloudTripsNotConfigured": "클라우드 백업에는 Supabase가 필요합니다(개발자 설정).",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "로그인 코드 보내기",
   "cloudTripsSignOut": "로그아웃",
   "cloudTripsSubtitle": "로그인하면 저장된 여행이 여러 기기에서 동기화되며 모든 도시 잠금 해제에 포함됩니다.",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "귀하의 일정에 맞는 티켓 거래",
   "conciergeAgendaSyncFailed": "지도와 일정목록이 업데이트되지 않았습니다. 예를 들어 4일간의 디즈니 및 유니버셜 여행을 계획해 보세요.",
   "conciergeAgendaUpdatedSnack": "귀하의 의제가 지도 및 의제에 준비되어 있습니다",
-  "conciergeAiAuthFailed": "Luxora가 Supabase로 인증할 수 없습니다. SUPABASE_ANON_KEY가 프로젝트와 일치하는지 다시 확인하세요.",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "지금은 Luxora에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
   "conciergeAiErrorVoice": "죄송합니다. 지금은 Luxora의 컨시어지에 연결할 수 없습니다.",
-  "conciergeAiFunctionNotFound": "Luxora가 컨시어지 에지 함수 \"{function}\"을(를) 찾을 수 없습니다. Supabase에 배포하거나 이 빌드에서 SUPABASE_CONCIERGE_FUNCTION을 수정하세요.",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Luxora의 라이브 컨시어지는 아직 이 빌드에 연결되지 않았습니다. Supabase URL과 익명 키를 앱에 구워야 하고 에지 기능이 배포되어야 합니다. 지도와 여행 일정은 여전히 ​​작동합니다. 설정은 docs/CONCIERGE_AI.md를 참조하세요.",
-  "conciergeAiOpenAiNotReady": "Luxora가 당신의 말을 들었지만 컨시어지 두뇌는 아직 온라인 상태가 아닙니다. Edge 기능(브라이트 프로세서)에 대한 Supabase 비밀에 OPENAI_API_KEY를 설정한 후 다시 시도하세요.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "귀하의 의제는 지도와 의제에 있습니다. 저는 이 채팅을 보관하고 새로 시작했습니다. 하루를 조정하고, 거래를 찾고, 새로운 것을 물어보세요.",
   "conciergeGreetingAfternoon": "좋은 오후에요.",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "군중 정보",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "숨겨진 장소",
   "gemsPillInsider": "내부자 팁",
   "gemsPillLocal": "로컬 전용",
   "gemsSearchHint": "숨겨진 보석과 목적지를 검색하세요…",
-  "gemsSubtitle": "지역 주민들이 지키는 비밀 발견 — 이곳이 왜 특별한지, 언제 가야 하는지, 얼마나 붐비는지, 엽서에서는 찾을 수 없는 팁 등이 있습니다.",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "숨겨진 보석",
   "goldenHourKindBeach": "해변 일몰 창",
   "goldenHourKindRooftop": "루프탑 골든아워",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "버거가 아닌 매일 캐치를 주문하십시오. 줄은 먼 창에서 더 빠르게 움직입니다.",
   "mapAiPowers": "AI 지도의 힘",
   "mapBadge": "AI 지도",
-  "mapBookingTitle": "원활한 예약(파트너)",
-  "mapCapCrowdDesc": "공원, 샘, 바이러스 명소가 조용해지면 도착하기 전에.",
-  "mapCapCrowdTitle": "군중 예측",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "스마트한 순서로 하이라이트 사이에 교통 체증을 겪지 않고 감정을 느끼며 시간을 보낼 수 있습니다.",
   "mapCapDriveTitle": "운전 시간 최적화",
   "mapCapGemsDesc": "상위 10개 관광 명소뿐만 아니라 경로를 따라 내부자 핀이 표시됩니다.",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "기분 기반 경로",
   "mapCapPersonalDesc": "여행 느낌, 속도 및 예산이 지도를 실시간으로 재구성합니다.",
   "mapCapPersonalTitle": "경로 개인화",
-  "mapCapSunsetDesc": "하늘과 군중 패턴을 기준으로 다음 90분 동안 골든 아워가 가장 잘 나타나는 곳입니다.",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "지금 최고의 일몰",
   "mapCapWeatherDesc": "해변, 옥상, 샘을 위한 비 백업 경로와 실시간 창문.",
   "mapCapWeatherTitle": "날씨 인식 제안",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "샘, 공원, 바이러스 옥상의 실시간 밀도 - 지금 당장 가치가 있나요?",
-  "mapFutureCrowdTitle": "실시간 군중 열기",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "약속하기 전 마찰 점수 - 주차 대행, 차고 또는 차량 공유 최적의 장소.",
   "mapFutureParkingTitle": "주차난이도",
-  "mapFutureRerouteDesc": "날씨 변화 또는 군중 급증? 탭 한 번으로 남은 하루를 바꿔보세요.",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "자발적인 경로 변경",
   "mapFutureTrafficDesc": "스트레스 가중치 라우팅 - 단지 몇 분이 아니라 드라이브의 느낌이 어떻게 될지.",
   "mapFutureTrafficTitle": "드라이브 마찰 점수",
   "mapHotelIntelBannerBody": "호텔은 운전 시간, 하루 흐름, 식사 장소를 결정합니다. Luxora는 예약에 대한 압박 없이 선택을 도와드립니다.",
   "mapHotelIntelBannerCta": "Hotel Intelligence 살펴보기",
   "mapHotelIntelBannerTitle": "올바른 본거지를 선택하세요",
-  "mapNavLayerSubtitle": "발견 그 이상 - 지금 당장 정차할 가치가 있는지에 대한 실시간 인텔리전스입니다.",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "AI 탐색 레이어(다음)",
   "mapParkingAtStop": "주차: {level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "당신은 이미 휴가에 수천 달러를 지출하고 있습니다. 경험을 우연에 맡기지 마십시오.",
   "paywallFeatureAiConcierge": "AI 컨시어지",
   "paywallFeatureCloudBackup": "클라우드 트립 백업",
-  "paywallFeatureCrowdIntel": "군중 지능",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "식사 추천",
   "paywallFeatureGpsNav": "GPS 네비게이션",
   "paywallFeatureHiddenGems": "숨겨진 보석",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "세부정보를 보려면 탭하세요.",
   "savedFavoritesEmpty": "지도나 피드의 목적지를 북마크하세요. 여기에 표시됩니다.",
   "savedFavoritesTitle": "저장된 즐겨찾기",
-  "scopeDestinationsAll": "{count}개 목적지 · 플로리다 전체",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "목적지 {count}개 · 올랜도 {radius} 이내",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count}개의 목적지 · {hub}의 {radius} 이내",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "여행 날짜",
   "tripsEmptyBody": "첫 번째 여행을 계획하면 여기에 표시되어 언제든지 다시 방문할 수 있습니다.",
   "tripsEmptyTitle": "아직 저장된 여행이 없습니다.",
-  "tripsFooter": "무드 카탈로그의 여행 커버 · Supabase 동기화 2단계",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "실시간 날씨",
   "tripsNextUp": "다음은",
   "tripsOpenAgenda": "전체 안건 열기",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "새로운 여행을 계획해보세요",
   "tripsSaveDates": "날짜 저장",
   "tripsShare": "공유하다",
-  "tripsSubtitle": "다음 순간, 날씨, 일몰, 타임라인 등 실시간 스냅샷을 보려면 여행을 탭하세요.",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "일몰창",
   "tripsTimelineSnapshot": "타임라인 스냅샷",
   "tripsTitle": "저장된 여행",

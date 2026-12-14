@@ -256,12 +256,21 @@
   "ticketConfidenceHigh": "High confidence",
   "ticketConfidenceVerified": "Verified reseller",
   "ticketConfidenceLimited": "Limited time",
+  "ticketConfidenceEstimated": "Estimated — verify on seller",
+  "ticketConfidenceHistorical": "Historical — not current",
   "ticketAiInsightTitle": "Luxora recommendation",
-  "ticketInsightDisneyPass": "Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately 120 USD.",
+  "ticketInsightDisneyPass": "Based on your itinerary, a 3-day Walt Disney World pass instead of single-day tickets could save your family approximately {amount}.",
+  "@ticketInsightDisneyPass": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
   "ticketInsightUniversalCombo": "Your plan includes Universal — a 2-park ticket beats buying days separately for most families.",
   "ticketInsightSeaworldCombo": "SeaWorld on your route — the Aquatica combo often beats two separate admissions.",
   "ticketInsightGeneric": "Luxora matched savings to stops on your itinerary — compare before you buy at the gate.",
-  "ticketInsightMiamiCulture": "Culture stops on your plan — Vizcaya and PAMM partner offers may beat gate pricing this week.",
+  "ticketInsightMiamiCulture": "Culture stops on your plan — Vizcaya and PAMM tickets may beat gate pricing; verify current offers.",
   "ticketInsightMiamiEverglades": "Everglades day on your itinerary — morning airboat slots often run cheaper mid-week.",
   "ticketInsightMiamiWynwood": "Wynwood on your route — a guided art walk can beat walk-up booth pricing.",
   "ticketItineraryMatchTitle": "Itinerary savings check",
@@ -348,8 +357,8 @@
   "discoverFilterDestinations": "Destinations",
   "discoverPopularInRadius": "Popular in your radius",
   "discoverTrySearching": "Try searching",
-  "scopeDestinationsRadius": "{count} destinations · within {radius} of Orlando",
-  "scopeDestinationsRadiusHub": "{count} destinations · within {radius} of {hub}",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -373,7 +382,7 @@
       }
     }
   },
-  "scopeDestinationsAll": "{count} destinations · all Florida",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -449,11 +458,11 @@
   "feedEmptyHintFamily": "No family-tagged cards in this radius — try Adventurous or Everything, or widen the radius.",
   "gemsBadge": "INSIDER CURATION",
   "gemsTitle": "Hidden Gems",
-  "gemsSubtitle": "Secret discoveries locals guard — why it’s special, when to go, how crowded it gets, and tips you won’t find on a postcard.",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsPillHidden": "Hidden places",
   "gemsPillLocal": "Local-only",
   "gemsPillInsider": "Insider tips",
-  "gemsPillCrowd": "Crowd intel",
+  "gemsPillCrowd": "Timing tips",
   "gemsEmptyHint": "No gems in this radius yet — widen to 50 mi or beyond for springs and Space Coast secrets.",
   "gemsSearchHint": "Search hidden gems & destinations…",
   "gemLocalSecret": "LOCAL SECRET",
@@ -951,21 +960,14 @@
   "conciergeSavedTripsHint": "Open the Trips tab to view cards, share, or edit dates.",
   "conciergeAiError": "I couldn't reach Luxora right now. Check your connection and try again.",
   "conciergeAiErrorVoice": "Sorry — I couldn't connect to Luxora's concierge just now.",
-  "conciergeAiNotConfigured": "Luxora's live concierge isn't wired up on this build yet — Supabase URL and anon key need to be baked into the app, and the edge function deployed. Map and itinerary still work; see docs/CONCIERGE_AI.md for setup.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but the concierge brain isn't online yet. Set OPENAI_API_KEY in Supabase secrets for the edge function (bright-processor), then try again.",
-  "conciergeAiFunctionNotFound": "Luxora couldn't find the concierge edge function \"{function}\". Deploy it in Supabase or fix SUPABASE_CONCIERGE_FUNCTION on this build.",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiAuthFailed": "Luxora couldn't authenticate with Supabase — double-check SUPABASE_ANON_KEY matches your project.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "mapAiPowers": "AI map powers",
   "mapNavLayerTitle": "Stop friction intelligence",
-  "mapNavLayerSubtitle": "Crowd, parking, and drive-stress outlook on each Plan my day stop — plus one-tap reroute.",
-  "mapBookingTitle": "Seamless booking (partners)",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapBookingTitle": "Reservations",
   "mapCapMoodTitle": "Mood-based routes",
   "mapCapMoodDesc": "Paths that match romantic, wellness, family, or adventure — not just shortest drive time.",
   "mapCapDriveTitle": "Drive-time optimization",
@@ -973,22 +975,22 @@
   "mapCapWeatherTitle": "Weather-aware suggestions",
   "mapCapWeatherDesc": "Rain backup routes and live windows for beaches, rooftops, and springs.",
   "mapCapSunsetTitle": "Best sunset right now",
-  "mapCapSunsetDesc": "Where golden hour hits best in the next 90 minutes based on sky and crowd patterns.",
-  "mapCapCrowdTitle": "Crowd prediction",
-  "mapCapCrowdDesc": "When parks, springs, and viral spots quiet down — before you arrive.",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapCrowdTitle": "Timing tips",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
   "mapCapGemsTitle": "Nearby hidden gems",
   "mapCapGemsDesc": "Insider pins surfaced along your route — not just top-10 tourist stops.",
   "mapCapPersonalTitle": "Route personalization",
   "mapCapPersonalDesc": "Your trip feel, pace, and budget reshape the map in real time.",
-  "mapFutureCrowdTitle": "Crowd outlook",
-  "mapFutureCrowdDesc": "Predicted quiet-to-packed windows on each stop in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
   "mapFutureParkingTitle": "Parking outlook",
   "mapFutureParkingDesc": "Estimated valet, garage, and arrival friction before you go.",
   "mapFutureTrafficTitle": "Drive friction score",
   "mapFutureTrafficDesc": "Stress-weighted leg scores on your day plan — not just drive minutes.",
   "mapFutureRerouteTitle": "Spontaneous reroute",
-  "mapFutureRerouteDesc": "Weather shift or crowd spike? One tap to reshape the rest of your day.",
-  "affiliateReserve": "Reserve · {category} · premium partner (soon)",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "affiliateReserve": "Explore · {category} · in-app booking coming later",
   "@affiliateReserve": {
     "placeholders": {
       "category": {
@@ -1005,7 +1007,7 @@
   "affiliateWellness": "Wellness bookings",
   "tripsBadge": "COLLECTIONS",
   "tripsTitle": "Saved trips",
-  "tripsSubtitle": "Tap a trip for a live snapshot — next moment, weather, sunset, and timeline.",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsPlanNew": "Plan a new trip",
   "tripsEmptyTitle": "No saved trips yet",
@@ -1099,7 +1101,7 @@
   "cloudTripsBannerTitle": "Back up your trips",
   "cloudTripsBannerBody": "Sign in to restore trips on a new phone or tablet.",
   "cloudTripsBannerCta": "Set up cloud backup",
-  "cloudTripsNotConfigured": "Cloud backup requires Supabase (dev setup)",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "paywallFeatureCloudBackup": "Cloud Trip Backup",
   "shareSubject": "My {title}",
   "@shareSubject": {
@@ -1881,7 +1883,7 @@
   "paywallFeatureHotelIntel": "Hotel Intelligence",
   "paywallFeatureTicketSavings": "Smart Ticket Savings",
   "paywallFeatureWeatherConcierge": "Weather Concierge",
-  "paywallFeatureCrowdIntel": "Crowd Intelligence",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureGpsNav": "GPS Navigation",
   "paywallFeatureLocalSecrets": "Local Secrets",
   "paywallFeatureDining": "Dining Recommendations",

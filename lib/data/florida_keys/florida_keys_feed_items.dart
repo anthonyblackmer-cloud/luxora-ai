@@ -10,9 +10,8 @@ const floridaKeysDiscoveryFeed = [
     location: 'Key Largo, FL',
     headline:
         'Glass-bottom calm before noon — Christ of the Deep visibility peaks on light-wind weekdays.',
-    socialProof: '8.4K saves · #KeysReef',
+    socialProof: 'Trending editorial pick',
     gradient: [Color(0xFF0EA5E9), Color(0xFF14B8A6), Color(0xFF0F172A)],
-    isLive: true,
   ),
   FeedItem(
     id: 'keys-feed-robbies-tarpon',
@@ -22,7 +21,7 @@ const floridaKeysDiscoveryFeed = [
     location: 'Islamorada, FL',
     headline:
         'Buy bait bucket, feed giants from the dock, fish sandwich after — the Islamorada loop locals repeat.',
-    socialProof: 'Creator pick · 41K views',
+    socialProof: 'Creator pick · editorial',
     gradient: [Color(0xFF38BDF8), Color(0xFF0D9488), Color(0xFF134E4A)],
   ),
   FeedItem(
@@ -33,9 +32,8 @@ const floridaKeysDiscoveryFeed = [
     location: 'Marathon, FL',
     headline:
         'Park at the legacy bridge ramp — horizon glow without the Key West crowd.',
-    socialProof: '12.1K saves · #OverseasHighway',
+    socialProof: 'Mood spotlight · editorial',
     gradient: [Color(0xFFF97316), Color(0xFFFB7185), Color(0xFF4C1D95)],
-    isLive: true,
   ),
   FeedItem(
     id: 'keys-feed-bahia-honda-swim',
@@ -58,7 +56,6 @@ const floridaKeysDiscoveryFeed = [
         'Street performers, waterfront margaritas, and the most photographed sunset in Florida.',
     socialProof: 'Trending · nightly',
     gradient: [Color(0xFFFB7185), Color(0xFFF97316), Color(0xFF292524)],
-    isLive: true,
   ),
   FeedItem(
     id: 'keys-feed-hogfish-dock',
@@ -90,7 +87,7 @@ const floridaKeysDiscoveryFeed = [
     location: 'Key West, FL',
     headline:
         'Clear snorkel off the rock edge — bring chairs, stay through sunset glow.',
-    socialProof: '9.2K saves · #KeyWestLocal',
+    socialProof: 'Trending editorial pick',
     gradient: [Color(0xFF0EA5E9), Color(0xFF14B8A6), Color(0xFF134E4A)],
   ),
   FeedItem(

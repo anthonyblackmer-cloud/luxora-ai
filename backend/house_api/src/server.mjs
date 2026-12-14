@@ -17,6 +17,12 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import OpenAI from "openai";
 import { buildSystemPrompt } from "./system_prompt.mjs";
+import {
+  readLiveBundle,
+  statusSnapshot,
+  SUPPORTED_CITIES,
+} from "./ticket_deals_store.mjs";
+import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -227,6 +233,7 @@ function handlePlaces(req, res) {
 }
 
 function handleHealth(req, res) {
+  const deals = statusSnapshot();
   json(req, res, 200, {
     ok: true,
     service: "luxora-house-api",
@@ -234,8 +241,36 @@ function handleHealth(req, res) {
     tokenRequired: Boolean(REQUIRE_TOKEN || TOKEN),
     publicHostname: String(process.env.LUXORA_PUBLIC_HOSTNAME || "").trim() || null,
     port: PORT,
+    ticketDeals: {
+      cities: deals.cities,
+      lastWorkerRunAt: deals.meta?.lastWorkerRunAt ?? null,
+      lastWorkerOk: deals.meta?.lastWorkerOk ?? null,
+    },
     ts: new Date().toISOString(),
   });
+}
+
+/**
+ * Public pricing feed — matches Flutter TicketDealsRemoteConfig CDN shape:
+ *   {TICKET_DEALS_CDN_BASE}/deals_{city}.json
+ * Default CDN base for house: https://luxora-api.disciplineaiapi.com/v1/ticket-deals
+ */
+function handleTicketDealFile(req, res, cityId) {
+  if (!SUPPORTED_CITIES.includes(cityId)) {
+    return json(req, res, 404, { error: "unknown_city", cityId });
+  }
+  const bundle = readLiveBundle(cityId);
+  if (!bundle) {
+    return json(req, res, 404, { error: "catalog_unavailable", cityId });
+  }
+  // Filter expired absolute offers so clients never treat them as current.
+  const now = Date.now();
+  const deals = (bundle.deals || []).filter((d) => {
+    const exp = Date.parse(d.expiresAt || "");
+    if (!Number.isFinite(exp)) return true;
+    return exp > now;
+  });
+  return json(req, res, 200, { ...bundle, deals });
 }
 
 const server = http.createServer(async (req, res) => {
@@ -254,6 +289,17 @@ const server = http.createServer(async (req, res) => {
 
   if (pathname === "/health" || pathname === "/v1/health") {
     return handleHealth(req, res);
+  }
+
+  // Ticket deals JSON is public (consumer pricing). Auth still required for Concierge.
+  const dealsFileMatch = pathname.match(
+    /^\/v1\/ticket-deals\/deals_([a-z0-9-]+)\.json$/,
+  );
+  if (dealsFileMatch && req.method === "GET") {
+    return handleTicketDealFile(req, res, dealsFileMatch[1]);
+  }
+  if (pathname === "/v1/ticket-deals/status" && req.method === "GET") {
+    return json(req, res, 200, statusSnapshot());
   }
 
   if (!authOk(req)) {
@@ -281,4 +327,14 @@ server.listen(PORT, "127.0.0.1", () => {
       String(process.env.OPENAI_API_KEY || "").trim(),
     )} tokenRequired=${Boolean(REQUIRE_TOKEN || TOKEN)})`,
   );
+  const disableWorker =
+    String(process.env.LUXORA_DISABLE_TICKET_PRICE_WORKER || "")
+      .toLowerCase()
+      .trim() === "true" ||
+    process.env.LUXORA_DISABLE_TICKET_PRICE_WORKER === "1";
+  if (!disableWorker) {
+    scheduleTicketPriceWorker({ runImmediately: true });
+  } else {
+    console.log("[luxora-house-api] ticket price worker disabled by env");
+  }
 });

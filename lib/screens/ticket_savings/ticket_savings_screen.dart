@@ -144,9 +144,19 @@ class _TicketSavingsScreenState extends State<TicketSavingsScreen> {
                     Padding(
                       padding: const EdgeInsets.only(bottom: 8),
                       child: Text(
-                        l.ticketDealsPricesAsOf(
-                          DateFormat.yMMMd().format(pricesUpdated),
+                        '${l.ticketDealsPricesAsOf(DateFormat.yMMMd().format(pricesUpdated))}'
+                        '${repo.sourceLabelFor(cityId) == 'remote' ? '' : ' · ${repo.sourceLabelFor(cityId)}'}',
+                        style: const TextStyle(
+                          fontSize: 12,
+                          color: LuxColors.stone400,
                         ),
+                      ),
+                    )
+                  else
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 8),
+                      child: Text(
+                        l.ticketConfidenceEstimated,
                         style: const TextStyle(
                           fontSize: 12,
                           color: LuxColors.stone400,
@@ -352,8 +362,9 @@ class _AiInsightCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final amount = _usd(insight.estimatedFamilySavingsUsd);
     final message = switch (insight.message as String) {
-      'disney_pass' => l.ticketInsightDisneyPass,
+      'disney_pass' => l.ticketInsightDisneyPass(amount),
       'universal_combo' => l.ticketInsightUniversalCombo,
       'seaworld_combo' => l.ticketInsightSeaworldCombo,
       'miami_culture' => l.ticketInsightMiamiCulture,

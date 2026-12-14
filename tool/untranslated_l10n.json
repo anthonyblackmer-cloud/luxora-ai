@@ -1,1 +1,56 @@
-{}
+{
+  "de": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "es": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "fr": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "hi": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "it": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "ja": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "ko": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "pt": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "ru": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "tr": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ],
+
+  "zh": [
+    "ticketConfidenceEstimated",
+    "ticketConfidenceHistorical"
+  ]
+}

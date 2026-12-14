@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "登录以备份已保存的行程",
   "cloudTripsMoreSubSyncing": "正在同步...",
-  "cloudTripsNotConfigured": "云备份需要 Supabase（开发设置）",
+  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
   "cloudTripsSendCode": "发送登录代码",
   "cloudTripsSignOut": "登出",
   "cloudTripsSubtitle": "当您登录时，您保存的行程会在设备之间同步 - 包含在任何城市解锁中。",
@@ -146,19 +146,12 @@
   "conciergeAgendaDealsSnack": "符合您日程的门票优惠",
   "conciergeAgendaSyncFailed": "地图和议程未更新。尝试提出一个明确的要求，例如：计划 4 天的迪士尼和环球影城之旅。",
   "conciergeAgendaUpdatedSnack": "您的议程已在地图和议程上准备好",
-  "conciergeAiAuthFailed": "Luxora 无法通过 Supabase 进行身份验证 - 仔细检查 SUPABASE_ANON_KEY 是否与您的项目匹配。",
+  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
   "conciergeAiError": "我现在无法联系卢克索拉。检查您的连接并重试。",
   "conciergeAiErrorVoice": "抱歉，我刚才无法联系 Luxora 的礼宾部。",
-  "conciergeAiFunctionNotFound": "Luxora 找不到礼宾边缘功能“{function}”。将其部署在 Supabase 中或修复此版本上的 SUPABASE_CONCIERGE_FUNCTION。",
-  "@conciergeAiFunctionNotFound": {
-    "placeholders": {
-      "function": {
-        "type": "String"
-      }
-    }
-  },
-  "conciergeAiNotConfigured": "Luxora 的实时礼宾服务尚未在此版本上连接 - Supabase URL 和匿名密钥需要烘焙到应用程序中，并部署边缘功能。地图和行程仍然有效；请参阅 docs/CONCIERGE_AI.md 进行设置。",
-  "conciergeAiOpenAiNotReady": "卢克索拉听到了你的声音，但礼宾大脑尚未上线。在 Supabase 机密中为边缘函数（bright-processor）设置 OPENAI_API_KEY，然后重试。",
+  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
+  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
+  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "您的议程位于地图和议程上。我已经存档了这次聊天并开始了新的生活——调整一天，寻找优惠，或者询问一些新的东西。",
   "conciergeGreetingAfternoon": "下午好。",
@@ -565,12 +558,12 @@
       }
     }
   },
-  "gemsPillCrowd": "人潮情报",
+  "gemsPillCrowd": "Timing tips",
   "gemsPillHidden": "隐藏地点",
   "gemsPillInsider": "内行建议",
   "gemsPillLocal": "本地限定",
   "gemsSearchHint": "搜索隐藏秘境和目的地…",
-  "gemsSubtitle": "当地人珍藏的秘密发现：特别之处、最佳时间、人潮程度，以及明信片上找不到的建议。",
+  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
   "gemsTitle": "隐藏秘境",
   "goldenHourKindBeach": "海滩夕阳窗",
   "goldenHourKindRooftop": "屋顶黄金时段",
@@ -841,9 +834,9 @@
   "localSecretWorldFoodTrucks": "点的是每日捕获的海鲜，而不是汉堡——远处窗口的队伍移动得更快。",
   "mapAiPowers": "AI 地图能力",
   "mapBadge": "AI 地图",
-  "mapBookingTitle": "无缝预订（合作伙伴）",
-  "mapCapCrowdDesc": "在你抵达前，知道公园、泉水和爆红地点什么时候会安静下来。",
-  "mapCapCrowdTitle": "人潮预测",
+  "mapBookingTitle": "Reservations",
+  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
+  "mapCapCrowdTitle": "Timing tips",
   "mapCapDriveDesc": "智能排序，让你把时间花在感受上，而不是堵在亮点之间。",
   "mapCapDriveTitle": "车程时间优化",
   "mapCapGemsDesc": "沿路线浮现内行标记，而不只是十大游客站点。",
@@ -852,7 +845,7 @@
   "mapCapMoodTitle": "按心情规划路线",
   "mapCapPersonalDesc": "你的旅行氛围、节奏和预算会实时重塑地图。",
   "mapCapPersonalTitle": "路线个性化",
-  "mapCapSunsetDesc": "根据天空和人潮模式，找出未来 90 分钟黄金时刻最美的位置。",
+  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
   "mapCapSunsetTitle": "此刻最佳日落",
   "mapCapWeatherDesc": "雨天备用路线，以及海滩、屋顶和泉水的实时窗口。",
   "mapCapWeatherTitle": "天气感知建议",
@@ -876,18 +869,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "泉水、公园和爆红屋顶的实时密度：现在值得去吗？",
-  "mapFutureCrowdTitle": "实时人潮热度",
+  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
+  "mapFutureCrowdTitle": "Timing outlook",
   "mapFutureParkingDesc": "出发前的阻力评分：代客泊车、车库，或最合适的网约车上下车点。",
   "mapFutureParkingTitle": "停车难度",
-  "mapFutureRerouteDesc": "天气变化或人潮激增？轻点一下重塑当天剩余行程。",
+  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
   "mapFutureRerouteTitle": "即时改线",
   "mapFutureTrafficDesc": "按压力加权的路线，不只看分钟数，也看车程感受。",
   "mapFutureTrafficTitle": "驾驶阻力评分",
   "mapHotelIntelBannerBody": "您的酒店决定了驾车时间、日间流量以及就餐地点。 Luxora 可帮助您挑选 — 无预订压力。",
   "mapHotelIntelBannerCta": "探索酒店智能",
   "mapHotelIntelBannerTitle": "选择合适的基地",
-  "mapNavLayerSubtitle": "不止发现，还能实时判断某个停靠点现在是否值得去。",
+  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
   "mapNavLayerTitle": "AI 导航层（下一步）",
   "mapParkingAtStop": "停车场：{level}",
   "@mapParkingAtStop": {
@@ -1401,7 +1394,7 @@
   "paywallEmotionalLine": "您已经在假期上花费了数千美元。不要把体验留给机会。",
   "paywallFeatureAiConcierge": "人工智能礼宾",
   "paywallFeatureCloudBackup": "云旅行备份",
-  "paywallFeatureCrowdIntel": "群体情报",
+  "paywallFeatureCrowdIntel": "Timing tips",
   "paywallFeatureDining": "餐饮推荐",
   "paywallFeatureGpsNav": "GPS导航",
   "paywallFeatureHiddenGems": "隐藏的宝石",
@@ -1706,7 +1699,7 @@
   "rightNowTapForDetails": "点击查看详情",
   "savedFavoritesEmpty": "在地图或提要上为目的地添加书签 - 它们将显示在此处。",
   "savedFavoritesTitle": "已保存的收藏夹",
-  "scopeDestinationsAll": "{count} 个目的地 · 全佛罗里达",
+  "scopeDestinationsAll": "{count} curated destinations · all Florida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1714,7 +1707,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} 个目的地 · 奥兰多 {radius} 范围内",
+  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1725,7 +1718,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} 个目的地 · 在 {hub} 的 {radius} 范围内",
+  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -2066,7 +2059,7 @@
   "tripsEditDates": "旅行日期",
   "tripsEmptyBody": "计划您的第一次旅行，它会出现在这里，供您随时重游。",
   "tripsEmptyTitle": "尚未保存行程",
-  "tripsFooter": "旅行封面来自心情目录 · Supabase 同步第 2 阶段",
+  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
   "tripsLiveWeather": "实时天气",
   "tripsNextUp": "接下来",
   "tripsOpenAgenda": "打开完整议程",
@@ -2075,7 +2068,7 @@
   "tripsPlanNew": "计划新的旅行",
   "tripsSaveDates": "保存日期",
   "tripsShare": "分享",
-  "tripsSubtitle": "点按旅行查看实时快照：下一个时刻、天气、日落和行程。",
+  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
   "tripsSunsetWindow": "日落窗",
   "tripsTimelineSnapshot": "时间轴快照",
   "tripsTitle": "已保存旅行",

@@ -16,11 +16,14 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
   static final GooglePlacesEnrichmentService instance =
       GooglePlacesEnrichmentService._();
 
-  static const _prefsKey = 'luxora_google_places_enrichment_v2';
+  /// Bumped v3: nearest-neighbor-only matching could attach a neighbor's
+  /// photo (e.g. AVA MediterrAegean → Luma on Park on Park Avenue).
+  static const _prefsKey = 'luxora_google_places_enrichment_v3';
   static const _queryOverrides = <String, String>{
     // Feed card "Space Coast launch window" maps to this place id.
     'place-kennedy-space-center':
         'Kennedy Space Center Visitor Complex Merritt Island FL',
+    'dining-luma-on-park': 'Luma on Park Winter Park FL',
   };
 
   final GooglePlacesApiClient _client = GooglePlacesApiClient();
@@ -170,8 +173,9 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
     if (results.isEmpty) {
       return null;
     }
+    final want = _normalizeName(place.title);
     GooglePlaceSummary? best;
-    var bestMiles = double.infinity;
+    var bestScore = -1.0;
     for (final candidate in results) {
       final lat = candidate.latitude;
       final lng = candidate.longitude;
@@ -182,12 +186,64 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
         LatLng(place.latitude, place.longitude),
         LatLng(lat, lng),
       );
-      if (miles < bestMiles) {
-        bestMiles = miles;
+      // Park Avenue neighbors sit within ~0.1 mi — require a name signal.
+      if (miles > 0.75) {
+        continue;
+      }
+      final got = _normalizeName(candidate.displayName);
+      final nameScore = _nameSimilarity(want, got);
+      if (nameScore < 0.45 && !_tokenOverlap(want, got)) {
+        continue;
+      }
+      // Prefer stronger name match, then nearer pin.
+      final score = nameScore * 100 - miles;
+      if (score > bestScore) {
+        bestScore = score;
         best = candidate;
       }
     }
-    return best ?? results.first;
+    return best;
+  }
+
+  static String _normalizeName(String raw) {
+    return raw
+        .toLowerCase()
+        .replaceAll(RegExp(r"[^a-z0-9\s]"), ' ')
+        .replaceAll(RegExp(r'\s+'), ' ')
+        .trim();
+  }
+
+  static bool _tokenOverlap(String a, String b) {
+    final stop = {'the', 'a', 'an', 'and', 'of', 'at', 'on', 'in', 'fl', 'florida'};
+    final ta = a.split(' ').where((t) => t.length > 2 && !stop.contains(t)).toSet();
+    final tb = b.split(' ').where((t) => t.length > 2 && !stop.contains(t)).toSet();
+    if (ta.isEmpty || tb.isEmpty) return false;
+    return ta.intersection(tb).isNotEmpty;
+  }
+
+  /// Dice coefficient on character bigrams — catches close renames without
+  /// requiring an exact string match.
+  static double _nameSimilarity(String a, String b) {
+    if (a.isEmpty || b.isEmpty) return 0;
+    if (a == b) return 1;
+    if (a.contains(b) || b.contains(a)) return 0.9;
+    List<String> bigrams(String s) {
+      if (s.length < 2) return [s];
+      return [for (var i = 0; i < s.length - 1; i++) s.substring(i, i + 2)];
+    }
+
+    final aa = bigrams(a);
+    final bb = bigrams(b);
+    var inter = 0;
+    final pool = List<String>.from(bb);
+    for (final g in aa) {
+      final idx = pool.indexOf(g);
+      if (idx >= 0) {
+        inter++;
+        pool.removeAt(idx);
+      }
+    }
+    return (2 * inter) / (aa.length + bb.length);
   }
 
   Future<void> _persist() async {
