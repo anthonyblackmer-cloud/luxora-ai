@@ -352,4 +352,33 @@ void main() {
     );
     expect(id, luma.id);
   });
+
+  test('fatigue and permanent preferences separate from trip history', () async {
+    await RecommendationMemoryStore.instance.setActiveTrip(cityId: cityId);
+    await RecommendationMemoryStore.instance.recordRecommendations([
+      (placeId: seafood.id, title: seafood.title),
+    ]);
+    expect(
+      RecommendationMemoryStore.instance.fatiguePenalty(seafood.id),
+      greaterThan(20),
+    );
+
+    await RecommendationMemoryStore.instance.markPermanentAvoid(luma.id);
+    await RecommendationMemoryStore.instance.markPermanentPrefer(botanical.id);
+    expect(
+      RecommendationMemoryStore.instance.permanentAvoidIds.contains(luma.id),
+      isTrue,
+    );
+    expect(
+      RecommendationMemoryStore.instance.permanentPreferIds
+          .contains(botanical.id),
+      isTrue,
+    );
+    // Forced override zeros fatigue for that id.
+    await RecommendationMemoryStore.instance.markCustomerForced(seafood.id);
+    expect(RecommendationMemoryStore.instance.fatiguePenalty(seafood.id), 0);
+
+    final tripOnly = RecommendationMemoryStore.instance.tripHistory();
+    expect(tripOnly.any((e) => e.placeId == seafood.id), isTrue);
+  });
 }

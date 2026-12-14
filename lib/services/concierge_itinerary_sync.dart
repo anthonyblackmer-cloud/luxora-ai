@@ -65,6 +65,8 @@ abstract final class ConciergeItinerarySync {
     final base = profile ?? TripProfileStore.instance.profile.value ?? const TripProfile();
     await ActiveTripPlanStore.instance.load();
     final cityId = _resolveCityId(base);
+    await RecommendationMemoryStore.instance.load();
+    await RecommendationMemoryStore.instance.setActiveTrip(cityId: cityId);
 
     // Natural-language itinerary control — mutates real Agenda/DayFlow state.
     if (!forceRebuild &&
@@ -322,6 +324,12 @@ abstract final class ConciergeItinerarySync {
       }
     }
     if (items.isEmpty) return;
+    final cityId = plan.days.isNotEmpty
+        ? (TripProfileStore.instance.profile.value?.cityId ?? '')
+        : '';
+    if (cityId.isNotEmpty) {
+      await RecommendationMemoryStore.instance.setActiveTrip(cityId: cityId);
+    }
     await RecommendationMemoryStore.instance.recordRecommendations(items);
   }
 

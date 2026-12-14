@@ -369,10 +369,24 @@ abstract final class ConciergeConversationalItineraryControl {
   }) async {
     final idx = dayIndex.clamp(0, plan.days.length - 1);
     final day = plan.days[idx];
+    final locked = ItineraryOptionAbStore.instance.lockedPlaceIds;
     // Keep first half of stops; drop densest mid/late adventure-ish extras.
-    final kept = day.items.length <= 3
-        ? day.items
-        : day.items.take((day.items.length * 0.6).ceil().clamp(2, day.items.length)).toList();
+    // Locked activities are always preserved.
+    List<TripItem> kept;
+    if (day.items.length <= 3) {
+      kept = day.items;
+    } else {
+      final target = (day.items.length * 0.6).ceil().clamp(2, day.items.length);
+      final lockedItems =
+          day.items.where((i) => i.placeId != null && locked.contains(i.placeId)).toList();
+      final unlocked =
+          day.items.where((i) => i.placeId == null || !locked.contains(i.placeId)).toList();
+      final unlockedKeep = unlocked.take(target - lockedItems.length).toList();
+      kept = [...lockedItems, ...unlockedKeep];
+      // Preserve day order.
+      final keepIds = kept.map((i) => i.id).toSet();
+      kept = day.items.where((i) => keepIds.contains(i.id)).toList();
+    }
     final newDays = [...plan.days];
     newDays[idx] = TripDay(
       dayNumber: day.dayNumber,
@@ -420,7 +434,14 @@ abstract final class ConciergeConversationalItineraryControl {
     final removeIds = mentioned.map((p) => p.id).toSet();
     final seafood = lower.contains('seafood');
 
+    final locked = ItineraryOptionAbStore.instance.lockedPlaceIds;
     final kept = day.items.where((item) {
+      // Locked activities stay unless customer explicitly names them.
+      if (item.placeId != null &&
+          locked.contains(item.placeId) &&
+          !removeIds.contains(item.placeId)) {
+        return true;
+      }
       if (removeIds.isNotEmpty &&
           item.placeId != null &&
           removeIds.contains(item.placeId)) {
@@ -438,7 +459,8 @@ abstract final class ConciergeConversationalItineraryControl {
       }
       if (removeIds.isEmpty &&
           (lower.contains('restaurant') || lower.contains('dinner')) &&
-          item.category.toLowerCase() == 'dining') {
+          item.category.toLowerCase() == 'dining' &&
+          (item.placeId == null || !locked.contains(item.placeId))) {
         return false;
       }
       return true;
@@ -453,6 +475,19 @@ abstract final class ConciergeConversationalItineraryControl {
       );
     }
 
+    final removedItems =
+        day.items.where((i) => !kept.any((k) => k.id == i.id)).toList();
+    if (lower.contains("don't like") ||
+        lower.contains('do not like') ||
+        lower.contains('never again')) {
+      for (final r in removedItems) {
+        final id = r.placeId;
+        if (id != null && id.isNotEmpty) {
+          await RecommendationMemoryStore.instance.markPermanentAvoid(id);
+        }
+      }
+    }
+
     final newDays = [...plan.days];
     newDays[idx] = TripDay(dayNumber: day.dayNumber, label: day.label, items: kept);
     final next = TripPlan(id: plan.id, title: plan.title, days: newDays);
@@ -465,10 +500,7 @@ abstract final class ConciergeConversationalItineraryControl {
       beforeFlow: beforeFlow,
       editLabel: editLabel,
     );
-    final removedTitle = day.items
-        .where((i) => !kept.any((k) => k.id == i.id))
-        .map((i) => i.title)
-        .join(', ');
+    final removedTitle = removedItems.map((i) => i.title).join(', ');
     return ItineraryEditResult(
       ok: true,
       kind: ItineraryEditKind.remove,
@@ -817,8 +849,13 @@ abstract final class ConciergeConversationalItineraryControl {
     final wantLunch = lower.contains('lunch');
     final wantDinner = lower.contains('dinner') || lower.contains('restaurant');
 
+    final locked = ItineraryOptionAbStore.instance.lockedPlaceIds;
+    bool isUnlocked(TripItem item) =>
+        item.placeId == null || !locked.contains(item.placeId);
+
     TripItem? target;
     for (final item in day.items) {
+      if (!isUnlocked(item)) continue;
       if (wantLunch &&
           item.category.toLowerCase() == 'dining' &&
           (_hourFromTime(item.time) ?? 12) < 15) {
@@ -834,13 +871,16 @@ abstract final class ConciergeConversationalItineraryControl {
     }
     if (target == null) {
       for (final item in day.items) {
+        if (!isUnlocked(item)) continue;
         if (item.category.toLowerCase() == 'dining') {
           target = item;
           break;
         }
       }
     }
-    target ??= day.items.isEmpty ? null : day.items.last;
+    target ??= day.items.where(isUnlocked).isEmpty
+        ? null
+        : day.items.where(isUnlocked).last;
 
     if (target == null) {
       // No meal to replace — append as restore.

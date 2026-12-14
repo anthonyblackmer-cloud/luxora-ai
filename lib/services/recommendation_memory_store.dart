@@ -2,11 +2,12 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-/// Tracks recently recommended experiences so customers can restore them
-/// by natural reference ("that restaurant you recommended yesterday").
+/// Recommendation memory with clear separation:
+/// - [permanentAvoidIds] / [permanentPreferIds]: lasting customer preferences
+/// - [_entries]: temporary vacation / session recommendation history
+/// - [customerForcedIds]: explicit selects/restores (override unsolicited exclusions)
 ///
 /// Diversity / fatigue exclusions apply to *unsolicited* picks only.
-/// Explicit customer restores always override via [customerForcedIds].
 class RecommendationMemoryStore {
   RecommendationMemoryStore._();
   static final RecommendationMemoryStore instance = RecommendationMemoryStore._();
@@ -16,14 +17,23 @@ class RecommendationMemoryStore {
 
   final List<_RecEntry> _entries = [];
   final Set<String> _customerForcedIds = {};
+  final Set<String> _permanentAvoidIds = {};
+  final Set<String> _permanentPreferIds = {};
+  String _activeTripKey = '';
   bool _loaded = false;
 
   Set<String> get customerForcedIds => Set.unmodifiable(_customerForcedIds);
+  Set<String> get permanentAvoidIds => Set.unmodifiable(_permanentAvoidIds);
+  Set<String> get permanentPreferIds => Set.unmodifiable(_permanentPreferIds);
+  String get activeTripKey => _activeTripKey;
 
   /// Test-only: clear in-memory + disk so SharedPreferences mocks can rehydrate.
   Future<void> debugResetForTest() async {
     _entries.clear();
     _customerForcedIds.clear();
+    _permanentAvoidIds.clear();
+    _permanentPreferIds.clear();
+    _activeTripKey = '';
     _loaded = false;
     try {
       final prefs = await SharedPreferences.getInstance();
@@ -50,6 +60,7 @@ class RecommendationMemoryStore {
               title: m['title'] as String? ?? '',
               atUtc: DateTime.tryParse(m['atUtc'] as String? ?? '') ??
                   DateTime.now().toUtc(),
+              tripKey: m['tripKey'] as String? ?? '',
             );
           }).where((e) => e.placeId.isNotEmpty),
         );
@@ -57,20 +68,48 @@ class RecommendationMemoryStore {
       _customerForcedIds
         ..clear()
         ..addAll(forced.map((e) => e.toString()).where((s) => s.isNotEmpty));
+      final avoid = decoded['permanentAvoid'] as List<dynamic>? ?? const [];
+      _permanentAvoidIds
+        ..clear()
+        ..addAll(avoid.map((e) => e.toString()).where((s) => s.isNotEmpty));
+      final prefer = decoded['permanentPrefer'] as List<dynamic>? ?? const [];
+      _permanentPreferIds
+        ..clear()
+        ..addAll(prefer.map((e) => e.toString()).where((s) => s.isNotEmpty));
+      _activeTripKey = decoded['activeTripKey'] as String? ?? '';
     } catch (_) {}
   }
 
+  /// Bind temporary recommendation history to the current vacation / city.
+  Future<void> setActiveTrip({required String cityId, String? tripId}) async {
+    await load();
+    final next = [
+      if ((tripId ?? '').trim().isNotEmpty) tripId!.trim(),
+      if (cityId.trim().isNotEmpty) cityId.trim(),
+    ].join('|');
+    if (next == _activeTripKey) return;
+    _activeTripKey = next;
+    await _persist();
+  }
+
   Future<void> recordRecommendations(
-    Iterable<({String placeId, String title})> items,
-  ) async {
+    Iterable<({String placeId, String title})> items, {
+    String? tripKey,
+  }) async {
     await load();
     final now = DateTime.now().toUtc();
+    final key = (tripKey ?? _activeTripKey).trim();
     for (final item in items) {
       if (item.placeId.isEmpty) continue;
       _entries.removeWhere((e) => e.placeId == item.placeId);
       _entries.insert(
         0,
-        _RecEntry(placeId: item.placeId, title: item.title, atUtc: now),
+        _RecEntry(
+          placeId: item.placeId,
+          title: item.title,
+          atUtc: now,
+          tripKey: key,
+        ),
       );
     }
     while (_entries.length > _maxEntries) {
@@ -93,6 +132,60 @@ class RecommendationMemoryStore {
     await _persist();
   }
 
+  /// Lasting dislike (survives trips). Not the same as trip recommendation history.
+  Future<void> markPermanentAvoid(String placeId) async {
+    if (placeId.isEmpty) return;
+    await load();
+    _permanentAvoidIds.add(placeId);
+    _permanentPreferIds.remove(placeId);
+    await _persist();
+  }
+
+  /// Lasting preference (survives trips).
+  Future<void> markPermanentPrefer(String placeId) async {
+    if (placeId.isEmpty) return;
+    await load();
+    _permanentPreferIds.add(placeId);
+    _permanentAvoidIds.remove(placeId);
+    await _persist();
+  }
+
+  Future<void> clearPermanentPreference(String placeId) async {
+    await load();
+    _permanentAvoidIds.remove(placeId);
+    _permanentPreferIds.remove(placeId);
+    await _persist();
+  }
+
+  /// Progressive fatigue for *unsolicited* picks. Forced / preferred IDs → 0.
+  double fatiguePenalty(String placeId, {DateTime? nowUtc}) {
+    if (placeId.isEmpty) return 0;
+    if (_customerForcedIds.contains(placeId)) return 0;
+    if (_permanentPreferIds.contains(placeId)) return 0;
+    if (_permanentAvoidIds.contains(placeId)) return 40;
+
+    final now = nowUtc ?? DateTime.now().toUtc();
+    var penalty = 0.0;
+    for (final e in _entries) {
+      if (e.placeId != placeId) continue;
+      final hours = now.difference(e.atUtc).inHours;
+      if (hours <= 24) {
+        penalty += 28;
+      } else if (hours <= 72) {
+        penalty += 16;
+      } else if (hours <= 168) {
+        penalty += 8;
+      } else {
+        penalty += 3;
+      }
+      // Same-trip repeats feel more repetitive.
+      if (_activeTripKey.isNotEmpty && e.tripKey == _activeTripKey) {
+        penalty += 10;
+      }
+    }
+    return penalty;
+  }
+
   /// Resolve a natural reference against recommendation history.
   String? resolveMentionedPlaceId(String message) {
     final lower = message.toLowerCase();
@@ -107,7 +200,6 @@ class RecommendationMemoryStore {
         return e.placeId;
       }
     }
-    // "that restaurant you recommended" / "yesterday" → most recent dining-ish
     if (lower.contains('recommended') ||
         lower.contains('you suggested') ||
         lower.contains('yesterday')) {
@@ -116,8 +208,32 @@ class RecommendationMemoryStore {
     return null;
   }
 
-  List<({String placeId, String title, DateTime atUtc})> recent({int limit = 12}) {
+  List<({String placeId, String title, DateTime atUtc, String tripKey})> recent({
+    int limit = 12,
+  }) {
     return _entries
+        .take(limit)
+        .map(
+          (e) => (
+            placeId: e.placeId,
+            title: e.title,
+            atUtc: e.atUtc,
+            tripKey: e.tripKey,
+          ),
+        )
+        .toList();
+  }
+
+  /// Trip-scoped history only (temporary vacation memory).
+  List<({String placeId, String title, DateTime atUtc})> tripHistory({
+    String? tripKey,
+    int limit = 24,
+  }) {
+    final key = (tripKey ?? _activeTripKey).trim();
+    final filtered = key.isEmpty
+        ? _entries
+        : _entries.where((e) => e.tripKey == key);
+    return filtered
         .take(limit)
         .map((e) => (placeId: e.placeId, title: e.title, atUtc: e.atUtc))
         .toList();
@@ -129,15 +245,19 @@ class RecommendationMemoryStore {
       await prefs.setString(
         _key,
         jsonEncode({
+          'activeTripKey': _activeTripKey,
           'entries': [
             for (final e in _entries)
               {
                 'placeId': e.placeId,
                 'title': e.title,
                 'atUtc': e.atUtc.toIso8601String(),
+                'tripKey': e.tripKey,
               },
           ],
           'forced': _customerForcedIds.toList(),
+          'permanentAvoid': _permanentAvoidIds.toList(),
+          'permanentPrefer': _permanentPreferIds.toList(),
         }),
       );
     } catch (_) {}
@@ -149,8 +269,10 @@ class _RecEntry {
     required this.placeId,
     required this.title,
     required this.atUtc,
+    this.tripKey = '',
   });
   final String placeId;
   final String title;
   final DateTime atUtc;
+  final String tripKey;
 }

@@ -2,6 +2,7 @@ import 'package:latlong2/latlong.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/trip_preferences.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
+import 'package:luxora_ai/services/recommendation_memory_store.dart';
 import 'package:luxora_ai/services/smart_itinerary/experience_duration_catalog.dart';
 import 'package:luxora_ai/services/smart_itinerary/trip_preference_gates.dart';
 import 'package:luxora_ai/util/place_distance.dart';
@@ -365,8 +366,19 @@ abstract final class ItineraryPlacePicker {
         ctx.savedIds.contains(place.id)) {
       return 12;
     }
-    if (ctx.tripUsed.contains(place.id)) return -75;
-    return 0;
+    if (RecommendationMemoryStore.instance.permanentPreferIds
+        .contains(place.id)) {
+      return 18;
+    }
+    if (RecommendationMemoryStore.instance.permanentAvoidIds
+        .contains(place.id)) {
+      return -55;
+    }
+    // Progressive recommendation fatigue (temporary vacation history).
+    final fatigue =
+        RecommendationMemoryStore.instance.fatiguePenalty(place.id);
+    if (ctx.tripUsed.contains(place.id)) return -75 - (fatigue * 0.25);
+    return -fatigue;
   }
 
   static double _freshnessAdjust(LuxPlace place, ItineraryPickContext ctx) {
