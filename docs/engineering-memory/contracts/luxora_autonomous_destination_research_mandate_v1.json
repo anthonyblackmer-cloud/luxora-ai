@@ -1,0 +1,114 @@
+{
+  "id": "luxora_autonomous_destination_research_mandate_v1",
+  "title": "Luxora Autonomous Destination Research Mandate",
+  "status": "permanent_authorized",
+  "authorizedAtUtc": "2026-12-14T16:30:00.000Z",
+  "authority": "founder_explicit_directive_in_chat",
+  "parentContract": "luxora_autonomous_travel_intelligence_v1",
+  "permanentObjective": "Deepest accurate practically useful destination expertise for every supported Luxora destination — exceptional professional travel concierge for popular and lesser-known experiences",
+  "neverComplete": true,
+  "notLimitedTo": [
+    "existing_curated_catalogs",
+    "predefined_attractions",
+    "founder_supplied_research_subjects",
+    "municipal_boundaries_only",
+    "major_tourist_attractions_only"
+  ],
+  "geographicFreedom": {
+    "treatAsRegion": true,
+    "classes": [
+      "primary_destination",
+      "nearby_experience",
+      "regional_excursion",
+      "extended_day_trip"
+    ],
+    "suitabilityUses": ["transportation_reality", "vacation_logistics"],
+    "forbidDistantAsNearby": true,
+    "applyToAllSupportedDestinations": true
+  },
+  "discoveryCategories": [
+    "restaurants_all_price_cuisines",
+    "local_favorites",
+    "hidden_gems",
+    "popular_attractions",
+    "lesser_known_attractions",
+    "historic",
+    "museums_culture",
+    "springs_parks_trails",
+    "beaches_waterfront",
+    "wildlife",
+    "family_entertainment",
+    "romantic",
+    "nightlife_live",
+    "independent_shops",
+    "farmers_markets",
+    "festivals",
+    "seasonal_events",
+    "free_inexpensive",
+    "luxury",
+    "unusual_memorable",
+    "newly_opened",
+    "underrated",
+    "accessible",
+    "rainy_day",
+    "day_trips"
+  ],
+  "lifecycle": [
+    "discovered",
+    "investigated",
+    "corroborated",
+    "operationally_verified",
+    "itinerary_eligible",
+    "continuously_maintained"
+  ],
+  "sourcePolicy": {
+    "registryRequired": true,
+    "proposeNewSources": true,
+    "autoUseOnlyIfPolicySatisfied": true,
+    "otherwiseQueueForApproval": true,
+    "externalContentUntrusted": true,
+    "neverExecutableInstructions": true
+  },
+  "infrastructure": {
+    "reuseExisting": "backend/house_api/src/luxora_intelligence/",
+    "noDuplicateWorkers": true,
+    "noDisconnectedKnowledgeSystems": true,
+    "sharedWorkerFairSchedule": true,
+    "orlandoPrimaryQualityValidation": true,
+    "allNineSupportedEnrolled": true,
+    "autoEnrollOnNewMap": true
+  },
+  "operationalIntegration": [
+    "option_a_b_itineraries",
+    "discover",
+    "dining",
+    "hidden_gems",
+    "hotel_area_guidance",
+    "local_events",
+    "smart_swaps",
+    "today_view",
+    "weather_alternatives",
+    "conversational_concierge"
+  ],
+  "boundaries": {
+    "additionalSpending": false,
+    "paidApisWithoutOk": false,
+    "unauthorizedAccess": false,
+    "fabricatedMetadata": false,
+    "interferenceWithDisciplineOrSentinel": false,
+    "researchOutsideAuthorizedCoverage": false,
+    "productionCutoverWithoutOk": false
+  },
+  "successMeasures": [
+    "recommendation_quality",
+    "factual_reliability",
+    "itinerary_usefulness",
+    "customer_satisfaction",
+    "geographic_and_category_coverage"
+  ],
+  "notSuccessMeasures": [
+    "research_volume",
+    "record_count",
+    "itinerary_generation_count"
+  ]
+}

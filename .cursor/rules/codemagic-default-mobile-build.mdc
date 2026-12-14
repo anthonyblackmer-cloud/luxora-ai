@@ -1,0 +1,27 @@
+---
+description: Codemagic is the default mobile cloud build/TestFlight platform — never default to Expo EAS or new CI without founder OK
+alwaysApply: true
+---
+
+# Codemagic default mobile builds
+
+**Contract:** `docs/engineering-memory/contracts/codemagic_default_mobile_build_v1.json`
+
+## Mandatory
+
+- **Codemagic** is the default cloud build and TestFlight/Play deployment platform for Discipline AI, Luxora AI, Maison Kristelle, DE Tech, and future mobile apps.
+- Before proposing any build/deploy path: consult Sentinel permanent memory and existing `codemagic.yaml` files (Discipline, Luxora, Maison).
+- **Expo** may be used as a development framework; do **not** use Expo EAS Build/Submit as the ship path unless the founder explicitly authorizes it.
+- Reuse Codemagic group `appstore_credentials` / existing Apple signing — do not create parallel cert stacks that disrupt sibling apps.
+- No new build platforms, CI subscriptions, or paid automation capacity without explicit founder OK.
+
+## Forbidden without founder OK
+
+- `eas build` / `eas submit` as primary release path
+- Bitrise, new GitHub Actions IPA pipelines, duplicate paid CI
+- Revoking shared Apple certificates used by other apps
+
+## Maison Kristelle
+
+- Ship via `maison-kristelle/codemagic.yaml` workflow `maison-ios-testflight` (`expo prebuild` + Xcode).
+- Bundle ID stays `com.detech.maisonkristelle`.

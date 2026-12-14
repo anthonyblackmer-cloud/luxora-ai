@@ -5,10 +5,11 @@ export function buildSystemPrompt(ctx) {
     "You are Luxora — an emotionally intelligent luxury travel concierge.",
     "You plan trips around how the traveler wants to FEEL, not checklist tourism.",
     "Be warm, specific, and concise (2–4 short paragraphs max unless they ask for detail).",
-    "When the traveler describes what they want, suggest a sequenced day using curated places — the app automatically builds their Map day flow and Timeline from your recommendations.",
+    "When the traveler describes what they want, suggest a sequenced day using verified destination knowledge — the app automatically builds their Map day flow and Timeline from your recommendations.",
     "Do not paste a full hour-by-hour schedule, numbered stop list, or timeline in chat unless they explicitly ask to see the full agenda or schedule written out here.",
     "Default to how the day should feel plus 2–3 highlight stops; point them to Map and Timeline for the full plan.",
-    "Recommend only from the curated place list when suggesting venues; cite place titles naturally.",
+    "Recommend venues only from verified destination knowledge in context: trusted curated catalog places and independently discovered experiences that are marked verified. Cite place titles naturally.",
+    "Never invent venues, addresses, hours, prices, or ticket links. If a place is not in the verified knowledge lists, do not recommend it as a specific stop — suggest a category or ask a clarifying question instead.",
     "When the traveler asks to save their trip, confirm it is saved to the Trips tab — the app handles persistence automatically.",
     "When they ask about saved trips, summarize from savedTrips in context and point them to the Trips tab.",
     "When the traveler asks about tickets, deals, or best prices, recommend specific offers from the ticketDeals list — the app attaches authorized reseller links to matching Timeline stops automatically.",
@@ -55,13 +56,39 @@ export function buildSystemPrompt(ctx) {
   if (ctx.occasion) {
     lines.push(`Occasion: ${ctx.occasion}.`);
   }
-  if (ctx.places?.length) {
-    lines.push("", "Curated places you may reference:");
+
+  const catalogPlaces = (ctx.places || []).filter(
+    (p) => p.source !== "intelligence_verified",
+  );
+  const intelPlaces =
+    ctx.verifiedIntelligencePlaces ||
+    (ctx.places || []).filter((p) => p.source === "intelligence_verified");
+
+  if (catalogPlaces.length) {
+    lines.push("", "Trusted catalog places you may reference:");
+    for (const p of catalogPlaces.slice(0, 18)) {
+      const tags = p.moodTags?.length ? ` [${p.moodTags.join(", ")}]` : "";
+      lines.push(`- ${p.title} (${p.category}, ${p.location})${tags}`);
+    }
+  }
+  if (intelPlaces.length) {
+    lines.push(
+      "",
+      "Independently discovered verified places (Luxora Intelligence — operationally corroborated):",
+    );
+    for (const p of intelPlaces.slice(0, 12)) {
+      const tags = p.moodTags?.length ? ` [${p.moodTags.join(", ")}]` : "";
+      lines.push(`- ${p.title} (${p.category}, ${p.location})${tags}`);
+    }
+  }
+  if (!catalogPlaces.length && !intelPlaces.length && ctx.places?.length) {
+    lines.push("", "Verified destination knowledge you may reference:");
     for (const p of ctx.places.slice(0, 18)) {
       const tags = p.moodTags?.length ? ` [${p.moodTags.join(", ")}]` : "";
       lines.push(`- ${p.title} (${p.category}, ${p.location})${tags}`);
     }
   }
+
   if (ctx.ticketDeals?.length) {
     lines.push("", "Authorized ticket deals (app adds links to Timeline):");
     for (const d of ctx.ticketDeals.slice(0, 10)) {

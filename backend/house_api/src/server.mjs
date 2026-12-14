@@ -26,6 +26,30 @@ import {
   SUPPORTED_CITIES,
 } from "./ticket_deals_store.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
+import {
+  buildDashboardPayload,
+  createLuxoraIntelligenceWorker,
+  ensureEnrollmentOnDisk,
+  runLuxoraIntelligenceCycle,
+  generateOptionAB,
+  markExperiencesUsedInItinerary,
+  upsertExperience,
+  validateOptionBundle,
+  runComparativeEvaluation,
+  smartSwap,
+  wholeDaySwap,
+  applyLocks,
+  combineFromBoth,
+  selectiveRegenerate,
+  weatherAwareAdjust,
+  todayViewProjection,
+  listExperiences,
+  persistPlacesOverlay,
+  loadPlacesOverlay,
+  rollbackPlacesOverlay,
+  buildVerifiedKnowledgeHints,
+  backupIntelligenceStore,
+} from "./luxora_intelligence/index.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -204,12 +228,34 @@ async function handleConcierge(req, res) {
     return json(req, res, 400, { error: "messages and context required" });
   }
 
+  // Enrich context with verified Intelligence knowledge (no fabricated venues).
+  let enriched = { ...context };
+  try {
+    const cityId = String(context.cityId || "orlando");
+    const hints = buildVerifiedKnowledgeHints(cityId, { limit: 12 });
+    if (hints.length) {
+      enriched = {
+        ...enriched,
+        verifiedIntelligencePlaces: hints.map((h) => ({
+          id: h.id,
+          title: h.title,
+          category: h.category,
+          location: h.location,
+          moodTags: h.moodTags,
+          source: h.source,
+        })),
+      };
+    }
+  } catch {
+    /* knowledge store optional — curated context still works */
+  }
+
   try {
     const openai = new OpenAI({ apiKey });
     const completion = await openai.chat.completions.create({
       model: MODEL,
       messages: [
-        { role: "system", content: buildSystemPrompt(context) },
+        { role: "system", content: buildSystemPrompt(enriched) },
         ...messages.map((m) => ({
           role: m.role === "assistant" ? "assistant" : "user",
           content: String(m.content ?? ""),
@@ -293,25 +339,62 @@ async function handleConciergeTts(req, res) {
 }
 
 function handlePlaces(req, res) {
-  // App already ships curated city packs locally. House places is a stable
-  // overlay endpoint (empty until a seed file is added) so Flutter can leave
-  // Supabase Postgres places entirely when ready.
+  // Local curated + OSM stay in the app binary. House `/v1/places` is the
+  // no-app-release overlay: optional seed file + verified Intelligence bridge.
+  // Never overwrites trusted catalog IDs (intel-* external ids only).
+  let seedPlaces = [];
+  let seedSource = null;
   const seedPath = path.join(LOCAL, "places-seed.json");
   if (existsSync(seedPath)) {
     try {
       const rows = JSON.parse(readFileSync(seedPath, "utf8"));
-      return json(req, res, 200, {
-        places: Array.isArray(rows) ? rows : rows.places || [],
-        source: "house_seed",
-      });
+      seedPlaces = Array.isArray(rows) ? rows : rows.places || [];
+      seedSource = "house_seed";
     } catch (e) {
       return json(req, res, 500, {
         error: e instanceof Error ? e.message : "seed parse error",
       });
     }
   }
-  return json(req, res, 200, { places: [], source: "house_empty" });
+  let intelOverlay = loadPlacesOverlay();
+  if (!intelOverlay?.places?.length) {
+    try {
+      intelOverlay = persistPlacesOverlay().overlay;
+    } catch {
+      intelOverlay = { places: [] };
+    }
+  }
+  const intelPlaces = Array.isArray(intelOverlay?.places)
+    ? intelOverlay.places
+    : [];
+  // Seed first, then intelligence (dedupe by external_id; seed wins on clash)
+  const byId = new Map();
+  for (const p of seedPlaces) {
+    if (p?.external_id) byId.set(p.external_id, p);
+  }
+  for (const p of intelPlaces) {
+    if (p?.external_id && !byId.has(p.external_id)) byId.set(p.external_id, p);
+  }
+  return json(req, res, 200, {
+    places: [...byId.values()],
+    source: seedSource
+      ? `house_seed+intelligence_overlay`
+      : intelPlaces.length
+        ? "intelligence_overlay"
+        : "house_empty",
+    intelligence: {
+      placeCount: intelPlaces.length,
+      atUtc: intelOverlay?.atUtc || null,
+      policy: intelOverlay?.policy || null,
+    },
+    offlineFallbackNote:
+      "App retains local curated + OSM when overlay empty or unreachable",
+  });
 }
+
+const luxoraIntelligenceWorker = createLuxoraIntelligenceWorker({
+  intervalMs: 45 * 60 * 1000,
+});
 
 function handleHealth(req, res) {
   const deals = statusSnapshot();
@@ -326,6 +409,12 @@ function handleHealth(req, res) {
       cities: deals.cities,
       lastWorkerRunAt: deals.meta?.lastWorkerRunAt ?? null,
       lastWorkerOk: deals.meta?.lastWorkerOk ?? null,
+    },
+    luxoraIntelligence: {
+      enrolled: true,
+      workerRunning: luxoraIntelligenceWorker.state?.running === true,
+      lastCycleAtUtc: luxoraIntelligenceWorker.state?.lastCycleAtUtc || null,
+      primaryValidationCityId: "orlando",
     },
     ts: new Date().toISOString(),
   });
@@ -383,6 +472,251 @@ const server = http.createServer(async (req, res) => {
     return json(req, res, 200, statusSnapshot());
   }
 
+  // Destination Intelligence dashboard — public read on house (no secrets).
+  if (pathname === "/v1/intelligence/places-overlay" && req.method === "GET") {
+    try {
+      const overlay = loadPlacesOverlay() || persistPlacesOverlay().overlay;
+      return json(req, res, 200, overlay);
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/places-overlay/refresh" && req.method === "POST") {
+    try {
+      const { overlay } = persistPlacesOverlay();
+      return json(req, res, 200, {
+        ok: true,
+        placeCount: overlay.placeCount,
+        atUtc: overlay.atUtc,
+      });
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/places-overlay/rollback" && req.method === "POST") {
+    return json(req, res, 200, rollbackPlacesOverlay());
+  }
+  if (pathname === "/v1/intelligence/backup" && req.method === "POST") {
+    try {
+      return json(req, res, 200, backupIntelligenceStore({ label: "api" }));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/dashboard" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildDashboardPayload());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence" && req.method === "GET") {
+    const htmlPath = path.join(
+      __dirname,
+      "luxora_intelligence",
+      "dashboard.html",
+    );
+    if (!existsSync(htmlPath)) {
+      return json(req, res, 404, { error: "dashboard_missing" });
+    }
+    const html = readFileSync(htmlPath, "utf8");
+    res.writeHead(200, {
+      ...corsHeaders(req),
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+    });
+    res.end(html);
+    return;
+  }
+
+  // Research trigger: auth required on public ingress; loopback OK for founder ops.
+  if (pathname === "/v1/intelligence/run-once" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    let body = {};
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      if (raw.trim()) body = JSON.parse(raw);
+    } catch {
+      body = {};
+    }
+    runLuxoraIntelligenceCycle({ forceCityId: body.cityId || null })
+      .then((result) => json(req, res, 200, result))
+      .catch((e) =>
+        json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        }),
+      );
+    return;
+  }
+
+  if (pathname === "/v1/intelligence/itinerary" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    (async () => {
+      let body = {};
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        if (raw.trim()) body = JSON.parse(raw);
+      } catch {
+        body = {};
+      }
+      const cityId = body.cityId || "orlando";
+      const profile = body.profile || {
+        travelerTypes: ["couples", "preferLocal"],
+        priorities: ["preferLocal", "foodie", "nature"],
+        avoidThemeParks: true,
+        preferLocal: true,
+      };
+      const bundle = generateOptionAB(cityId, profile, {
+        days: body.days || 2,
+      });
+      const validation = validateOptionBundle(bundle, profile);
+      if (body.markUsed !== false) {
+        markExperiencesUsedInItinerary(
+          cityId,
+          bundle.distinctiveness?.discoveryExperienceIdsUsed || [],
+          upsertExperience,
+        );
+      }
+      return json(req, res, 200, {
+        ...bundle,
+        validation,
+        productionCutover: false,
+      });
+    })().catch((e) =>
+      json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      }),
+    );
+    return;
+  }
+
+  if (pathname === "/v1/intelligence/evaluate" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    try {
+      const report = runComparativeEvaluation("orlando");
+      const orlando = listExperiences("orlando");
+      const rejected = orlando.filter(
+        (e) => e.rejected || e.status === "rejected",
+      );
+      const chromeRejected = rejected.filter((e) =>
+        /chrome|nav/i.test(e.rejectReason || ""),
+      );
+      report.rejectedCandidatesReconcile = {
+        currentRejectedTotal: rejected.length,
+        chromeOrNavRejected: chromeRejected.length,
+        chromeNames: chromeRejected.map((e) => e.name),
+        note: "Initial ~12 HTML heading discoveries were nav/chrome; after purge/reclassify, durable rejected chrome records are listed here. Other early rejects may have been overwritten when the same heading reappeared or never persisted as unique files.",
+        priorClaimedRejectedApprox: 12,
+        priorDashboardRejected: 9,
+        explanation:
+          "12 ≈ first-pass chrome discoveries flagged; 9 ≈ an intermediate lane count; current durable chrome rejects are chromeOrNavRejected.",
+      };
+      return json(req, res, 200, report);
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+
+  if (pathname === "/v1/intelligence/customer-ops" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    (async () => {
+      let body = {};
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        if (raw.trim()) body = JSON.parse(raw);
+      } catch {
+        body = {};
+      }
+      const op = body.op || "today_view";
+      let bundle = body.bundle;
+      if (!bundle) {
+        bundle = generateOptionAB(body.cityId || "orlando", body.profile || {}, {
+          days: body.days || 2,
+          locks: body.locks || [],
+        });
+      }
+      const profile = body.profile || bundle.profile || {};
+      let result;
+      switch (op) {
+        case "smart_swap":
+          result = smartSwap(bundle, { ...body, profile });
+          break;
+        case "whole_day_swap":
+          result = wholeDaySwap(bundle, body);
+          break;
+        case "lock_favorites":
+          result = applyLocks(bundle, body);
+          break;
+        case "combine_from_both":
+          result = combineFromBoth(bundle, body);
+          break;
+        case "selective_regeneration":
+          result = selectiveRegenerate(bundle, body);
+          break;
+        case "weather_aware_adjust":
+          result = weatherAwareAdjust(bundle, body);
+          break;
+        case "today_view":
+        default:
+          result = todayViewProjection(bundle, body);
+          break;
+      }
+      return json(req, res, 200, {
+        ...result,
+        productionCutover: false,
+      });
+    })().catch((e) =>
+      json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      }),
+    );
+    return;
+  }
+
   if (!authOk(req)) {
     return json(req, res, 401, { error: "Unauthorized" });
   }
@@ -421,5 +755,18 @@ server.listen(PORT, "127.0.0.1", () => {
     scheduleTicketPriceWorker({ runImmediately: true });
   } else {
     console.log("[luxora-house-api] ticket price worker disabled by env");
+  }
+  // Luxora Autonomous Travel Intelligence — isolated store; fair destination schedule.
+  try {
+    const enrollment = ensureEnrollmentOnDisk();
+    luxoraIntelligenceWorker.schedule();
+    console.log(
+      `[luxora-intelligence] enrolled uiSupported=${enrollment.exactUiSupportedCount} pendingMap=${enrollment.pendingCount} primary=orlando worker=scheduled`,
+    );
+  } catch (e) {
+    console.error(
+      "[luxora-intelligence] failed to schedule",
+      e instanceof Error ? e.message : e,
+    );
   }
 });

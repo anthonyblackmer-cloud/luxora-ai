@@ -4,8 +4,10 @@ import 'dart:typed_data';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:luxora_ai/data/concierge_voice_acknowledgments.dart';
 import 'package:luxora_ai/models/concierge/concierge_device_voice.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
+import 'package:luxora_ai/services/concierge_ack_audio_cache.dart';
 import 'package:luxora_ai/services/concierge_openai_tts_client.dart';
 import 'package:luxora_ai/services/concierge_voice_settings_store.dart';
 import 'package:speech_to_text/speech_to_text.dart';
@@ -66,6 +68,11 @@ class ConciergeVoiceService {
   String _lastFinal = '';
   Completer<void>? _speakCompleter;
   List<_DeviceVoice> _deviceVoices = const [];
+  final ConciergeAckAudioCache _ackCache = ConciergeAckAudioCache.instance;
+  String? _lastAckPhrase;
+  String? _lastProgressPhrase;
+  String? _warmedLanguage;
+  Future<void>? _warmInFlight;
 
   VoidCallback? _onSessionEnded;
   VoidCallback? _onSpeakComplete;
@@ -73,6 +80,7 @@ class ConciergeVoiceService {
   bool get isListening => _listening;
   bool get isSpeaking => _speaking;
   bool get isAvailable => _sttAvailable && !kIsWeb;
+  int get speakGeneration => _speakGeneration;
 
   /// Reloads voices from the OS — call when opening voice settings or after
   /// downloading new iPhone voice packs.
@@ -229,6 +237,210 @@ class ConciergeVoiceService {
         .replaceAll('…', '.')
         .replaceAll(RegExp(r'\s+'), ' ')
         .trim();
+  }
+
+  /// Speaks a short research acknowledgment ASAP (cached neural TTS when possible).
+  /// Does not block callers who start research concurrently.
+  Future<bool> speakResearchAcknowledgment({
+    required String languageCode,
+    VoidCallback? onComplete,
+  }) async {
+    final phrase = ConciergeVoiceAcknowledgments.pickAcknowledgment(
+      languageCode,
+      avoidPhrase: _lastAckPhrase,
+    );
+    _lastAckPhrase = phrase;
+    unawaited(warmAcknowledgmentCache(languageCode: languageCode));
+    return speakCachedOrLive(
+      phrase,
+      languageCode: languageCode,
+      onComplete: onComplete,
+      preferCache: true,
+    );
+  }
+
+  /// Occasional truthful progress line during unusually long research.
+  Future<bool> speakResearchProgress({
+    required String languageCode,
+    VoidCallback? onComplete,
+  }) async {
+    final phrase = ConciergeVoiceAcknowledgments.pickProgress(
+      languageCode,
+      avoidPhrase: _lastProgressPhrase,
+    );
+    _lastProgressPhrase = phrase;
+    return speakCachedOrLive(
+      phrase,
+      languageCode: languageCode,
+      onComplete: onComplete,
+      preferCache: true,
+    );
+  }
+
+  /// Pre-synthesize acknowledgment phrases for [languageCode] (best-effort).
+  Future<void> warmAcknowledgmentCache({required String languageCode}) async {
+    if (kIsWeb || !_settings.prefersOpenAiTts) return;
+    if (!ConciergeOpenAiTtsClient.isAvailable) return;
+    if (_warmedLanguage == languageCode && _warmInFlight == null) return;
+    if (_warmInFlight != null) {
+      await _warmInFlight;
+      return;
+    }
+    final future = _warmAcknowledgmentCacheInner(languageCode);
+    _warmInFlight = future;
+    try {
+      await future;
+    } finally {
+      if (identical(_warmInFlight, future)) _warmInFlight = null;
+    }
+  }
+
+  Future<void> _warmAcknowledgmentCacheInner(String languageCode) async {
+    await initialize();
+    final preset = _settings.preset;
+    final speed =
+        (0.75 + ((_settings.speechRate - 0.32) / 0.30) * 0.50).clamp(0.75, 1.25);
+    for (final phrase in ConciergeVoiceAcknowledgments.cacheWarmPhrases(
+      languageCode,
+    )) {
+      final key = ConciergeAckAudioCache.cacheKey(
+        text: phrase,
+        voice: preset.openaiVoice,
+        speed: speed,
+        languageCode: languageCode,
+      );
+      final existing = await _ackCache.get(key);
+      if (existing != null && existing.isNotEmpty) continue;
+      final bytes = await _openaiTts.synthesize(
+        text: phrase,
+        voice: preset.openaiVoice,
+        speed: speed,
+      );
+      if (bytes != null && bytes.isNotEmpty) {
+        await _ackCache.put(key, bytes);
+      }
+    }
+    _warmedLanguage = languageCode;
+  }
+
+  /// Speak using cache when available; otherwise synthesize (and cache if short).
+  Future<bool> speakCachedOrLive(
+    String text, {
+    required String languageCode,
+    VoidCallback? onComplete,
+    bool preferCache = false,
+    String? presetId,
+  }) async {
+    final trimmed = _normalizeForSpeech(text);
+    if (trimmed.isEmpty || kIsWeb) return false;
+    try {
+      await initialize();
+      await _endSttSession();
+      await stopSpeaking();
+      final generation = _speakGeneration;
+      await _configureIosAudioForSpeaking();
+
+      final useOpenAi = _settings.prefersOpenAiTts;
+      if (useOpenAi) {
+        final preset = presetId == null
+            ? _settings.preset
+            : ConciergeVoicePresets.byId(presetId);
+        final speed = (0.75 + ((_settings.speechRate - 0.32) / 0.30) * 0.50)
+            .clamp(0.75, 1.25);
+        final key = ConciergeAckAudioCache.cacheKey(
+          text: trimmed,
+          voice: preset.openaiVoice,
+          speed: speed,
+          languageCode: languageCode,
+        );
+        Uint8List? bytes;
+        if (preferCache) {
+          bytes = await _ackCache.get(key);
+        }
+        bytes ??= await _openaiTts.synthesize(
+          text: trimmed,
+          voice: preset.openaiVoice,
+          speed: speed,
+        );
+        if (bytes != null && bytes.isNotEmpty) {
+          if (preferCache || trimmed.length <= 160) {
+            unawaited(_ackCache.put(key, bytes));
+          }
+          final ok = await _playMpegBytes(
+            bytes,
+            generation: generation,
+            approxText: trimmed,
+            onComplete: onComplete,
+          );
+          if (ok) return generation == _speakGeneration;
+        }
+      }
+
+      // Device TTS fallback (same generation — do not stopSpeaking again).
+      if (presetId != null) {
+        await _applyVoiceSelection(
+          languageCode: languageCode,
+          deviceVoice: null,
+          preset: ConciergeVoicePresets.byId(presetId),
+        );
+      } else {
+        await _applyVoice(languageCode: languageCode);
+      }
+      if (generation != _speakGeneration) return false;
+      _speakCompleter = Completer<void>();
+      _onSpeakComplete = () {
+        if (generation != _speakGeneration) return;
+        onComplete?.call();
+      };
+      _speaking = true;
+      final result = await _tts.speak(trimmed);
+      if (generation != _speakGeneration) return false;
+      if (result != 1) {
+        _speaking = false;
+        _onSpeakComplete = null;
+        _finishSpeakWait();
+        return false;
+      }
+      await _waitForSpeechEnd(trimmed, generation);
+      return generation == _speakGeneration;
+    } catch (_) {
+      _speaking = false;
+      _onSpeakComplete = null;
+      _finishSpeakWait();
+      return false;
+    }
+  }
+
+  Future<bool> _playMpegBytes(
+    Uint8List bytes, {
+    required int generation,
+    required String approxText,
+    VoidCallback? onComplete,
+  }) async {
+    _speaking = true;
+    _speakCompleter = Completer<void>();
+    final sub = _audio.onPlayerComplete.listen((_) {
+      if (generation != _speakGeneration) return;
+      _finishSpeakWait();
+    });
+    try {
+      await _audio.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+      if (generation != _speakGeneration) {
+        await sub.cancel();
+        return false;
+      }
+      await _waitForSpeechEnd(approxText, generation);
+      if (generation != _speakGeneration) return false;
+      _speaking = false;
+      onComplete?.call();
+      return true;
+    } catch (_) {
+      _speaking = false;
+      _finishSpeakWait();
+      return false;
+    } finally {
+      await sub.cancel();
+    }
   }
 
   /// Speaks [text] with OpenAI neural TTS when enabled, else device TTS.

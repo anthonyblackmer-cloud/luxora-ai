@@ -2,6 +2,7 @@ import 'package:luxora_ai/data/paywall_catalog.dart';
 import 'package:luxora_ai/data/ticket_deals_resolver.dart';
 import 'package:luxora_ai/models/concierge/concierge_trip_context.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
+import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_trip_save_sync.dart';
@@ -32,13 +33,20 @@ abstract final class ConciergeContextBuilder {
     final repo = PlacesRepository.instance;
 
     final gems = repo.gemsWithinRadius(radius);
-    final pool = gems.isNotEmpty
-        ? gems
-        : repo.placesWithinRadius(
-            radius == DiscoverRadius.allFlorida
-                ? DiscoverRadius.miles100
-                : radius,
-          );
+    final radiusPool = repo.placesWithinRadius(
+      radius == DiscoverRadius.allFlorida ? DiscoverRadius.miles100 : radius,
+    );
+    // Verified Luxora Intelligence overlay (mood tag) — no app release required.
+    final intelVerified = radiusPool
+        .where((p) => p.moodTags.contains('intelligence_verified'))
+        .toList();
+    final basePool = gems.isNotEmpty ? gems : radiusPool;
+    // Mix trusted catalog/gems with independently verified discoveries.
+    final seen = <String>{};
+    final pool = <LuxPlace>[];
+    for (final p in [...intelVerified.take(6), ...basePool]) {
+      if (seen.add(p.id)) pool.add(p);
+    }
 
     final places = pool.take(_maxPlaces).map((place) {
       return ConciergePlaceHint(

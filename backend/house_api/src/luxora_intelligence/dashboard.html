@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxora Destination Intelligence</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #171e26;
+      --line: #2a3542;
+      --text: #e8eef4;
+      --muted: #8b9aab;
+      --accent: #3dd6c6;
+      --warn: #e8b84a;
+      --bad: #e07a7a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--bg); color: var(--text); padding: 1.25rem;
+    }
+    h1 { font-size: 1.35rem; font-weight: 650; margin: 0 0 0.35rem; }
+    h2 { font-size: 1.05rem; margin: 1.25rem 0 0.5rem; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.25rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.85rem 1rem; min-width: 120px;
+    }
+    .card .label { color: var(--muted); font-size: 0.75rem; }
+    .card .value { font-size: 1.25rem; font-weight: 650; margin-top: 0.2rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 0.55rem 0.45rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .ok { color: var(--accent); }
+    .pend { color: var(--warn); }
+    .bad { color: var(--bad); }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 0.75rem; max-width: 56rem; line-height: 1.45; }
+    button {
+      background: #243040; color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 0.45rem 0.85rem; cursor: pointer; margin-right: 0.35rem;
+    }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.9rem 1rem; margin: 0.75rem 0;
+    }
+  </style>
+</head>
+<body>
+  <h1>Luxora Destination Intelligence</h1>
+  <div class="sub">Autonomous travel expertise · discovery → corroboration → itinerary · record count ≠ expertise · isolated from Discipline trading</div>
+  <div class="row" id="hero"></div>
+  <div style="margin-bottom:0.75rem">
+    <button type="button" id="refresh">Refresh</button>
+    <button type="button" id="runOrlando">Run Orlando cycle</button>
+    <button type="button" id="genItin">Generate Option A/B</button>
+    <button type="button" id="runEval">Run 20-scenario eval</button>
+  </div>
+  <div class="panel" id="lifecycle"></div>
+  <div class="panel" id="lanes"></div>
+  <h2>Destinations</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Destination</th>
+        <th>Status</th>
+        <th>Ready</th>
+        <th>Awaiting</th>
+        <th>Rejected</th>
+        <th>Outside catalog</th>
+        <th>Used in itineraries</th>
+        <th>Last research</th>
+        <th>Deficiency</th>
+      </tr>
+    </thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <h2>Research activity</h2>
+  <div class="row" id="activity"></div>
+  <div class="panel" id="itinOut"></div>
+  <p class="note" id="footer">Loading…</p>
+  <script>
+    function lane(d) {
+      const L = d.laneCounts || {};
+      return {
+        ready: L.itinerary_ready || d.knownAndVerified || 0,
+        awaiting: L.awaiting_corroboration || 0,
+        rejected: L.rejected || 0,
+        used: L.used_in_itinerary || 0,
+        discovered: L.discovered || d.newlyDiscovered || 0,
+      };
+    }
+    async function load() {
+      const d = await fetch('/v1/intelligence/dashboard').then((r) => r.json());
+      const en = d.enrollment || {};
+      const ev = d.comparativeEvaluation;
+      const life = d.lifecycleDemo;
+      const srcN = d.sourceRegistry?.entryCount ?? '—';
+      document.getElementById('hero').innerHTML = `
+        <div class="card"><div class="label">UI-supported</div><div class="value">${en.uiSupportedCount ?? '—'}</div></div>
+        <div class="card"><div class="label">Pending map</div><div class="value">${en.pendingMapCount ?? '—'}</div></div>
+        <div class="card"><div class="label">Primary</div><div class="value" style="font-size:1rem">${en.primaryValidationCityId || 'orlando'}</div></div>
+        <div class="card"><div class="label">Worker</div><div class="value" style="font-size:1rem">${d.worker?.running ? 'scheduled' : '—'}</div></div>
+        <div class="card"><div class="label">Fair eval</div><div class="value" style="font-size:0.85rem">${ev ? `${ev.intelligenceWins}I / ${ev.baselineWins}B / ${ev.ties || 0}T` : '—'}</div></div>
+        <div class="card"><div class="label">Holdout</div><div class="value" style="font-size:0.85rem">${ev?.holdout ? `${ev.holdout.intelligenceWins}I / ${ev.holdout.baselineWins}B` : '—'}</div></div>
+        <div class="card"><div class="label">Source registry</div><div class="value" style="font-size:0.95rem">${srcN}</div></div>
+        <div class="card"><div class="label">Paid APIs</div><div class="value" style="font-size:0.95rem">${d.operatingCosts?.paidApis ? 'YES' : 'none'}</div></div>
+        <div class="card"><div class="label">Mandate</div><div class="value" style="font-size:0.85rem">${d.mandate?.neverComplete ? 'never-complete' : '—'}</div></div>`;
+
+      document.getElementById('lifecycle').innerHTML = life?.showcaseExperience
+        ? `<strong>Lifecycle showcase</strong><div class="note" style="margin:0.35rem 0 0">
+            Discovered &amp; verified: <span class="ok">${life.showcaseExperience.name}</span>
+            · in Option B: <span class="${life.optionBIncludesShowcase ? 'ok' : 'bad'}">${life.optionBIncludesShowcase ? 'YES' : 'NO'}</span>
+            · validator: <span class="${life.validationOk ? 'ok' : 'pend'}">${life.validationOk ? 'PASS' : 'CHECK'}</span>
+            <br/>${(life.showcaseExperience.whySpecial || '').toString().slice(0, 220)}
+          </div>`
+        : `<strong>Lifecycle showcase</strong><div class="note" style="margin:0.35rem 0 0">Run Orlando cycle + Generate Option A/B (or lifecycle demo script) to populate.</div>`;
+
+      const orlando = (d.destinations || []).find((x) => x.cityId === 'orlando');
+      const L = orlando?.laneCounts || {};
+      document.getElementById('lanes').innerHTML = `<strong>Orlando status lanes</strong>
+        <div class="row" style="margin-top:0.5rem">
+          <div class="card"><div class="label">Discovered</div><div class="value">${L.discovered ?? 0}</div></div>
+          <div class="card"><div class="label">Awaiting corroboration</div><div class="value">${L.awaiting_corroboration ?? 0}</div></div>
+          <div class="card"><div class="label">Verified / ready</div><div class="value">${(L.verified || 0) + (L.itinerary_ready || 0)}</div></div>
+          <div class="card"><div class="label">Rejected</div><div class="value">${L.rejected ?? 0}</div></div>
+          <div class="card"><div class="label">Itinerary-ready</div><div class="value">${L.itinerary_ready ?? 0}</div></div>
+          <div class="card"><div class="label">Used in itineraries</div><div class="value">${L.used_in_itinerary ?? 0}</div></div>
+        </div>
+        <div class="note" style="margin:0.4rem 0 0">Ready samples: ${(orlando?.samples?.itineraryReady || []).map((x) => x.name + (x.outsideCatalog ? ' (outside catalog)' : '')).join(' · ') || '—'}</div>
+        <div class="note" style="margin:0.2rem 0 0">Deficiency: ${(orlando?.outstandingDeficiency || '—')} — ${(orlando?.outstandingDeficiencyDetail || '').toString().slice(0, 140)}</div>
+        <div class="note" style="margin:0.2rem 0 0">Geo gaps flagged: ${orlando?.geographicCoverageGaps ?? '—'} · source proposals queued: ${d.sourceProposalsN ?? 0} · cycle diversity: ${JSON.stringify(d.lastCycle?.sourceDiversity?.kinds || {})}</div>
+        <div class="note" style="margin:0.2rem 0 0">Next research priority: ${(orlando?.nextPriority || d.lastCycle?.nextQuestion || '—').toString().slice(0, 180)}</div>
+        <div class="note" style="margin:0.2rem 0 0">Representative ready: ${(d.founderVisibility?.representativeReady || []).map((x) => x.name).join(' · ') || '—'}</div>`;
+
+      document.getElementById('rows').innerHTML = (d.destinations || []).map((x) => {
+        const l = lane(x);
+        return `<tr>
+          <td><strong>${x.cityName}</strong><div class="note" style="margin:0">${x.cityId}${x.qualityValidationPrimary ? ' · PRIMARY' : ''}</div></td>
+          <td class="${x.researchEligible ? 'ok' : 'pend'}">${x.status}</td>
+          <td>${l.ready}</td>
+          <td>${l.awaiting}</td>
+          <td>${l.rejected}</td>
+          <td>${x.outsideCatalogN ?? 0}</td>
+          <td>${l.used}</td>
+          <td>${String(x.lastResearchAtUtc || '—').replace('T',' ').slice(0,19)}</td>
+          <td>${(x.outstandingDeficiency || '—').toString().slice(0,50)}</td>
+        </tr>`;
+      }).join('');
+
+      const act = d.researchActivityByDestination || {};
+      document.getElementById('activity').innerHTML = Object.keys(act).length
+        ? Object.entries(act).map(([k,v]) => `<div class="card"><div class="label">${k}</div><div class="value">${v}</div></div>`).join('')
+        : `<div class="note">No cycles recorded yet.</div>`;
+
+      document.getElementById('footer').textContent =
+        `Success = recommendation quality & factual reliability — not research volume. Costs: ${d.operatingCosts?.note || 'house only'}. ${(d.atUtc || '').replace('T',' ').slice(0,19)}`;
+    }
+    document.getElementById('refresh').onclick = () => load();
+    document.getElementById('runOrlando').onclick = async () => {
+      document.getElementById('footer').textContent = 'Running Orlando cycle…';
+      await fetch('/v1/intelligence/run-once', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ cityId: 'orlando' }),
+      });
+      await load();
+    };
+    document.getElementById('genItin').onclick = async () => {
+      document.getElementById('itinOut').textContent = 'Generating…';
+      const r = await fetch('/v1/intelligence/itinerary', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          cityId: 'orlando',
+          profile: {
+            travelerTypes: ['couples', 'foodie', 'nature', 'culture'],
+            priorities: ['preferLocal', 'foodie', 'nature', 'photography'],
+            avoidThemeParks: true,
+            preferLocal: true,
+          },
+        }),
+      }).then((x) => x.json());
+      const b1 = (r.optionB?.days?.[0]?.items || []).map((i) => i.name).join(' · ');
+      const a1 = (r.optionA?.days?.[0]?.items || []).map((i) => i.name).join(' · ');
+      document.getElementById('itinOut').innerHTML = `<strong>Option A vs B</strong>
+        <div class="note">A Day1: ${a1 || '—'}</div>
+        <div class="note">B Day1: ${b1 || '—'}</div>
+        <div class="note">Distinct discoveries used: ${(r.distinctiveness?.discoveryExperienceIdsUsed || []).join(', ') || '—'}
+         · validator ${r.validation?.ok ? 'PASS' : 'FAIL (' + (r.validation?.failures || []).map(f=>f.code).join(',') + ')'}</div>`;
+      await load();
+    };
+    document.getElementById('runEval').onclick = async () => {
+      document.getElementById('footer').textContent = 'Running 20-scenario evaluation…';
+      await fetch('/v1/intelligence/evaluate', { method: 'POST' });
+      await load();
+    };
+    load().catch((e) => {
+      document.getElementById('footer').textContent = String(e?.message || e);
+    });
+  </script>
+</body>
+</html>

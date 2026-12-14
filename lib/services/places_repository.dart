@@ -57,7 +57,9 @@ class PlacesRepository extends ChangeNotifier {
     }
     final remote = await PlacesRemoteRepository.tryFetchPlaces();
     if (remote != null && remote.isNotEmpty) {
-      _mergePlaces(remote);
+      // House overlay includes verified Intelligence (intel-* ids). Never
+      // overwrite trusted local curated/OSM rows with the same id.
+      _mergePlaces(remote, overwrite: false);
       notifyListeners();
     }
   }

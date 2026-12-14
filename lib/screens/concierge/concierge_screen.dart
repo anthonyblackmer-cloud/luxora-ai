@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luxora_ai/data/concierge_prompts.dart';
+import 'package:luxora_ai/data/concierge_voice_acknowledgments.dart';
 import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_helpers.dart';
 import 'package:luxora_ai/models/concierge/concierge_trip_context.dart';
@@ -54,15 +55,21 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   TripProfile? _profile;
   List<String> _stylePrefs = [];
   bool _isThinking = false;
+  bool _isResearching = false;
   bool _voiceListening = false;
   bool _voiceStarting = false;
   bool _voiceReleaseQueued = false;
   bool _voiceFinishing = false;
   bool _voiceProcessing = false;
   bool _luxoraSpeaking = false;
+  bool _ackPlaying = false;
   int _conciergeRemaining = FreemiumLimits.freeConciergeMessages;
+  int _requestGeneration = 0;
   String _voicePartial = '';
   String? _lastItinerarySourceMessage;
+  String? _researchStatusLabel;
+  Timer? _progressAckTimer;
+  Completer<void>? _ackCompleter;
   final _voice = ConciergeVoiceService.instance;
 
   @override
@@ -70,7 +77,12 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     super.initState();
     unawaited(_voice.initialize());
     unawaited(_refreshConciergeRemaining());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _load();
+      if (!mounted) return;
+      final locale = Localizations.localeOf(context).languageCode;
+      unawaited(_voice.warmAcknowledgmentCache(languageCode: locale));
+    });
   }
 
   Future<void> _refreshConciergeRemaining() async {
@@ -81,11 +93,67 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
 
   @override
   void dispose() {
+    _progressAckTimer?.cancel();
+    _requestGeneration++;
     unawaited(_cancelVoiceInput());
     unawaited(_voice.stopSpeaking());
     _controller.dispose();
     _scrollController.dispose();
     super.dispose();
+  }
+
+  Future<void> _cancelInFlightRequest({bool stopSpeech = true}) async {
+    _requestGeneration++;
+    _progressAckTimer?.cancel();
+    _progressAckTimer = null;
+    if (_ackCompleter != null && !(_ackCompleter!.isCompleted)) {
+      _ackCompleter!.complete();
+    }
+    _ackCompleter = null;
+    _ackPlaying = false;
+    if (stopSpeech) {
+      await _voice.stopSpeaking();
+    }
+    if (mounted) {
+      setState(() {
+        _isThinking = false;
+        _isResearching = false;
+        _researchStatusLabel = null;
+        _luxoraSpeaking = false;
+      });
+    }
+  }
+
+  void _scheduleProgressAck({
+    required int requestId,
+    required String languageCode,
+  }) {
+    _progressAckTimer?.cancel();
+    _progressAckTimer = Timer(const Duration(seconds: 11), () {
+      if (!mounted) return;
+      if (requestId != _requestGeneration) return;
+      if (!_isThinking || !_isResearching) return;
+      if (_luxoraSpeaking && !_ackPlaying) return;
+      unawaited(() async {
+        if (requestId != _requestGeneration) return;
+        if (mounted) setState(() => _luxoraSpeaking = true);
+        await _voice.speakResearchProgress(languageCode: languageCode);
+        if (mounted && requestId == _requestGeneration) {
+          setState(() => _luxoraSpeaking = false);
+        }
+      }());
+    });
+  }
+
+  Future<void> _awaitAckIfNeeded(int requestId) async {
+    final completer = _ackCompleter;
+    if (completer == null || completer.isCompleted) return;
+    try {
+      await completer.future.timeout(const Duration(seconds: 4));
+    } catch (_) {
+      /* reply takes priority after brief wait */
+    }
+    if (requestId != _requestGeneration) return;
   }
 
   Future<void> _load() async {
@@ -181,27 +249,31 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _voicePartial = '';
   }
 
-  Future<void> _speakLuxora(String text) async {
+  Future<void> _speakLuxora(String text, {required int requestId}) async {
     if (kIsWeb || !mounted) return;
+    if (requestId != _requestGeneration) return;
     final locale = Localizations.localeOf(context).languageCode;
+    await _awaitAckIfNeeded(requestId);
+    if (requestId != _requestGeneration || !mounted) return;
     if (mounted) setState(() => _luxoraSpeaking = true);
     await _voice.speak(
       text,
       languageCode: locale,
       onComplete: () {
-        if (mounted) setState(() => _luxoraSpeaking = false);
+        if (mounted && requestId == _requestGeneration) {
+          setState(() => _luxoraSpeaking = false);
+        }
       },
     );
   }
 
   Future<void> _interruptLuxoraSpeech() async {
-    await _voice.stopSpeaking();
-    if (mounted) setState(() => _luxoraSpeaking = false);
+    await _cancelInFlightRequest(stopSpeech: true);
   }
 
   Future<void> _startVoiceInput(AppLocalizations l) async {
-    if (_isThinking || _voiceFinishing) return;
-    if (_luxoraSpeaking) {
+    if (_voiceFinishing) return;
+    if (_isThinking || _luxoraSpeaking || _isResearching) {
       await _interruptLuxoraSpeech();
     }
     if (!mounted) return;
@@ -297,9 +369,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   }
 
   void _onVoicePointerDown(AppLocalizations l) {
-    if (_isThinking || _voiceFinishing) return;
+    if (_voiceFinishing) return;
     if (_voiceListening || _voiceStarting || _voiceProcessing) return;
-    if (_luxoraSpeaking) {
+    if (_isThinking || _luxoraSpeaking || _isResearching) {
       unawaited(_interruptLuxoraSpeech().then((_) {
         if (mounted) _startVoiceInput(l);
       }));
@@ -320,7 +392,11 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
 
   Future<void> _send(String text, {bool fromVoice = false}) async {
     final trimmed = text.trim();
-    if (trimmed.isEmpty || _isThinking) return;
+    if (trimmed.isEmpty) return;
+    if (_isThinking) {
+      // New user turn cancels the in-flight research/voice turn.
+      await _cancelInFlightRequest();
+    }
     if (!await FreemiumService.canSendConciergeMessage()) {
       await FreemiumService.promptUnlock(
         context,
@@ -335,28 +411,70 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     }
     _dismissKeyboard();
     final l = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).languageCode;
     final inferred = ConciergeSessionMemory.preferenceFromUserMessage(trimmed);
     if (inferred != null) {
       unawaited(_addStylePref(inferred));
     }
+
+    final requestId = ++_requestGeneration;
+    final researchLikely = needsResearchAcknowledgment(trimmed);
+    final wantsSpokenAck = fromVoice && researchLikely;
+
     setState(() {
       _messages.add((user: true, text: trimmed));
       _controller.clear();
       _isThinking = true;
+      _isResearching = researchLikely;
+      _researchStatusLabel = researchLikely
+          ? ConciergeVoiceAcknowledgments.statusLooking(locale)
+          : null;
     });
     _scrollToEnd();
 
+    // Spoken ack starts immediately; research starts in parallel (do not await).
+    if (wantsSpokenAck) {
+      final ackDone = Completer<void>();
+      _ackCompleter = ackDone;
+      _ackPlaying = true;
+      if (mounted) setState(() => _luxoraSpeaking = true);
+      unawaited(() async {
+        try {
+          await _voice.speakResearchAcknowledgment(
+            languageCode: locale,
+            onComplete: () {
+              if (mounted && requestId == _requestGeneration) {
+                setState(() {
+                  _ackPlaying = false;
+                  if (!_isThinking) _luxoraSpeaking = false;
+                });
+              } else {
+                _ackPlaying = false;
+              }
+              if (!ackDone.isCompleted) ackDone.complete();
+            },
+          );
+        } finally {
+          if (!ackDone.isCompleted) ackDone.complete();
+          _ackPlaying = false;
+        }
+      }());
+      _scheduleProgressAck(requestId: requestId, languageCode: locale);
+    }
+
     if (!ConciergeAiService.isConfigured) {
-      final locale = Localizations.localeOf(context).languageCode;
       final local = await ConciergeLocalResponder.respond(
         l: l,
         userMessage: trimmed,
         profile: _profile,
         localeName: locale,
       );
-      if (!mounted) return;
+      if (!mounted || requestId != _requestGeneration) return;
+      _progressAckTimer?.cancel();
       setState(() {
         _isThinking = false;
+        _isResearching = false;
+        _researchStatusLabel = null;
         _messages.add((user: false, text: local.reply));
         final sync = local.sync;
         if (sync != null) {
@@ -376,7 +494,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           );
         });
       }
-      if (fromVoice) unawaited(_speakLuxora(local.reply));
+      if (fromVoice) unawaited(_speakLuxora(local.reply, requestId: requestId));
       _scrollToEnd();
       return;
     }
@@ -384,21 +502,22 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _apiHistory.add(ConciergeChatMessage(role: 'user', content: trimmed));
 
     try {
-      final locale = Localizations.localeOf(context).languageCode;
       final contextPayload = ConciergeContextBuilder.build(
         profile: _profile,
         stylePrefs: _stylePrefs,
         localeCode: locale,
       );
+      // Research / chat runs concurrently with acknowledgment audio.
       final reply = await ConciergeAiService.chat(
         messages: List<ConciergeChatMessage>.from(_apiHistory),
         context: contextPayload,
       );
+      if (requestId != _requestGeneration) return;
       _apiHistory.add(ConciergeChatMessage(role: 'assistant', content: reply));
       if (!mounted) return;
-      // Start neural TTS immediately on voice turns — don't wait for itinerary
-      // sync / UI formatting (that was stacking on top of full-reply TTS latency).
-      if (fromVoice) unawaited(_speakLuxora(reply));
+      _progressAckTimer?.cancel();
+      // Deliver spoken answer as soon as ready (after brief ack wait if needed).
+      if (fromVoice) unawaited(_speakLuxora(reply, requestId: requestId));
       final planningMessage = ConciergeAgendaChatFormat.resolvePlanningMessage(
         currentUserMessage: trimmed,
         assistantReply: reply,
@@ -487,9 +606,11 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       } else if (ConciergeAgendaChatFormat.assistantPromisedAgendaSync(reply)) {
         displayReply = l.conciergeAgendaSyncFailed;
       }
-      if (!mounted) return;
+      if (!mounted || requestId != _requestGeneration) return;
       setState(() {
         _isThinking = false;
+        _isResearching = false;
+        _researchStatusLabel = null;
         _messages.add((user: false, text: displayReply));
         if (sync != null) {
           _profile = sync.profile;
@@ -548,26 +669,40 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       });
       // Voice path already started TTS on [reply] above.
     } on ConciergeAiException catch (e) {
-      if (!mounted) return;
+      if (!mounted || requestId != _requestGeneration) return;
+      _progressAckTimer?.cancel();
       final msg = conciergeAiUserMessage(l, e);
       setState(() {
         _isThinking = false;
+        _isResearching = false;
+        _researchStatusLabel = null;
         _apiHistory.removeLast();
         _messages.add((user: false, text: msg.chatText));
       });
-      if (fromVoice) unawaited(_speakLuxora(msg.voiceText));
+      if (fromVoice) {
+        unawaited(_speakLuxora(msg.voiceText, requestId: requestId));
+      }
     } catch (_) {
-      if (!mounted) return;
+      if (!mounted || requestId != _requestGeneration) return;
+      _progressAckTimer?.cancel();
       final msg = conciergeAiUserMessage(l, Exception());
       setState(() {
         _isThinking = false;
+        _isResearching = false;
+        _researchStatusLabel = null;
         _apiHistory.removeLast();
         _messages.add((user: false, text: msg.chatText));
       });
-      if (fromVoice) unawaited(_speakLuxora(msg.voiceText));
+      if (fromVoice) {
+        unawaited(_speakLuxora(msg.voiceText, requestId: requestId));
+      }
     } finally {
-      if (mounted && _isThinking) {
-        setState(() => _isThinking = false);
+      if (mounted && requestId == _requestGeneration && _isThinking) {
+        setState(() {
+          _isThinking = false;
+          _isResearching = false;
+          _researchStatusLabel = null;
+        });
       }
     }
     _scrollToEnd();
@@ -745,14 +880,44 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                           decoration: BoxDecoration(
                             color: t.panelFill,
                             borderRadius: BorderRadius.circular(16),
+                            border: _isResearching
+                                ? Border.all(
+                                    color: t.accent.withValues(alpha: 0.28),
+                                  )
+                                : null,
                           ),
-                          child: Text(
-                            l.conciergeThinking,
-                            style: TextStyle(
-                              fontSize: 14,
-                              fontStyle: FontStyle.italic,
-                              color: t.textMuted,
-                            ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (_isResearching) ...[
+                                SizedBox(
+                                  width: 14,
+                                  height: 14,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 2,
+                                    color: t.accent.withValues(alpha: 0.85),
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                              ],
+                              Flexible(
+                                child: Text(
+                                  _isResearching
+                                      ? (_researchStatusLabel ??
+                                          ConciergeVoiceAcknowledgments
+                                              .statusLooking(
+                                            Localizations.localeOf(context)
+                                                .languageCode,
+                                          ))
+                                      : l.conciergeThinking,
+                                  style: TextStyle(
+                                    fontSize: 14,
+                                    fontStyle: FontStyle.italic,
+                                    color: t.textMuted,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
@@ -909,13 +1074,15 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                   borderRadius: BorderRadius.circular(12),
                   color: (_voiceListening ||
                           _voiceProcessing ||
-                          _luxoraSpeaking)
+                          _luxoraSpeaking ||
+                          _isResearching)
                       ? t.accent.withValues(alpha: 0.12)
                       : null,
                   border: Border.all(
                     color: (_voiceListening ||
                             _voiceProcessing ||
-                            _luxoraSpeaking)
+                            _luxoraSpeaking ||
+                            _isResearching)
                         ? t.accent.withValues(alpha: 0.55)
                         : t.accent.withValues(alpha: 0.25),
                   ),
@@ -926,7 +1093,8 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (_voiceProcessing)
+                        if (_voiceProcessing ||
+                            (_isResearching && !_voiceListening))
                           SizedBox(
                             width: 16,
                             height: 16,
@@ -946,17 +1114,27 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                             color: t.accent.withValues(alpha: 0.9),
                           ),
                         const SizedBox(width: 8),
-                        Text(
-                          _voiceProcessing
-                              ? l.conciergeVoiceProcessing
-                              : _voiceListening
-                                  ? l.conciergeVoiceListening
-                                  : _luxoraSpeaking
-                                      ? l.conciergeVoiceSpeaking
-                                      : l.conciergeVoiceHold,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: t.textMuted,
+                        Flexible(
+                          child: Text(
+                            _voiceProcessing
+                                ? l.conciergeVoiceProcessing
+                                : _voiceListening
+                                    ? l.conciergeVoiceListening
+                                    : _isResearching
+                                        ? (_researchStatusLabel ??
+                                            ConciergeVoiceAcknowledgments
+                                                .statusLooking(
+                                              Localizations.localeOf(context)
+                                                  .languageCode,
+                                            ))
+                                        : _luxoraSpeaking
+                                            ? l.conciergeVoiceSpeaking
+                                            : l.conciergeVoiceHold,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: t.textMuted,
+                            ),
+                            overflow: TextOverflow.ellipsis,
                           ),
                         ),
                       ],

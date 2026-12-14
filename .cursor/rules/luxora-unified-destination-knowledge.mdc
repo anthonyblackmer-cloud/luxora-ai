@@ -1,0 +1,28 @@
+# Luxora Unified Destination Knowledge (Tony)
+
+**Contract:** `docs/engineering-memory/contracts/luxora_unified_destination_knowledge_v1.json`  
+**Demo record:** `docs/engineering-memory/records/luxora-unified-architecture-demo-2026-12-14.md`
+
+## One architecture
+
+Luxora Intelligence is the continuously expanding destination knowledge provider for the **existing** app.
+
+Preserve and reuse: curated catalogs, OSM assets, gems, PlacesRepository, DayFlow, Agenda, personalization, geographic optimization, ticket pricing, voice concierge.
+
+Do **not** create a competing concierge engine or disconnected knowledge system.
+
+## Integration rules
+
+- Verified discoveries → house `/v1/places` overlay (`intel-*` ids) → PlacesRepository merge with **overwrite:false**
+- No app release required for verified overlay updates when house is reachable
+- Offline fallback: local curated + OSM
+- Never overwrite trusted catalog rows with unverified research
+- Concierge recommends from **verified destination knowledge** (trusted catalog + verified Intelligence) — never fabricate venues
+
+## Completion standard
+
+Do not report complete because source exists. Distinguish designed / implemented / configured / scheduled / executed / integrated / customer-verified. Production planner cutover remains founder-gated.
+
+## Boundaries
+
+No additional spend · no duplicate infra · no Discipline AI interference · fair eval 20–0 is not proof of superiority

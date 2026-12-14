@@ -1,0 +1,49 @@
+{
+  "id": "luxora_unified_destination_knowledge_v1",
+  "title": "Luxora Unified Destination Knowledge Architecture",
+  "status": "standing",
+  "authorizedAtUtc": "2026-12-14T17:00:00.000Z",
+  "authority": "founder_explicit_chat_directive",
+  "principle": "One application intelligence architecture — Luxora Intelligence is the continuously expanding destination knowledge provider for the existing app; not a competing concierge engine",
+  "preserveAndReuse": [
+    "curated_catalogs",
+    "openstreetmap_assets",
+    "gem_discoveries",
+    "PlacesRepository",
+    "DayFlow",
+    "Agenda",
+    "personalization",
+    "geographic_optimization",
+    "ticket_pricing_intelligence",
+    "voice_concierge"
+  ],
+  "integration": {
+    "bridge": "backend/house_api/src/luxora_intelligence/knowledge_bridge.mjs",
+    "placesOverlayApi": "/v1/places",
+    "intelligenceOverlayApi": "/v1/intelligence/places-overlay",
+    "stableIds": "intel-{cityId}-{experienceId}",
+    "noAppReleaseForVerifiedDiscoveries": true,
+    "neverOverwriteTrustedCatalog": true,
+    "offlineFallback": "local_curated_plus_osm",
+    "rollback": "places_overlay_previous.json + intelligence backups"
+  },
+  "concierge": {
+    "replaceCuratedOnlyRestriction": true,
+    "requireVerifiedDestinationKnowledge": true,
+    "forbidFabricatedLocations": true
+  },
+  "evaluation": {
+    "preserveFairEvalV2": true,
+    "doNotCiteBiased20to0AsProof": true
+  },
+  "cutover": {
+    "productionPlannerCutover": "founder_gated",
+    "requireEndToEndEvidenceBeforeCutoverRequest": true
+  },
+  "boundaries": {
+    "noAdditionalSpending": true,
+    "noDuplicateInfrastructure": true,
+    "noDisciplineAiInterference": true
+  },
+  "recordRef": "docs/engineering-memory/records/luxora-unified-architecture-demo-2026-12-14.md"
+}

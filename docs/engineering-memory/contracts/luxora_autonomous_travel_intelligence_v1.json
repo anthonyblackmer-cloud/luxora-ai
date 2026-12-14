@@ -1,0 +1,64 @@
+{
+  "id": "luxora_autonomous_travel_intelligence_v1",
+  "title": "Luxora Autonomous Travel Intelligence",
+  "status": "authorized_implementation",
+  "authorizedAtUtc": "2026-12-14T16:11:00.000Z",
+  "amplifiedBy": "luxora_autonomous_destination_research_mandate_v1",
+  "authority": "founder_explicit_approval_in_chat",
+  "objective": "Independently researching destination expert and professional travel concierge — not a larger static catalog",
+  "permanentResearch": true,
+  "neverComplete": true,
+  "isolation": {
+    "fromDisciplineAiTrading": true,
+    "fromSentinelTrackG": true,
+    "separateKnowledgeStore": true,
+    "separateWorkers": true
+  },
+  "reusablePrinciplesOnly": [
+    "autonomous_research",
+    "deficiency_identification",
+    "permanent_knowledge_retention",
+    "independent_validation",
+    "continuous_improvement",
+    "scheduled_workers",
+    "source_provenance"
+  ],
+  "destinationScope": {
+    "governedBy": "city_pack_ui_catalog_and_map_registry",
+    "enrollAllExistingSupported": true,
+    "autoEnrollOnNewMapRegistration": true,
+    "initialQualityValidationDestination": "orlando",
+    "sharedInfrastructure": true,
+    "noPerDestinationEngines": true,
+    "noUnboundedConcurrentWorkers": true
+  },
+  "cycle": [
+    "discover",
+    "investigate",
+    "corroborate",
+    "retain",
+    "recommend",
+    "validate",
+    "evaluate",
+    "improve"
+  ],
+  "successMeasures": [
+    "recommendation_quality",
+    "factual_reliability",
+    "itinerary_usefulness",
+    "customer_satisfaction"
+  ],
+  "notSuccessMeasures": [
+    "research_volume",
+    "record_count",
+    "itinerary_generation_count"
+  ],
+  "boundaries": {
+    "additionalSpending": false,
+    "unauthorizedScraping": false,
+    "fabricatedInformation": false,
+    "productionCutoverWithoutApproval": false,
+    "interferenceWithSentinelTrading": false
+  },
+  "module": "backend/house_api/src/luxora_intelligence/"
+}
