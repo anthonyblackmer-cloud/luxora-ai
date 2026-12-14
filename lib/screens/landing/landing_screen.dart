@@ -38,17 +38,20 @@ class _LandingScreenState extends State<LandingScreen> {
     final l = context.l10n;
     final display = Theme.of(context).textTheme.displayLarge;
     final tokens = luxThemeTokensOf(context);
+    final titleSize = MediaQuery.sizeOf(context).width < 390 ? 34.0 : 40.0;
 
     return LuxBackground(
       child: Scaffold(
         backgroundColor: Colors.transparent,
         body: SafeArea(
           child: CustomScrollView(
+            physics: const BouncingScrollPhysics(
+              parent: AlwaysScrollableScrollPhysics(),
+            ),
             slivers: [
-              SliverFillRemaining(
-                hasScrollBody: false,
+              SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -57,98 +60,103 @@ class _LandingScreenState extends State<LandingScreen> {
                         style: TextStyle(
                           fontSize: 11,
                           fontWeight: FontWeight.w700,
-                          letterSpacing: 3,
+                          letterSpacing: 2.4,
                           color: LuxColors.gold.withValues(alpha: 0.9),
                         ),
                       ),
-                      const SizedBox(height: 14),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          gradient: LinearGradient(
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                            colors: [
-                              tokens.accent.withValues(alpha: 0.15),
-                              tokens.bgSecondary.withValues(alpha: 0.08),
-                            ],
-                          ),
-                          border: Border.all(
-                            color: tokens.accent.withValues(alpha: 0.25),
-                          ),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              l.landingTitle1,
-                              style: display?.copyWith(
-                                fontSize: 44,
-                                color: tokens.textPrimary,
-                                shadows: [
-                                  Shadow(
-                                    color: Colors.black.withValues(alpha: 0.5),
-                                    blurRadius: 12,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            ShaderMask(
-                              shaderCallback: (bounds) => LinearGradient(
-                                colors: [
-                                  tokens.textPrimary,
-                                  tokens.accent,
-                                  tokens.accentSecondary,
-                                ],
-                              ).createShader(bounds),
-                              child: Text(
-                                l.landingTitle2,
-                                style: display?.copyWith(
-                                  fontSize: 44,
-                                  color: Colors.white,
-                                ),
-                              ),
+                      const SizedBox(height: 12),
+                      Text(
+                        l.landingTitle1,
+                        style: display?.copyWith(
+                          fontSize: titleSize,
+                          height: 1.05,
+                          color: tokens.textPrimary,
+                          shadows: [
+                            Shadow(
+                              color: Colors.black.withValues(alpha: 0.45),
+                              blurRadius: 10,
                             ),
                           ],
                         ),
                       ),
-                      const SizedBox(height: 20),
+                      ShaderMask(
+                        shaderCallback: (bounds) => LinearGradient(
+                          colors: [
+                            tokens.textPrimary,
+                            tokens.accent,
+                            tokens.accentSecondary,
+                          ],
+                        ).createShader(bounds),
+                        child: Text(
+                          l.landingTitle2,
+                          style: display?.copyWith(
+                            fontSize: titleSize,
+                            height: 1.05,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
                       Text(
                         l.landingSubtitle,
                         style: TextStyle(
-                          fontSize: 17,
-                          height: 1.45,
+                          fontSize: 15,
+                          height: 1.4,
                           color: LuxColors.stone300.withValues(alpha: 0.95),
                         ),
                       ),
-                      const SizedBox(height: 20),
-                      CityDestinationPicker(
-                        label: l.landingCityLabel,
-                        selectedCityId: _cityId,
-                        showUnlockStatus: false,
-                        onChanged: (id) => CityPickerActions.handleSelection(
-                          context,
-                          pickedId: id,
-                          currentCityId: _cityId,
-                          onCitySelected: (cityId) =>
-                              setState(() => _cityId = cityId),
+                      const SizedBox(height: 22),
+                      // Destination + primary CTA as one unit (no dead Spacer).
+                      DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(20),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              tokens.accent.withValues(alpha: 0.12),
+                              tokens.bgSecondary.withValues(alpha: 0.2),
+                            ],
+                          ),
+                          border: Border.all(
+                            color: tokens.accent.withValues(alpha: 0.22),
+                          ),
                         ),
-                      ),
-                      const Spacer(),
-                      LuxButton(
-                        label: l.landingBegin,
-                        icon: Icons.arrow_forward_rounded,
-                        onPressed: () =>
-                            context.push('/onboarding?city=$_cityId'),
-                      ),
-                      const SizedBox(height: 12),
-                      LuxButton(
-                        label: l.landingTalk,
-                        outline: true,
-                        icon: Icons.auto_awesome_rounded,
-                        onPressed: _enterApp,
+                        child: Padding(
+                          padding: const EdgeInsets.fromLTRB(14, 14, 14, 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              CityDestinationPicker(
+                                label: l.landingCityLabel,
+                                selectedCityId: _cityId,
+                                showUnlockStatus: false,
+                                onChanged: (id) =>
+                                    CityPickerActions.handleSelection(
+                                  context,
+                                  pickedId: id,
+                                  currentCityId: _cityId,
+                                  onCitySelected: (cityId) =>
+                                      setState(() => _cityId = cityId),
+                                ),
+                              ),
+                              const SizedBox(height: 16),
+                              LuxButton(
+                                label: l.landingBegin,
+                                icon: Icons.arrow_forward_rounded,
+                                onPressed: () => context
+                                    .push('/onboarding?city=$_cityId'),
+                              ),
+                              const SizedBox(height: 10),
+                              LuxButton(
+                                label: l.landingTalk,
+                                outline: true,
+                                icon: Icons.auto_awesome_rounded,
+                                onPressed: _enterApp,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                       const SizedBox(height: 12),
                       LuxButton(
@@ -157,17 +165,23 @@ class _LandingScreenState extends State<LandingScreen> {
                         icon: Icons.favorite_outline_rounded,
                         onPressed: () => context.push('/story'),
                       ),
-                      const SizedBox(height: 24),
+                      const SizedBox(height: 18),
                       Row(
                         children: [
-                          Icon(Icons.auto_awesome,
-                              size: 16,
-                              color: LuxColors.gold.withValues(alpha: 0.8)),
+                          Icon(
+                            Icons.auto_awesome_rounded,
+                            size: 15,
+                            color: LuxColors.gold.withValues(alpha: 0.8),
+                          ),
                           const SizedBox(width: 8),
-                          Text(
-                            l.landingValues,
-                            style:
-                                TextStyle(fontSize: 12, color: LuxColors.stone500),
+                          Expanded(
+                            child: Text(
+                              l.landingValues,
+                              style: TextStyle(
+                                fontSize: 12,
+                                color: LuxColors.stone500,
+                              ),
+                            ),
                           ),
                         ],
                       ),
@@ -177,7 +191,7 @@ class _LandingScreenState extends State<LandingScreen> {
               ),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 32),
+                  padding: const EdgeInsets.fromLTRB(24, 20, 24, 32),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

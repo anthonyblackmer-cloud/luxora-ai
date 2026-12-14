@@ -2129,7 +2129,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => '플로리다 · 올랜도 MVP';
+  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
 
   @override
   String get landingTitle1 => '휴가';
@@ -2297,10 +2297,11 @@ class AppLocalizationsKo extends AppLocalizations {
   String get landingValues => '추억·감정·탈출·연결';
 
   @override
-  String get landingRegionBadge => '출시 지역';
+  String get landingRegionBadge => 'Where Luxora shines';
 
   @override
-  String get landingRegionTitle => '올랜도와 플로리다 — 느낌에 맞춰 선별';
+  String get landingRegionTitle =>
+      'Curated destinations — planned for how you want to feel';
 
   @override
   String get onboardFinish => '컨시어지를 만나보세요';

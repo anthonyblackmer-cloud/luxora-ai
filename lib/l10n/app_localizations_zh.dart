@@ -2078,7 +2078,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => '佛罗里达 · 奥兰多 MVP';
+  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
 
   @override
   String get landingTitle1 => '假期';
@@ -2244,10 +2244,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get landingValues => '回忆 · 情绪 · 逃离 · 连接';
 
   @override
-  String get landingRegionBadge => '首发地区';
+  String get landingRegionBadge => 'Where Luxora shines';
 
   @override
-  String get landingRegionTitle => '奥兰多与佛罗里达，为感受而精选';
+  String get landingRegionTitle =>
+      'Curated destinations — planned for how you want to feel';
 
   @override
   String get onboardFinish => '认识你的礼宾';

@@ -2184,7 +2184,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'FLORIDA · ORLANDO MVP\'si';
+  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
 
   @override
   String get landingTitle1 => 'Tatil';
@@ -2363,10 +2363,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get landingValues => 'Anılar · Duygu · Kaçış · Bağlantı';
 
   @override
-  String get landingRegionBadge => 'Başlatma bölgesi';
+  String get landingRegionBadge => 'Where Luxora shines';
 
   @override
-  String get landingRegionTitle => 'Orlando ve Florida — duygu için seçilmiş';
+  String get landingRegionTitle =>
+      'Curated destinations — planned for how you want to feel';
 
   @override
   String get onboardFinish => 'Konsiyerjinizle tanışın';

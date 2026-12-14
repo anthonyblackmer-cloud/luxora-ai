@@ -2177,7 +2177,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'फ्लोरिडा · ऑरलैंडो एमवीपी';
+  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
 
   @override
   String get landingTitle1 => 'छुट्टियाँ';
@@ -2352,11 +2352,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get landingValues => 'यादें · भावना · पलायन · संबंध';
 
   @override
-  String get landingRegionBadge => 'लॉन्च क्षेत्र';
+  String get landingRegionBadge => 'Where Luxora shines';
 
   @override
   String get landingRegionTitle =>
-      'ऑरलैंडो और फ्लोरिडा - महसूस करने के लिए क्यूरेट किया गया';
+      'Curated destinations — planned for how you want to feel';
 
   @override
   String get onboardFinish => 'अपने द्वारपाल से मिलें';

@@ -2119,7 +2119,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'フロリダ・オーランド MVP';
+  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
 
   @override
   String get landingTitle1 => '休暇';
@@ -2288,10 +2288,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get landingValues => '思い出・感情・逃避・つながり';
 
   @override
-  String get landingRegionBadge => '打ち上げ地域';
+  String get landingRegionBadge => 'Where Luxora shines';
 
   @override
-  String get landingRegionTitle => 'オーランドとフロリダ — 気分に合わせて厳選';
+  String get landingRegionTitle =>
+      'Curated destinations — planned for how you want to feel';
 
   @override
   String get onboardFinish => 'コンシェルジュに会いましょう';

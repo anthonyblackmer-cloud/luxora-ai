@@ -3881,7 +3881,7 @@ abstract class AppLocalizations {
   /// No description provided for @landingBadge.
   ///
   /// In en, this message translates to:
-  /// **'FLORIDA · ORLANDO MVP'**
+  /// **'LUXORA · YOUR CONCIERGE'**
   String get landingBadge;
 
   /// No description provided for @landingTitle1.
@@ -4211,13 +4211,13 @@ abstract class AppLocalizations {
   /// No description provided for @landingRegionBadge.
   ///
   /// In en, this message translates to:
-  /// **'Launch region'**
+  /// **'Where Luxora shines'**
   String get landingRegionBadge;
 
   /// No description provided for @landingRegionTitle.
   ///
   /// In en, this message translates to:
-  /// **'Orlando & Florida — curated for feeling'**
+  /// **'Curated destinations — planned for how you want to feel'**
   String get landingRegionTitle;
 
   /// No description provided for @onboardFinish.

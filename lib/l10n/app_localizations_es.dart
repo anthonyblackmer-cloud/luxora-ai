@@ -2195,7 +2195,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'FLORIDA · MVP ORLANDO';
+  String get landingBadge => 'LUXORA · TU CONCIERGE';
 
   @override
   String get landingTitle1 => 'Las vacaciones';
@@ -2377,10 +2377,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get landingValues => 'Recuerdos · Emoción · Escape · Conexión';
 
   @override
-  String get landingRegionBadge => 'Región de lanzamiento';
+  String get landingRegionBadge => 'Donde brilla Luxora';
 
   @override
-  String get landingRegionTitle => 'Orlando y Florida, curados para sentir';
+  String get landingRegionTitle =>
+      'Destinos seleccionados — pensados para como quieres sentirte';
 
   @override
   String get onboardFinish => 'Conoce a tu concierge';
