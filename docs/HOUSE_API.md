@@ -18,7 +18,7 @@
 | Piece | House | Notes |
 |---|---|---|
 | Concierge OpenAI proxy | `:8091` `POST /v1/concierge/chat` | Same prompt contract as old Edge function |
-| Concierge OpenAI TTS | `:8091` `POST /v1/concierge/tts` | Neural speech (`tts-1-hd`); returns `audio/mpeg` |
+| Concierge OpenAI TTS | `:8091` `POST /v1/concierge/tts` | Neural speech (default `tts-1` for latency; optional `tts-1-hd`); returns `audio/mpeg` |
 | Places overlay | `:8091` `GET /v1/places` | Optional seed file; app already has local city packs |
 | Health | `:8091` `GET /health` | Public; no token |
 | Public hostname (live) | `https://luxora-api.disciplineaiapi.com` | Same `discipline-phone-api` Cloudflare tunnel → `:8091` |

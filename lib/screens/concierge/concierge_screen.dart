@@ -396,6 +396,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       );
       _apiHistory.add(ConciergeChatMessage(role: 'assistant', content: reply));
       if (!mounted) return;
+      // Start neural TTS immediately on voice turns — don't wait for itinerary
+      // sync / UI formatting (that was stacking on top of full-reply TTS latency).
+      if (fromVoice) unawaited(_speakLuxora(reply));
       final planningMessage = ConciergeAgendaChatFormat.resolvePlanningMessage(
         currentUserMessage: trimmed,
         assistantReply: reply,
@@ -543,7 +546,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           ));
         }
       });
-      if (fromVoice) unawaited(_speakLuxora(displayReply));
+      // Voice path already started TTS on [reply] above.
     } on ConciergeAiException catch (e) {
       if (!mounted) return;
       final msg = conciergeAiUserMessage(l, e);

@@ -6,7 +6,8 @@
  * Env (process or .local-luxora-server/runtime-env.json via start script):
  *   OPENAI_API_KEY (required for /v1/concierge/chat and /v1/concierge/tts)
  *   OPENAI_MODEL (optional, default gpt-4o-mini)
- *   OPENAI_TTS_MODEL (optional, default tts-1-hd)
+ *   OPENAI_TTS_MODEL (optional, default tts-1 — low-latency conversational;
+ *                     set tts-1-hd only when quality > latency)
  *   OPENAI_TTS_VOICE (optional default voice id, default nova)
  *   PORT (optional, default 8091)
  *   LUXORA_HOUSE_API_TOKEN (required when LUXORA_REQUIRE_TOKEN=true / public ingress)
@@ -50,7 +51,7 @@ for (const [k, v] of Object.entries(runtime)) {
 
 const PORT = Number(process.env.PORT || 8091);
 const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
-const TTS_MODEL = process.env.OPENAI_TTS_MODEL || "tts-1-hd";
+const TTS_MODEL = process.env.OPENAI_TTS_MODEL || "tts-1";
 const TTS_DEFAULT_VOICE = process.env.OPENAI_TTS_VOICE || "nova";
 const TTS_VOICES = new Set([
   "alloy",

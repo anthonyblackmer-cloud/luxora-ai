@@ -16,6 +16,27 @@ void main() {
     });
   });
 
+  group('ConciergeVoiceService.speechChunks', () {
+    test('keeps short replies as a single chunk', () {
+      expect(
+        ConciergeVoiceService.speechChunks('Hello from Luxora.'),
+        ['Hello from Luxora.'],
+      );
+    });
+
+    test('splits long multi-sentence replies so TTS can start early', () {
+      final chunks = ConciergeVoiceService.speechChunks(
+        'I found a great dinner spot near the park. '
+        'It is walkable from your hotel and open late. '
+        'Want me to add it to tonight\'s agenda?',
+        maxChars: 80,
+      );
+      expect(chunks.length, greaterThan(1));
+      expect(chunks.first.toLowerCase(), contains('dinner'));
+      expect(chunks.join(' '), contains('agenda'));
+    });
+  });
+
   group('mergeVoiceTranscripts', () {
     test('prefers final transcript over partial and fallback', () {
       expect(

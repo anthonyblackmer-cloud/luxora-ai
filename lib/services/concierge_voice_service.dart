@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
@@ -171,6 +172,57 @@ class ConciergeVoiceService {
     return parts.join(' ');
   }
 
+  /// Splits reply text into short speakable chunks so neural TTS can start
+  /// on the first sentence instead of waiting for the full MP3.
+  static List<String> speechChunks(String text, {int maxChars = 220}) {
+    final normalized = _normalizeForSpeech(text);
+    if (normalized.isEmpty) return const [];
+    if (normalized.length <= maxChars) return [normalized];
+
+    final sentenceParts = normalized
+        .split(RegExp(r'(?<=[.!?])\s+'))
+        .map((s) => s.trim())
+        .where((s) => s.isNotEmpty)
+        .toList();
+    if (sentenceParts.isEmpty) return [normalized];
+
+    final chunks = <String>[];
+    final buf = StringBuffer();
+    for (final sentence in sentenceParts) {
+      if (sentence.length > maxChars) {
+        if (buf.isNotEmpty) {
+          chunks.add(buf.toString().trim());
+          buf.clear();
+        }
+        // Hard-split long sentences on commas / spaces.
+        var rest = sentence;
+        while (rest.length > maxChars) {
+          var cut = rest.lastIndexOf(RegExp(r'[,;:]'), maxChars);
+          if (cut < maxChars ~/ 3) {
+            cut = rest.lastIndexOf(' ', maxChars);
+          }
+          if (cut < maxChars ~/ 3) cut = maxChars;
+          chunks.add(rest.substring(0, cut).trim());
+          rest = rest.substring(cut).trim();
+        }
+        if (rest.isNotEmpty) {
+          if (buf.isNotEmpty) buf.write(' ');
+          buf.write(rest);
+        }
+        continue;
+      }
+      final nextLen = buf.isEmpty ? sentence.length : buf.length + 1 + sentence.length;
+      if (buf.isNotEmpty && nextLen > maxChars) {
+        chunks.add(buf.toString().trim());
+        buf.clear();
+      }
+      if (buf.isNotEmpty) buf.write(' ');
+      buf.write(sentence);
+    }
+    if (buf.isNotEmpty) chunks.add(buf.toString().trim());
+    return chunks.where((c) => c.isNotEmpty).toList();
+  }
+
   static String _normalizeForSpeech(String text) {
     return text
         .replaceAll('\n', ' ')
@@ -259,46 +311,63 @@ class ConciergeVoiceService {
     final speed =
         (0.75 + ((_settings.speechRate - 0.32) / 0.30) * 0.50).clamp(0.75, 1.25);
 
-    final bytes = await _openaiTts.synthesize(
-      text: text,
+    final chunks = speechChunks(text);
+    if (chunks.isEmpty) return false;
+
+    // Pipeline: synthesize chunk N+1 while chunk N plays so speech starts
+    // after the first short sentence (~1–3s) instead of the full reply (~10–15s).
+    Future<Uint8List?> nextBytes = _openaiTts.synthesize(
+      text: chunks.first,
       voice: preset.openaiVoice,
       speed: speed,
     );
-    if (bytes == null || bytes.isEmpty || generation != _speakGeneration) {
-      return false;
-    }
 
-    _speakCompleter = Completer<void>();
-    _onSpeakComplete = () {
-      if (generation != _speakGeneration) return;
-      onComplete?.call();
-    };
     _speaking = true;
-
-    final sub = _audio.onPlayerComplete.listen((_) {
-      if (generation != _speakGeneration) return;
-      _speaking = false;
-      final done = _onSpeakComplete;
-      _onSpeakComplete = null;
-      done?.call();
-      _finishSpeakWait();
-    });
+    var playedAny = false;
 
     try {
-      await _audio.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
-      if (generation != _speakGeneration) {
-        await sub.cancel();
-        return false;
+      for (var i = 0; i < chunks.length; i++) {
+        if (generation != _speakGeneration) return false;
+        final bytes = await nextBytes;
+        if (bytes == null || bytes.isEmpty) {
+          // If first chunk fails, fall back to device TTS for whole text.
+          if (!playedAny) return false;
+          break;
+        }
+        if (i + 1 < chunks.length) {
+          nextBytes = _openaiTts.synthesize(
+            text: chunks[i + 1],
+            voice: preset.openaiVoice,
+            speed: speed,
+          );
+        }
+
+        _speakCompleter = Completer<void>();
+        final sub = _audio.onPlayerComplete.listen((_) {
+          if (generation != _speakGeneration) return;
+          _finishSpeakWait();
+        });
+        try {
+          await _audio.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+          playedAny = true;
+          if (generation != _speakGeneration) {
+            await sub.cancel();
+            return false;
+          }
+          await _waitForSpeechEnd(chunks[i], generation);
+        } finally {
+          await sub.cancel();
+        }
       }
-      await _waitForSpeechEnd(text, generation);
-      await sub.cancel();
-      return generation == _speakGeneration;
-    } catch (_) {
-      await sub.cancel();
+
+      if (generation != _speakGeneration) return false;
       _speaking = false;
-      _onSpeakComplete = null;
+      onComplete?.call();
+      return playedAny;
+    } catch (_) {
+      _speaking = false;
       _finishSpeakWait();
-      return false;
+      return playedAny;
     }
   }
 
