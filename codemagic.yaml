@@ -10,13 +10,11 @@
 
 #   UNSPLASH_ACCESS_KEY
 
-#   SUPABASE_URL          e.g. https://YOUR_PROJECT.supabase.co
+#   LUXORA_HOUSE_API_BASE — https://luxora-api.disciplineaiapi.com (house Concierge)
 
-#   SUPABASE_ANON_KEY
+#   LUXORA_HOUSE_API_TOKEN — same secret as Rig One .local-luxora-server/runtime-env.json
 
-#   LUXORA_HOUSE_API_BASE optional — https://luxora-api.disciplineaiapi.com (house Concierge)
-
-#   LUXORA_HOUSE_API_TOKEN optional — same secret as Rig One runtime-env (required for public house)
+#   SUPABASE_URL / SUPABASE_ANON_KEY — optional (cloud trip backup only; leave empty if unused)
 
 #   MAPBOX_ACCESS_TOKEN   optional pk.… token (empty ok — Carto/OSM map tiles still work)
 #   GOOGLE_PLACES_API_KEY optional — Places API (New) for venue photos / enrichment
@@ -41,20 +39,7 @@ workflows:
 
     max_build_duration: 60
 
-    triggering:
-
-      events:
-
-        - push
-
-      branch_patterns:
-
-        - pattern: main
-
-          include: true
-
-          source: true
-
+    # Manual Start only — override APP_BUILD_NAME / APP_BUILD_NUMBER in the UI.
     environment:
 
       flutter: stable
@@ -77,11 +62,11 @@ workflows:
 
         BUNDLE_ID: com.luxora.luxoraAi
 
-        APP_BUILD_NAME: "1.0.28"
+        APP_BUILD_NAME: "1.2.0"
 
-        APP_BUILD_NUMBER: "2000"
+        APP_BUILD_NUMBER: "2100"
 
-        SUPABASE_CONCIERGE_FUNCTION: "bright-processor"
+        LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
 
 
@@ -187,11 +172,11 @@ workflows:
 
         PACKAGE_NAME: com.luxora.luxora_ai
 
-        APP_BUILD_NAME: "1.0.28"
+        APP_BUILD_NAME: "1.2.0"
 
-        APP_BUILD_NUMBER: "2000"
+        APP_BUILD_NUMBER: "2100"
 
-        SUPABASE_CONCIERGE_FUNCTION: "bright-processor"
+        LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
 
 

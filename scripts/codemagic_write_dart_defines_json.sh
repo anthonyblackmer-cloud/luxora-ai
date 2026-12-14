@@ -3,13 +3,12 @@
 # Always emits string values (never bare --dart-define=KEY with no value).
 #
 # Required in group `appstore_credentials` (or workflow env):
-#   UNSPLASH_ACCESS_KEY, SUPABASE_URL, SUPABASE_ANON_KEY
-# Optional:
-#   MAPBOX_ACCESS_TOKEN (empty string ok — map uses Carto/OSM skins)
-#   GOOGLE_PLACES_API_KEY (empty string ok — falls back to Unsplash heroes)
-#   SUPABASE_CONCIERGE_FUNCTION (defaults to bright-processor)
-#   LUXORA_HOUSE_API_BASE — public house Concierge (e.g. https://luxora-api.disciplineaiapi.com)
+#   UNSPLASH_ACCESS_KEY
+#   LUXORA_HOUSE_API_BASE — public house Concierge (https://luxora-api.disciplineaiapi.com)
 #   LUXORA_HOUSE_API_TOKEN — must match Rig One .local-luxora-server/runtime-env.json
+# Optional (legacy / cloud-trip backup — leave empty if unused):
+#   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_CONCIERGE_FUNCTION
+#   MAPBOX_ACCESS_TOKEN, GOOGLE_PLACES_API_KEY
 #   ALLOW_MISSING_LUXORA_KEYS=1 — write empty strings instead of failing
 
 set -euo pipefail
@@ -38,6 +37,10 @@ allow = (os.environ.get("ALLOW_MISSING_LUXORA_KEYS") or "").strip().lower() in (
     "yes",
 )
 
+# Default public house hostname when token is set but base was omitted.
+if house_token and not house_base:
+    house_base = "https://luxora-api.disciplineaiapi.com"
+
 out = os.path.join(root, "build", "dart_defines.json")
 payload = {
     "UNSPLASH_ACCESS_KEY": unsplash,
@@ -57,11 +60,14 @@ for k, v in payload.items():
     print(f"{k} length:", len(v))
 print("wrote:", out)
 
-missing = [k for k in ("UNSPLASH_ACCESS_KEY", "SUPABASE_URL", "SUPABASE_ANON_KEY") if not payload[k]]
+# House Concierge is primary. Supabase is optional (cloud trip backup only).
+missing = [k for k in ("UNSPLASH_ACCESS_KEY", "LUXORA_HOUSE_API_BASE", "LUXORA_HOUSE_API_TOKEN") if not payload[k]]
 if missing and not allow:
     print(
         f"\nMissing required env: {', '.join(missing)}.\n"
         "Codemagic → Environment variables → group `appstore_credentials`.\n"
+        "Set LUXORA_HOUSE_API_BASE=https://luxora-api.disciplineaiapi.com and matching TOKEN.\n"
+        "SUPABASE_* is optional when Concierge runs on the house API.\n"
         "Do NOT add bare `--dart-define=MAPBOX_ACCESS_TOKEN` in the UI — use this script + yaml.\n"
         "Temporary bypass: ALLOW_MISSING_LUXORA_KEYS=1",
         file=sys.stderr,
