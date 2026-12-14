@@ -8,6 +8,8 @@
 #   MAPBOX_ACCESS_TOKEN (empty string ok — map uses Carto/OSM skins)
 #   GOOGLE_PLACES_API_KEY (empty string ok — falls back to Unsplash heroes)
 #   SUPABASE_CONCIERGE_FUNCTION (defaults to bright-processor)
+#   LUXORA_HOUSE_API_BASE — public house Concierge (e.g. https://luxora-api.disciplineaiapi.com)
+#   LUXORA_HOUSE_API_TOKEN — must match Rig One .local-luxora-server/runtime-env.json
 #   ALLOW_MISSING_LUXORA_KEYS=1 — write empty strings instead of failing
 
 set -euo pipefail
@@ -28,6 +30,8 @@ google_places = (os.environ.get("GOOGLE_PLACES_API_KEY") or "").strip()
 concierge_fn = (
     os.environ.get("SUPABASE_CONCIERGE_FUNCTION") or "bright-processor"
 ).strip()
+house_base = (os.environ.get("LUXORA_HOUSE_API_BASE") or "").strip()
+house_token = (os.environ.get("LUXORA_HOUSE_API_TOKEN") or "").strip()
 allow = (os.environ.get("ALLOW_MISSING_LUXORA_KEYS") or "").strip().lower() in (
     "1",
     "true",
@@ -42,6 +46,8 @@ payload = {
     "SUPABASE_CONCIERGE_FUNCTION": concierge_fn,
     "MAPBOX_ACCESS_TOKEN": mapbox,
     "GOOGLE_PLACES_API_KEY": google_places,
+    "LUXORA_HOUSE_API_BASE": house_base,
+    "LUXORA_HOUSE_API_TOKEN": house_token,
 }
 with open(out, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False)

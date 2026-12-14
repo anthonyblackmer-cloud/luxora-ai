@@ -1,11 +1,14 @@
+import 'package:flutter/foundation.dart';
+import 'package:luxora_ai/data/nyc/nyc_content.dart';
+import 'package:luxora_ai/data/vegas/vegas_content.dart';
+import 'package:luxora_ai/data/destin_30a/destin_30a_content.dart';
+import 'package:luxora_ai/data/naples/naples_content.dart';
+import 'package:luxora_ai/data/st_augustine/st_augustine_content.dart';
 import 'package:luxora_ai/data/city_content_catalog.dart';
 import 'package:luxora_ai/data/curated_places_catalog.dart';
-import 'package:luxora_ai/data/destin_30a/destin_30a_content.dart';
 import 'package:luxora_ai/data/feed_items.dart';
 import 'package:luxora_ai/data/florida_keys/florida_keys_content.dart';
 import 'package:luxora_ai/data/miami/miami_content.dart';
-import 'package:luxora_ai/data/naples/naples_content.dart';
-import 'package:luxora_ai/data/st_augustine/st_augustine_content.dart';
 import 'package:luxora_ai/data/tampa_bay/tampa_bay_content.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
 import 'package:luxora_ai/models/lux_place.dart';
@@ -15,21 +18,31 @@ import 'package:luxora_ai/services/places_asset_repository.dart';
 import 'package:luxora_ai/services/places_remote_repository.dart';
 import 'package:luxora_ai/util/place_distance.dart';
 /// Resolves curated place media. Local catalog + optional Supabase overlay.
-class PlacesRepository {
+class PlacesRepository extends ChangeNotifier {
   PlacesRepository._();
   static final PlacesRepository instance = PlacesRepository._();
 
   final Map<String, LuxPlace> _byId = {};
   final Map<String, LuxPlace> _bySlug = {};
+  bool _localLoaded = false;
   bool _initialized = false;
+
+  /// Sync curated + pack places — safe before [initialize] so dining browse works
+  /// on first navigation (hotels use static catalogs; restaurants use this repo).
+  void ensureLocalCatalogLoaded() {
+    if (_localLoaded) return;
+    _localLoaded = true;
+    _loadLocal();
+    _mergePackExperiences();
+    notifyListeners();
+  }
 
   Future<void> initialize() async {
     if (_initialized) {
       return;
     }
+    ensureLocalCatalogLoaded();
     _initialized = true;
-    _loadLocal();
-    _mergePackExperiences();
     final osmPath = CityPackRegistry.instance.active.osmAssetPath;
     if (osmPath != null && osmPath.isNotEmpty) {
       final osm = await PlacesAssetRepository.loadOsmPlaces(assetPath: osmPath);
@@ -39,11 +52,13 @@ class PlacesRepository {
           osm.map((p) => _tagCityPack(p, packId)).toList(),
           overwrite: false,
         );
+        notifyListeners();
       }
     }
     final remote = await PlacesRemoteRepository.tryFetchPlaces();
     if (remote != null && remote.isNotEmpty) {
       _mergePlaces(remote);
+      notifyListeners();
     }
   }
 
@@ -84,10 +99,6 @@ class PlacesRepository {
       _byId[p.id] = p;
       _bySlug[p.slug] = p;
     }
-    for (final p in TampaBayContent.places) {
-      _byId[p.id] = p;
-      _bySlug[p.slug] = p;
-    }
     for (final p in StAugustineContent.places) {
       _byId[p.id] = p;
       _bySlug[p.slug] = p;
@@ -97,6 +108,18 @@ class PlacesRepository {
       _bySlug[p.slug] = p;
     }
     for (final p in Destin30aContent.places) {
+      _byId[p.id] = p;
+      _bySlug[p.slug] = p;
+    }
+    for (final p in NycContent.places) {
+      _byId[p.id] = p;
+      _bySlug[p.slug] = p;
+    }
+    for (final p in VegasContent.places) {
+      _byId[p.id] = p;
+      _bySlug[p.slug] = p;
+    }
+    for (final p in TampaBayContent.places) {
       _byId[p.id] = p;
       _bySlug[p.slug] = p;
     }

@@ -47,5 +47,11 @@ app.*.map.json
 # Local API keys (copy from config/unsplash.local.json.example)
 /config/unsplash.local.json
 
+# Luxora house API secrets (OPENAI_API_KEY etc.)
+/.local-luxora-server/
+
+# Node (house API)
+**/node_modules/
+
 # Windows build helper (auto-downloaded by scripts/run_luxora_windows.ps1)
 /tools/nuget.exe

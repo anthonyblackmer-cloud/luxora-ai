@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:luxora_ai/models/concierge/concierge_trip_context.dart';
+import 'package:luxora_ai/services/house_api_config.dart';
 import 'package:luxora_ai/services/supabase_config.dart';
 
 enum ConciergeAiFailureKind {
@@ -13,23 +14,33 @@ enum ConciergeAiFailureKind {
   unknown,
 }
 
-/// Calls the Supabase Edge Function that proxies OpenAI for concierge chat.
+/// Concierge chat — prefers house API, falls back to legacy Supabase Edge.
 abstract final class ConciergeAiService {
   static const _timeout = Duration(seconds: 45);
 
-  static bool get isConfigured => SupabaseConfig.isConfigured;
+  static bool get isConfigured =>
+      HouseApiConfig.isConfigured || SupabaseConfig.isConfigured;
 
-  static Uri get _endpoint => Uri.parse(
-        '${SupabaseConfig.url.replaceAll(RegExp(r'/+$'), '')}'
-        '/functions/v1/${SupabaseConfig.conciergeFunction}',
-      );
+  static bool get usesHouse => HouseApiConfig.isConfigured;
+
+  static Uri get _endpoint {
+    if (HouseApiConfig.isConfigured) {
+      return HouseApiConfig.conciergeChatUri();
+    }
+    return Uri.parse(
+      '${SupabaseConfig.url.replaceAll(RegExp(r'/+$'), '')}'
+      '/functions/v1/${SupabaseConfig.conciergeFunction}',
+    );
+  }
 
   static Map<String, String> get _headers {
+    if (HouseApiConfig.isConfigured) {
+      return HouseApiConfig.headers(jsonBody: true);
+    }
     final headers = <String, String>{
       'apikey': SupabaseConfig.anonKey,
       'Content-Type': 'application/json',
     };
-    // Publishable keys are not JWTs — gateway auth uses apikey when verify_jwt is off.
     if (!SupabaseConfig.usesPublishableKey) {
       headers['Authorization'] = 'Bearer ${SupabaseConfig.anonKey}';
     }
@@ -76,7 +87,9 @@ abstract final class ConciergeAiService {
       throw ConciergeAiException.fromHttp(
         statusCode: response.statusCode,
         error: err,
-        functionSlug: SupabaseConfig.conciergeFunction,
+        functionSlug: HouseApiConfig.isConfigured
+            ? 'house/v1/concierge/chat'
+            : SupabaseConfig.conciergeFunction,
       );
     }
 
@@ -100,7 +113,9 @@ class ConciergeAiException implements Exception {
 
   factory ConciergeAiException.notConfigured() => ConciergeAiException(
         kind: ConciergeAiFailureKind.notConfigured,
-        message: 'SUPABASE_URL or SUPABASE_ANON_KEY missing from build',
+        message: HouseApiConfig.isConfigured
+            ? 'House Concierge misconfigured'
+            : 'LUXORA_HOUSE_API_BASE (or legacy SUPABASE_URL/ANON_KEY) missing from build',
       );
 
   factory ConciergeAiException.network() => ConciergeAiException(

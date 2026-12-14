@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/naples/naples_mood_route.dart';
 import 'package:luxora_ai/services/naples_concierge_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -14,6 +15,7 @@ class NaplesMoodRoutesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final tokens = luxThemeTokensOf(context);
     final routes = NaplesMoodRouteService.routesForActive();
     if (routes.isEmpty) return const SizedBox.shrink();
@@ -24,7 +26,7 @@ class NaplesMoodRoutesPanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text(
-            'Naples mood routes',
+            l.naplesMoodRoutesTitle,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -73,7 +75,7 @@ class NaplesMoodRoutesPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Start ${route.bestStartTime}',
+                        l.miamiMoodRouteStart(route.bestStartTime),
                         style: TextStyle(
                           fontSize: 12,
                           color: tokens.textMuted,

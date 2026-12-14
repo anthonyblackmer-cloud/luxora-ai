@@ -1,0 +1,39 @@
+/// House-primary Luxora API (replaces Supabase Edge for Concierge + places).
+///
+/// Set via `--dart-define` or `config/unsplash.local.json`:
+///   LUXORA_HOUSE_API_BASE=http://127.0.0.1:8091
+/// Optional: LUXORA_HOUSE_API_TOKEN (must match server LUXORA_HOUSE_API_TOKEN).
+abstract final class HouseApiConfig {
+  static const baseUrl = String.fromEnvironment(
+    'LUXORA_HOUSE_API_BASE',
+    defaultValue: '',
+  );
+
+  static const apiToken = String.fromEnvironment(
+    'LUXORA_HOUSE_API_TOKEN',
+    defaultValue: '',
+  );
+
+  static bool get isConfigured => baseUrl.trim().isNotEmpty;
+
+  static String get normalizedBase =>
+      baseUrl.trim().replaceAll(RegExp(r'/+$'), '');
+
+  static Uri conciergeChatUri() =>
+      Uri.parse('$normalizedBase/v1/concierge/chat');
+
+  static Uri placesUri() => Uri.parse('$normalizedBase/v1/places');
+
+  static Uri healthUri() => Uri.parse('$normalizedBase/health');
+
+  static Map<String, String> headers({bool jsonBody = false}) {
+    final h = <String, String>{};
+    if (jsonBody) h['Content-Type'] = 'application/json';
+    final token = apiToken.trim();
+    if (token.isNotEmpty) {
+      h['Authorization'] = 'Bearer $token';
+      h['apikey'] = token;
+    }
+    return h;
+  }
+}

@@ -1,4 +1,4 @@
-import 'package:luxora_ai/data/feed_items.dart';
+﻿import 'package:luxora_ai/data/feed_items.dart';
 import 'package:luxora_ai/data/gem_discoveries.dart';
 import 'package:luxora_ai/data/naples/naples_curated_places.dart';
 import 'package:luxora_ai/data/naples/naples_feed_items.dart';
@@ -11,7 +11,7 @@ import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/miami/beach_intelligence.dart';
 import 'package:luxora_ai/models/naples/naples_mood_route.dart';
 
-/// Naples city pack — Gulf luxury, white-sand beaches, golf corridors, and Fifth Avenue polish.
+/// Naples city pack â€” Gulf luxury, white-sand beaches, golf corridors, and Fifth Avenue polish.
 abstract final class NaplesContent {
   static const cityId = 'naples';
 
@@ -90,9 +90,9 @@ abstract final class NaplesContent {
 
   static List<DistrictPack> _buildDistricts() {
     const seeds = [
-      ('naples-downtown-naples', 'Downtown Naples', DistrictType.downtown, 'Fifth and Third corridors — polished dining and gallery walks.', ['luxury', 'walkable', 'foodie'], ['luxury', 'foodies', 'weekend'], 26.144, -81.79679999999999),
+      ('naples-downtown-naples', 'Downtown Naples', DistrictType.downtown, 'Fifth and Third corridors â€” polished dining and gallery walks.', ['luxury', 'walkable', 'foodie'], ['luxury', 'foodies', 'weekend'], 26.144, -81.79679999999999),
       ('naples-fifth-avenue-south', 'Fifth Avenue South', DistrictType.downtown, 'Designer boutiques, al fresco dining, and palm-lined evenings.', ['luxury', 'foodie', 'romantic'], ['couples', 'luxury', 'weekend'], 26.143, -81.7978),
-      ('naples-third-street-south', 'Third Street South', DistrictType.downtown, 'Courtyard cafés and art galleries in Old Naples charm.', ['arts', 'foodie', 'walkable'], ['foodies', 'culture', 'couples'], 26.141, -81.7988),
+      ('naples-third-street-south', 'Third Street South', DistrictType.downtown, 'Courtyard cafÃ©s and art galleries in Old Naples charm.', ['arts', 'foodie', 'walkable'], ['foodies', 'culture', 'couples'], 26.141, -81.7988),
       ('naples-vanderbilt-beach', 'Vanderbilt Beach', DistrictType.beach, 'Upscale Gulf access, paddleboard launches, and sunset decks.', ['beach', 'luxury', 'sunset'], ['couples', 'beach', 'luxury'], 26.177, -81.8098),
       ('naples-mercato', 'Mercato', DistrictType.nightlife, 'Open-air luxury retail, cinema, and social dining hub north of town.', ['luxury', 'social', 'nightlife'], ['friend-groups', 'luxury', 'weekend'], 26.166999999999998, -81.80279999999999),
       ('naples-naples-pier-area', 'Naples Pier Area', DistrictType.beach, 'Iconic pier sunsets and gentle Gulf swims at the city beach.', ['beach', 'iconic', 'family'], ['families', 'beach', 'sunset'], 26.134, -81.8008),
@@ -101,7 +101,7 @@ abstract final class NaplesContent {
       ('naples-pelican-bay', 'Pelican Bay', DistrictType.resort, 'Audubon preserves meet club-resort golf and tennis.', ['luxury', 'golf', 'nature'], ['luxury', 'golf', 'wellness'], 26.16, -81.8068),
       ('naples-marco-island', 'Marco Island', DistrictType.beach, 'Island resorts, shelling beaches, and boat-day launches.', ['beach', 'luxury', 'adventure'], ['families', 'luxury', 'beach'], 26.022, -81.7448),
       ('naples-bonita-springs', 'Bonita Springs', DistrictType.suburban, 'Estero Bay access and relaxed Gulf-town dining south of Naples.', ['beach', 'local', 'family'], ['families', 'local', 'weekend'], 26.221999999999998, -81.81479999999999),
-      ('naples-estero-bay', 'Estero Bay', DistrictType.nature, 'Kayak mangroves and paddle calm back-bay waters.', ['nature', 'adventure', 'water'], ['adventure', 'nature', 'couples'], 26.201999999999998, -81.8198),
+      ('naples-estero-bay', 'Estero Bay', DistrictType.other, 'Kayak mangroves and paddle calm back-bay waters.', ['nature', 'adventure', 'water'], ['adventure', 'nature', 'couples'], 26.201999999999998, -81.8198),
       ('naples-north-naples', 'North Naples', DistrictType.suburban, 'Country-club corridors and quiet beach park escapes.', ['luxury', 'golf', 'local'], ['luxury', 'golf', 'local'], 26.187, -81.8128),
       ('naples-gulf-shore', 'Gulf Shore', DistrictType.beach, 'Million-dollar views and soft-sand morning walks.', ['beach', 'luxury', 'romantic'], ['couples', 'luxury', 'beach'], 26.136, -81.80279999999999),
       ('naples-waterside', 'Waterside', DistrictType.downtown, 'Naples Bay marina dining and boat-watching terraces.', ['waterfront', 'foodie', 'sunset'], ['foodies', 'couples', 'weekend'], 26.145, -81.7928),
@@ -151,7 +151,7 @@ abstract final class NaplesContent {
           lng: lng - (r * 0.0012),
           location: '${dist.districtName}, Naples',
           description:
-              'Concierge-curated ${style.$1.toLowerCase()} — ${dist.description}',
+              'Concierge-curated ${style.$1.toLowerCase()} â€” ${dist.description}',
           moodTags: [...style.$2, 'dining', 'naples'],
           photo: _photo(idx++),
         ));
@@ -166,7 +166,7 @@ abstract final class NaplesContent {
           lat: lat - (a * 0.0025),
           lng: lng + (a * 0.0018),
           location: '${dist.districtName}, Naples',
-          description: '${kind.$1} — ${dist.vibeTags.take(2).join(' & ')} energy.',
+          description: '${kind.$1} â€” ${dist.vibeTags.take(2).join(' & ')} energy.',
           moodTags: [...kind.$3, 'naples'],
           photo: _photo(idx++),
         ));
@@ -182,7 +182,7 @@ abstract final class NaplesContent {
           lng: lng + (e * 0.0025),
           location: '${dist.districtName}, Naples',
           description:
-              'Bookable experience — ${kind.$1.toLowerCase()} with local operators.',
+              'Bookable experience â€” ${kind.$1.toLowerCase()} with local operators.',
           moodTags: [...kind.$2, 'experience', 'naples'],
           photo: _photo(idx++),
         ));
@@ -195,9 +195,9 @@ abstract final class NaplesContent {
           category: g.isEven ? LuxPlaceCategory.beach : LuxPlaceCategory.dining,
           lat: lat + (g * 0.0012),
           lng: lng - (g * 0.0016),
-          location: '${dist.districtName} · local gem',
+          location: '${dist.districtName} Â· local gem',
           description:
-              'Insider-only — secret beach, courtyard, or sunset bench worth the detour.',
+              'Insider-only â€” secret beach, courtyard, or sunset bench worth the detour.',
           moodTags: ['hidden', 'local', 'gem', 'naples'],
           photo: _photo(idx++),
         ));
@@ -216,14 +216,14 @@ abstract final class NaplesContent {
           HiddenGem(
             id: 'naples-gem-${dist.districtId}-$g',
             title: 'Hidden ${dist.districtName} ${g + 1}',
-            location: '${dist.districtName} · Naples',
+            location: '${dist.districtName} Â· Naples',
             whySpecial:
-                'Local-only ${dist.vibeTags.first} spot — photogenic, quiet, and off the tourist loop.',
-            bestTime: g.isEven ? 'Sunrise · weekdays' : 'Golden hour',
+                'Local-only ${dist.vibeTags.first} spot â€” photogenic, quiet, and off the tourist loop.',
+            bestTime: g.isEven ? 'Sunrise Â· weekdays' : 'Golden hour',
             crowdLevel: g.isEven ? 'Low' : 'Moderate weekends',
             insiderTip:
-                'Pair with ${dist.districtName} dinner — arrive 30 min before peak.',
-            localOnlyNote: 'Residents guard this one — not in guidebooks.',
+                'Pair with ${dist.districtName} dinner â€” arrive 30 min before peak.',
+            localOnlyNote: 'Residents guard this one â€” not in guidebooks.',
             gradient: naplesHiddenGemsCatalog.first.gradient,
           ),
         );
@@ -238,7 +238,7 @@ abstract final class NaplesContent {
       for (var i = 0; i < beaches.length; i++)
         BeachIntelligence(
           placeId: beaches[i].id,
-          bestTimeToVisit: i.isEven ? 'Before noon · calmer water' : 'Sunset golden hour',
+          bestTimeToVisit: i.isEven ? 'Before noon Â· calmer water' : 'Sunset golden hour',
           familyFriendlyScore: 55 + (i * 7) % 40,
           crowdScore: 35 + (i * 9) % 50,
           photoScore: 72 + (i * 5) % 26,
@@ -286,7 +286,7 @@ abstract final class NaplesContent {
           routeId: 'naples-route-$i',
           title: routes[i].$1,
           description:
-              'Prebuilt Luxora concierge flow — ${routes[i].$2.join(', ')}.',
+              'Prebuilt Luxora concierge flow â€” ${routes[i].$2.join(', ')}.',
           moodTags: routes[i].$2,
           morningPlaceId: pick(beaches.isNotEmpty ? beaches : waterfront, i),
           lunchPlaceId: pick(dining, i + 1),

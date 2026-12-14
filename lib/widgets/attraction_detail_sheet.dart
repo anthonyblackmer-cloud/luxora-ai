@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:luxora_ai/services/nyc_concierge_service.dart';
+import 'package:luxora_ai/services/vegas_concierge_service.dart';
 import 'package:luxora_ai/services/destin_30a_concierge_service.dart';
 import 'package:luxora_ai/services/naples_concierge_service.dart';
 import 'package:luxora_ai/services/st_augustine_concierge_service.dart';
@@ -11,10 +13,12 @@ import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/attraction_detail.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/services/attraction_detail_repository.dart';
+import 'package:luxora_ai/services/google_places_enrichment_service.dart';
 import 'package:luxora_ai/services/home_base_store.dart';
 import 'package:luxora_ai/services/map_launcher.dart';
 import 'package:luxora_ai/services/florida_keys_concierge_service.dart';
 import 'package:luxora_ai/services/miami_concierge_service.dart';
+import 'package:luxora_ai/services/tampa_bay_concierge_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
 import 'package:luxora_ai/util/place_distance.dart';
@@ -23,16 +27,18 @@ import 'package:luxora_ai/widgets/florida_keys/keys_concierge_cards.dart';
 import 'package:luxora_ai/widgets/miami/miami_concierge_cards.dart';
 import 'package:luxora_ai/widgets/lux_place_image.dart';
 import 'package:luxora_ai/widgets/travel_stop_intel_card.dart';
+import 'package:luxora_ai/services/freemium_limits.dart';
+import 'package:luxora_ai/services/freemium_service.dart';
 import 'package:luxora_ai/util/destination_share_content.dart';
 import 'package:luxora_ai/util/share_precache_urls.dart';
 import 'package:luxora_ai/widgets/visual_share_icon_button.dart';
-import 'package:luxora_ai/widgets/lux_button.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
 
 Future<void> showAttractionDetailSheet(
   BuildContext context, {
   required LuxPlace place,
 }) {
+  GooglePlacesEnrichmentService.instance.scheduleEnrich(place);
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -145,13 +151,24 @@ class _AttractionDetailSheet extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 16),
-                _LocationCard(
-                  place: place,
-                  officialMapUrl: detail.officialMapUrl,
+                ListenableBuilder(
+                  listenable: GooglePlacesEnrichmentService.instance,
+                  builder: (context, _) => _LocationCard(
+                    place: place,
+                    officialMapUrl: detail.officialMapUrl,
+                    websiteUrl:
+                        GooglePlacesEnrichmentService.instance.websiteFor(place),
+                  ),
                 ),
                 const SizedBox(height: 12),
                 TravelStopIntelCard(place: place),
-                if (MiamiBeachIntelligenceService.forPlace(place.id)
+                if (MiamiBeachIntelligenceService.forPlace(place.id) ??
+                    StAugustineBeachIntelligenceService.forPlace(place.id) ??
+                    NaplesBeachIntelligenceService.forPlace(place.id) ??
+                    Destin30aBeachIntelligenceService.forPlace(place.id) ??
+                    NycBeachIntelligenceService.forPlace(place.id) ??
+                    VegasBeachIntelligenceService.forPlace(place.id) ??
+                    TampaBayBeachIntelligenceService.forPlace(place.id)
                     case final beachIntel?) ...[
                   const SizedBox(height: 12),
                   MiamiBeachIntelCard(intel: beachIntel),
@@ -184,10 +201,18 @@ class _AttractionDetailSheet extends StatelessWidget {
                   body: catalogText(context, detail.insiderTips),
                 ),
                 if (_localSecret(l, place) case final secret?)
-                  _SectionCard(
-                    title: l.localSecretTitle,
-                    body: secret,
-                  ),
+                  if (FreemiumService.canViewLocalSecret(place))
+                    _SectionCard(
+                      title: l.localSecretTitle,
+                      body: secret,
+                    )
+                  else
+                    _LockedLocalSecretCard(
+                      onUnlock: () => FreemiumService.promptUnlock(
+                        context,
+                        trigger: FreemiumUnlockTrigger.localSecretsPreview,
+                      ),
+                    ),
                 if (detail.menu.isNotEmpty) ...[
                   const SizedBox(height: 12),
                   _MenuCard(items: detail.menu),
@@ -201,19 +226,6 @@ class _AttractionDetailSheet extends StatelessWidget {
                 _VibeChips(tags: detail.vibeMatch),
                 const SizedBox(height: 14),
                 if (nearby.isNotEmpty) _NearbyGems(places: nearby, l10n: l),
-                const SizedBox(height: 18),
-                LuxButton(
-                  label: l.detailReserve,
-                  icon: Icons.calendar_month_rounded,
-                  onPressed: () {
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text(l.detailReserveSoon),
-                        behavior: SnackBarBehavior.floating,
-                      ),
-                    );
-                  },
-                ),
               ],
             ),
           ),
@@ -357,15 +369,38 @@ class _HomeBaseButton extends StatelessWidget {
 }
 
 class _LocationCard extends StatelessWidget {
-  const _LocationCard({required this.place, this.officialMapUrl});
+  const _LocationCard({
+    required this.place,
+    this.officialMapUrl,
+    this.websiteUrl,
+  });
 
   final LuxPlace place;
   final String? officialMapUrl;
+  final String? websiteUrl;
 
   Future<void> _openOfficialMap(BuildContext context) async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
     final ok = await MapLauncher.openUrl(officialMapUrl!);
+    if (!ok) {
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(l.detailMapsError),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+    }
+  }
+
+  Future<void> _openWebsite(BuildContext context) async {
+    final l = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final target = websiteUrl;
+    if (target == null || target.isEmpty) {
+      return;
+    }
+    final ok = await MapLauncher.openUrl(target);
     if (!ok) {
       messenger.showSnackBar(
         SnackBar(
@@ -567,23 +602,41 @@ class _LocationCard extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-            child: Row(
+            child: Column(
               children: [
-                Expanded(
-                  child: OutlinedButton.icon(
-                    onPressed: () => _chooseProvider(context, directions: true),
-                    icon: const Icon(Icons.directions_rounded, size: 18),
-                    label: Text(l.detailGetDirections),
-                  ),
-                ),
-                if (officialMapUrl != null) ...[
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () => _openOfficialMap(context),
-                      icon: const Icon(Icons.map_rounded, size: 18),
-                      label: Text(l.detailParkMap),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        onPressed: () => _chooseProvider(context, directions: true),
+                        icon: const Icon(Icons.directions_rounded, size: 18),
+                        label: Text(l.detailGetDirections),
+                      ),
                     ),
+                    if (officialMapUrl != null) ...[
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => _openOfficialMap(context),
+                          icon: const Icon(Icons.map_rounded, size: 18),
+                          label: Text(l.detailParkMap),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                if (websiteUrl != null && websiteUrl!.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          onPressed: () => _openWebsite(context),
+                          icon: const Icon(Icons.open_in_new_rounded, size: 18),
+                          label: Text(l.hotelVisitWebsite),
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ],
@@ -848,8 +901,7 @@ class _MenuComingSoon extends StatelessWidget {
   Future<void> _openMenuSearch(BuildContext context) async {
     final l = context.l10n;
     final messenger = ScaffoldMessenger.of(context);
-    // Prefer the venue's real website (from the OSM import) over a web search.
-    final website = place.website;
+    final website = GooglePlacesEnrichmentService.instance.websiteFor(place);
     final target = (website != null && website.isNotEmpty)
         ? website
         : 'https://www.google.com/search?q='
@@ -868,7 +920,10 @@ class _MenuComingSoon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    return Container(
+    return ListenableBuilder(
+      listenable: GooglePlacesEnrichmentService.instance,
+      builder: (context, _) {
+        return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(14),
@@ -914,6 +969,8 @@ class _MenuComingSoon extends StatelessWidget {
           ),
         ],
       ),
+        );
+      },
     );
   }
 }
@@ -1108,6 +1165,68 @@ String? _localSecret(AppLocalizations l, LuxPlace place) {
     'localSecretWekiwaSprings' => l.localSecretWekiwaSprings,
     'localSecretDisneySpringsParking' => l.localSecretDisneySpringsParking,
     'localSecretLakeEolaSunset' => l.localSecretLakeEolaSunset,
+    'localSecretMiamiWynwoodAlley' => l.localSecretMiamiWynwoodAlley,
+    'localSecretMiamiLittleHavanaDomino' => l.localSecretMiamiLittleHavanaDomino,
+    'localSecretMiamiVizcayaMangrove' => l.localSecretMiamiVizcayaMangrove,
+    'localSecretMiamiOceanDriveSunrise' => l.localSecretMiamiOceanDriveSunrise,
+    'localSecretMiamiPantherAlley' => l.localSecretMiamiPantherAlley,
+    'localSecretTampaBayRiverwalkParking' =>
+      l.localSecretTampaBayRiverwalkParking,
+    'localSecretTampaBayClearwaterSunset' =>
+      l.localSecretTampaBayClearwaterSunset,
+    'localSecretTampaBayDaliGarden' => l.localSecretTampaBayDaliGarden,
+    'localSecretTampaBayPierTiming' => l.localSecretTampaBayPierTiming,
+    'localSecretTampaBayYborCourtyard' => l.localSecretTampaBayYborCourtyard,
+    'localSecretTampaBaySpongeDocks' => l.localSecretTampaBaySpongeDocks,
+    'localSecretVegasBellagioFountains' => l.localSecretVegasBellagioFountains,
+    'localSecretVegasFremontTiming' => l.localSecretVegasFremontTiming,
+    'localSecretVegasCaesarsEntrance' => l.localSecretVegasCaesarsEntrance,
+    'localSecretVegasVenetianWalk' => l.localSecretVegasVenetianWalk,
+    'localSecretNycTimesSquareStrategy' => l.localSecretNycTimesSquareStrategy,
+    'localSecretNycObservationDeck' => l.localSecretNycObservationDeck,
+    'localSecretNycCentralParkEntrance' => l.localSecretNycCentralParkEntrance,
+    'localSecretNycBroadwayTickets' => l.localSecretNycBroadwayTickets,
+    'localSecretNycBrooklynBridgePhoto' => l.localSecretNycBrooklynBridgePhoto,
+    'localSecretNycFerryGoldenHour' => l.localSecretNycFerryGoldenHour,
     _ => null,
   };
+}
+
+class _LockedLocalSecretCard extends StatelessWidget {
+  const _LockedLocalSecretCard({required this.onUnlock});
+
+  final VoidCallback onUnlock;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    return Material(
+      color: LuxColors.gold.withValues(alpha: 0.08),
+      borderRadius: BorderRadius.circular(14),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(14),
+        onTap: onUnlock,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: Row(
+            children: [
+              const Icon(Icons.lock_rounded, color: LuxColors.gold, size: 18),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  l.freemiumHeadlineSecrets,
+                  style: const TextStyle(
+                    fontSize: 13,
+                    height: 1.35,
+                    color: LuxColors.stone300,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

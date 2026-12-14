@@ -7,12 +7,16 @@ import 'package:luxora_ai/services/hotel_intelligence_service.dart';
 import 'package:luxora_ai/services/partner_sponsorship_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
+import 'package:luxora_ai/widgets/destination_search_sheet.dart';
 import 'package:luxora_ai/widgets/hotel_card.dart';
 import 'package:luxora_ai/widgets/hotel_compare_sheet.dart';
 import 'package:luxora_ai/widgets/hotel_detail_sheet.dart';
 import 'package:luxora_ai/widgets/lux_responsive_frame.dart';
 import 'package:luxora_ai/widgets/lux_secondary_app_bar.dart';
 import 'package:luxora_ai/widgets/lux_button.dart';
+import 'package:luxora_ai/services/freemium_limits.dart';
+import 'package:luxora_ai/services/freemium_service.dart';
+import 'package:luxora_ai/widgets/freemium/freemium_unlock_cta.dart';
 import 'package:luxora_ai/widgets/partner_sponsor_badge.dart';
 
 class HotelsScreen extends StatefulWidget {
@@ -47,7 +51,15 @@ class _HotelsScreenState extends State<HotelsScreen> {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final hotels = HotelIntelligenceService.allHotels();
+    final allHotels = HotelIntelligenceService.allHotels();
+    final hotels = FreemiumService.previewSlice(
+      allHotels,
+      FreemiumUnlockTrigger.hotelsPreview,
+    );
+    final lockedHotels = FreemiumService.lockedCount(
+      allHotels.length,
+      FreemiumUnlockTrigger.hotelsPreview,
+    );
 
     return Scaffold(
       backgroundColor: Colors.transparent,
@@ -87,6 +99,11 @@ class _HotelsScreenState extends State<HotelsScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
+                    DestinationSearchBar(
+                      hint: l.browseSearchAllHotels,
+                      initialFilter: PlaceSearchFilter.hotels,
+                    ),
+                    const SizedBox(height: 16),
                     GlassCard(
                       glow: true,
                       child: Column(
@@ -116,7 +133,17 @@ class _HotelsScreenState extends State<HotelsScreen> {
                           LuxButton(
                             label: l.hotelMatchmakerCta,
                             icon: Icons.travel_explore_rounded,
-                            onPressed: () => context.push('/stays/matchmaker'),
+                            onPressed: () async {
+                              if (!FreemiumService.hasFullAccess()) {
+                                await FreemiumService.promptUnlock(
+                                  context,
+                                  trigger: FreemiumUnlockTrigger.hotelMatchmaker,
+                                );
+                                return;
+                              }
+                              if (!context.mounted) return;
+                              context.push('/stays/matchmaker');
+                            },
                           ),
                         ],
                       ),
@@ -170,6 +197,10 @@ class _HotelsScreenState extends State<HotelsScreen> {
                           );
                         },
                       ),
+                    FreemiumUnlockCta(
+                      trigger: FreemiumUnlockTrigger.hotelsPreview,
+                      lockedCount: lockedHotels,
+                    ),
                   ],
                 ),
               ),

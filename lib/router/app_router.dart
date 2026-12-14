@@ -12,6 +12,7 @@ import 'package:luxora_ai/screens/more/partner_offers_screen.dart';
 import 'package:luxora_ai/screens/more/saved_favorites_screen.dart';
 import 'package:luxora_ai/screens/onboarding/onboarding_screen.dart';
 import 'package:luxora_ai/screens/paywall/luxora_paywall_screen.dart';
+import 'package:luxora_ai/screens/restaurants/restaurants_screen.dart';
 import 'package:luxora_ai/screens/story/why_luxora_screen.dart';
 import 'package:luxora_ai/screens/hotels/hotel_matchmaker_screen.dart';
 import 'package:luxora_ai/screens/hotels/hotels_screen.dart';
@@ -21,18 +22,17 @@ import 'package:luxora_ai/screens/trips/trips_screen.dart';
 import 'package:luxora_ai/shell/main_shell.dart';
 import 'package:luxora_ai/widgets/lux_background.dart';
 
-final _rootKey = GlobalKey<NavigatorState>();
+final luxoraRootNavigatorKey = GlobalKey<NavigatorState>();
 
 Widget _luxPage(Widget child) => LuxBackground(child: child);
 
 GoRouter createAppRouter() {
   return GoRouter(
-    navigatorKey: _rootKey,
+    navigatorKey: luxoraRootNavigatorKey,
     initialLocation: '/',
     redirect: (context, state) {
-      if (state.uri.path == '/discover' || state.uri.path == '/itinerary') {
-        return '/agenda';
-      }
+      if (state.uri.path == '/experiences') return '/discover';
+      if (state.uri.path == '/itinerary') return '/agenda';
       return null;
     },
     routes: [
@@ -53,7 +53,7 @@ GoRouter createAppRouter() {
         builder: (context, state) => _luxPage(const WhyLuxoraScreen()),
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/paywall',
         pageBuilder: (context, state) {
           final cityId = state.uri.queryParameters['city'] ?? 'orlando';
@@ -63,6 +63,7 @@ GoRouter createAppRouter() {
             child: LuxoraPaywallScreen(
               cityId: cityId,
               addonId: addonId,
+              contextHeadline: state.uri.queryParameters['headline'],
             ),
             transitionsBuilder:
                 (context, animation, secondaryAnimation, child) {
@@ -83,22 +84,22 @@ GoRouter createAppRouter() {
       ),
       // Secondary full-screen routes (outside bottom nav shell).
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/gems',
         builder: (context, state) => _luxPage(const GemsScreen()),
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/ticket-savings',
         builder: (context, state) => _luxPage(const TicketSavingsScreen()),
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/stays',
         builder: (context, state) => _luxPage(const HotelsScreen()),
         routes: [
           GoRoute(
-            parentNavigatorKey: _rootKey,
+            parentNavigatorKey: luxoraRootNavigatorKey,
             path: 'matchmaker',
             builder: (context, state) =>
                 _luxPage(const HotelMatchmakerScreen()),
@@ -106,17 +107,22 @@ GoRouter createAppRouter() {
         ],
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
-        path: '/experiences',
-        builder: (context, state) => _luxPage(const ExperiencesScreen()),
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/trips',
+        builder: (context, state) => _luxPage(const TripsScreen()),
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/saved-favorites',
         builder: (context, state) => _luxPage(const SavedFavoritesScreen()),
       ),
       GoRoute(
-        parentNavigatorKey: _rootKey,
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/restaurants',
+        builder: (context, state) => _luxPage(const RestaurantsScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/partner-offers',
         builder: (context, state) => _luxPage(const PartnerOffersScreen()),
       ),
@@ -152,8 +158,8 @@ GoRouter createAppRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/trips',
-                builder: (context, state) => const TripsScreen(),
+                path: '/discover',
+                builder: (context, state) => const ExperiencesScreen(),
               ),
             ],
           ),

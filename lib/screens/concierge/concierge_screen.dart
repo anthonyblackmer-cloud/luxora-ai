@@ -9,22 +9,32 @@ import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_helpers.dart';
 import 'package:luxora_ai/models/concierge/concierge_trip_context.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
+import 'package:luxora_ai/services/active_trip_plan_store.dart';
+import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_ai_service.dart';
 import 'package:luxora_ai/services/concierge_context_builder.dart';
 import 'package:luxora_ai/services/concierge_conversation_archive.dart';
 import 'package:luxora_ai/services/concierge_itinerary_sync.dart';
+import 'package:luxora_ai/services/concierge_local_responder.dart';
 import 'package:luxora_ai/services/concierge_session_memory.dart';
 import 'package:luxora_ai/services/concierge_ticket_sync.dart';
 import 'package:luxora_ai/services/concierge_trip_save_sync.dart';
 import 'package:luxora_ai/services/concierge_voice_service.dart';
+import 'package:luxora_ai/services/freemium_limits.dart';
+import 'package:luxora_ai/services/freemium_service.dart';
+import 'package:luxora_ai/services/saved_trips_store.dart';
+import 'package:luxora_ai/services/trip_profile_store.dart';
 import 'package:luxora_ai/services/trip_profile_storage.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/util/concierge_agenda_chat_format.dart';
 import 'package:luxora_ai/util/lux_snack_bar.dart';
 import 'package:luxora_ai/util/concierge_ai_user_message.dart';
+import 'package:luxora_ai/util/traveler_name.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
 import 'package:luxora_ai/widgets/concierge/concierge_voice_settings_sheet.dart';
+import 'package:luxora_ai/widgets/trip_name_fields.dart';
 import 'package:luxora_ai/widgets/luxora_moment_chips.dart';
+import 'package:luxora_ai/widgets/freemium/freemium_concierge_banner.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
 
 class ConciergeScreen extends StatefulWidget {
@@ -50,6 +60,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   bool _voiceFinishing = false;
   bool _voiceProcessing = false;
   bool _luxoraSpeaking = false;
+  int _conciergeRemaining = FreemiumLimits.freeConciergeMessages;
   String _voicePartial = '';
   String? _lastItinerarySourceMessage;
   final _voice = ConciergeVoiceService.instance;
@@ -58,7 +69,14 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   void initState() {
     super.initState();
     unawaited(_voice.initialize());
+    unawaited(_refreshConciergeRemaining());
     WidgetsBinding.instance.addPostFrameCallback((_) => _load());
+  }
+
+  Future<void> _refreshConciergeRemaining() async {
+    final remaining = await FreemiumService.conciergeMessagesRemaining();
+    if (!mounted) return;
+    setState(() => _conciergeRemaining = remaining);
   }
 
   @override
@@ -77,19 +95,22 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     if (!mounted) return;
     final l = AppLocalizations.of(context);
     final recall = _recallLine(l, profile, prefs, returning: lastVisit != null);
+    final firstName = TravelerNameDisplay.firstName(profile?.travelerName);
+    final welcome = firstName == null
+        ? l.conciergeWelcome
+        : l.conciergeWelcomeNamed(firstName);
     setState(() {
       _profile = profile;
       _tripFeel = profile?.tripFeel;
       _stylePrefs = prefs;
-      _messages.add((user: false, text: l.conciergeWelcome));
+      _messages.add((user: false, text: welcome));
       if (recall != null) {
         _messages.add((user: false, text: recall));
       }
       if (!ConciergeAiService.isConfigured) {
         _messages.add((
           user: false,
-          text: conciergeAiUserMessage(l, ConciergeAiException.notConfigured())
-              .chatText,
+          text: l.conciergeLocalTryPlanning,
         ));
       }
     });
@@ -117,6 +138,17 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     }
     if (parts.isEmpty) return null;
     return '${l.conciergeRecallReturning} ${parts.join(' ')}';
+  }
+
+  Future<void> _updateTripName(TripProfile next) async {
+    setState(() => _profile = next);
+    await TripProfileStore.instance.save(next);
+    final l = AppLocalizations.of(context);
+    await SavedTripsStore.instance.upsertFromProfile(
+      next,
+      localeName: Localizations.localeOf(context).languageCode,
+      flexibleDateLabel: l.tripsDatesFlexible,
+    );
   }
 
   Future<void> _addStylePref(String pref) async {
@@ -289,6 +321,15 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   Future<void> _send(String text, {bool fromVoice = false}) async {
     final trimmed = text.trim();
     if (trimmed.isEmpty || _isThinking) return;
+    if (!await FreemiumService.canSendConciergeMessage()) {
+      await FreemiumService.promptUnlock(
+        context,
+        trigger: FreemiumUnlockTrigger.conciergeLimit,
+      );
+      return;
+    }
+    await FreemiumService.recordConciergeUserMessage();
+    await _refreshConciergeRemaining();
     if (!fromVoice) {
       HapticFeedback.selectionClick();
     }
@@ -306,13 +347,36 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _scrollToEnd();
 
     if (!ConciergeAiService.isConfigured) {
+      final locale = Localizations.localeOf(context).languageCode;
+      final local = await ConciergeLocalResponder.respond(
+        l: l,
+        userMessage: trimmed,
+        profile: _profile,
+        localeName: locale,
+      );
       if (!mounted) return;
-      final msg = conciergeAiUserMessage(l, ConciergeAiException.notConfigured());
       setState(() {
         _isThinking = false;
-        _messages.add((user: false, text: msg.chatText));
+        _messages.add((user: false, text: local.reply));
+        final sync = local.sync;
+        if (sync != null) {
+          _profile = sync.profile;
+          _tripFeel = sync.profile.tripFeel;
+          _lastItinerarySourceMessage = trimmed;
+        }
       });
-      if (fromVoice) unawaited(_speakLuxora(msg.voiceText));
+      if (local.sync != null) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (!mounted) return;
+          LuxSnackBar.show(
+            context,
+            message: l.conciergeAgendaUpdatedSnack,
+            actionLabel: l.conciergeViewAgendaOnMap,
+            onAction: () => context.go('/agenda'),
+          );
+        });
+      }
+      if (fromVoice) unawaited(_speakLuxora(local.reply));
       _scrollToEnd();
       return;
     }
@@ -342,14 +406,31 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         lastSyncedPlanningMessage: _lastItinerarySourceMessage,
         tripFeel: _profile?.tripFeel,
       );
-      final shouldSync = ConciergeTripSaveSync.shouldRebuildItinerary(
+      final promisedSync =
+          ConciergeAgendaChatFormat.assistantPromisedAgendaSync(reply);
+      await ActiveTripPlanStore.instance.load();
+      final activeCity = (_profile?.cityId.isNotEmpty ?? false)
+          ? _profile!.cityId
+          : CityPackRegistry.instance.active.cityId;
+      final existingPlan = ActiveTripPlanStore.instance.planFor(activeCity);
+      final shouldPatch = ConciergeTripSaveSync.shouldPatchItinerary(
+        planningMessage,
+        existingPlan: existingPlan,
+        profile: _profile,
+      );
+      final shouldSync = shouldPatch ||
+          ConciergeTripSaveSync.shouldRebuildItinerary(
             planningMessage,
           ) ||
-          ConciergeAgendaChatFormat.assistantPromisedAgendaSync(reply);
+          promisedSync;
       final sync = shouldSync
           ? await ConciergeItinerarySync.applyAfterChat(
               userMessage: planningMessage,
               profile: _profile,
+              forceRebuild: promisedSync &&
+                  !ConciergeTripSaveSync.shouldRebuildItinerary(
+                    planningMessage,
+                  ),
             )
           : null;
       if (sync != null) {
@@ -534,6 +615,14 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     return l.conciergeGreetingEvening;
   }
 
+  String _welcomeWarmLine(AppLocalizations l) {
+    final firstName = TravelerNameDisplay.firstName(_profile?.travelerName);
+    final warm = firstName == null
+        ? l.conciergeWelcomeWarm
+        : l.conciergeWelcomeWarmNamed(firstName);
+    return '${_greeting(l)} $warm';
+  }
+
   Future<void> _showStyleRefineSheet(AppLocalizations l) async {
     final t = luxThemeTokensOf(context);
     await showModalBottomSheet<void>(
@@ -623,6 +712,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
+            FreemiumConciergeBanner(remaining: _conciergeRemaining),
             Expanded(
               child: GlassCard(
                 padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
@@ -761,16 +851,6 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
               ],
             ),
           ),
-          IconButton(
-            tooltip: l.conciergeNewConversationTooltip,
-            onPressed: _apiHistory.isEmpty
-                ? null
-                : () => unawaited(_archiveAndStartFreshThread(l)),
-            icon: Icon(
-              Icons.add_comment_outlined,
-              color: t.accent.withValues(alpha: 0.9),
-            ),
-          ),
         ],
       ),
       const SizedBox(height: 14),
@@ -783,7 +863,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           border: Border.all(color: t.borderSubtle),
         ),
         child: Text(
-          '${_greeting(l)} ${l.conciergeWelcomeWarm}',
+          _welcomeWarmLine(l),
           style: TextStyle(
             fontSize: 15,
             height: 1.42,
@@ -791,6 +871,23 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           ),
         ),
       ),
+      if (_profile != null) ...[
+        const SizedBox(height: 14),
+        Text(
+          l.conciergeTripNameLabel,
+          style: TextStyle(
+            fontWeight: FontWeight.w700,
+            fontSize: 13,
+            color: t.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 8),
+        TripNameFields(
+          profile: _profile!,
+          compact: true,
+          onChanged: (next) => unawaited(_updateTripName(next)),
+        ),
+      ],
       const SizedBox(height: 14),
       LuxoraMomentChips(onMomentSelected: _send),
       const SizedBox(height: 12),

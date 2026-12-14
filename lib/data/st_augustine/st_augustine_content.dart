@@ -1,4 +1,4 @@
-import 'package:luxora_ai/data/feed_items.dart';
+﻿import 'package:luxora_ai/data/feed_items.dart';
 import 'package:luxora_ai/data/gem_discoveries.dart';
 import 'package:luxora_ai/data/st_augustine/st_augustine_curated_places.dart';
 import 'package:luxora_ai/data/st_augustine/st_augustine_feed_items.dart';
@@ -11,7 +11,7 @@ import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/miami/beach_intelligence.dart';
 import 'package:luxora_ai/models/st_augustine/st_augustine_mood_route.dart';
 
-/// St. Augustine city pack — Historic streets, coastal romance, ghost tours, and walkable colonial charm.
+/// St. Augustine city pack â€” Historic streets, coastal romance, ghost tours, and walkable colonial charm.
 abstract final class StAugustineContent {
   static const cityId = 'st-augustine';
 
@@ -39,7 +39,7 @@ abstract final class StAugustineContent {
     ('Farm-to-table bistro', ['foodie', 'romantic', 'local', 'dining']),
     ('Oyster bar', ['seafood', 'waterfront', 'social', 'foodie']),
     ('Courtyard wine bar', ['romantic', 'hidden', 'date-night', 'dining']),
-    ('Cuban café', ['foodie', 'local', 'casual', 'culture']),
+    ('Cuban cafÃ©', ['foodie', 'local', 'casual', 'culture']),
     ('Fine dining colonial', ['luxury', 'romantic', 'historic', 'dining']),
   ];
 
@@ -76,7 +76,7 @@ abstract final class StAugustineContent {
   static List<HiddenGem> get gems => _gems ??= _buildGems();
   static List<HiddenGem> get localSecrets =>
       _localSecrets ??= StAugustineLocalSecrets.buildForDistricts(districts);
-  static List<FeedItem> get feedItems => _feed ??= st_augustineDiscoveryFeed;
+  static List<FeedItem> get feedItems => _feed ??= stAugustineDiscoveryFeed;
   static List<BeachIntelligence> get beachIntelligence =>
       _beachIntel ??= _buildBeachIntel();
   static List<StAugustineMoodRoute> get moodRoutes => _routes ??= _buildMoodRoutes();
@@ -98,16 +98,16 @@ abstract final class StAugustineContent {
       ('st-augustine-lincolnville', 'Lincolnville', DistrictType.other, 'Historic African-American heritage, galleries, and quiet residential charm.', ['culture', 'historic', 'local'], ['culture', 'local', 'weekend'], 29.8886, -81.32249999999999),
       ('st-augustine-castillo-district', 'Castillo District', DistrictType.other, 'Fort views, cannon demos, and coquina ramparts defining the skyline.', ['historic', 'iconic', 'family'], ['families', 'culture', 'weekend'], 29.8996, -81.3125),
       ('st-augustine-lighthouse-area', 'Lighthouse Area', DistrictType.beach, 'St. Augustine Lighthouse climbs and maritime museum energy.', ['historic', 'photo', 'coastal'], ['families', 'photo', 'weekend'], 29.8826, -81.2995),
-      ('st-augustine-uptown-antique', 'Uptown Antique', DistrictType.suburban, 'San Marco antiques, cafés, and slower-paced browsing north of downtown.', ['local', 'walkable', 'romantic'], ['couples', 'weekend', 'local'], 29.9066, -81.3205),
+      ('st-augustine-uptown-antique', 'Uptown Antique', DistrictType.suburban, 'San Marco antiques, cafÃ©s, and slower-paced browsing north of downtown.', ['local', 'walkable', 'romantic'], ['couples', 'weekend', 'local'], 29.9066, -81.3205),
       ('st-augustine-st-augustine-beach', 'St Augustine Beach', DistrictType.beach, 'Classic Atlantic beach town pier, tacos, and family sand days.', ['beach', 'family', 'casual'], ['families', 'beach', 'weekend'], 29.869600000000002, -81.2965),
-      ('st-augustine-aviles-street', 'Aviles Street', DistrictType.arts, 'Oldest platted street in the U.S. — art studios and intimate courtyards.', ['arts', 'historic', 'hidden'], ['culture', 'couples', 'photo'], 29.8976, -81.31649999999999),
+      ('st-augustine-aviles-street', 'Aviles Street', DistrictType.arts, 'Oldest platted street in the U.S. â€” art studios and intimate courtyards.', ['arts', 'historic', 'hidden'], ['culture', 'couples', 'photo'], 29.8976, -81.31649999999999),
       ('st-augustine-spanish-quarter', 'Spanish Quarter', DistrictType.other, 'Living history village and colonial craft demonstrations.', ['historic', 'family', 'culture'], ['families', 'culture', 'weekend'], 29.898600000000002, -81.31349999999999),
       ('st-augustine-flagler-legacy', 'Flagler Legacy', DistrictType.resort, 'Flagler-era hotels, college campus beauty, and gilded-age architecture.', ['luxury', 'historic', 'romantic'], ['couples', 'luxury', 'culture'], 29.9006, -81.3185),
       ('st-augustine-san-marco-avenue', 'San Marco Avenue', DistrictType.suburban, 'Tree-lined dining strip connecting uptown to the historic core.', ['foodie', 'walkable', 'local'], ['foodies', 'weekend', 'local'], 29.9036, -81.31949999999999),
       ('st-augustine-matanzas-inlet', 'Matanzas Inlet', DistrictType.beach, 'Inlet fishing, sandbars, and dramatic tidal shifts at the river mouth.', ['nature', 'adventure', 'photo'], ['adventure', 'local', 'photo'], 29.9226, -81.29249999999999),
       ('st-augustine-cathedral-quarter', 'Cathedral Quarter', DistrictType.other, 'Plaza cathedral bells, courtyards, and Spanish colonial symmetry.', ['historic', 'romantic', 'walkable'], ['couples', 'culture', 'weekend'], 29.8976, -81.3175),
-      ('st-augustine-mission-district', 'Mission District', DistrictType.nature, 'Mission Nombre de Dios grounds and peaceful riverfront reflection.', ['historic', 'relaxing', 'spiritual'], ['couples', 'culture', 'wellness'], 29.9026, -81.3085),
-      ('st-augustine-ponte-vedra-edge', 'Ponte Vedra Edge', DistrictType.suburban, 'Upscale coastal golf edge — resort calm a short drive south.', ['luxury', 'golf', 'beach'], ['luxury', 'couples', 'golf'], 29.8496, -81.2795),
+      ('st-augustine-mission-district', 'Mission District', DistrictType.other, 'Mission Nombre de Dios grounds and peaceful riverfront reflection.', ['historic', 'relaxing', 'spiritual'], ['couples', 'culture', 'wellness'], 29.9026, -81.3085),
+      ('st-augustine-ponte-vedra-edge', 'Ponte Vedra Edge', DistrictType.suburban, 'Upscale coastal golf edge â€” resort calm a short drive south.', ['luxury', 'golf', 'beach'], ['luxury', 'couples', 'golf'], 29.8496, -81.2795),
     ];
     return [
       for (final s in seeds)
@@ -151,7 +151,7 @@ abstract final class StAugustineContent {
           lng: lng - (r * 0.0012),
           location: '${dist.districtName}, St. Augustine',
           description:
-              'Concierge-curated ${style.$1.toLowerCase()} — ${dist.description}',
+              'Concierge-curated ${style.$1.toLowerCase()} â€” ${dist.description}',
           moodTags: [...style.$2, 'dining', 'st-augustine'],
           photo: _photo(idx++),
         ));
@@ -166,7 +166,7 @@ abstract final class StAugustineContent {
           lat: lat - (a * 0.0025),
           lng: lng + (a * 0.0018),
           location: '${dist.districtName}, St. Augustine',
-          description: '${kind.$1} — ${dist.vibeTags.take(2).join(' & ')} energy.',
+          description: '${kind.$1} â€” ${dist.vibeTags.take(2).join(' & ')} energy.',
           moodTags: [...kind.$3, 'st-augustine'],
           photo: _photo(idx++),
         ));
@@ -182,7 +182,7 @@ abstract final class StAugustineContent {
           lng: lng + (e * 0.0025),
           location: '${dist.districtName}, St. Augustine',
           description:
-              'Bookable experience — ${kind.$1.toLowerCase()} with local operators.',
+              'Bookable experience â€” ${kind.$1.toLowerCase()} with local operators.',
           moodTags: [...kind.$2, 'experience', 'st-augustine'],
           photo: _photo(idx++),
         ));
@@ -195,9 +195,9 @@ abstract final class StAugustineContent {
           category: g.isEven ? LuxPlaceCategory.beach : LuxPlaceCategory.dining,
           lat: lat + (g * 0.0012),
           lng: lng - (g * 0.0016),
-          location: '${dist.districtName} · local gem',
+          location: '${dist.districtName} Â· local gem',
           description:
-              'Insider-only — secret beach, courtyard, or sunset bench worth the detour.',
+              'Insider-only â€” secret beach, courtyard, or sunset bench worth the detour.',
           moodTags: ['hidden', 'local', 'gem', 'st-augustine'],
           photo: _photo(idx++),
         ));
@@ -208,7 +208,7 @@ abstract final class StAugustineContent {
   }
 
   static List<HiddenGem> _buildGems() {
-    final out = <HiddenGem>[...st_augustineHiddenGemsCatalog];
+    final out = <HiddenGem>[...stAugustineHiddenGemsCatalog];
     for (final dist in districts) {
       for (var g = 0; g < 6; g++) {
         if (out.length >= 105) break;
@@ -216,15 +216,15 @@ abstract final class StAugustineContent {
           HiddenGem(
             id: 'st-augustine-gem-${dist.districtId}-$g',
             title: 'Hidden ${dist.districtName} ${g + 1}',
-            location: '${dist.districtName} · St. Augustine',
+            location: '${dist.districtName} Â· St. Augustine',
             whySpecial:
-                'Local-only ${dist.vibeTags.first} spot — photogenic, quiet, and off the tourist loop.',
-            bestTime: g.isEven ? 'Sunrise · weekdays' : 'Golden hour',
+                'Local-only ${dist.vibeTags.first} spot â€” photogenic, quiet, and off the tourist loop.',
+            bestTime: g.isEven ? 'Sunrise Â· weekdays' : 'Golden hour',
             crowdLevel: g.isEven ? 'Low' : 'Moderate weekends',
             insiderTip:
-                'Pair with ${dist.districtName} dinner — arrive 30 min before peak.',
-            localOnlyNote: 'Residents guard this one — not in guidebooks.',
-            gradient: st_augustineHiddenGemsCatalog.first.gradient,
+                'Pair with ${dist.districtName} dinner â€” arrive 30 min before peak.',
+            localOnlyNote: 'Residents guard this one â€” not in guidebooks.',
+            gradient: stAugustineHiddenGemsCatalog.first.gradient,
           ),
         );
       }
@@ -238,7 +238,7 @@ abstract final class StAugustineContent {
       for (var i = 0; i < beaches.length; i++)
         BeachIntelligence(
           placeId: beaches[i].id,
-          bestTimeToVisit: i.isEven ? 'Before noon · calmer water' : 'Sunset golden hour',
+          bestTimeToVisit: i.isEven ? 'Before noon Â· calmer water' : 'Sunset golden hour',
           familyFriendlyScore: 55 + (i * 7) % 40,
           crowdScore: 35 + (i * 9) % 50,
           photoScore: 72 + (i * 5) % 26,
@@ -286,7 +286,7 @@ abstract final class StAugustineContent {
           routeId: 'st-augustine-route-$i',
           title: routes[i].$1,
           description:
-              'Prebuilt Luxora concierge flow — ${routes[i].$2.join(', ')}.',
+              'Prebuilt Luxora concierge flow â€” ${routes[i].$2.join(', ')}.',
           moodTags: routes[i].$2,
           morningPlaceId: pick(beaches.isNotEmpty ? beaches : waterfront, i),
           lunchPlaceId: pick(dining, i + 1),

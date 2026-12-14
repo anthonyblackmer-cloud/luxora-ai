@@ -1,4 +1,4 @@
-import 'package:flutter_test/flutter_test.dart';
+﻿import 'package:flutter_test/flutter_test.dart';
 import 'package:luxora_ai/data/destin_30a/destin_30a_content.dart';
 import 'package:luxora_ai/data/destin_30a/destin_30a_ticket_deals.dart';
 import 'package:luxora_ai/models/lux_place.dart';
@@ -38,3 +38,4 @@ void main() {
     }
   });
 }
+

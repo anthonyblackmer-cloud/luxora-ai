@@ -1,0 +1,17 @@
+{
+  "name": "luxora-house-api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "House-primary Luxora API — Concierge OpenAI proxy + places (replaces Supabase Edge)",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "dev": "node --watch src/server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "openai": "^4.77.0"
+  }
+}

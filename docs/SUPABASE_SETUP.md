@@ -1,6 +1,13 @@
-# Supabase setup (Luxora AI)
+# Supabase setup (Luxora AI) — LEGACY
 
-Connect your Supabase project to the Flutter app and live Concierge AI.
+**Prefer house API for Concierge:** see `docs/HOUSE_API.md` (`LUXORA_HOUSE_API_BASE`, port `:8091`).  
+Supabase free-tier pause was the failure mode; Concierge no longer depends on it.
+
+Remaining optional use: cloud trip email OTP / backup only. Concierge + places overlay = house.
+
+---
+
+Connect a Supabase project only if you still need cloud trip sync.
 
 ## 1. Copy API keys from the dashboard
 

@@ -94,17 +94,6 @@ Keep `OPENAI_API_KEY` **only** in Supabase secrets — never in Codemagic or the
 | 401 from function | Check anon key matches project |
 | Generic error | Check Supabase function logs in dashboard |
 
-## Keep the free-tier project active
-
-Supabase pauses free projects after ~7 days without database activity. This repo includes `.github/workflows/keep-supabase-alive.yml`, which pings `places` every Monday and Thursday.
-
-**One-time setup** (GitHub repo → Settings → Secrets → Actions):
-
-- `SUPABASE_URL` — e.g. `https://YOUR_PROJECT.supabase.co`
-- `SUPABASE_ANON_KEY` — anon / publishable key from the Supabase dashboard
-
-You can also trigger the workflow manually from the Actions tab (`workflow_dispatch`).
-
 ## Tests
 
 ```bash

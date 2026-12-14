@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/destin_30a/destin_30a_mood_route.dart';
 import 'package:luxora_ai/services/destin_30a_concierge_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -14,6 +15,7 @@ class Destin30aMoodRoutesPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final tokens = luxThemeTokensOf(context);
     final routes = Destin30aMoodRouteService.routesForActive();
     if (routes.isEmpty) return const SizedBox.shrink();
@@ -24,7 +26,7 @@ class Destin30aMoodRoutesPanel extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text(
-            'Destin & 30A mood routes',
+            l.destin30aMoodRoutesTitle,
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w800,
@@ -73,7 +75,7 @@ class Destin30aMoodRoutesPanel extends StatelessWidget {
                       ),
                       const SizedBox(height: 6),
                       Text(
-                        'Start ${route.bestStartTime}',
+                        l.miamiMoodRouteStart(route.bestStartTime),
                         style: TextStyle(
                           fontSize: 12,
                           color: tokens.textMuted,
