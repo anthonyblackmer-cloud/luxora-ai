@@ -52,10 +52,10 @@ Research / sentiment continue on house **independently** of mobile releases.
 
 | Item | Value |
 |---|---|
-| Final release commit | **`8d2b361`** |
-| Includes | `9973efa` (conversational itinerary) + `fbdac70` + `9ede5c1` + this readiness docs |
+| Final release commit | **`f1dd1be`** (readiness docs; software cut at `8d2b361`) |
+| Includes | `9973efa` (conversational itinerary) → `8d2b361` (rec memory/fatigue) → `f1dd1be` (this report) |
 | Branch | `release` |
-| GitHub sync | **In sync** — local HEAD = `origin/release` = `8d2b361` (ahead/behind 0/0) |
+| GitHub sync | **In sync** — local HEAD = `origin/release` = `f1dd1be` (ahead/behind 0/0) |
 | Force push / hook bypass | **Not used** |
 | Branch protection / rulesets | **Not enabled on GitHub** (`Branch not protected`, rulesets `[]`) |
 
@@ -147,4 +147,4 @@ Covers: voice conversation, concurrent research, recommendation memory, itinerar
 
 **Luxora is ready for the founder to initiate the comprehensive Codemagic build** for physical iOS and Android testing.
 
-Final commit: **`8d2b361`** · Version **`1.0.50+2005`** · Branch **`origin/release`** synchronized.
+Final commit: **`f1dd1be`** · Version **`1.0.50+2005`** · Branch **`origin/release`** synchronized.
