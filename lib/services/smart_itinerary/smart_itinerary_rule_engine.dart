@@ -5,6 +5,7 @@ import 'package:luxora_ai/models/trip_profile.dart';
 import 'package:luxora_ai/services/concierge_multi_day_planner.dart';
 import 'package:luxora_ai/services/day_flow_planner.dart';
 import 'package:luxora_ai/services/places_repository.dart';
+import 'package:luxora_ai/services/recommendation_memory_store.dart';
 import 'package:luxora_ai/util/place_distance.dart';
 
 import 'concierge_intent_place_matcher.dart';
@@ -613,8 +614,10 @@ abstract final class SmartItineraryRuleEngine {
   ) {
     final out = <DayBlock>[];
     for (final block in blocks) {
+      final forced = RecommendationMemoryStore.instance.customerForcedIds;
       if (tripUsed.contains(block.place.id) &&
-          !savedIds.contains(block.place.id)) {
+          !savedIds.contains(block.place.id) &&
+          !forced.contains(block.place.id)) {
         if (_isDiningBlock(block)) {
           final replacement = ItineraryPlacePicker.pickDining(
             ctx: ItineraryPickContext(
@@ -626,6 +629,7 @@ abstract final class SmartItineraryRuleEngine {
               near: LatLng(block.place.latitude, block.place.longitude),
               rotationSeed: tripUsed.length + out.length,
               intentText: intentText,
+              customerForcedIds: forced,
             ),
           );
           if (replacement != null) {
@@ -654,6 +658,7 @@ abstract final class SmartItineraryRuleEngine {
             near: LatLng(block.place.latitude, block.place.longitude),
             rotationSeed: tripUsed.length + out.length,
             intentText: intentText,
+            customerForcedIds: forced,
           ),
           category: block.place.category,
         );
@@ -844,6 +849,8 @@ abstract final class SmartItineraryRuleEngine {
           near: anchor,
           rotationSeed: dayIndex * 53 + working.length,
           intentText: intentText,
+          customerForcedIds:
+              RecommendationMemoryStore.instance.customerForcedIds,
         ),
       );
       if (dining == null) {
@@ -1005,6 +1012,8 @@ abstract final class SmartItineraryRuleEngine {
           near: anchor,
           rotationSeed: dayIndex * 67 + working.length,
           intentText: intentText,
+          customerForcedIds:
+              RecommendationMemoryStore.instance.customerForcedIds,
         ),
         majorParksOnDay: working
             .where((b) => ExperienceDurationCatalog.isMajorThemePark(b.place.id))

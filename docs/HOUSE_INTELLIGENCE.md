@@ -66,6 +66,7 @@ The early **20–0** score was invalid (park-only baseline + intelligence-only b
 | Concierge verified-knowledge prompt | Implemented |
 | Option A/B / swaps / locks / regen | Implemented (house + on-device Agenda) |
 | DayFlow / Agenda production cutover | **Authorized + wired** |
+| Conversational itinerary control (NL edit / undo / customer authority) | **Wired** — mutates real Agenda/DayFlow; exclusions never block explicit restore |
 | Customer-verified recommendation superiority | **Not claimed** — fair eval mostly ties |
 | Physical device voice verification | **Pending founder devices** |
 

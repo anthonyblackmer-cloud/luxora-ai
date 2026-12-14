@@ -17,6 +17,7 @@ class ItineraryPickContext {
     required this.near,
     required this.rotationSeed,
     this.intentText = '',
+    this.customerForcedIds = const {},
   });
 
   final TripProfile profile;
@@ -27,6 +28,9 @@ class ItineraryPickContext {
   final LatLng near;
   final int rotationSeed;
   final String intentText;
+
+  /// Explicit customer selections / restores — diversity exclusions never apply.
+  final Set<String> customerForcedIds;
 }
 
 /// Diversity-aware place selection across curated + OSM catalog entries.
@@ -224,11 +228,13 @@ abstract final class ItineraryPlacePicker {
   }
 
   static double _scoreDining(LuxPlace place, ItineraryPickContext ctx) {
-    if (ctx.dayUsed.contains(place.id)) {
+    if (ctx.dayUsed.contains(place.id) &&
+        !ctx.customerForcedIds.contains(place.id)) {
       return double.negativeInfinity;
     }
     if (ctx.tripUsed.contains(place.id) &&
-        !ctx.savedIds.contains(place.id)) {
+        !ctx.savedIds.contains(place.id) &&
+        !ctx.customerForcedIds.contains(place.id)) {
       return double.negativeInfinity;
     }
 
@@ -354,6 +360,11 @@ abstract final class ItineraryPlacePicker {
   }
 
   static double _diversityAdjust(LuxPlace place, ItineraryPickContext ctx) {
+    // Customer authority: explicit select/restore overrides unsolicited exclusions.
+    if (ctx.customerForcedIds.contains(place.id) ||
+        ctx.savedIds.contains(place.id)) {
+      return 12;
+    }
     if (ctx.tripUsed.contains(place.id)) return -75;
     return 0;
   }

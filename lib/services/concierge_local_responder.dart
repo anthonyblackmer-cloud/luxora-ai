@@ -1,6 +1,7 @@
 import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
+import 'package:luxora_ai/services/concierge_conversational_itinerary_control.dart';
 import 'package:luxora_ai/services/concierge_itinerary_sync.dart';
 import 'package:luxora_ai/services/concierge_ticket_sync.dart';
 import 'package:luxora_ai/services/concierge_trip_save_sync.dart';
@@ -47,11 +48,22 @@ abstract final class ConciergeLocalResponder {
       return ConciergeLocalRespondResult(reply: summary);
     }
 
-    if (ConciergeTripSaveSync.shouldRebuildItinerary(trimmed)) {
+    if (ConciergeConversationalItineraryControl.isEditIntent(trimmed) ||
+        ConciergeTripSaveSync.shouldRebuildItinerary(trimmed)) {
       final sync = await ConciergeItinerarySync.applyAfterChat(
         userMessage: trimmed,
         profile: profile,
       );
+      final editConfirmation =
+          ConciergeItinerarySync.takeLastEditConfirmation();
+      final editWarnings = ConciergeItinerarySync.takeLastEditWarnings();
+      if (editConfirmation != null && editConfirmation.trim().isNotEmpty) {
+        var reply = editConfirmation;
+        if (editWarnings.isNotEmpty) {
+          reply = '$reply\n\n${editWarnings.join('\n')}';
+        }
+        return ConciergeLocalRespondResult(reply: reply, sync: sync);
+      }
       if (sync != null) {
         final cityLabel = CityPackRegistry.instance.active.cityName;
         return ConciergeLocalRespondResult(

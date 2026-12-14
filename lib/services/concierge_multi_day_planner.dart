@@ -10,6 +10,7 @@ import 'package:luxora_ai/services/crowd_prediction_service.dart';
 import 'package:luxora_ai/services/day_flow_planner.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/services/experience_moment_service.dart';
+import 'package:luxora_ai/services/recommendation_memory_store.dart';
 import 'package:luxora_ai/services/smart_itinerary/experience_duration_catalog.dart';
 import 'package:luxora_ai/services/smart_itinerary/itinerary_day_schedule.dart';
 import 'package:luxora_ai/services/smart_itinerary/itinerary_place_picker.dart';
@@ -517,6 +518,8 @@ abstract final class ConciergeMultiDayPlanner {
         near: anchor,
         rotationSeed: rotationSeed,
         intentText: intentText.isNotEmpty ? intentText : profile.tripFeel,
+        customerForcedIds:
+            RecommendationMemoryStore.instance.customerForcedIds,
       ),
     );
   }

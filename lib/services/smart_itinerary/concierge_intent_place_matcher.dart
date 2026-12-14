@@ -49,6 +49,18 @@ abstract final class ConciergeIntentPlaceMatcher {
     'work in',
     'get us to',
     'take us to',
+    'remove ',
+    'put back',
+    'back into',
+    'back in',
+    'restore ',
+    'undo ',
+    'keep everything else',
+    'different dinner',
+    'different lunch',
+    'option a',
+    'option b',
+    'more relaxing',
   ];
 
   static const _schedulingPhrasesIntl = [
@@ -103,8 +115,9 @@ abstract final class ConciergeIntentPlaceMatcher {
     if (_schedulingPhrases.any(lower.contains)) return true;
     if (_schedulingPhrasesIntl.any(lower.contains)) return true;
     if (RegExp(r'\bday\s*\d+\b').hasMatch(lower)) return true;
-    if (RegExp(r'\b(on|for)\s+(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b')
-        .hasMatch(lower)) {
+    if (RegExp(
+      r'\b(on|for|this)?\s*(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b',
+    ).hasMatch(lower)) {
       return true;
     }
     return false;
@@ -181,6 +194,21 @@ abstract final class ConciergeIntentPlaceMatcher {
 
     if (lower.contains('tomorrow') && totalDays >= 2) {
       return 1.clamp(0, totalDays - 1);
+    }
+
+    const weekdays = [
+      'monday',
+      'tuesday',
+      'wednesday',
+      'thursday',
+      'friday',
+      'saturday',
+      'sunday',
+    ];
+    for (var i = 0; i < weekdays.length; i++) {
+      if (lower.contains(weekdays[i]) && i < totalDays) {
+        return i;
+      }
     }
     return null;
   }

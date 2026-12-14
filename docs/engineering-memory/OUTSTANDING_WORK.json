@@ -1,8 +1,28 @@
 {
   "schema": "discipline_outstanding_work_v1",
-  "updatedAtUtc": "2026-12-14T17:45:00.000Z",
-  "note": "Luxora outstanding after Final Integration authorization. False completions stay labeled.",
+  "updatedAtUtc": "2026-12-14T18:00:00.000Z",
+  "note": "Luxora outstanding after Final Integration + Conversational Itinerary Control. False completions stay labeled.",
   "entries": [
+    {
+      "id": "luxora_conversational_itinerary_control",
+      "title": "Conversational itinerary control (NL edit / undo / customer authority)",
+      "status": "implemented_wired",
+      "owner": "luxora",
+      "originalObjective": "Customers edit the real saved itinerary by voice/text; exclusions never block explicit select/restore; undo + cross-screen sync.",
+      "expectedOperationalOutcome": "Concierge mutates ActiveTripPlan + DayFlow with history; Agenda/DayFlow stay synchronized.",
+      "acceptanceCriteria": [
+        "NL replace/restore/move/remove/undo/relax/Option A-B",
+        "customerForcedIds override diversity exclusions",
+        "Version history + undo",
+        "Unit verification; physical voice FA with devices"
+      ],
+      "nextAction": "Include in Codemagic release; founder device FA for spoken edits.",
+      "operativeSurface": "customer_app_concierge",
+      "originalObjectiveFullySatisfied": false,
+      "note": "Wired + unit-tested; physical voice edit FA pending devices.",
+      "openedAtUtc": "2026-12-14T18:00:00.000Z",
+      "updatedAtUtc": "2026-12-14T18:00:00.000Z"
+    },
     {
       "id": "luxora_continuous_destination_research",
       "title": "Luxora continuous autonomous destination research",

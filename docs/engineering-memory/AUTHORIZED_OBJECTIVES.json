@@ -94,6 +94,38 @@
       "forbiddenSubstitutions": [
         "biased_eval_as_proof_of_superiority"
       ]
+    },
+    {
+      "id": "luxora_conversational_itinerary_control",
+      "title": "Conversational itinerary control",
+      "authorizedObjective": "Customers modify the actual saved itinerary through natural conversation; recommendation exclusions never block explicit select/restore; undo + sync across Concierge/DayFlow/Agenda.",
+      "status": "IMPLEMENTED",
+      "acceptanceCriteria": [
+        "NL edit mutates ActiveTripPlan + DayFlow",
+        "customerForcedIds override unsolicited diversity exclusions",
+        "Version history / undo",
+        "Unit verification; device voice FA pending"
+      ],
+      "evidenceRequired": [
+        {
+          "id": "control_service",
+          "kind": "file_exists",
+          "path": "lib/services/concierge_conversational_itinerary_control.dart"
+        },
+        {
+          "id": "unit_tests",
+          "kind": "file_exists",
+          "path": "test/concierge_conversational_itinerary_control_test.dart"
+        },
+        {
+          "id": "record",
+          "kind": "file_exists",
+          "path": "docs/engineering-memory/records/luxora-conversational-itinerary-control-2026-12-14.md"
+        }
+      ],
+      "originalObjectiveFullySatisfied": false,
+      "customerFacing": true,
+      "note": "IMPLEMENTED ≠ physical voice FA complete"
     }
   ]
 }

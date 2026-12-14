@@ -1,3 +1,4 @@
+import 'package:latlong2/latlong.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/ticket_deal.dart';
@@ -6,6 +7,7 @@ import 'package:luxora_ai/models/trip_profile.dart';
 import 'package:luxora_ai/services/active_day_flow_store.dart';
 import 'package:luxora_ai/services/active_trip_plan_store.dart';
 import 'package:luxora_ai/services/concierge_multi_day_planner.dart';
+import 'package:luxora_ai/services/concierge_conversational_itinerary_control.dart';
 import 'package:luxora_ai/services/concierge_itinerary_patch.dart';
 import 'package:luxora_ai/services/concierge_theme_park_planner.dart';
 import 'package:luxora_ai/services/concierge_ticket_sync.dart';
@@ -15,6 +17,7 @@ import 'package:luxora_ai/services/day_flow_planner.dart';
 import 'package:luxora_ai/services/discover_radius_controller.dart';
 import 'package:luxora_ai/services/home_base_store.dart';
 import 'package:luxora_ai/services/places_repository.dart';
+import 'package:luxora_ai/services/recommendation_memory_store.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
 import 'package:luxora_ai/services/trip_feel_interpreter.dart';
 import 'package:luxora_ai/services/trip_occasion_interpreter.dart';
@@ -62,6 +65,40 @@ abstract final class ConciergeItinerarySync {
     final base = profile ?? TripProfileStore.instance.profile.value ?? const TripProfile();
     await ActiveTripPlanStore.instance.load();
     final cityId = _resolveCityId(base);
+
+    // Natural-language itinerary control — mutates real Agenda/DayFlow state.
+    if (!forceRebuild &&
+        ConciergeConversationalItineraryControl.isEditIntent(trimmed)) {
+      final edited = await ConciergeConversationalItineraryControl.applyIfEdit(
+        userMessage: trimmed,
+        profile: base,
+      );
+      if (edited != null && edited.ok && edited.plan != null) {
+        final flow = edited.flow ??
+            ActiveDayFlowStore.instance.flowFor(cityId) ??
+            const DayFlow(
+              blocks: [],
+              start: LatLng(28.5383, -81.3792),
+              totalMiles: 0,
+            );
+        // Stash confirmation on plan title emotional path via deals note unused —
+        // Concierge screen reads confirmation from a side channel below.
+        _lastEditConfirmation = edited.confirmation;
+        _lastEditWarnings = edited.warnings;
+        return ConciergeItinerarySyncResult(
+          flow: flow,
+          plan: edited.plan!,
+          profile: base,
+          attachedDeals: const [],
+        );
+      }
+      if (edited != null && !edited.ok) {
+        _lastEditConfirmation = edited.confirmation;
+        _lastEditWarnings = edited.warnings;
+        return null;
+      }
+    }
+
     final existing = ActiveTripPlanStore.instance.planFor(cityId);
     final canPatch = !forceRebuild &&
         existing != null &&
@@ -85,6 +122,22 @@ abstract final class ConciergeItinerarySync {
       baseProfile: base,
       mergeMessageIntoFeel: true,
     );
+  }
+
+  static String? _lastEditConfirmation;
+  static List<String> _lastEditWarnings = const [];
+
+  /// Consumed by Concierge UI after a conversational itinerary edit.
+  static String? takeLastEditConfirmation() {
+    final v = _lastEditConfirmation;
+    _lastEditConfirmation = null;
+    return v;
+  }
+
+  static List<String> takeLastEditWarnings() {
+    final v = _lastEditWarnings;
+    _lastEditWarnings = const [];
+    return v;
   }
 
   static Future<ConciergeItinerarySyncResult?> _executePatch({
@@ -154,18 +207,8 @@ abstract final class ConciergeItinerarySync {
     await ActiveTripPlanStore.instance.save(planWithDeals, cityId: cityId);
     await ActiveDayFlowStore.instance.save(flow, cityId: cityId);
     await _syncSavedTripCard(enriched, flow, planWithDeals);
-
-    for (final block in flow.blocks) {
-      await SavedPlacesStorage.instance.save(block.place.id);
-    }
-    for (final day in planWithDeals.days) {
-      for (final item in day.items) {
-        final placeId = item.placeId;
-        if (placeId != null) {
-          await SavedPlacesStorage.instance.save(placeId);
-        }
-      }
-    }
+    await _persistSavedPlaces(flow, planWithDeals);
+    await _recordRecommendations(planWithDeals);
 
     return ConciergeItinerarySyncResult(
       flow: flow,
@@ -244,18 +287,8 @@ abstract final class ConciergeItinerarySync {
     await ActiveTripPlanStore.instance.save(planWithDeals, cityId: cityId);
     await ActiveDayFlowStore.instance.save(flow, cityId: cityId);
     await _syncSavedTripCard(enriched, flow, planWithDeals);
-
-    for (final block in flow.blocks) {
-      await SavedPlacesStorage.instance.save(block.place.id);
-    }
-    for (final day in planWithDeals.days) {
-      for (final item in day.items) {
-        final placeId = item.placeId;
-        if (placeId != null) {
-          await SavedPlacesStorage.instance.save(placeId);
-        }
-      }
-    }
+    await _persistSavedPlaces(flow, planWithDeals);
+    await _recordRecommendations(planWithDeals);
 
     return ConciergeItinerarySyncResult(
       flow: flow,
@@ -263,6 +296,33 @@ abstract final class ConciergeItinerarySync {
       profile: enriched,
       attachedDeals: deals,
     );
+  }
+
+  static Future<void> _persistSavedPlaces(DayFlow flow, TripPlan plan) async {
+    for (final block in flow.blocks) {
+      await SavedPlacesStorage.instance.save(block.place.id);
+    }
+    for (final day in plan.days) {
+      for (final item in day.items) {
+        final placeId = item.placeId;
+        if (placeId != null) {
+          await SavedPlacesStorage.instance.save(placeId);
+        }
+      }
+    }
+  }
+
+  static Future<void> _recordRecommendations(TripPlan plan) async {
+    final items = <({String placeId, String title})>[];
+    for (final day in plan.days) {
+      for (final item in day.items) {
+        final id = item.placeId;
+        if (id == null || id.isEmpty) continue;
+        items.add((placeId: id, title: item.title));
+      }
+    }
+    if (items.isEmpty) return;
+    await RecommendationMemoryStore.instance.recordRecommendations(items);
   }
 
   static String _mergeTripFeel(String existing, String message) {

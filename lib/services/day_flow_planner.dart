@@ -8,6 +8,7 @@ import 'package:luxora_ai/models/trip_profile.dart';
 
 import 'package:luxora_ai/services/city_pack_registry.dart';
 
+import 'package:luxora_ai/services/recommendation_memory_store.dart';
 import 'package:luxora_ai/services/smart_itinerary/itinerary_place_picker.dart';
 import 'package:luxora_ai/services/smart_itinerary/trip_preference_gates.dart';
 
@@ -230,6 +231,9 @@ abstract final class DayFlowPlanner {
           rotationSeed: dayIndex * 41 + pickCounter++,
 
           intentText: intentText.isNotEmpty ? intentText : p.tripFeel,
+
+          customerForcedIds:
+              RecommendationMemoryStore.instance.customerForcedIds,
 
         );
 

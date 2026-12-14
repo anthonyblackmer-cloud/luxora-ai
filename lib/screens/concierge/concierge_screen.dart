@@ -15,6 +15,7 @@ import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_ai_service.dart';
 import 'package:luxora_ai/services/concierge_context_builder.dart';
 import 'package:luxora_ai/services/concierge_conversation_archive.dart';
+import 'package:luxora_ai/services/concierge_conversational_itinerary_control.dart';
 import 'package:luxora_ai/services/concierge_conversational_research.dart';
 import 'package:luxora_ai/services/concierge_itinerary_sync.dart';
 import 'package:luxora_ai/services/concierge_local_responder.dart';
@@ -698,7 +699,12 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       }
 
       // Deliver spoken answer as soon as ready (after brief ack wait if needed).
-      if (fromVoice) unawaited(_speakLuxora(spokenReply, requestId: requestId));
+      // Itinerary edits speak the confirmation after state mutation instead.
+      final voiceIsEdit =
+          ConciergeConversationalItineraryControl.isEditIntent(trimmed);
+      if (fromVoice && !voiceIsEdit) {
+        unawaited(_speakLuxora(spokenReply, requestId: requestId));
+      }
       final planningSeed =
           _activeResearch?.enrichedPlanningMessage() ?? trimmed;
       final planningMessage = ConciergeAgendaChatFormat.resolvePlanningMessage(
@@ -723,23 +729,32 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         existingPlan: existingPlan,
         profile: _profile,
       );
+      final isItineraryEdit =
+          ConciergeConversationalItineraryControl.isEditIntent(planningMessage) ||
+              ConciergeConversationalItineraryControl.isEditIntent(trimmed);
       final shouldSync = shouldPatch ||
           ConciergeTripSaveSync.shouldRebuildItinerary(
             planningMessage,
           ) ||
-          promisedSync;
+          promisedSync ||
+          isItineraryEdit;
       final sync = shouldSync
           ? await ConciergeItinerarySync.applyAfterChat(
-              userMessage: planningMessage,
+              userMessage: isItineraryEdit ? trimmed : planningMessage,
               profile: _profile,
               forceRebuild: promisedSync &&
+                  !isItineraryEdit &&
                   !ConciergeTripSaveSync.shouldRebuildItinerary(
                     planningMessage,
                   ),
             )
           : null;
+      final editConfirmation =
+          ConciergeItinerarySync.takeLastEditConfirmation();
+      final editWarnings = ConciergeItinerarySync.takeLastEditWarnings();
       if (sync != null) {
-        _lastItinerarySourceMessage = planningMessage;
+        _lastItinerarySourceMessage =
+            isItineraryEdit ? trimmed : planningMessage;
       }
       if (!mounted) return;
       var ticketDeals = sync?.attachedDeals ?? const [];
@@ -773,7 +788,12 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       final wantsAgendaDetail =
           ConciergeAgendaChatFormat.wantsAgendaDetailInChat(trimmed);
       var displayReply = reply;
-      if (sync != null) {
+      if (editConfirmation != null && editConfirmation.trim().isNotEmpty) {
+        displayReply = editConfirmation;
+        if (editWarnings.isNotEmpty) {
+          displayReply = '$displayReply\n\n${editWarnings.join('\n')}';
+        }
+      } else if (sync != null) {
         if (wantsAgendaDetail) {
           final agendaText =
               ConciergeAgendaChatFormat.formatAgendaForChat(sync.plan);
@@ -858,7 +878,13 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           ));
         }
       });
-      // Voice path already started TTS on [spokenReply] above.
+      if (fromVoice && voiceIsEdit) {
+        final spokenEdit = (editConfirmation != null &&
+                editConfirmation.trim().isNotEmpty)
+            ? editConfirmation
+            : spokenReply;
+        unawaited(_speakLuxora(spokenEdit, requestId: requestId));
+      }
     } on ConciergeAiException catch (e) {
       if (!mounted || requestId != _requestGeneration) return;
       _progressAckTimer?.cancel();
