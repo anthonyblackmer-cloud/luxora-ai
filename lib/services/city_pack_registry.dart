@@ -355,7 +355,7 @@ class CityPackRegistry extends ChangeNotifier {
       description: existing?.description ??
           'Waterfront lifestyle, Gulf beaches, Cuban culture, craft beer, and '
           'sunset cruises â€” Tampa Bay as a relaxed local concierge, not theme parks.',
-      heroImageUrl: existing?.heroImageUrl ?? 'sWK9wki5zHU',
+      heroImageUrl: existing?.heroImageUrl ?? '7zLvXcOcu74',
       mapCenterLat: TampaBayHub.latitude,
       mapCenterLng: TampaBayHub.longitude,
       hubLabel: TampaBayHub.label,
@@ -480,7 +480,7 @@ class CityPackRegistry extends ChangeNotifier {
       cityName: 'St. Augustine',
       description:
           'Historic streets, coastal romance, ghost tours, and walkable colonial charm.',
-      heroImageUrl: 'RE1uPSyVuls',
+      heroImageUrl: 'r0vmse5Apt4',
       hubLat: StAugustineHub.latitude,
       hubLng: StAugustineHub.longitude,
       hubLabel: StAugustineHub.label,
@@ -502,7 +502,7 @@ class CityPackRegistry extends ChangeNotifier {
       cityName: 'Naples',
       description:
           'Gulf luxury, white-sand beaches, golf corridors, and Fifth Avenue polish.',
-      heroImageUrl: 'X_LNSoZ7xeM',
+      heroImageUrl: 'sLUwiXCRHJU',
       hubLat: NaplesHub.latitude,
       hubLng: NaplesHub.longitude,
       hubLabel: NaplesHub.label,
@@ -524,7 +524,7 @@ class CityPackRegistry extends ChangeNotifier {
       cityName: 'Destin & 30A',
       description:
           'Emerald Gulf water, Crab Island boats, and Scenic Highway 30A beach days.',
-      heroImageUrl: 'JZYQ_P94T-Q',
+      heroImageUrl: 'Pg7ZPx-cvHc',
       hubLat: Destin30aHub.latitude,
       hubLng: Destin30aHub.longitude,
       hubLabel: Destin30aHub.label,
@@ -606,7 +606,7 @@ class CityPackRegistry extends ChangeNotifier {
       const StatePack(
         stateId: 'nevada',
         stateName: 'Nevada',
-        heroImageUrl: 'eQ2ElhooTjc',
+        heroImageUrl: 'yFD7UytTePE',
         destinationCount: 1,
         cityIds: ['vegas'],
       ),
@@ -624,7 +624,7 @@ class CityPackRegistry extends ChangeNotifier {
       description: existing?.description ??
           'Strip spectacle, residency shows, rooftop nights, and desert escapes — '
           'Vegas insider concierge for heat, shows, and high-energy planning.',
-      heroImageUrl: existing?.heroImageUrl ?? 'eQ2ElhooTjc',
+      heroImageUrl: existing?.heroImageUrl ?? 'yFD7UytTePE',
       mapCenterLat: VegasHub.latitude,
       mapCenterLng: VegasHub.longitude,
       hubLabel: VegasHub.label,
@@ -671,7 +671,7 @@ class CityPackRegistry extends ChangeNotifier {
       const StatePack(
         stateId: 'new-york',
         stateName: 'New York',
-        heroImageUrl: 'xMMA_mtJ8xM',
+        heroImageUrl: '_QdFx92MO2U',
         destinationCount: 1,
         cityIds: ['nyc'],
       ),
@@ -689,7 +689,7 @@ class CityPackRegistry extends ChangeNotifier {
       description: existing?.description ??
           'Five boroughs of walkable culture, Broadway nights, and subway-smart clusters — '
           'New York insider concierge for crowds, weather, and efficient routing.',
-      heroImageUrl: existing?.heroImageUrl ?? 'xMMA_mtJ8xM',
+      heroImageUrl: existing?.heroImageUrl ?? '_QdFx92MO2U',
       mapCenterLat: NycHub.latitude,
       mapCenterLng: NycHub.longitude,
       hubLabel: NycHub.label,

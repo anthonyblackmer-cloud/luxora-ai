@@ -2409,7 +2409,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      'Orlando (Disney ve Universal dahil), Miami ve Florida Keys — aynı fiyata tek seferlik satın alma. Abonelik yok.';
+      'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin ve 30A, Las Vegas ve New York City — artı Disney ve Universal paketi. Aynı fiyata tek seferlik satın alma. Abonelik yok.';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3533,7 +3533,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return 'Her Florida paketi — Orlando\'daki Disney ve Universal dahil — $price karşılığında açılır. $cityName için tam concierge: rotalar, gizli mücevherler, otel bilgisi ve sınırsız AI rehberliği.';
+    return 'Her şehir paketi — Orlando için Disney ve Universal dahil — $price karşılığında açılır. $cityName için tam concierge: rotalar, gizli mücevherler, otel bilgisi ve sınırsız AI rehberliği.';
   }
 
   @override

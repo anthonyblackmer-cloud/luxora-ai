@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "奥兰多（含迪士尼和环球影城）、迈阿密和佛罗里达群岛 — 相同价格一次性购买。无订阅。",
+  "paywallUnifiedPriceBody": "奥兰多、迈阿密、佛罗里达群岛、坦帕湾、圣奥古斯丁、那不勒斯、德斯廷与30A、拉斯维加斯与纽约 — 外加迪士尼与环球影城扩展包。相同价格一次性购买。无订阅。",
   "paywallSelectedPackToday": "今日解锁：{packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -2609,7 +2609,7 @@
     }
   },
   "paywallAddonUnifiedBody": "与每个佛罗里达包相同的简单定价 — 一次解锁，终身访问。",
-  "paywallValueStory": "每个佛罗里达包（包括奥兰多的迪士尼和环球影城）解锁价格为 {price}。您将获得 {cityName} 的完整礼宾服务：行程、隐藏宝藏、酒店情报和无限 AI 指导。",
+  "paywallValueStory": "每个城市包（包括奥兰多的迪士尼和环球影城）解锁价格为 {price}。您将获得 {cityName} 的完整礼宾服务：行程、隐藏宝藏、酒店情报和无限 AI 指导。",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

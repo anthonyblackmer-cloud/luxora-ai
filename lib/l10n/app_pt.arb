@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "Orlando (inclui Disney e Universal), Miami e Florida Keys — compra única pelo mesmo preço. Sem assinatura.",
+  "paywallUnifiedPriceBody": "Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin e 30A, Las Vegas e Nova York — mais o pack Disney e Universal. Compra única pelo mesmo preço. Sem assinatura.",
   "paywallSelectedPackToday": "Desbloqueando hoje: {packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -2609,7 +2609,7 @@
     }
   },
   "paywallAddonUnifiedBody": "Mesmo preço simples de cada pack da Flórida — um desbloqueio, acesso vitalício.",
-  "paywallValueStory": "Cada pack da Flórida — incluindo Disney e Universal em Orlando — desbloqueia por {price}. Você recebe o concierge completo para {cityName}: roteiros, joias escondidas, inteligência hoteleira e guia IA ilimitado.",
+  "paywallValueStory": "Cada pack de cidade — incluindo Disney e Universal em Orlando — desbloqueia por {price}. Você recebe o concierge completo para {cityName}: roteiros, joias escondidas, inteligência hoteleira e guia IA ilimitado.",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

@@ -2399,7 +2399,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      'ऑरलैंडो (Disney और Universal सहित), मियामी और Florida Keys — एक ही कीमत पर एक बार की खरीद। कोई सब्सक्रिप्शन नहीं।';
+      'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin और 30A, Las Vegas और New York City — साथ ही Disney और Universal पैक। एक ही कीमत पर एक बार की खरीद। कोई सब्सक्रिप्शन नहीं।';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3519,7 +3519,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return 'हर Florida पैक — Orlando में Disney और Universal सहित — $price में अनलॉक होता है। आपको $cityName के लिए पूरा concierge मिलता है: यात्रा कार्यक्रम, छिपे हुए रत्न, होटल जानकारी और असीमित AI मार्गदर्शन।';
+    return 'हर सिटी पैक — Orlando के लिए Disney और Universal सहित — $price में अनलॉक होता है। आपको $cityName के लिए पूरा concierge मिलता है: यात्रा कार्यक्रम, छिपे हुए रत्न, होटल जानकारी और असीमित AI मार्गदर्शन।';
   }
 
   @override

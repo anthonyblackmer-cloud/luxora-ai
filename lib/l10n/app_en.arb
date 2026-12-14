@@ -1300,7 +1300,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "Orlando (includes Disney & Universal), Miami, and Florida Keys — one-time purchase each at the same price. No subscription.",
+  "paywallUnifiedPriceBody": "Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin & 30A, Las Vegas, and New York City — plus the Disney & Universal pack. One-time purchase each at the same price. No subscription.",
   "paywallSelectedPackToday": "Unlocking today: {packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -1895,7 +1895,7 @@
   "paywallBenefitAvoidTrapsBody": "Get the spots locals love — not the overpriced stops every guidebook pushes to first-time visitors.",
   "paywallBenefitTravelSmarterTitle": "Travel With Confidence",
   "paywallBenefitTravelSmarterBody": "Weather shifts, crowd spikes, and \"what should we do now?\" — your concierge adapts before and during the trip.",
-  "paywallValueStory": "Every Florida city pack — including Disney & Universal — unlocks for {price}. You're getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.",
+  "paywallValueStory": "Every city pack — including Disney & Universal for Orlando — unlocks for {price}. You're getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

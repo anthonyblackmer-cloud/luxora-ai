@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "Orlando (mit Disney & Universal), Miami und Florida Keys — einmaliger Kauf zum gleichen Preis. Kein Abo.",
+  "paywallUnifiedPriceBody": "Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin & 30A, Las Vegas und New York City — plus Disney- & Universal-Pack. Einmaliger Kauf zum gleichen Preis. Kein Abo.",
   "paywallSelectedPackToday": "Heute freischalten: {packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -2609,7 +2609,7 @@
     }
   },
   "paywallAddonUnifiedBody": "Gleiche simple Preisgestaltung wie bei jedem Florida City Pack — einmal freischalten, lebenslang nutzen.",
-  "paywallValueStory": "Jedes Florida City Pack — einschließlich Disney & Universal in Orlando — kostet einmalig {price}. Sie erhalten den vollen Concierge für {cityName}: Reiserouten, Geheimtipps, Hotel-Infos und unbegrenzte KI-Beratung.",
+  "paywallValueStory": "Jedes City Pack — einschließlich Disney & Universal für Orlando — kostet einmalig {price}. Sie erhalten den vollen Concierge für {cityName}: Reiserouten, Geheimtipps, Hotel-Infos und unbegrenzte KI-Beratung.",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

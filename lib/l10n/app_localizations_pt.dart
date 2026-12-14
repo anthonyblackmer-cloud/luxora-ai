@@ -2414,7 +2414,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      'Orlando (inclui Disney e Universal), Miami e Florida Keys — compra única pelo mesmo preço. Sem assinatura.';
+      'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin e 30A, Las Vegas e Nova York — mais o pack Disney e Universal. Compra única pelo mesmo preço. Sem assinatura.';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3538,7 +3538,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return 'Cada pack da Flórida — incluindo Disney e Universal em Orlando — desbloqueia por $price. Você recebe o concierge completo para $cityName: roteiros, joias escondidas, inteligência hoteleira e guia IA ilimitado.';
+    return 'Cada pack de cidade — incluindo Disney e Universal em Orlando — desbloqueia por $price. Você recebe o concierge completo para $cityName: roteiros, joias escondidas, inteligência hoteleira e guia IA ilimitado.';
   }
 
   @override

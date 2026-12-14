@@ -4295,7 +4295,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallUnifiedPriceBody.
   ///
   /// In en, this message translates to:
-  /// **'Orlando (includes Disney & Universal), Miami, and Florida Keys — one-time purchase each at the same price. No subscription.'**
+  /// **'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin & 30A, Las Vegas, and New York City — plus the Disney & Universal pack. One-time purchase each at the same price. No subscription.'**
   String get paywallUnifiedPriceBody;
 
   /// No description provided for @paywallSelectedPackToday.
@@ -6273,7 +6273,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallValueStory.
   ///
   /// In en, this message translates to:
-  /// **'Every Florida city pack — including Disney & Universal — unlocks for {price}. You\'re getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.'**
+  /// **'Every city pack — including Disney & Universal for Orlando — unlocks for {price}. You\'re getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.'**
   String paywallValueStory(String cityName, String price);
 
   /// No description provided for @paywallRoiHook.

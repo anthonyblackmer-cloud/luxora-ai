@@ -135,7 +135,7 @@ class PaywallCompactHero extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(18),
       child: SizedBox(
-        height: 156,
+        height: 188,
         width: double.infinity,
         child: Stack(
           fit: StackFit.expand,
@@ -143,7 +143,7 @@ class PaywallCompactHero extends StatelessWidget {
             if (photo != null)
               UnsplashImage(
                 photo: photo,
-                height: 156,
+                height: 188,
                 fit: BoxFit.cover,
                 showAttributionOverlay: false,
                 trackUsageOnDisplay: true,

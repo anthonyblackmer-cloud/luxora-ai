@@ -2343,7 +2343,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      '올랜도(Disney·Universal 포함), 마이애미, 플로리다 키스 — 동일 가격 일회 구매. 구독 없음.';
+      '올랜도, 마이애미, 플로리다 키스, 탬파베이, 세인트오거스틴, 네이플스, 데스틴 & 30A, 라스베이거스, 뉴욕 — 플러스 Disney·Universal 팩. 동일 가격 일회 구매. 구독 없음.';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3429,7 +3429,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return '플로리다 각 팩(올랜도 Disney·Universal 포함)은 $price에 잠금 해제됩니다. $cityName 전체 컨시어지: 일정, 숨은 명소, 호텔 정보, 무제한 AI 가이드.';
+    return '모든 시티 팩(올랜도 Disney·Universal 포함)은 $price에 잠금 해제됩니다. $cityName 전체 컨시어지: 일정, 숨은 명소, 호텔 정보, 무제한 AI 가이드.';
   }
 
   @override

@@ -2334,7 +2334,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      'オーランド（Disney・Universal込み）、マイアミ、フロリダキーズ — 同じ価格の買い切り。サブスクなし。';
+      'オーランド、マイアミ、フロリダキーズ、タンパベイ、セントオーガスティン、ネイプルス、デスティン＆30A、ラスベガス、ニューヨーク — さらにDisney・Universalパック。同じ価格の買い切り。サブスクなし。';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3420,7 +3420,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return 'フロリダ各パック（オーランドのDisney・Universal含む）は$priceで解除。$cityName向けフルコンシェルジュ：旅程、隠れた名所、ホテル情報、無制限AIガイド。';
+    return '各シティパック（オーランドのDisney・Universal含む）は$priceで解除。$cityName向けフルコンシェルジュ：旅程、隠れた名所、ホテル情報、無制限AIガイド。';
   }
 
   @override

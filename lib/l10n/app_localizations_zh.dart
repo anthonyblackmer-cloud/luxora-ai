@@ -2289,7 +2289,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      '奥兰多（含迪士尼和环球影城）、迈阿密和佛罗里达群岛 — 相同价格一次性购买。无订阅。';
+      '奥兰多、迈阿密、佛罗里达群岛、坦帕湾、圣奥古斯丁、那不勒斯、德斯廷与30A、拉斯维加斯与纽约 — 外加迪士尼与环球影城扩展包。相同价格一次性购买。无订阅。';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3355,7 +3355,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return '每个佛罗里达包（包括奥兰多的迪士尼和环球影城）解锁价格为 $price。您将获得 $cityName 的完整礼宾服务：行程、隐藏宝藏、酒店情报和无限 AI 指导。';
+    return '每个城市包（包括奥兰多的迪士尼和环球影城）解锁价格为 $price。您将获得 $cityName 的完整礼宾服务：行程、隐藏宝藏、酒店情报和无限 AI 指导。';
   }
 
   @override

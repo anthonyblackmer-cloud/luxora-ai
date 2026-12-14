@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "Orlando (Disney ve Universal dahil), Miami ve Florida Keys — aynı fiyata tek seferlik satın alma. Abonelik yok.",
+  "paywallUnifiedPriceBody": "Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin ve 30A, Las Vegas ve New York City — artı Disney ve Universal paketi. Aynı fiyata tek seferlik satın alma. Abonelik yok.",
   "paywallSelectedPackToday": "Bugün açılıyor: {packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -2609,7 +2609,7 @@
     }
   },
   "paywallAddonUnifiedBody": "Her Florida paketiyle aynı basit fiyat — tek açılış, ömür boyu erişim.",
-  "paywallValueStory": "Her Florida paketi — Orlando'daki Disney ve Universal dahil — {price} karşılığında açılır. {cityName} için tam concierge: rotalar, gizli mücevherler, otel bilgisi ve sınırsız AI rehberliği.",
+  "paywallValueStory": "Her şehir paketi — Orlando için Disney ve Universal dahil — {price} karşılığında açılır. {cityName} için tam concierge: rotalar, gizli mücevherler, otel bilgisi ve sınırsız AI rehberliği.",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

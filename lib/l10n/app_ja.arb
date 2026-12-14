@@ -2591,7 +2591,7 @@
       }
     }
   },
-  "paywallUnifiedPriceBody": "オーランド（Disney・Universal込み）、マイアミ、フロリダキーズ — 同じ価格の買い切り。サブスクなし。",
+  "paywallUnifiedPriceBody": "オーランド、マイアミ、フロリダキーズ、タンパベイ、セントオーガスティン、ネイプルス、デスティン＆30A、ラスベガス、ニューヨーク — さらにDisney・Universalパック。同じ価格の買い切り。サブスクなし。",
   "paywallSelectedPackToday": "本日の解除：{packName}",
   "@paywallSelectedPackToday": {
     "placeholders": {
@@ -2609,7 +2609,7 @@
     }
   },
   "paywallAddonUnifiedBody": "フロリダ各パックと同じシンプルな価格 — 一度の解除で生涯アクセス。",
-  "paywallValueStory": "フロリダ各パック（オーランドのDisney・Universal含む）は{price}で解除。{cityName}向けフルコンシェルジュ：旅程、隠れた名所、ホテル情報、無制限AIガイド。",
+  "paywallValueStory": "各シティパック（オーランドのDisney・Universal含む）は{price}で解除。{cityName}向けフルコンシェルジュ：旅程、隠れた名所、ホテル情報、無制限AIガイド。",
   "@paywallValueStory": {
     "placeholders": {
       "cityName": {

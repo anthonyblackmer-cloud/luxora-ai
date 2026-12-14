@@ -2413,7 +2413,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get paywallUnifiedPriceBody =>
-      'Орlando (Disney и Universal включены), Майами и Флорида-Кис — разовая покупка по одной цене. Без подписки.';
+      'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin и 30A, Las Vegas и New York City — плюс пакет Disney и Universal. Разовая покупка по одной цене. Без подписки.';
 
   @override
   String paywallSelectedPackToday(String packName) {
@@ -3539,7 +3539,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String paywallValueStory(String cityName, String price) {
-    return 'Каждый пакет Флориды — включая Disney и Universal в Орlando — разблокируется за $price. Вы получаете полного консьержа для $cityName: маршруты, скрытые жемчужины, отельную аналитику и безлимитный ИИ-гид.';
+    return 'Каждый городской пакет — включая Disney и Universal для Orlando — разблокируется за $price. Вы получаете полного консьержа для $cityName: маршруты, скрытые жемчужины, отельную аналитику и безлимитный ИИ-гид.';
   }
 
   @override
