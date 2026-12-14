@@ -145,7 +145,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get commonNew => 'Neu';
 
   @override
-  String get commonRoadmap => 'Roadmap';
+  String get commonRoadmap => 'Fahrplan';
 
   @override
   String get commonLive => 'Live';
@@ -2549,7 +2549,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+      'Eine Mittagspause zwischen den Erlebnissen.';
 
   @override
   String get dayFlowReasonAfternoonDowntime =>
@@ -3770,7 +3770,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get miamiNightlifeReservation => 'Reservierung empfohlen';
 
   @override
-  String get miamiMoodRoutesTitle => 'Miami Mood Routes';
+  String get miamiMoodRoutesTitle => 'Miami Stimmung Routen';
 
   @override
   String get tampaBayMoodRoutesTitle => 'Tampa-Bay-Stimmungsrouten';
@@ -3793,7 +3793,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get keysWaterIntelTitle => 'Keys Water Intelligence';
+  String get keysWaterIntelTitle => 'Keys Wasserintelligenz';
 
   @override
   String keysWaterBestTime(String time) {

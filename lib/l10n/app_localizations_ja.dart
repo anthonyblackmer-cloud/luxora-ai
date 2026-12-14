@@ -2119,7 +2119,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · あなたのコンシェルジュ';
 
   @override
   String get landingTitle1 => '休暇';
@@ -2288,11 +2288,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get landingValues => '思い出・感情・逃避・つながり';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => 'Luxoraが輝く場所';
 
   @override
-  String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+  String get landingRegionTitle => 'キュレーションされた目的地 — あなたの気持ちに合わせて計画されています';
 
   @override
   String get onboardFinish => 'コンシェルジュに会いましょう';
@@ -2458,8 +2457,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dayFlowReasonMiddayIcon => 'その日の代表的な瞬間。';
 
   @override
-  String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+  String get dayFlowReasonMiddayLunch => '体験の合間に昼食を取るための休憩。';
 
   @override
   String get dayFlowReasonAfternoonDowntime => '午後は充電のための休憩時間。';

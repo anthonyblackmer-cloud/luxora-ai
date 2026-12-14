@@ -2078,7 +2078,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · 您的礼宾服务';
 
   @override
   String get landingTitle1 => '假期';
@@ -2244,11 +2244,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get landingValues => '回忆 · 情绪 · 逃离 · 连接';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => 'Luxora 的闪耀之地';
 
   @override
-  String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+  String get landingRegionTitle => '精心策划的目的地 — 按照您想要的感觉进行规划';
 
   @override
   String get onboardFinish => '认识你的礼宾';
@@ -2413,8 +2412,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dayFlowReasonMiddayIcon => '当天的签名时刻。';
 
   @override
-  String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+  String get dayFlowReasonMiddayLunch => '体验之间的午餐休息。';
 
   @override
   String get dayFlowReasonAfternoonDowntime => '下午休息充电。';

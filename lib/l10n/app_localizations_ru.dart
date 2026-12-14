@@ -2189,7 +2189,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · ВАШ КОНСЬЕРЖ';
 
   @override
   String get landingTitle1 => 'отпуск';
@@ -2367,11 +2367,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get landingValues => 'Воспоминания · Эмоции · Побег · Связь';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => 'Где Luxora сияет';
 
   @override
   String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+      'Кураторские направления — спланированы так, как вы хотите себя чувствовать';
 
   @override
   String get onboardFinish => 'Познакомьтесь с вашим консьержем';
@@ -2546,7 +2546,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+      'Перерыв на обед в середине дня между впечатлениями.';
 
   @override
   String get dayFlowReasonAfternoonDowntime =>

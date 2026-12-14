@@ -140,7 +140,7 @@
   "commonDelete": "Löschen",
   "commonLive": "Live",
   "commonNew": "Neu",
-  "commonRoadmap": "Roadmap",
+  "commonRoadmap": "Fahrplan",
   "commonSoon": "Bald",
   "conciergeAgendaDealsIntro": "Ich habe autorisierte Ticketangebote den Haltestellen auf Ihrer Agenda zugeordnet – vergleichen Sie sie, bevor Sie am Gate kaufen:",
   "conciergeAgendaDealsSnack": "Ticketangebote passend zu Ihrer Agenda",
@@ -362,7 +362,7 @@
   "dayFlowReasonMiddayAdventure": "Spitzenenergiestunden – das große Abenteuer, während Sie frisch sind.",
   "dayFlowReasonMiddayCulture": "Sightseeing bei hellem Licht.",
   "dayFlowReasonMiddayIcon": "Der entscheidende Moment des Tages.",
-  "dayFlowReasonMiddayLunch": "A midday meal break between experiences.",
+  "dayFlowReasonMiddayLunch": "Eine Mittagspause zwischen den Erlebnissen.",
   "dayFlowReasonMorningCalm": "Ein sanfter Anfang, um den Ton anzugeben.",
   "dayFlowReasonMorningPool": "Machen Sie es sich langsam gemütlich – am Pool oder im Spa, bevor der Tag beginnt.",
   "dayFlowReasonNightOut": "Ein letzter Glanz – eine Nacht draußen.",
@@ -803,7 +803,7 @@
   "keysWaterCrowdScore": "Menge",
   "keysWaterDivingScore": "Tauchen",
   "keysWaterFishingScore": "Fisch",
-  "keysWaterIntelTitle": "Keys Water Intelligence",
+  "keysWaterIntelTitle": "Keys Wasserintelligenz",
   "keysWaterSnorkelScore": "Schnorchel",
   "keysWaterSunsetScore": "Sonnenuntergang",
   "keysWaterTemp": "Wasser: {note}",
@@ -969,7 +969,7 @@
       }
     }
   },
-  "miamiMoodRoutesTitle": "Miami Mood Routes",
+  "miamiMoodRoutesTitle": "Miami Stimmung Routen",
   "miamiNightlifeArrival": "Beste Ankunftszeit: {time}",
   "@miamiNightlifeArrival": {
     "placeholders": {

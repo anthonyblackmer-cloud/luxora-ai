@@ -2129,7 +2129,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · 당신의 컨시어지';
 
   @override
   String get landingTitle1 => '휴가';
@@ -2297,11 +2297,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get landingValues => '추억·감정·탈출·연결';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => '럭소라가 빛나는 곳';
 
   @override
-  String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+  String get landingRegionTitle => '당신이 느끼고 싶은 방식으로 계획된 큐레이션된 목적지';
 
   @override
   String get onboardFinish => '컨시어지를 만나보세요';
@@ -2469,8 +2468,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dayFlowReasonMiddayIcon => '오늘의 시그니처 순간.';
 
   @override
-  String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+  String get dayFlowReasonMiddayLunch => '경험 사이의 중간 식사 시간.';
 
   @override
   String get dayFlowReasonAfternoonDowntime => '재충전을 위한 오후의 다운타임.';

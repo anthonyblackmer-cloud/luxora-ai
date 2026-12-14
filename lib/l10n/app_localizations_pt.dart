@@ -2545,7 +2545,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+      'Uma pausa para o almoço no meio das experiências.';
 
   @override
   String get dayFlowReasonAfternoonDowntime =>

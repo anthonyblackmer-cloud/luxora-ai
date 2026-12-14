@@ -2184,7 +2184,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · KONSERJİNİZ';
 
   @override
   String get landingTitle1 => 'Tatil';
@@ -2363,11 +2363,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get landingValues => 'Anılar · Duygu · Kaçış · Bağlantı';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => 'Luxora\'nın parladığı yer';
 
   @override
   String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+      'Seçkin destinasyonlar — hissetmek istediğiniz şekilde planlandı';
 
   @override
   String get onboardFinish => 'Konsiyerjinizle tanışın';
@@ -2541,7 +2541,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+      'Deneyimler arasında öğle yemeği molası.';
 
   @override
   String get dayFlowReasonAfternoonDowntime =>

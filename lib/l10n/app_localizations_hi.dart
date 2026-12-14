@@ -2177,7 +2177,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get landingBadge => 'LUXORA · YOUR CONCIERGE';
+  String get landingBadge => 'LUXORA · आपका कंसीयर्ज';
 
   @override
   String get landingTitle1 => 'छुट्टियाँ';
@@ -2352,11 +2352,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get landingValues => 'यादें · भावना · पलायन · संबंध';
 
   @override
-  String get landingRegionBadge => 'Where Luxora shines';
+  String get landingRegionBadge => 'जहां Luxora चमकता है';
 
   @override
   String get landingRegionTitle =>
-      'Curated destinations — planned for how you want to feel';
+      'क्यूरेटेड गंतव्य — आपकी भावनाओं के अनुसार योजना बनाई गई';
 
   @override
   String get onboardFinish => 'अपने द्वारपाल से मिलें';
@@ -2530,8 +2530,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dayFlowReasonMiddayIcon => 'दिन का हस्ताक्षर क्षण.';
 
   @override
-  String get dayFlowReasonMiddayLunch =>
-      'A midday meal break between experiences.';
+  String get dayFlowReasonMiddayLunch => 'अनुभवों के बीच दोपहर का भोजन ब्रेक।';
 
   @override
   String get dayFlowReasonAfternoonDowntime =>
