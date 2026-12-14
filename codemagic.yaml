@@ -62,9 +62,9 @@ workflows:
 
         BUNDLE_ID: com.luxora.luxoraAi
 
-        APP_BUILD_NAME: "1.0.51"
+        APP_BUILD_NAME: "1.0.52"
 
-        APP_BUILD_NUMBER: "2006"
+        APP_BUILD_NUMBER: "2007"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -173,9 +173,9 @@ workflows:
 
         PACKAGE_NAME: com.luxora.luxora_ai
 
-        APP_BUILD_NAME: "1.0.51"
+        APP_BUILD_NAME: "1.0.52"
 
-        APP_BUILD_NUMBER: "2006"
+        APP_BUILD_NUMBER: "2007"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 

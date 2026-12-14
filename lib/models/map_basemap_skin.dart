@@ -12,7 +12,7 @@ enum MapBasemapSkin {
 }
 
 extension MapBasemapSkinCatalog on MapBasemapSkin {
-  static const MapBasemapSkin defaultSkin = MapBasemapSkin.voyager;
+  static const MapBasemapSkin defaultSkin = MapBasemapSkin.openStreetMap;
 
   static List<MapBasemapSkin> selectable({required bool hasMapboxToken}) {
     return [

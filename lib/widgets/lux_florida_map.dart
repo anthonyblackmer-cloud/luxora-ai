@@ -222,6 +222,7 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                     key: ValueKey(mapSkin),
                     urlTemplate: mapSkin.urlTemplate(),
                     fallbackUrl: mapSkin.fallbackUrlTemplate(),
+                    subdomains: MapTileConfig.subdomainsFor(mapSkin),
                     tileDimension: MapTileConfig.tileDimension,
                     zoomOffset: MapTileConfig.zoomOffset,
                     minZoom: MapTileConfig.minZoom,

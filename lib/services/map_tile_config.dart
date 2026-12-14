@@ -5,17 +5,21 @@ import 'package:luxora_ai/models/map_basemap_skin.dart';
 abstract final class MapTileConfig {
   static const mapboxAccessToken = String.fromEnvironment('MAPBOX_ACCESS_TOKEN');
 
+  /// CARTO free basemaps — use `{s}` subdomains (a–d). Apex host without
+  /// subdomain has failed on some iPadOS installs (blank / error tiles).
   static const cartoVoyagerUrl =
-      'https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
+      'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png';
 
   static const cartoLightUrl =
-      'https://basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
+      'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}.png';
 
   static const cartoDarkUrl =
-      'https://basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
+      'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png';
 
   static const openStreetMapUrl =
       'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+
+  static const List<String> cartoSubdomains = ['a', 'b', 'c', 'd'];
 
   static bool get hasMapboxToken => mapboxAccessToken.isNotEmpty;
 
@@ -31,11 +35,11 @@ abstract final class MapTileConfig {
 
   static String mapboxStreetsUrl() => hasMapboxToken
       ? 'https://api.mapbox.com/styles/v1/mapbox/streets-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken'
-      : cartoVoyagerUrl;
+      : openStreetMapUrl;
 
   static String mapboxOutdoorsUrl() => hasMapboxToken
       ? 'https://api.mapbox.com/styles/v1/mapbox/outdoors-v12/tiles/256/{z}/{x}/{y}?access_token=$mapboxAccessToken'
-      : cartoVoyagerUrl;
+      : openStreetMapUrl;
 
   static String urlTemplateFor(MapBasemapSkin skin) => switch (skin) {
         MapBasemapSkin.voyager => cartoVoyagerUrl,
@@ -45,6 +49,13 @@ abstract final class MapTileConfig {
         MapBasemapSkin.mapboxStreets => mapboxStreetsUrl(),
         MapBasemapSkin.mapboxOutdoors => mapboxOutdoorsUrl(),
       };
+
+  /// Subdomains for templates that include `{s}`; empty for single-host OSM.
+  static List<String> subdomainsFor(MapBasemapSkin skin) {
+    final url = urlTemplateFor(skin);
+    if (!url.contains('{s}')) return const [];
+    return cartoSubdomains;
+  }
 
   static const String fallbackUrlTemplate = openStreetMapUrl;
 
@@ -80,5 +91,6 @@ abstract final class MapTileConfig {
       };
 
   /// Default skin when no user preference is loaded.
-  static MapBasemapSkin get defaultSkin => MapBasemapSkin.voyager;
+  /// OSM is the proven-reliable path; CARTO Voyager has failed on some devices.
+  static MapBasemapSkin get defaultSkin => MapBasemapSkin.openStreetMap;
 }

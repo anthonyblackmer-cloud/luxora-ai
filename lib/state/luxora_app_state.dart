@@ -9,6 +9,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _localeKey = 'luxora_locale';
 const _themePresetKey = 'luxora_theme_preset';
 const _mapBasemapSkinKey = 'luxora_map_basemap_skin';
+/// One-time: move installs off CARTO Voyager default (failed on some iPads).
+const _mapBasemapVoyagerMigrateKey = 'luxora_map_basemap_voyager_to_osm_v1';
 
 class LuxoraAppState extends ChangeNotifier {
   LuxoraAppState() {
@@ -56,6 +58,17 @@ class LuxoraAppState extends ChangeNotifier {
       prefs.getString(_mapBasemapSkinKey),
       hasMapboxToken: MapTileConfig.hasMapboxToken,
     );
+    // Founder field report 2026-12-14: Voyager (CARTO) blank/"API key" tiles on
+    // iPad while OSM worked. Migrate stored Voyager → OSM once; keep CARTO
+    // selectable after subdomain URL fix for users who opt back in.
+    final migratedVoyager = prefs.getBool(_mapBasemapVoyagerMigrateKey) == true;
+    if (!migratedVoyager && _mapBasemapSkin == MapBasemapSkin.voyager) {
+      _mapBasemapSkin = MapBasemapSkin.openStreetMap;
+      await prefs.setString(_mapBasemapSkinKey, _mapBasemapSkin.name);
+      await prefs.setBool(_mapBasemapVoyagerMigrateKey, true);
+    } else if (!migratedVoyager) {
+      await prefs.setBool(_mapBasemapVoyagerMigrateKey, true);
+    }
     _loaded = true;
     notifyListeners();
   }

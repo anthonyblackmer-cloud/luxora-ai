@@ -1,8 +1,10 @@
 import 'dart:convert';
-import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart';
-import 'package:path_provider/path_provider.dart';
+
+import 'concierge_ack_audio_cache_io.dart'
+    if (dart.library.html) 'concierge_ack_audio_cache_stub.dart';
 
 /// Disk + memory cache for short OpenAI TTS acknowledgment clips.
 ///
@@ -24,27 +26,19 @@ class ConciergeAckAudioCache {
   }) {
     final payload =
         '${languageCode.toLowerCase()}|$voice|${speed.toStringAsFixed(2)}|${text.trim()}';
-    // FNV-1a 64-bit style digest — no extra package; stable across runs.
-    var hash = 0xcbf29ce484222325;
+    // FNV-1a 32-bit digest — JS-safe integers for Flutter web.
+    var hash = 0x811c9dc5;
     for (final b in utf8.encode(payload)) {
       hash ^= b;
-      hash = (hash * 0x100000001b3) & 0xFFFFFFFFFFFFFFFF;
+      hash = (hash * 0x01000193) & 0xFFFFFFFF;
     }
     return hash.toRadixString(16);
   }
 
   Future<void> _ensureDir() async {
     if (_dirReady || kIsWeb) return;
-    try {
-      final base = await getTemporaryDirectory();
-      _dir = Directory('${base.path}/luxora_tts_ack_cache');
-      if (!await _dir!.exists()) {
-        await _dir!.create(recursive: true);
-      }
-      _dirReady = true;
-    } catch (_) {
-      _dirReady = false;
-    }
+    _dir = await resolveAckCacheDirectory();
+    _dirReady = _dir != null;
   }
 
   Future<Uint8List?> get(String key) async {
@@ -54,16 +48,10 @@ class ConciergeAckAudioCache {
     await _ensureDir();
     final dir = _dir;
     if (dir == null) return null;
-    try {
-      final file = File('${dir.path}/$key.mp3');
-      if (!await file.exists()) return null;
-      final bytes = await file.readAsBytes();
-      if (bytes.isEmpty) return null;
-      _memory[key] = bytes;
-      return bytes;
-    } catch (_) {
-      return null;
-    }
+    final bytes = await readAckCacheFile(dir, key);
+    if (bytes == null || bytes.isEmpty) return null;
+    _memory[key] = bytes;
+    return bytes;
   }
 
   Future<void> put(String key, Uint8List bytes) async {
@@ -73,11 +61,6 @@ class ConciergeAckAudioCache {
     await _ensureDir();
     final dir = _dir;
     if (dir == null) return;
-    try {
-      final file = File('${dir.path}/$key.mp3');
-      await file.writeAsBytes(bytes, flush: false);
-    } catch (_) {
-      /* best-effort disk cache */
-    }
+    await writeAckCacheFile(dir, key, bytes);
   }
 }
