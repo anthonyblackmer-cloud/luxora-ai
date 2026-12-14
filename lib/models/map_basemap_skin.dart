@@ -12,18 +12,18 @@ enum MapBasemapSkin {
 }
 
 extension MapBasemapSkinCatalog on MapBasemapSkin {
-  static const MapBasemapSkin defaultSkin = MapBasemapSkin.openStreetMap;
+  static MapBasemapSkin get defaultSkin => MapTileConfig.defaultSkin;
 
   static List<MapBasemapSkin> selectable({required bool hasMapboxToken}) {
     return [
-      MapBasemapSkin.voyager,
-      MapBasemapSkin.openStreetMap,
-      MapBasemapSkin.cartoLight,
-      MapBasemapSkin.cartoDark,
       if (hasMapboxToken) ...[
         MapBasemapSkin.mapboxStreets,
         MapBasemapSkin.mapboxOutdoors,
       ],
+      MapBasemapSkin.openStreetMap,
+      MapBasemapSkin.voyager,
+      MapBasemapSkin.cartoLight,
+      MapBasemapSkin.cartoDark,
     ];
   }
 

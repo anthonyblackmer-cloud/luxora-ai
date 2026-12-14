@@ -11,6 +11,8 @@ const _themePresetKey = 'luxora_theme_preset';
 const _mapBasemapSkinKey = 'luxora_map_basemap_skin';
 /// One-time: move installs off CARTO Voyager default (failed on some iPads).
 const _mapBasemapVoyagerMigrateKey = 'luxora_map_basemap_voyager_to_osm_v1';
+/// One-time: when Mapbox token is present, prefer Mapbox Streets over OSM/CARTO.
+const _mapBasemapMapboxMigrateKey = 'luxora_map_basemap_to_mapbox_v1';
 
 class LuxoraAppState extends ChangeNotifier {
   LuxoraAppState() {
@@ -68,6 +70,16 @@ class LuxoraAppState extends ChangeNotifier {
       await prefs.setBool(_mapBasemapVoyagerMigrateKey, true);
     } else if (!migratedVoyager) {
       await prefs.setBool(_mapBasemapVoyagerMigrateKey, true);
+    }
+    // When the IPA includes MAPBOX_ACCESS_TOKEN, move everyone onto Mapbox once
+    // so TestFlight/store builds stop showing broken free-tile errors.
+    final migratedMapbox = prefs.getBool(_mapBasemapMapboxMigrateKey) == true;
+    if (MapTileConfig.hasMapboxToken && !migratedMapbox) {
+      _mapBasemapSkin = MapBasemapSkin.mapboxStreets;
+      await prefs.setString(_mapBasemapSkinKey, _mapBasemapSkin.name);
+      await prefs.setBool(_mapBasemapMapboxMigrateKey, true);
+    } else if (!migratedMapbox) {
+      await prefs.setBool(_mapBasemapMapboxMigrateKey, true);
     }
     _loaded = true;
     notifyListeners();

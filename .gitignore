@@ -46,6 +46,7 @@ app.*.map.json
 
 # Local API keys (copy from config/unsplash.local.json.example)
 /config/unsplash.local.json
+/config/mapbox.local.json
 
 # Luxora house API secrets (OPENAI_API_KEY etc.)
 /.local-luxora-server/

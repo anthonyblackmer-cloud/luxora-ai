@@ -91,6 +91,9 @@ abstract final class MapTileConfig {
       };
 
   /// Default skin when no user preference is loaded.
-  /// OSM is the proven-reliable path; CARTO Voyager has failed on some devices.
-  static MapBasemapSkin get defaultSkin => MapBasemapSkin.openStreetMap;
+  /// Prefer Mapbox when the build includes a token; otherwise OSM (no key).
+  /// CARTO Voyager has failed on some devices with blank/"API key" tiles.
+  static MapBasemapSkin get defaultSkin => hasMapboxToken
+      ? MapBasemapSkin.mapboxStreets
+      : MapBasemapSkin.openStreetMap;
 }

@@ -16,7 +16,7 @@
 
 #   SUPABASE_URL / SUPABASE_ANON_KEY — optional (cloud trip backup only; leave empty if unused)
 
-#   MAPBOX_ACCESS_TOKEN   optional pk.… token (empty ok — Carto/OSM map tiles still work)
+#   MAPBOX_ACCESS_TOKEN   pk.… public token (required for Mapbox Streets/Outdoors default)
 #   GOOGLE_PLACES_API_KEY optional — Places API (New) for venue photos / enrichment
 
 #
@@ -64,7 +64,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.52"
 
-        APP_BUILD_NUMBER: "2008"
+        APP_BUILD_NUMBER: "2009"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -175,7 +175,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.52"
 
-        APP_BUILD_NUMBER: "2008"
+        APP_BUILD_NUMBER: "2009"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
