@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "スペイン語",
   "conciergeVoiceRelease": "リリースして送信する",
   "conciergeVoiceSend": "ルクソラに送る",
-  "conciergeVoiceSettingsSubtitle": "Luxora が話すときにどのように聞こえるか (アクセント、トーン、ペース) を選択します。デバイスの内蔵音声を使用します。",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "ルクソラの声",
   "conciergeVoiceShowAllLanguages": "すべての言語を表示",
   "conciergeVoiceSoon": "音声コンシェルジュが間もなく登場します。今のところは、瞬間をタップするか、感じたいことを入力してください。",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "プレビューモードでは復元は無効です — 完全ビルドでテストしてください。",
   "onboardNeedChoiceHint": "続けるには、少なくとも1つ選択してください。"
 }
+

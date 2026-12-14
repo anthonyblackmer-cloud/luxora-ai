@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "西班牙语",
   "conciergeVoiceRelease": "释放发送",
   "conciergeVoiceSend": "发送至 卢克索拉",
-  "conciergeVoiceSettingsSubtitle": "选择 Luxora 说话时的声音 - 口音、语气和语速。使用设备的内置声音。",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "卢克索拉语音",
   "conciergeVoiceShowAllLanguages": "显示所有语言",
   "conciergeVoiceSoon": "语音礼宾服务即将推出 - 现在，只需轻按某个时刻或输入您想要的感受即可。",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "预览模式下无法恢复购买 — 请使用完整版本测试恢复功能。",
   "onboardNeedChoiceHint": "请至少选择一项后再继续。"
 }
+

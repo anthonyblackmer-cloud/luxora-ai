@@ -22,6 +22,9 @@ abstract final class HouseApiConfig {
   static Uri conciergeChatUri() =>
       Uri.parse('$normalizedBase/v1/concierge/chat');
 
+  static Uri conciergeTtsUri() =>
+      Uri.parse('$normalizedBase/v1/concierge/tts');
+
   static Uri placesUri() => Uri.parse('$normalizedBase/v1/places');
 
   static Uri healthUri() => Uri.parse('$normalizedBase/health');

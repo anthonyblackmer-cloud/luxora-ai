@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "испанский",
   "conciergeVoiceRelease": "Отпустите для отправки",
   "conciergeVoiceSend": "Отправить в Луксору",
-  "conciergeVoiceSettingsSubtitle": "Выберите, как будет звучать Луксора, когда она будет говорить: акцент, тон и темп. Использует встроенные голоса вашего устройства.",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "Луксора голос",
   "conciergeVoiceShowAllLanguages": "Показать все языки",
   "conciergeVoiceSoon": "Скоро появится голосовой консьерж — а пока коснитесь момента или введите, что вы хотите чувствовать.",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "Восстановление отключено в режиме предпросмотра — протестируйте в полной сборке.",
   "onboardNeedChoiceHint": "Выберите хотя бы один вариант, чтобы продолжить."
 }
+

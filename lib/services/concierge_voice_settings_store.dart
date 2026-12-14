@@ -1,10 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
+import 'package:luxora_ai/services/house_api_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _presetKey = 'luxora_concierge_voice_preset_v1';
 const _rateKey = 'luxora_concierge_voice_rate_v1';
 const _deviceVoiceKey = 'luxora_concierge_device_voice_v1';
+const _engineKey = 'luxora_concierge_voice_engine_v1';
+
+enum ConciergeVoiceEngine {
+  /// OpenAI neural TTS via Luxora house API (preferred when configured).
+  openai,
+  /// On-device flutter_tts voices.
+  device,
+}
 
 /// Persisted Luxora voice persona + speaking pace.
 class ConciergeVoiceSettingsStore extends ChangeNotifier {
@@ -16,15 +25,21 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
   String _presetId = ConciergeVoicePresets.defaultId;
   String? _deviceVoiceKeyValue;
   double _speechRate = 0.43;
+  ConciergeVoiceEngine _engine = ConciergeVoiceEngine.openai;
   bool _loaded = false;
 
   String get presetId => _presetId;
   String? get deviceVoiceKey => _deviceVoiceKeyValue;
   double get speechRate => _speechRate;
+  ConciergeVoiceEngine get engine => _engine;
 
   ConciergeVoicePreset get preset => ConciergeVoicePresets.byId(_presetId);
   bool get usesCustomDeviceVoice =>
       _deviceVoiceKeyValue != null && _deviceVoiceKeyValue!.isNotEmpty;
+
+  /// Neural OpenAI when house API is baked in and user didn't force device.
+  bool get prefersOpenAiTts =>
+      _engine == ConciergeVoiceEngine.openai && HouseApiConfig.isConfigured;
 
   Future<void> load() async {
     if (_loaded) return;
@@ -32,10 +47,42 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
     _presetId = prefs.getString(_presetKey) ?? ConciergeVoicePresets.defaultId;
     _deviceVoiceKeyValue = prefs.getString(_deviceVoiceKey);
     _speechRate = prefs.getDouble(_rateKey) ?? 0.43;
+    final engineRaw = prefs.getString(_engineKey);
+    if (engineRaw == 'device') {
+      _engine = ConciergeVoiceEngine.device;
+    } else if (engineRaw == 'openai') {
+      _engine = ConciergeVoiceEngine.openai;
+    } else {
+      // Default to OpenAI neural when house API is available.
+      _engine = HouseApiConfig.isConfigured
+          ? ConciergeVoiceEngine.openai
+          : ConciergeVoiceEngine.device;
+    }
     if (!ConciergeVoicePresets.all.any((p) => p.id == _presetId)) {
       _presetId = ConciergeVoicePresets.defaultId;
     }
     _loaded = true;
+  }
+
+  Future<void> setEngine(ConciergeVoiceEngine engine) async {
+    await load();
+    if (_engine == engine &&
+        (engine != ConciergeVoiceEngine.openai || !usesCustomDeviceVoice)) {
+      return;
+    }
+    _engine = engine;
+    if (engine == ConciergeVoiceEngine.openai) {
+      _deviceVoiceKeyValue = null;
+    }
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(
+      _engineKey,
+      engine == ConciergeVoiceEngine.openai ? 'openai' : 'device',
+    );
+    if (engine == ConciergeVoiceEngine.openai) {
+      await prefs.remove(_deviceVoiceKey);
+    }
   }
 
   Future<void> setPreset(String id) async {
@@ -57,12 +104,16 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
     if (trimmed == _deviceVoiceKeyValue) return;
     _deviceVoiceKeyValue =
         (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+    if (_deviceVoiceKeyValue != null) {
+      _engine = ConciergeVoiceEngine.device;
+    }
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     if (_deviceVoiceKeyValue == null) {
       await prefs.remove(_deviceVoiceKey);
     } else {
       await prefs.setString(_deviceVoiceKey, _deviceVoiceKeyValue!);
+      await prefs.setString(_engineKey, 'device');
     }
   }
 

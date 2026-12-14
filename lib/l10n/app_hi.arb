@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "स्पैनिश",
   "conciergeVoiceRelease": "भेजने के लिए जारी करें",
   "conciergeVoiceSend": "लक्सोरा को भेजें",
-  "conciergeVoiceSettingsSubtitle": "चुनें कि जब लक्सोरा बोलती है तो उसकी आवाज़ कैसी होगी - उच्चारण, स्वर और गति। आपके डिवाइस की अंतर्निहित आवाज़ों का उपयोग करता है।",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "लक्सोरा आवाज",
   "conciergeVoiceShowAllLanguages": "सभी भाषाएँ दिखाएँ",
   "conciergeVoiceSoon": "वॉयस कंसीयज जल्द ही आ रहा है - अभी के लिए, एक क्षण टैप करें या टाइप करें कि आप कैसा महसूस करना चाहते हैं।",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "पूर्वावलोकन मोड में restore अक्षम है — पूर्ण बिल्ड में परीक्षण करें।",
   "onboardNeedChoiceHint": "आगे बढ़ने के लिए कम से कम एक विकल्प चुनें।"
 }
+

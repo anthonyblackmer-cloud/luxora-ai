@@ -1431,7 +1431,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeVoiceSettingsSubtitle =>
-      'Luxora가 말할 때 발음하는 방식(액센트, 어조, 속도 등)을 선택하세요. 기기에 내장된 음성을 사용합니다.';
+      'Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.';
+
+  @override
+  String get conciergeVoiceEngineSection => 'Voice quality';
+
+  @override
+  String get conciergeVoiceEngineOpenAi => 'Natural · OpenAI';
+
+  @override
+  String get conciergeVoiceEngineDevice => 'On this device';
+
+  @override
+  String get conciergeVoiceEngineHint =>
+      'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).';
 
   @override
   String get conciergeVoiceRateLabel => '말하는 속도';

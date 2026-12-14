@@ -9,6 +9,7 @@ class ConciergeVoicePreset {
     required this.ttsLocale,
     required this.gender,
     this.nameHints = const [],
+    this.openaiVoice = 'nova',
   });
 
   /// Stable storage id.
@@ -21,6 +22,9 @@ class ConciergeVoicePreset {
 
   /// Substrings that often appear in iOS/Android voice names for this persona.
   final List<String> nameHints;
+
+  /// OpenAI TTS voice id when neural house TTS is enabled.
+  final String openaiVoice;
 
   bool get matchesAppLanguage => id == 'match_app';
 
@@ -61,78 +65,91 @@ abstract final class ConciergeVoicePresets {
       ttsLocale: '',
       gender: ConciergeVoiceGender.female,
       nameHints: ['kate', 'samantha', 'nicky'],
+      openaiVoice: 'nova',
     ),
     ConciergeVoicePreset(
       id: 'en_us_f',
       ttsLocale: 'en-US',
       gender: ConciergeVoiceGender.female,
       nameHints: ['samantha', 'nicky', 'allison', 'ava', 'female'],
+      openaiVoice: 'nova',
     ),
     ConciergeVoicePreset(
       id: 'en_us_m',
       ttsLocale: 'en-US',
       gender: ConciergeVoiceGender.male,
       nameHints: ['aaron', 'fred', 'male', 'alex'],
+      openaiVoice: 'onyx',
     ),
     ConciergeVoicePreset(
       id: 'en_gb_f',
       ttsLocale: 'en-GB',
       gender: ConciergeVoiceGender.female,
       nameHints: ['martha', 'kate', 'serena', 'female'],
+      openaiVoice: 'coral',
     ),
     ConciergeVoicePreset(
       id: 'en_gb_m',
       ttsLocale: 'en-GB',
       gender: ConciergeVoiceGender.male,
       nameHints: ['daniel', 'arthur', 'male', 'tom'],
+      openaiVoice: 'echo',
     ),
     ConciergeVoicePreset(
       id: 'ru_f',
       ttsLocale: 'ru-RU',
       gender: ConciergeVoiceGender.female,
       nameHints: ['milena', 'katya', 'female'],
+      openaiVoice: 'shimmer',
     ),
     ConciergeVoicePreset(
       id: 'ru_m',
       ttsLocale: 'ru-RU',
       gender: ConciergeVoiceGender.male,
       nameHints: ['yuri', 'male'],
+      openaiVoice: 'ash',
     ),
     ConciergeVoicePreset(
       id: 'es_f',
       ttsLocale: 'es-ES',
       gender: ConciergeVoiceGender.female,
       nameHints: ['monica', 'paulina', 'female'],
+      openaiVoice: 'nova',
     ),
     ConciergeVoicePreset(
       id: 'es_m',
       ttsLocale: 'es-ES',
       gender: ConciergeVoiceGender.male,
       nameHints: ['jorge', 'male', 'diego'],
+      openaiVoice: 'onyx',
     ),
     ConciergeVoicePreset(
       id: 'fr_f',
       ttsLocale: 'fr-FR',
       gender: ConciergeVoiceGender.female,
       nameHints: ['amelie', 'audrey', 'female'],
+      openaiVoice: 'coral',
     ),
     ConciergeVoicePreset(
       id: 'fr_m',
       ttsLocale: 'fr-FR',
       gender: ConciergeVoiceGender.male,
       nameHints: ['thomas', 'male', 'jacques'],
+      openaiVoice: 'echo',
     ),
     ConciergeVoicePreset(
       id: 'de_f',
       ttsLocale: 'de-DE',
       gender: ConciergeVoiceGender.female,
       nameHints: ['anna', 'helena', 'female'],
+      openaiVoice: 'sage',
     ),
     ConciergeVoicePreset(
       id: 'de_m',
       ttsLocale: 'de-DE',
       gender: ConciergeVoiceGender.male,
       nameHints: ['markus', 'male', 'martin'],
+      openaiVoice: 'fable',
     ),
   ];
 

@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 import 'package:luxora_ai/models/concierge/concierge_device_voice.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
+import 'package:luxora_ai/services/concierge_openai_tts_client.dart';
 import 'package:luxora_ai/services/concierge_voice_settings_store.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
@@ -47,6 +49,8 @@ class ConciergeVoiceService {
 
   final FlutterTts _tts = FlutterTts();
   final SpeechToText _stt = SpeechToText();
+  final AudioPlayer _audio = AudioPlayer();
+  final ConciergeOpenAiTtsClient _openaiTts = ConciergeOpenAiTtsClient();
   final ConciergeVoiceSettingsStore _settings =
       ConciergeVoiceSettingsStore.instance;
 
@@ -175,11 +179,13 @@ class ConciergeVoiceService {
         .trim();
   }
 
-  /// Speaks [text] with the selected Luxora voice preset. Returns false on failure.
+  /// Speaks [text] with OpenAI neural TTS when enabled, else device TTS.
   Future<bool> speak(
     String text, {
     required String languageCode,
     VoidCallback? onComplete,
+    ConciergeDeviceVoice? deviceVoice,
+    String? presetId,
   }) async {
     final trimmed = _normalizeForSpeech(text);
     if (trimmed.isEmpty || kIsWeb) return false;
@@ -189,7 +195,32 @@ class ConciergeVoiceService {
       await stopSpeaking();
       final generation = _speakGeneration;
       await _configureIosAudioForSpeaking();
-      await _applyVoice(languageCode: languageCode);
+
+      final useOpenAi = _settings.prefersOpenAiTts && deviceVoice == null;
+
+      if (useOpenAi) {
+        final ok = await _speakOpenAi(
+          trimmed,
+          generation: generation,
+          languageCode: languageCode,
+          presetId: presetId,
+          onComplete: onComplete,
+        );
+        if (ok) return generation == _speakGeneration;
+        // Fall through to device TTS if neural path fails.
+      }
+
+      if (deviceVoice != null || presetId != null) {
+        await _applyVoiceSelection(
+          languageCode: languageCode,
+          deviceVoice: deviceVoice,
+          preset: presetId == null
+              ? null
+              : ConciergeVoicePresets.byId(presetId),
+        );
+      } else {
+        await _applyVoice(languageCode: languageCode);
+      }
       _speakCompleter = Completer<void>();
       _onSpeakComplete = () {
         if (generation != _speakGeneration) return;
@@ -207,6 +238,63 @@ class ConciergeVoiceService {
       await _waitForSpeechEnd(trimmed, generation);
       return generation == _speakGeneration;
     } catch (_) {
+      _speaking = false;
+      _onSpeakComplete = null;
+      _finishSpeakWait();
+      return false;
+    }
+  }
+
+  Future<bool> _speakOpenAi(
+    String text, {
+    required int generation,
+    required String languageCode,
+    String? presetId,
+    VoidCallback? onComplete,
+  }) async {
+    final preset = presetId == null
+        ? _settings.preset
+        : ConciergeVoicePresets.byId(presetId);
+    // Map device speechRate (0.32–0.62) toward OpenAI speed (0.75–1.25).
+    final speed =
+        (0.75 + ((_settings.speechRate - 0.32) / 0.30) * 0.50).clamp(0.75, 1.25);
+
+    final bytes = await _openaiTts.synthesize(
+      text: text,
+      voice: preset.openaiVoice,
+      speed: speed,
+    );
+    if (bytes == null || bytes.isEmpty || generation != _speakGeneration) {
+      return false;
+    }
+
+    _speakCompleter = Completer<void>();
+    _onSpeakComplete = () {
+      if (generation != _speakGeneration) return;
+      onComplete?.call();
+    };
+    _speaking = true;
+
+    final sub = _audio.onPlayerComplete.listen((_) {
+      if (generation != _speakGeneration) return;
+      _speaking = false;
+      final done = _onSpeakComplete;
+      _onSpeakComplete = null;
+      done?.call();
+      _finishSpeakWait();
+    });
+
+    try {
+      await _audio.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
+      if (generation != _speakGeneration) {
+        await sub.cancel();
+        return false;
+      }
+      await _waitForSpeechEnd(text, generation);
+      await sub.cancel();
+      return generation == _speakGeneration;
+    } catch (_) {
+      await sub.cancel();
       _speaking = false;
       _onSpeakComplete = null;
       _finishSpeakWait();
@@ -257,12 +345,24 @@ class ConciergeVoiceService {
     if (_deviceVoices.isEmpty) {
       _deviceVoices = await _loadDeviceVoices();
     }
-    await _applyVoiceSelection(
+    // Device-voice preview always uses on-device TTS.
+    if (deviceVoice != null) {
+      await _applyVoiceSelection(
+        languageCode: languageCode,
+        deviceVoice: deviceVoice,
+        preset: null,
+      );
+      return speak(
+        sample,
+        languageCode: languageCode,
+        deviceVoice: deviceVoice,
+      );
+    }
+    return speak(
+      sample,
       languageCode: languageCode,
-      deviceVoice: deviceVoice,
-      preset: presetId == null ? null : ConciergeVoicePresets.byId(presetId),
+      presetId: presetId,
     );
-    return speak(sample, languageCode: languageCode);
   }
 
   Future<void> stopSpeaking() async {
@@ -270,6 +370,9 @@ class ConciergeVoiceService {
     _speaking = false;
     _onSpeakComplete = null;
     _finishSpeakWait();
+    try {
+      await _audio.stop();
+    } catch (_) {}
     await _tts.stop();
   }
 
@@ -417,6 +520,7 @@ class ConciergeVoiceService {
 
   void dispose() {
     _tts.stop();
+    _audio.dispose();
     _stt.stop();
   }
 

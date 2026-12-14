@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "Español",
   "conciergeVoiceRelease": "Liberar para enviar",
   "conciergeVoiceSend": "Enviar a Lúxora",
-  "conciergeVoiceSettingsSubtitle": "Elija cómo suena Luxora cuando habla: acento, tono y ritmo. Utiliza las voces integradas de su dispositivo.",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "voz de luxora",
   "conciergeVoiceShowAllLanguages": "Mostrar todos los idiomas",
   "conciergeVoiceSoon": "El conserje por voz llegará pronto; por ahora, toque un momento o escriba cómo quiere sentirse.",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "Restaurar está desactivado en modo vista previa — usa una compilación completa para probar la restauración.",
   "onboardNeedChoiceHint": "Debes elegir al menos una opción para continuar."
 }
+

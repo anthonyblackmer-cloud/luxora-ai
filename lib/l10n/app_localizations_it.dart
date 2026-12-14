@@ -1467,7 +1467,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get conciergeVoiceSettingsSubtitle =>
-      'Scegli il suono di Luxora quando parla: accento, tono e ritmo. Utilizza le voci integrate del tuo dispositivo.';
+      'Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.';
+
+  @override
+  String get conciergeVoiceEngineSection => 'Voice quality';
+
+  @override
+  String get conciergeVoiceEngineOpenAi => 'Natural · OpenAI';
+
+  @override
+  String get conciergeVoiceEngineDevice => 'On this device';
+
+  @override
+  String get conciergeVoiceEngineHint =>
+      'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).';
 
   @override
   String get conciergeVoiceRateLabel => 'Ritmo di parola';

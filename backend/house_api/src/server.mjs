@@ -4,8 +4,10 @@
  * Default port 8091 (Discipline house phone API owns :8080).
  *
  * Env (process or .local-luxora-server/runtime-env.json via start script):
- *   OPENAI_API_KEY (required for /v1/concierge/chat)
+ *   OPENAI_API_KEY (required for /v1/concierge/chat and /v1/concierge/tts)
  *   OPENAI_MODEL (optional, default gpt-4o-mini)
+ *   OPENAI_TTS_MODEL (optional, default tts-1-hd)
+ *   OPENAI_TTS_VOICE (optional default voice id, default nova)
  *   PORT (optional, default 8091)
  *   LUXORA_HOUSE_API_TOKEN (required when LUXORA_REQUIRE_TOKEN=true / public ingress)
  *   LUXORA_REQUIRE_TOKEN (true|false) — enforce Bearer/apikey on mutating routes
@@ -48,6 +50,21 @@ for (const [k, v] of Object.entries(runtime)) {
 
 const PORT = Number(process.env.PORT || 8091);
 const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
+const TTS_MODEL = process.env.OPENAI_TTS_MODEL || "tts-1-hd";
+const TTS_DEFAULT_VOICE = process.env.OPENAI_TTS_VOICE || "nova";
+const TTS_VOICES = new Set([
+  "alloy",
+  "ash",
+  "ballad",
+  "coral",
+  "echo",
+  "fable",
+  "onyx",
+  "nova",
+  "sage",
+  "shimmer",
+  "verse",
+]);
 const TOKEN = String(process.env.LUXORA_HOUSE_API_TOKEN || "").trim();
 const REQUIRE_TOKEN =
   String(process.env.LUXORA_REQUIRE_TOKEN || "").toLowerCase() === "true" ||
@@ -211,6 +228,69 @@ async function handleConcierge(req, res) {
   }
 }
 
+/**
+ * OpenAI neural TTS for Concierge — returns audio/mpeg bytes.
+ * Body: { text, voice?, speed? }  voice ∈ OpenAI TTS ids; speed 0.75–1.25.
+ */
+async function handleConciergeTts(req, res) {
+  const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
+  if (!apiKey) {
+    return json(req, res, 503, { error: "OPENAI_API_KEY not configured on server" });
+  }
+
+  let body;
+  try {
+    body = await readBody(req);
+  } catch (e) {
+    if (String(e?.message || e) === "body_too_large") {
+      return json(req, res, 413, { error: "Body too large" });
+    }
+    return json(req, res, 400, { error: "Invalid JSON body" });
+  }
+
+  const text = String(body.text || body.input || "")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (!text) {
+    return json(req, res, 400, { error: "text required" });
+  }
+  if (text.length > 2200) {
+    return json(req, res, 413, { error: "text too long (max 2200 chars)" });
+  }
+
+  let voice = String(body.voice || TTS_DEFAULT_VOICE).trim().toLowerCase();
+  if (!TTS_VOICES.has(voice)) voice = TTS_DEFAULT_VOICE;
+
+  let speed = Number(body.speed);
+  if (!Number.isFinite(speed)) speed = 1;
+  speed = Math.min(1.25, Math.max(0.75, speed));
+
+  try {
+    const openai = new OpenAI({ apiKey });
+    const speech = await openai.audio.speech.create({
+      model: TTS_MODEL,
+      voice,
+      input: text,
+      response_format: "mp3",
+      speed,
+    });
+    const buf = Buffer.from(await speech.arrayBuffer());
+    res.writeHead(200, {
+      ...corsHeaders(req),
+      "Content-Type": "audio/mpeg",
+      "Content-Length": buf.length,
+      "Cache-Control": "no-store",
+      "X-Luxora-Tts-Model": TTS_MODEL,
+      "X-Luxora-Tts-Voice": voice,
+      "X-Luxora-Tts-Source": "openai",
+    });
+    res.end(buf);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : "Unknown error";
+    return json(req, res, 500, { error: message });
+  }
+}
+
 function handlePlaces(req, res) {
   // App already ships curated city packs locally. House places is a stable
   // overlay endpoint (empty until a seed file is added) so Flutter can leave
@@ -311,6 +391,10 @@ const server = http.createServer(async (req, res) => {
     req.method === "POST"
   ) {
     return handleConcierge(req, res);
+  }
+
+  if (pathname === "/v1/concierge/tts" && req.method === "POST") {
+    return handleConciergeTts(req, res);
   }
 
   if (pathname === "/v1/places" && req.method === "GET") {

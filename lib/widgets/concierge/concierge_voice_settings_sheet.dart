@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:luxora_ai/l10n/app_localizations.dart';
@@ -5,6 +7,7 @@ import 'package:luxora_ai/models/concierge/concierge_device_voice.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
 import 'package:luxora_ai/services/concierge_voice_service.dart';
 import 'package:luxora_ai/services/concierge_voice_settings_store.dart';
+import 'package:luxora_ai/services/house_api_config.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/util/device_voice_settings_launcher.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
@@ -165,6 +168,63 @@ class _ConciergeVoiceSettingsSheetState extends State<ConciergeVoiceSettingsShee
                     color: t.textMuted,
                   ),
                 ),
+                if (HouseApiConfig.isConfigured) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    l.conciergeVoiceEngineSection,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.4,
+                      color: t.textMuted.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  _VoicePresetTile(
+                    label: l.conciergeVoiceEngineOpenAi,
+                    selected:
+                        _settings.engine == ConciergeVoiceEngine.openai,
+                    onTap: () =>
+                        _settings.setEngine(ConciergeVoiceEngine.openai),
+                    onPreview: () => _previewCurrent(l),
+                    previewing: _previewing && _previewingKey == 'current',
+                  ),
+                  _VoicePresetTile(
+                    label: l.conciergeVoiceEngineDevice,
+                    selected:
+                        _settings.engine == ConciergeVoiceEngine.device,
+                    onTap: () =>
+                        _settings.setEngine(ConciergeVoiceEngine.device),
+                    onPreview: () {
+                      final lang =
+                          Localizations.localeOf(context).languageCode;
+                      unawaited(_preview(
+                        l,
+                        previewKey: 'engine:device',
+                        preview: () async {
+                          await _settings
+                              .setEngine(ConciergeVoiceEngine.device);
+                          return _voice.previewSample(
+                            sample: l.conciergeVoicePreviewSample,
+                            languageCode: lang,
+                            presetId: _settings.presetId,
+                          );
+                        },
+                      ));
+                    },
+                    previewing:
+                        _previewing && _previewingKey == 'engine:device',
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.conciergeVoiceEngineHint,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.35,
+                      color: t.textMuted.withValues(alpha: 0.85),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 14),
                 OutlinedButton.icon(
                   onPressed: _previewing && _previewingKey != 'current'

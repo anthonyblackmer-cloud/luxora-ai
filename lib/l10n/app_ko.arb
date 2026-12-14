@@ -319,7 +319,11 @@
   "conciergeVoiceRegionSpanish": "스페인 사람",
   "conciergeVoiceRelease": "보내려면 손을 떼세요",
   "conciergeVoiceSend": "룩소라로 보내기",
-  "conciergeVoiceSettingsSubtitle": "Luxora가 말할 때 발음하는 방식(액센트, 어조, 속도 등)을 선택하세요. 기기에 내장된 음성을 사용합니다.",
+  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
+  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
+  "conciergeVoiceEngineDevice": "On this device",
+  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
   "conciergeVoiceSettingsTitle": "룩소라 목소리",
   "conciergeVoiceShowAllLanguages": "모든 언어 표시",
   "conciergeVoiceSoon": "음성 컨시어지가 곧 출시됩니다. 지금은 순간을 탭하거나 원하는 느낌을 입력하세요.",
@@ -2620,3 +2624,4 @@
   "paywallRestorePreviewDisabled": "미리보기 모드에서는 복원이 비활성화됩니다 — 전체 빌드에서 테스트하세요.",
   "onboardNeedChoiceHint": "계속하려면 최소 한 가지를 선택해 주세요."
 }
+

@@ -64,7 +64,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.49"
 
-        APP_BUILD_NUMBER: "2002"
+        APP_BUILD_NUMBER: "2003"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -175,7 +175,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.49"
 
-        APP_BUILD_NUMBER: "2002"
+        APP_BUILD_NUMBER: "2003"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
