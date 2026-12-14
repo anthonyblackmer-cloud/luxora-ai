@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 
 import 'concierge_ack_audio_cache_io.dart'
-    if (dart.library.html) 'concierge_ack_audio_cache_stub.dart';
+    if (dart.library.html) 'concierge_ack_audio_cache_stub.dart' as ack_fs;
 
 /// Disk + memory cache for short OpenAI TTS acknowledgment clips.
 ///
@@ -15,7 +15,8 @@ class ConciergeAckAudioCache {
   static final ConciergeAckAudioCache instance = ConciergeAckAudioCache._();
 
   final Map<String, Uint8List> _memory = {};
-  Directory? _dir;
+  /// Platform directory handle (`dart:io` Directory on mobile; stub on web).
+  Object? _dir;
   bool _dirReady = false;
 
   static String cacheKey({
@@ -37,7 +38,7 @@ class ConciergeAckAudioCache {
 
   Future<void> _ensureDir() async {
     if (_dirReady || kIsWeb) return;
-    _dir = await resolveAckCacheDirectory();
+    _dir = await ack_fs.resolveAckCacheDirectory();
     _dirReady = _dir != null;
   }
 
@@ -48,7 +49,7 @@ class ConciergeAckAudioCache {
     await _ensureDir();
     final dir = _dir;
     if (dir == null) return null;
-    final bytes = await readAckCacheFile(dir, key);
+    final bytes = await ack_fs.readAckCacheFile(dir, key);
     if (bytes == null || bytes.isEmpty) return null;
     _memory[key] = bytes;
     return bytes;
@@ -61,6 +62,6 @@ class ConciergeAckAudioCache {
     await _ensureDir();
     final dir = _dir;
     if (dir == null) return;
-    await writeAckCacheFile(dir, key, bytes);
+    await ack_fs.writeAckCacheFile(dir, key, bytes);
   }
 }

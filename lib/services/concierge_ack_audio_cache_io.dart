@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:path_provider/path_provider.dart';
 
-Future<Directory?> resolveAckCacheDirectory() async {
+Future<Object?> resolveAckCacheDirectory() async {
   try {
     final base = await getTemporaryDirectory();
     final dir = Directory('${base.path}/luxora_tts_ack_cache');
@@ -16,9 +16,10 @@ Future<Directory?> resolveAckCacheDirectory() async {
   }
 }
 
-Future<Uint8List?> readAckCacheFile(Directory dir, String key) async {
+Future<Uint8List?> readAckCacheFile(Object dir, String key) async {
   try {
-    final file = File('${dir.path}/$key.mp3');
+    final path = (dir as Directory).path;
+    final file = File('$path/$key.mp3');
     if (!await file.exists()) return null;
     final bytes = await file.readAsBytes();
     return bytes.isEmpty ? null : bytes;
@@ -28,12 +29,13 @@ Future<Uint8List?> readAckCacheFile(Directory dir, String key) async {
 }
 
 Future<void> writeAckCacheFile(
-  Directory dir,
+  Object dir,
   String key,
   Uint8List bytes,
 ) async {
   try {
-    final file = File('${dir.path}/$key.mp3');
+    final path = (dir as Directory).path;
+    final file = File('$path/$key.mp3');
     await file.writeAsBytes(bytes, flush: false);
   } catch (_) {
     /* best-effort disk cache */

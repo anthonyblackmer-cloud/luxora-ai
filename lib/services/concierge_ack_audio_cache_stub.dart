@@ -1,17 +1,12 @@
 import 'dart:typed_data';
 
 /// Web stub — no dart:io disk cache.
-class Directory {
-  Directory(this.path);
-  final String path;
-}
+Future<Object?> resolveAckCacheDirectory() async => null;
 
-Future<Directory?> resolveAckCacheDirectory() async => null;
-
-Future<Uint8List?> readAckCacheFile(Directory dir, String key) async => null;
+Future<Uint8List?> readAckCacheFile(Object dir, String key) async => null;
 
 Future<void> writeAckCacheFile(
-  Directory dir,
+  Object dir,
   String key,
   Uint8List bytes,
 ) async {}
