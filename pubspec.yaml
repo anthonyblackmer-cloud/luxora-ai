@@ -1,7 +1,7 @@
 name: luxora_ai
 description: Luxora AI — emotionally intelligent Florida travel concierge (iOS & Android).
 publish_to: "none"
-version: 0.1.0+1
+version: 1.0.48+2001
 
 environment:
   sdk: ^3.11.5
