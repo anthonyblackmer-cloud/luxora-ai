@@ -2773,7 +2773,7 @@
   "mapLocationServicesOff": "I servizi di localizzazione sono disattivati. La mappa della destinazione funziona comunque.",
   "mapLocationPermissionDenied": "Autorizzazione alla posizione negata. La mappa della destinazione funziona comunque.",
   "mapLocationUnavailable": "Impossibile ottenere la tua posizione. La mappa della destinazione funziona comunque.",
-  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceNova": "Nova · predefinito",
   "conciergeVoiceMarin": "Marin",
   "conciergeVoiceCoral": "Coral",
   "conciergeVoiceCedar": "Cedar",

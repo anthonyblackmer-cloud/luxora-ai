@@ -1056,7 +1056,7 @@
   "navMore": "더",
   "navRestaurants": "레스토랑",
   "navStays": "숙박",
-  "navTicketSavings": "저금",
+  "navTicketSavings": "할인",
   "navTimeline": "타임라인",
   "navTrips": "여행",
   "notificationsComingSoon": "여행 알림은 향후 업데이트를 통해 제공될 예정입니다.",
@@ -1953,7 +1953,7 @@
       }
     }
   },
-  "ticketSaveAmountLabel": "저금",
+  "ticketSaveAmountLabel": "할인",
   "ticketSavePerTicket": "티켓당 {amount}를 절약할 수 있습니다.",
   "@ticketSavePerTicket": {
     "placeholders": {
@@ -2773,10 +2773,10 @@
   "mapLocationServicesOff": "위치 서비스가 꺼져 있습니다. 목적지 지도는 여전히 작동합니다.",
   "mapLocationPermissionDenied": "위치 권한이 거부되었습니다. 목적지 지도는 여전히 작동합니다.",
   "mapLocationUnavailable": "위치를 가져올 수 없습니다. 목적지 지도는 여전히 작동합니다.",
-  "conciergeVoiceNova": "Nova · default",
-  "conciergeVoiceMarin": "Marin",
-  "conciergeVoiceCoral": "Coral",
-  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceNova": "노바 · 기본",
+  "conciergeVoiceMarin": "마린",
+  "conciergeVoiceCoral": "코랄",
+  "conciergeVoiceCedar": "시더",
   "conciergeVoiceAsh": "Ash",
   "ticketConfidenceEstimated": "예상 — 판매자에게 확인하세요",
   "ticketConfidenceHistorical": "과거 — 현재 아님",

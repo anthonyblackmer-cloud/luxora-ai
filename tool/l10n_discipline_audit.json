@@ -1,0 +1,174 @@
+{
+  "at": "2026-12-15T10:33:51.418Z",
+  "arb": {
+    "de": {
+      "mirrors": 31,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "commonLive",
+        "navRestaurants",
+        "agendaTabRestaurants",
+        "restaurantsPageTitle",
+        "savingsFilterDining",
+        "savingsFilterTransport",
+        "savingsOfferCodeLabel",
+        "ticketFilterLabel"
+      ],
+      "sampleSuspicious": []
+    },
+    "es": {
+      "mirrors": 15,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "conciergeVoiceEngineOpenAi",
+        "conciergeVoiceRateNatural",
+        "conciergeVoiceMarin",
+        "conciergeVoiceCoral",
+        "conciergeVoiceCedar",
+        "conciergeSavedTripLine",
+        "weatherVisibilityMiles",
+        "weatherRadarMinutesAhead"
+      ],
+      "sampleSuspicious": []
+    },
+    "fr": {
+      "mirrors": 33,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "navRestaurants",
+        "agendaTabRestaurants",
+        "restaurantsPageTitle",
+        "savingsFilterDining",
+        "savingsFilterAttractions",
+        "savingsFilterTransport",
+        "savingsFilterShopping",
+        "moreCardNotificationsTitle"
+      ],
+      "sampleSuspicious": []
+    },
+    "hi": {
+      "mirrors": 1,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "conciergeSavedTripLine"
+      ],
+      "sampleSuspicious": []
+    },
+    "it": {
+      "mirrors": 15,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "moreSectionAccount",
+        "savingsFilterShopping",
+        "radiusDesc50Miami",
+        "conciergeVoiceMarin",
+        "conciergeVoiceCoral",
+        "conciergeVoiceCedar",
+        "conciergeSavedTripLine",
+        "weatherVisibilityMiles"
+      ],
+      "sampleSuspicious": []
+    },
+    "ja": {
+      "mirrors": 3,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "conciergeSavedTripLine",
+        "onboardV2StepSummaryEyebrow",
+        "onboardWelcomeEyebrow"
+      ],
+      "sampleSuspicious": []
+    },
+    "ko": {
+      "mirrors": 2,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "onboardV2StepSummaryEyebrow",
+        "onboardWelcomeEyebrow"
+      ],
+      "sampleSuspicious": []
+    },
+    "pt": {
+      "mirrors": 19,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "radiusDesc50Miami",
+        "conciergeVoiceEngineOpenAi",
+        "conciergeVoiceRateNatural",
+        "conciergeVoiceMarin",
+        "conciergeVoiceCoral",
+        "conciergeVoiceCedar",
+        "conciergeSavedTripLine",
+        "weatherRadarMinutesAhead"
+      ],
+      "sampleSuspicious": []
+    },
+    "ru": {
+      "mirrors": 2,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "onboardV2StepSummaryEyebrow",
+        "onboardWelcomeEyebrow"
+      ],
+      "sampleSuspicious": []
+    },
+    "tr": {
+      "mirrors": 11,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "radiusDesc50Miami",
+        "conciergeVoiceMarin",
+        "conciergeVoiceCoral",
+        "conciergeVoiceCedar",
+        "conciergeSavedTripLine",
+        "weatherRadarSpeedNormal",
+        "onboardV2StepSummaryEyebrow",
+        "onboardPrefCuisineBrunch"
+      ],
+      "sampleSuspicious": []
+    },
+    "zh": {
+      "mirrors": 2,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "onboardV2StepSummaryEyebrow",
+        "onboardWelcomeEyebrow"
+      ],
+      "sampleSuspicious": []
+    },
+    "zh_Hant": {
+      "mirrors": 2,
+      "broken": 0,
+      "suspicious": 0,
+      "missing": 0,
+      "sampleMirrors": [
+        "onboardV2StepSummaryEyebrow",
+        "onboardWelcomeEyebrow"
+      ],
+      "sampleSuspicious": []
+    }
+  },
+  "catalogPhrases": 599
+}

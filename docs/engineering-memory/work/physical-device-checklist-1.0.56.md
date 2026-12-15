@@ -1,7 +1,7 @@
 # Luxora 1.0.56+2017 — Physical device verification checklist
 
 **Branch:** `release`  
-**Version:** `1.0.56+2017`  
+**Version:** `1.0.56+2018`  
 **Codemagic:** Founder-initiated only — agents must not start builds.
 
 Carry forward outstanding items from `physical-device-acceptance-checklist-1.0.54.md`, plus photography and Savings empty-state checks below.

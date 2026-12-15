@@ -50,6 +50,13 @@ class _TicketDealCardState extends State<TicketDealCard>
 
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: UnsplashPhotoRegistry.instance,
+      builder: (context, _) => _buildCard(context),
+    );
+  }
+
+  Widget _buildCard(BuildContext context) {
     final l = context.l10n;
     final deal = widget.deal;
     final locale = Localizations.localeOf(context);
@@ -58,9 +65,13 @@ class _TicketDealCardState extends State<TicketDealCard>
         ? PlacesRepository.instance.byId(deal.placeId!)
         : null;
     final sourceUrl = TicketDealSourceLinks.resolve(deal);
-    final dealPhotoId = deal.unsplashPhotoId ??
-        UnsplashPhotoRegistry.instance.assignedUnsplashId('deal', deal.id);
-    final dealPhoto = UnsplashPhotoRegistry.instance.byId(dealPhotoId);
+    final registry = UnsplashPhotoRegistry.instance;
+    final assignedId = registry.assignedUnsplashId('deal', deal.id);
+    // Prefer remote assignment when resolvable; else catalog deal photo.
+    final dealPhotoId = (assignedId != null && registry.byId(assignedId) != null)
+            ? assignedId
+            : (deal.unsplashPhotoId ?? assignedId);
+    final dealPhoto = registry.byId(dealPhotoId);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),

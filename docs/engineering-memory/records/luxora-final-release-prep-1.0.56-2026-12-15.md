@@ -4,7 +4,7 @@
 **Branch:** `release`  
 **Version:** `1.0.56+2017` (iOS + Android Codemagic workflows)  
 **Codemagic / store submit:** Founder-initiated only — **not** started by agents.  
-**Feature freeze:** After this prep commit, no further feature work unless a release-blocking defect is identified.
+**Feature freeze:** Soft — founder authorized corrective updates through tonight’s ship window. No Codemagic / preview publish / merchant send / spend from agents.
 
 ## What this ship includes
 

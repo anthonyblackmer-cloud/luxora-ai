@@ -65,5 +65,9 @@ app.*.map.json
 # Node (house API)
 **/node_modules/
 
+# Local OpenAI l10n resume state (regenerable)
+/tool/l10n_discipline_progress.json
+/tool/l10n_discipline_pass*.log
+
 # Windows build helper (auto-downloaded by scripts/run_luxora_windows.ps1)
 /tools/nuget.exe

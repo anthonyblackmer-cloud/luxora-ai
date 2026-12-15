@@ -1832,7 +1832,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Maschile';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · predefinito';
 
   @override
   String get conciergeVoiceMarin => 'Marin';

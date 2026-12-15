@@ -298,7 +298,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navFeed => '动态';
 
   @override
-  String get navTicketSavings => '储蓄';
+  String get navTicketSavings => '优惠';
 
   @override
   String get navStays => '住宿';
@@ -678,7 +678,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get ticketSaveAmountLabel => '储蓄';
+  String get ticketSaveAmountLabel => '节省';
 
   @override
   String ticketSavePerTicket(String amount) {
@@ -687,12 +687,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ticketFamilySave(String amount) {
-    return '预计家庭储蓄：$amount。';
+    return '预计家庭节省：$amount。';
   }
 
   @override
   String ticketEstimatedFamilySave(String amount) {
-    return '预计家庭储蓄：$amount。';
+    return '预计家庭节省：$amount。';
   }
 
   @override
@@ -826,7 +826,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '温伍德 (Wynwood) 在您的路线上 — 一场带导游的艺术漫步之旅比步行摊位的价格更优惠。';
 
   @override
-  String get ticketItineraryMatchTitle => '行程储蓄支票';
+  String get ticketItineraryMatchTitle => '行程优惠核对';
 
   @override
   String get conciergeBrand => 'LUXORA';
@@ -1738,16 +1738,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => '男性';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · 默认';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => '马林';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => '珊瑚';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => '雪松';
 
   @override
   String get conciergeVoiceAsh => 'Ash';
@@ -1856,7 +1856,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String ticketAgendaStopsSavings(String amount) {
-    return '预计。家庭储蓄·$amount';
+    return '预计家庭节省 · $amount';
   }
 
   @override
@@ -5217,7 +5217,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get navFeed => '動態';
 
   @override
-  String get navTicketSavings => '儲蓄';
+  String get navTicketSavings => '優惠';
 
   @override
   String get navStays => '住宿';
@@ -5597,7 +5597,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get ticketSaveAmountLabel => '儲蓄';
+  String get ticketSaveAmountLabel => '優惠';
 
   @override
   String ticketSavePerTicket(String amount) {
@@ -5606,12 +5606,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String ticketFamilySave(String amount) {
-    return '預計家庭儲蓄：$amount。';
+    return '預估家庭優惠：$amount。';
   }
 
   @override
   String ticketEstimatedFamilySave(String amount) {
-    return '預計家庭儲蓄：$amount。';
+    return '預估家庭優惠：$amount。';
   }
 
   @override
@@ -5745,7 +5745,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
       '溫伍德 (Wynwood) 在您的路線上 — 一場帶導遊的藝術漫步之旅比步行攤位的價格更優惠。';
 
   @override
-  String get ticketItineraryMatchTitle => '行程儲蓄支票';
+  String get ticketItineraryMatchTitle => '行程優惠核對';
 
   @override
   String get conciergeBrand => 'LUXORA';
@@ -5851,7 +5851,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String discoverSearchScopeRadiusHub(String radius, String hub) {
-    return '在 $radius 的 $radius 內';
+    return '距離 $hub $radius 內';
   }
 
   @override
@@ -6292,7 +6292,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     String walkArea,
     String crowd,
   ) {
-    return '您距$minutes 還需 $district 分鐘。天氣非常好 — 在$place 喝杯咖啡，然後在人群到來（$walkArea 人群）之前漫步 $walkArea。';
+    return '您距離 $district 僅需 $minutes 分鐘。天氣完美 — 在 $place 喝杯咖啡，然後在 $walkArea 散步，趁人潮尚未湧現 ($crowd 人潮)。';
   }
 
   @override
@@ -6302,7 +6302,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
     String place,
     String crowd,
   ) {
-    return '您距$minutes 還需 $district 分鐘。天空看起來很棒 - 趁人群仍是 $place 時前往 $place。';
+    return '您距離 $district 僅需 $minutes 分鐘。天空看起來很好 — 在人潮仍然 $crowd 的時候前往 $place。';
   }
 
   @override
@@ -6657,16 +6657,16 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get conciergeVoiceGenderMasculine => '男性';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · 預設';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => '馬林';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => '珊瑚';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => '雪松';
 
   @override
   String get conciergeVoiceAsh => 'Ash';
@@ -6765,7 +6765,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String ticketAgendaMatchLine(String stop, String amount, String source) {
-    return '$stop · 預計通過 $amount 節省 $amount';
+    return '$stop · 預估節省 $amount 透過 $source';
   }
 
   @override
@@ -6775,7 +6775,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String ticketAgendaStopsSavings(String amount) {
-    return '預計。家庭儲蓄·$amount';
+    return '預估家庭優惠 · $amount';
   }
 
   @override
@@ -6826,7 +6826,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String conciergeTripSavedWithStops(String title, int count) {
-    return '在您的時間軸上保存了包含 $title 次體驗的“$title”。';
+    return '已保存“$title”與 $count 個體驗在您的時間線上。';
   }
 
   @override
@@ -8232,12 +8232,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String hotelMatchWhyMulti(String attractions, String hotel) {
-    return '$attractions 根據您的$attractions 行程，縮短行車時間，讓夜晚輕鬆度過。';
+    return '根據您的 $attractions 行程，$hotel 減少駕車時間並保持晚上的輕鬆。';
   }
 
   @override
   String hotelMatchWhySingle(String hotel, String neighborhood) {
-    return '$hotel 的 $hotel 符合您想要的這次旅行的感覺。';
+    return '$hotel 在 $neighborhood 符合您對這次旅行的期望。';
   }
 
   @override

@@ -1816,16 +1816,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'पुरुष';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'नोवा · डिफ़ॉल्ट';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => 'मारिन';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => 'कोरल';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => 'सीडर';
 
   @override
   String get conciergeVoiceAsh => 'Ash';

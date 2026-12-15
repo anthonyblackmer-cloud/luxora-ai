@@ -865,7 +865,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Wynwood en su ruta: una caminata artística guiada puede superar el precio de los puestos sin cita previa.';
 
   @override
-  String get ticketItineraryMatchTitle => 'Cheque de ahorro de itinerario';
+  String get ticketItineraryMatchTitle => 'Revisión de ahorros del itinerario';
 
   @override
   String get conciergeBrand => 'LUXORA';
@@ -1827,7 +1827,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Masculino';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · predeterminado';
 
   @override
   String get conciergeVoiceMarin => 'Marin';

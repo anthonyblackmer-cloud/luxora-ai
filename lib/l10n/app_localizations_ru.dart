@@ -1826,16 +1826,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Мужской';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Нова · по умолчанию';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => 'Марин';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => 'Корал';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => 'Кедр';
 
   @override
   String get conciergeVoiceAsh => 'Ash';

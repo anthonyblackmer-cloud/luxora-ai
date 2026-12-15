@@ -520,30 +520,20 @@ export function publishPhotoManifest(doc = loadPhotographyRegistry()) {
     };
   }
 
-  // Ensure assignment IDs present in photos map when we have metadata
+  // Publish only customer-ready assignments. Non-bundled IDs must have
+  // metadata in `photos` so mobile never blanks a hero on an orphan override.
   const assignments = {};
+  const publishable = new Set([
+    "verified_published",
+    "improved",
+    "founder_forced",
+    "restored",
+    "catalog_bundled",
+  ]);
   for (const [key, a] of Object.entries(doc.assignments || {})) {
     if (!a.unsplashId) continue;
-    if (
-      ![
-        "verified_published",
-        "improved",
-        "founder_forced",
-        "restored",
-        "catalog_bundled",
-      ].includes(a.status) &&
-      a.status !== "catalog_bundled"
-    ) {
-      // Still publish catalog_bundled ids only if metadata known — mobile has bundled fallback
-      if (!photos[a.unsplashId] && a.status === "catalog_bundled") continue;
-    }
-    if (
-      ["awaiting_verification", "awaiting_permission", "missing", "founder_rejected"].includes(
-        a.status,
-      )
-    ) {
-      continue;
-    }
+    if (!publishable.has(a.status)) continue;
+    if (!photos[a.unsplashId] && a.status !== "catalog_bundled") continue;
     assignments[key] = {
       entityType: a.entityType,
       entityId: a.entityId,

@@ -1056,7 +1056,7 @@
   "navMore": "更多的",
   "navRestaurants": "餐厅",
   "navStays": "住宿",
-  "navTicketSavings": "储蓄",
+  "navTicketSavings": "优惠",
   "navTimeline": "行程",
   "navTrips": "旅行",
   "notificationsComingSoon": "旅行通知将在未来的更新中发布。",
@@ -1863,7 +1863,7 @@
       }
     }
   },
-  "ticketAgendaStopsSavings": "预计。家庭储蓄·{amount}",
+  "ticketAgendaStopsSavings": "预计家庭节省 · {amount}",
   "@ticketAgendaStopsSavings": {
     "placeholders": {
       "amount": {
@@ -1900,7 +1900,7 @@
   "ticketDealsSectionTitle": "授权交易",
   "ticketDealsUpdating": "更新价格...",
   "ticketDiscountPrice": "卢克索拉价格",
-  "ticketEstimatedFamilySave": "预计家庭储蓄：{amount}。",
+  "ticketEstimatedFamilySave": "预计家庭节省：{amount}。",
   "@ticketEstimatedFamilySave": {
     "placeholders": {
       "amount": {
@@ -1916,7 +1916,7 @@
       }
     }
   },
-  "ticketFamilySave": "预计家庭储蓄：{amount}。",
+  "ticketFamilySave": "预计家庭节省：{amount}。",
   "@ticketFamilySave": {
     "placeholders": {
       "amount": {
@@ -1940,7 +1940,7 @@
   "ticketInsightMiamiWynwood": "温伍德 (Wynwood) 在您的路线上 — 一场带导游的艺术漫步之旅比步行摊位的价格更优惠。",
   "ticketInsightSeaworldCombo": "您路线上的海洋世界 - Aquatica 组合通常胜过两个单独的门票。",
   "ticketInsightUniversalCombo": "您的计划包括环球影城——对于大多数家庭来说，一张 2 个园区的门票比单独购买几天要好。",
-  "ticketItineraryMatchTitle": "行程储蓄支票",
+  "ticketItineraryMatchTitle": "行程优惠核对",
   "ticketNoDeals": "此过滤器中没有优惠 - 尝试其他类别。",
   "ticketOfficialPrice": "官方的",
   "ticketOverpaying": "您可能以门票价格多付了钱。",
@@ -1953,7 +1953,7 @@
       }
     }
   },
-  "ticketSaveAmountLabel": "储蓄",
+  "ticketSaveAmountLabel": "节省",
   "ticketSavePerTicket": "每张票您可以节省 {amount}。",
   "@ticketSavePerTicket": {
     "placeholders": {
@@ -2773,10 +2773,10 @@
   "mapLocationServicesOff": "定位服务已关闭。目的地图仍可使用。",
   "mapLocationPermissionDenied": "已拒绝定位权限。目的地图仍可使用。",
   "mapLocationUnavailable": "无法获取位置。目的地图仍可使用。",
-  "conciergeVoiceNova": "Nova · default",
-  "conciergeVoiceMarin": "Marin",
-  "conciergeVoiceCoral": "Coral",
-  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceNova": "Nova · 默认",
+  "conciergeVoiceMarin": "马林",
+  "conciergeVoiceCoral": "珊瑚",
+  "conciergeVoiceCedar": "雪松",
   "conciergeVoiceAsh": "Ash",
   "ticketConfidenceEstimated": "估计 — 请在卖家处验证",
   "ticketConfidenceHistorical": "历史 — 不当前",

@@ -300,7 +300,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get navFeed => '餌';
 
   @override
-  String get navTicketSavings => '貯蓄';
+  String get navTicketSavings => 'お得';
 
   @override
   String get navStays => '宿泊';
@@ -685,7 +685,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get ticketSaveAmountLabel => '貯蓄';
+  String get ticketSaveAmountLabel => '割引';
 
   @override
   String ticketSavePerTicket(String amount) {
@@ -694,12 +694,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ticketFamilySave(String amount) {
-    return '家族の推定貯蓄額: $amount。';
+    return '推定家族割引: $amount。';
   }
 
   @override
   String ticketEstimatedFamilySave(String amount) {
-    return '家族の推定貯蓄額: $amount。';
+    return '推定家族割引: $amount。';
   }
 
   @override
@@ -834,7 +834,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'ルート上のウィンウッド — ガイド付きアート ウォークはウォークアップ ブースの価格よりも優れています。';
 
   @override
-  String get ticketItineraryMatchTitle => '旅程節約小切手';
+  String get ticketItineraryMatchTitle => '旅程のお得チェック';
 
   @override
   String get conciergeBrand => 'LUXORA';
@@ -1770,16 +1770,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => '男性的';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'ノバ · デフォルト';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => 'マリン';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => 'コーラル';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => 'シーダー';
 
   @override
   String get conciergeVoiceAsh => 'Ash';
@@ -1889,7 +1889,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String ticketAgendaStopsSavings(String amount) {
-    return 'EST（東部基準時。家族の貯蓄 · $amount';
+    return '推定家族割引 · $amount';
   }
 
   @override

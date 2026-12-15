@@ -421,7 +421,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get savingsFilterDining => 'Restoranlar';
 
   @override
-  String get savingsFilterAttractions => 'Attractions';
+  String get savingsFilterAttractions => 'Eğlence Yerleri';
 
   @override
   String get savingsFilterRecreation => 'Mini golf / rekreasyon';
@@ -784,7 +784,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ticketFilterEntertainment => 'Eğlence';
 
   @override
-  String get ticketSortLabel => 'Göre sırala';
+  String get ticketSortLabel => 'Sıralama';
 
   @override
   String get ticketSortHighestSavings => 'En yüksek tasarruf';
@@ -1822,7 +1822,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Erkek';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · varsayılan';
 
   @override
   String get conciergeVoiceMarin => 'Marin';

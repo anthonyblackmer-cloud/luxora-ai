@@ -1056,7 +1056,7 @@
   "navMore": "もっと",
   "navRestaurants": "レストラン",
   "navStays": "宿泊",
-  "navTicketSavings": "貯蓄",
+  "navTicketSavings": "お得",
   "navTimeline": "タイムライン",
   "navTrips": "旅行",
   "notificationsComingSoon": "旅行通知は将来のアップデートで提供される予定です。",
@@ -1863,7 +1863,7 @@
       }
     }
   },
-  "ticketAgendaStopsSavings": "EST（東部基準時。家族の貯蓄 · {amount}",
+  "ticketAgendaStopsSavings": "推定家族割引 · {amount}",
   "@ticketAgendaStopsSavings": {
     "placeholders": {
       "amount": {
@@ -1900,7 +1900,7 @@
   "ticketDealsSectionTitle": "正規取引",
   "ticketDealsUpdating": "価格を更新中…",
   "ticketDiscountPrice": "ルクソラ 価格",
-  "ticketEstimatedFamilySave": "家族の推定貯蓄額: {amount}。",
+  "ticketEstimatedFamilySave": "推定家族割引: {amount}。",
   "@ticketEstimatedFamilySave": {
     "placeholders": {
       "amount": {
@@ -1916,7 +1916,7 @@
       }
     }
   },
-  "ticketFamilySave": "家族の推定貯蓄額: {amount}。",
+  "ticketFamilySave": "推定家族割引: {amount}。",
   "@ticketFamilySave": {
     "placeholders": {
       "amount": {
@@ -1940,7 +1940,7 @@
   "ticketInsightMiamiWynwood": "ルート上のウィンウッド — ガイド付きアート ウォークはウォークアップ ブースの価格よりも優れています。",
   "ticketInsightSeaworldCombo": "ルート上のシーワールド — アクアティカのコンボは、2 回の入場よりも優れていることがよくあります。",
   "ticketInsightUniversalCombo": "プランにはユニバーサルが含まれています。ほとんどの家族にとって、2 つのパークのチケットは別々に購入するよりも優れています。",
-  "ticketItineraryMatchTitle": "旅程節約小切手",
+  "ticketItineraryMatchTitle": "旅程のお得チェック",
   "ticketNoDeals": "このフィルターには取引がありません。別のカテゴリをお試しください。",
   "ticketOfficialPrice": "正式",
   "ticketOverpaying": "ゲートプライスで払い過ぎている可能性があります。",
@@ -1953,7 +1953,7 @@
       }
     }
   },
-  "ticketSaveAmountLabel": "貯蓄",
+  "ticketSaveAmountLabel": "割引",
   "ticketSavePerTicket": "チケットごとに {amount} を節約できます。",
   "@ticketSavePerTicket": {
     "placeholders": {
@@ -2773,10 +2773,10 @@
   "mapLocationServicesOff": "位置情報サービスがオフです。目的地マップは引き続き機能します。",
   "mapLocationPermissionDenied": "位置情報の許可が拒否されました。目的地マップは引き続き機能します。",
   "mapLocationUnavailable": "位置情報を取得できませんでした。目的地マップは引き続き機能します。",
-  "conciergeVoiceNova": "Nova · default",
-  "conciergeVoiceMarin": "Marin",
-  "conciergeVoiceCoral": "Coral",
-  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceNova": "ノバ · デフォルト",
+  "conciergeVoiceMarin": "マリン",
+  "conciergeVoiceCoral": "コーラル",
+  "conciergeVoiceCedar": "シーダー",
   "conciergeVoiceAsh": "Ash",
   "ticketConfidenceEstimated": "推定 — 売り手で確認してください",
   "ticketConfidenceHistorical": "履歴 — 現在ではありません",

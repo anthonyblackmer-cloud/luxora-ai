@@ -309,7 +309,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get navFeed => 'Alimentar';
 
   @override
-  String get navTicketSavings => 'Poupança';
+  String get navTicketSavings => 'Poupanças';
 
   @override
   String get navStays => 'Estadias';
@@ -1827,7 +1827,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Masculino';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · padrão';
 
   @override
   String get conciergeVoiceMarin => 'Marin';

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
@@ -297,7 +298,10 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
                   style: const TextStyle(color: LuxColors.cream, fontSize: 13),
                   items: [
                     for (final s in TicketDealSort.values)
-                      DropdownMenuItem(value: s, child: Text(s.name)),
+                      DropdownMenuItem(
+                        value: s,
+                        child: Text(_sortLabel(context.l10n, s)),
+                      ),
                   ],
                   onChanged: (v) {
                     if (v == null) return;
@@ -474,6 +478,14 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
             ),
     );
   }
+
+  String _sortLabel(AppLocalizations l, TicketDealSort s) => switch (s) {
+        TicketDealSort.highestSavings => l.ticketSortHighestSavings,
+        TicketDealSort.mostPopular => l.ticketSortMostPopular,
+        TicketDealSort.familyFriendly => l.ticketSortFamilyFriendly,
+        TicketDealSort.luxuryExperiences => l.ticketSortLuxury,
+        TicketDealSort.closestToMe => l.ticketSortClosest,
+      };
 
   String _filterLabel(BuildContext context, SavingsCenterFilter f) {
     final l = context.l10n;

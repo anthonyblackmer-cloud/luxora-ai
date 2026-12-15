@@ -115,13 +115,17 @@ class RemoteDestinationCatalog extends ChangeNotifier {
         return false;
       }
       final next = DestinationManifest.fromJson(decoded);
-      // Reject empty production wipe if we already have a good cache.
-      if (next.destinations.isEmpty &&
-          (_manifest?.destinations.isNotEmpty ?? false) &&
-          channel == 'production') {
-        _lastError = 'manifest_empty_rejected';
-        await _rollbackToLastGood();
-        return false;
+      // Reject empty or catastrophic production wipes; keep last-good cache.
+      final prevCount = _manifest?.destinations.length ?? 0;
+      if (channel == 'production' && prevCount > 0) {
+        if (next.destinations.isEmpty ||
+            (prevCount >= 6 && next.destinations.length < (prevCount / 2).floor())) {
+          _lastError = next.destinations.isEmpty
+              ? 'manifest_empty_rejected'
+              : 'manifest_partial_wipe_rejected';
+          await _rollbackToLastGood();
+          return false;
+        }
       }
       _manifest = next;
       _etag = res.headers['etag'] ?? res.headers['ETag'];
@@ -191,7 +195,7 @@ class RemoteDestinationCatalog extends ChangeNotifier {
       cityName: d.city,
       stateId: stateId.isEmpty ? 'unspecified' : stateId,
       description: d.descriptionFor('en'),
-      heroImageUrl: d.heroUrl,
+      heroImageUrl: d.unsplashId ?? d.heroUrl,
       mapCenterLat: d.hubLat,
       mapCenterLng: d.hubLng,
       hubLabel: d.hubLabel ?? '${d.city}, ${d.region}',

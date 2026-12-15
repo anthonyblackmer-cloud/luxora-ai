@@ -301,7 +301,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get navFeed => '밥을 먹이다';
 
   @override
-  String get navTicketSavings => '저금';
+  String get navTicketSavings => '할인';
 
   @override
   String get navStays => '숙박';
@@ -687,7 +687,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get ticketSaveAmountLabel => '저금';
+  String get ticketSaveAmountLabel => '할인';
 
   @override
   String ticketSavePerTicket(String amount) {
@@ -1782,16 +1782,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => '남성';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => '노바 · 기본';
 
   @override
-  String get conciergeVoiceMarin => 'Marin';
+  String get conciergeVoiceMarin => '마린';
 
   @override
-  String get conciergeVoiceCoral => 'Coral';
+  String get conciergeVoiceCoral => '코랄';
 
   @override
-  String get conciergeVoiceCedar => 'Cedar';
+  String get conciergeVoiceCedar => '시더';
 
   @override
   String get conciergeVoiceAsh => 'Ash';

@@ -867,7 +867,7 @@ class AppLocalizationsDe extends AppLocalizations {
       'Wynwood auf Ihrer Route – ein geführter Kunstspaziergang kann die Preise für begehbare Stände übertreffen.';
 
   @override
-  String get ticketItineraryMatchTitle => 'Sparcheck für die Reiseroute';
+  String get ticketItineraryMatchTitle => 'Ersparnisprüfung für die Reiseroute';
 
   @override
   String get conciergeBrand => 'LUXORA';
@@ -1826,7 +1826,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get conciergeVoiceGenderMasculine => 'Männlich';
 
   @override
-  String get conciergeVoiceNova => 'Nova · default';
+  String get conciergeVoiceNova => 'Nova · Standard';
 
   @override
   String get conciergeVoiceMarin => 'Marin';

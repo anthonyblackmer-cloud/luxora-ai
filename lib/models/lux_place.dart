@@ -72,9 +72,11 @@ class LuxPlace {
   final String? cityPackId;
 
   UnsplashPhoto? get unsplashPhoto {
-    final remoteId =
-        UnsplashPhotoRegistry.instance.assignedUnsplashId('place', id);
-    return UnsplashPhotoRegistry.instance.byId(remoteId ?? unsplashPhotoId);
+    final registry = UnsplashPhotoRegistry.instance;
+    final remoteId = registry.assignedUnsplashId('place', id);
+    // Prefer remote assignment when resolvable; never blank a bundled hero
+    // because the assignment ID is not yet in the merged photo map.
+    return registry.byId(remoteId) ?? registry.byId(unsplashPhotoId);
   }
 
   /// Supabase `places` row (see `supabase/migrations/002_places_geo.sql`).

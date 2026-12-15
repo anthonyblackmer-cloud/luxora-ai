@@ -57,24 +57,31 @@ class LuxPlaceImage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final targetPlace = place;
-    if (targetPlace != null &&
-        overridePhotoId == null &&
-        GooglePlacesConfig.isConfigured &&
-        !targetPlace.moodTags.contains('trip-cover')) {
-      GooglePlacesEnrichmentService.instance.scheduleEnrich(targetPlace);
-      return ListenableBuilder(
-        listenable: GooglePlacesEnrichmentService.instance,
-        builder: (context, _) => _buildImage(context, targetPlace),
-      );
-    }
-    return _buildImage(context, targetPlace);
+    // Rebuild when remote photo manifest / assignments arrive after first paint.
+    return ListenableBuilder(
+      listenable: UnsplashPhotoRegistry.instance,
+      builder: (context, _) {
+        if (targetPlace != null &&
+            overridePhotoId == null &&
+            GooglePlacesConfig.isConfigured &&
+            !targetPlace.moodTags.contains('trip-cover')) {
+          GooglePlacesEnrichmentService.instance.scheduleEnrich(targetPlace);
+          return ListenableBuilder(
+            listenable: GooglePlacesEnrichmentService.instance,
+            builder: (context, _) => _buildImage(context, targetPlace),
+          );
+        }
+        return _buildImage(context, targetPlace);
+      },
+    );
   }
 
   Widget _buildImage(BuildContext context, LuxPlace? targetPlace) {
-    final photo = (overridePhotoId != null
-            ? UnsplashPhotoRegistry.instance.byId(overridePhotoId)
-            : null) ??
-        targetPlace?.unsplashPhoto;
+    final overridePhoto = overridePhotoId != null
+        ? UnsplashPhotoRegistry.instance.byId(overridePhotoId)
+        : null;
+    // Override only wins when the ID resolves; otherwise keep place fallback.
+    final photo = overridePhoto ?? targetPlace?.unsplashPhoto;
 
     if (overridePhotoId == null && targetPlace != null) {
       final enrichment =

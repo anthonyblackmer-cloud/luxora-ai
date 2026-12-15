@@ -21,6 +21,9 @@ const targets = [
   'lib/data/curated_places_catalog.dart',
   'lib/data/curated_places_attractions.dart',
   'lib/data/curated_places_major_attractions.dart',
+  'lib/data/curated_places_dining.dart',
+  'lib/data/curated_places_lodging.dart',
+  'lib/data/curated_places_wellness.dart',
   'lib/data/feed_items.dart',
   'lib/data/gem_discoveries.dart',
   'lib/data/miami/miami_gem_discoveries.dart',
@@ -29,6 +32,14 @@ const targets = [
   'lib/services/attraction_detail_repository.dart',
   'lib/data/st_augustine/st_augustine_content.dart',
   'lib/data/naples/naples_content.dart',
+  'lib/data/miami/miami_content.dart',
+  'lib/data/florida_keys/florida_keys_content.dart',
+  'lib/data/destin_30a/destin_30a_content.dart',
+  'lib/data/tampa_bay/tampa_bay_content.dart',
+  'lib/data/nyc/nyc_content.dart',
+  'lib/data/vegas/vegas_content.dart',
+  'lib/data/orlando/universal_orlando_content.dart',
+  'lib/data/orlando/disney_world_content.dart',
 ];
 
 const FIELD_PATTERNS = [
