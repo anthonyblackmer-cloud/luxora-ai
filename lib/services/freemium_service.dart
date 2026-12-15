@@ -20,7 +20,8 @@ abstract final class FreemiumService {
   static bool hasFullAccess([String? cityId]) {
     if (PaywallBypass.forcePreviewMode) return false;
     final id = cityId ?? CityPackRegistry.instance.active.cityId;
-    return CityPackEntitlementStore.instance.hasStoredCityUnlock(id);
+    final store = CityPackEntitlementStore.instance;
+    return store.isRemoteFreeDestination(id) || store.hasStoredCityUnlock(id);
   }
 
   static bool canAccessDay(int dayIndex, [String? cityId]) =>

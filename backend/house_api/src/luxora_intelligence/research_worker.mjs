@@ -10,7 +10,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  DESTINATION_SOURCE_ALLOWLIST,
+  sourcesForDestination,
   SOURCE_POLICY,
   seedDeficiencies,
   seedResearchQuestions,
@@ -19,7 +19,7 @@ import {
   PRIMARY_VALIDATION_CITY_ID,
   researchEligibleCityIds,
   LUXORA_INTELLIGENCE_AUTH,
-  UI_SUPPORTED_DESTINATIONS,
+  destinationById,
 } from "./destination_registry.mjs";
 import {
   ensureEnrollmentOnDisk,
@@ -73,10 +73,7 @@ import { emptyExperienceProfile } from "./experience_profile.mjs";
 const DEFAULT_INTERVAL_MS = 45 * 60 * 1000;
 
 function cityName(cityId) {
-  return (
-    UI_SUPPORTED_DESTINATIONS.find((d) => d.cityId === cityId)?.cityName ||
-    cityId
-  );
+  return destinationById(cityId)?.city || cityId;
 }
 
 /** Weighted fair pick — Orlando prioritized, never exclusive. */
@@ -311,7 +308,12 @@ async function researchCityOnce(cityId) {
   buildSourceRegistry();
   const catalog = loadCatalogTitles();
   const purge = purgeChromeExperiences(cityId);
-  const sources = DESTINATION_SOURCE_ALLOWLIST[cityId] || [];
+  const destMeta = destinationById(cityId) || {};
+  const sources = sourcesForDestination(cityId, {
+    city: destMeta.city || cityName(cityId),
+    region: destMeta.region,
+    country: destMeta.country,
+  });
   const discoveries = [];
   const rejected = [];
   const corroborated = [];
@@ -437,28 +439,30 @@ async function researchCityOnce(cityId) {
       .filter((t) => t.length > 2);
     const hit = tokens.length && tokens.every((t) => plain.includes(t));
     if (!hit) continue;
+    // Encyclopedia name-match is corroboration signal only — never invent
+    // itinerary_ready / operationalFactsVerified from Wikipedia alone.
     const updated = upsertExperience(cityId, {
       ...cand,
-      status: "itinerary_ready",
-      lifecycle: "itinerary_eligible",
-      operationalFactsVerified: true,
+      status: "awaiting_corroboration",
+      lifecycle: "awaiting_primary_source",
+      operationalFactsVerified: false,
       sentimentVerified: false,
-      itineraryReady: true,
-      confidence: "operationally_verified_sentiment_unverified",
+      itineraryReady: false,
+      confidence: "encyclopedia_name_match_awaiting_primary",
       geoClass: cand.geoClass || cand.geo?.class || null,
       evidence: [
         ...(cand.evidence || []),
         {
-          kind: "allowlisted_corroboration_fetch",
+          kind: "encyclopedia_name_match",
           sourceId: "wikipedia_pending_probe",
           url: wikiUrl,
           sourceKind: "public_encyclopedia",
           ok: true,
           atUtc: new Date().toISOString(),
-          note: "Operational existence probe only — not reputation consensus",
+          note: "Name appears on Wikipedia — not sufficient for itinerary_ready; needs primary tourism/official source",
         },
       ],
-      note: "Pending candidate operationally corroborated via encyclopedia mention; sentiment still unverified",
+      note: "Encyclopedia name match only — awaiting primary tourism/official corroboration; not itinerary_ready",
     });
     corroborated.push(updated.id);
   }

@@ -3,7 +3,17 @@ export {
   UI_SUPPORTED_DESTINATIONS,
   PRIMARY_VALIDATION_CITY_ID,
   LUXORA_INTELLIGENCE_AUTH,
+  researchEligibleCityIds,
+  destinationById,
 } from "./destination_registry.mjs";
+export {
+  adminListPayload,
+  enrollDestination,
+  manifestForChannel,
+  packPayloadFor,
+  researchEligibleDestinationIds,
+  loadRegistryDoc,
+} from "./destination_registry_store.mjs";
 export {
   ensureEnrollmentOnDisk,
   buildDashboardPayload,

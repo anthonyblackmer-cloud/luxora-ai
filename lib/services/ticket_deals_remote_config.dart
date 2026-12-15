@@ -1,4 +1,6 @@
+import 'package:luxora_ai/data/city_pack_ui_catalog.dart';
 import 'package:luxora_ai/services/house_api_config.dart';
+import 'package:luxora_ai/services/remote_destination_catalog.dart';
 
 /// Remote ticket-deals feed — house CDN path preferred (no new paid host).
 ///
@@ -23,7 +25,8 @@ abstract final class TicketDealsRemoteConfig {
   /// House enrolls all UI destinations; bundled assets may only cover a subset.
   static const _bundledAssetCities = ['orlando', 'miami'];
 
-  static const _houseCities = [
+  /// Offline fallback when remote catalog has not loaded.
+  static const _legacyHouseCities = [
     'orlando',
     'miami',
     'florida-keys',
@@ -35,7 +38,13 @@ abstract final class TicketDealsRemoteConfig {
     'nyc',
   ];
 
-  static List<String> get supportedCityIds => _houseCities;
+  static List<String> get supportedCityIds {
+    final remote = RemoteDestinationCatalog.instance.visibleDestinationIds;
+    if (remote.isNotEmpty) {
+      return remote.toList()..sort();
+    }
+    return List<String>.from(_legacyHouseCities);
+  }
 
   static String assetPathForCity(String cityId) =>
       'assets/deals/deals_$cityId.json';
@@ -54,4 +63,8 @@ abstract final class TicketDealsRemoteConfig {
   }
 
   static bool get hasRemoteSource => effectiveCdnBase != null;
+
+  /// Legacy constant kept for tests that referenced the static nine.
+  static List<String> get legacyFallbackCityIds =>
+      List<String>.from(CityPackUiCatalog.legacyVisibleCityIds);
 }

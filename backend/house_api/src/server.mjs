@@ -25,7 +25,20 @@ import {
   statusSnapshot,
   SUPPORTED_CITIES,
   refreshSupportedCities,
+  ensureCityEnrolled,
 } from "./ticket_deals_store.mjs";
+import {
+  adminListPayload,
+  enrollDestination,
+  geocodeCity,
+  getDestination,
+  manifestForChannel,
+  packPayloadFor,
+  patchDestination,
+  publishDestination,
+  republishDestination,
+  suspendDestination,
+} from "./luxora_intelligence/destination_registry_store.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 import {
   buildDashboardPayload,
@@ -236,17 +249,18 @@ function corsHeaders(req) {
     "Access-Control-Allow-Origin": allow || "*",
     "Access-Control-Allow-Headers":
       "authorization, x-client-info, apikey, content-type",
-    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, POST, PATCH, OPTIONS",
     Vary: "Origin",
   };
 }
 
-function json(req, res, status, body) {
+function json(req, res, status, body, extraHeaders = {}) {
   const raw = JSON.stringify(body);
   res.writeHead(status, {
     ...corsHeaders(req),
     "Content-Type": "application/json",
     "Content-Length": Buffer.byteLength(raw),
+    ...extraHeaders,
   });
   res.end(raw);
 }
@@ -815,6 +829,207 @@ const server = http.createServer(async (req, res) => {
   }
   if (pathname === "/v1/ticket-deals/status" && req.method === "GET") {
     return json(req, res, 200, statusSnapshot());
+  }
+
+  // —— Remote destination registry (public manifest / pack for mobile) ——
+  if (pathname === "/v1/destinations/manifest" && req.method === "GET") {
+    try {
+      const u = new URL(req.url || "/", "http://localhost");
+      const channel = u.searchParams.get("channel") || "production";
+      const manifest = manifestForChannel(channel);
+      const etag = `"dest-v${manifest.contentVersion}-${manifest.destinations.length}"`;
+      if (req.headers["if-none-match"] === etag) {
+        res.writeHead(304, { ...corsHeaders(req), ETag: etag });
+        res.end();
+        return;
+      }
+      return json(req, res, 200, manifest, {
+        ETag: etag,
+        "Cache-Control": "public, max-age=60",
+      });
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  {
+    const packMatch = pathname.match(/^\/v1\/destinations\/([^/]+)\/pack$/);
+    if (packMatch && req.method === "GET") {
+      const pack = packPayloadFor(decodeURIComponent(packMatch[1]));
+      if (!pack) return json(req, res, 404, { error: "not_found" });
+      // Packs for unpublished destinations stay admin-only.
+      const d = getDestination(pack.cityId);
+      const status = d?.publicationStatus;
+      if (
+        status !== "published_production" &&
+        status !== "published_preview"
+      ) {
+        const ra = String(req.socket?.remoteAddress || "");
+        const loopback =
+          ra === "127.0.0.1" ||
+          ra === "::1" ||
+          ra === "::ffff:127.0.0.1";
+        if (!loopback && !authOk(req)) {
+          return json(req, res, 404, { error: "not_found" });
+        }
+      }
+      return json(req, res, 200, pack);
+    }
+  }
+
+  // Destination admin (founder) — loopback or token.
+  const destAdmin =
+    pathname === "/v1/destinations/admin" ||
+    pathname.startsWith("/v1/destinations/admin/");
+  if (destAdmin) {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+  }
+  if (pathname === "/v1/destinations/admin" && req.method === "GET") {
+    return json(req, res, 200, adminListPayload());
+  }
+  if (pathname === "/v1/destinations/admin/enroll" && req.method === "POST") {
+    (async () => {
+      try {
+        const body = await readBody(req);
+        const city = String(body.city || "").trim();
+        if (!city) return json(req, res, 400, { error: "city_required" });
+        let geo = body.geo;
+        if (
+          !geo ||
+          !Number.isFinite(Number(geo.hubLat)) ||
+          !Number.isFinite(Number(geo.hubLng))
+        ) {
+          const g = await geocodeCity({
+            city,
+            region: body.region,
+            country: body.country || "United States",
+          });
+          geo = {
+            hubLat: g.hubLat,
+            hubLng: g.hubLng,
+            radiusMiles: Number(body.radiusMiles) || 40,
+          };
+        }
+        const record = enrollDestination({ ...body, city, geo });
+        ensureEnrollmentOnDisk();
+        ensureCityEnrolled(record.destinationId);
+        refreshSupportedCities();
+        return json(req, res, 201, { ok: true, destination: record });
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        const code = e?.code || msg;
+        const status =
+          code === "destination_exists"
+            ? 409
+            : msg.includes("required") || msg.includes("invalid")
+              ? 400
+              : 500;
+        return json(req, res, status, { error: msg });
+      }
+    })();
+    return;
+  }
+  {
+    const publishMatch = pathname.match(
+      /^\/v1\/destinations\/admin\/([^/]+)\/publish$/,
+    );
+    if (publishMatch && req.method === "POST") {
+      (async () => {
+        try {
+          const body = await readBody(req);
+          const id = decodeURIComponent(publishMatch[1]);
+          const record = publishDestination(id, {
+            channel: body.channel || "preview",
+          });
+          ensureCityEnrolled(record.destinationId);
+          refreshSupportedCities();
+          return json(req, res, 200, { ok: true, destination: record });
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          return json(req, res, msg === "not_found" ? 404 : 400, {
+            error: msg,
+          });
+        }
+      })();
+      return;
+    }
+  }
+  {
+    const suspendMatch = pathname.match(
+      /^\/v1\/destinations\/admin\/([^/]+)\/suspend$/,
+    );
+    if (suspendMatch && req.method === "POST") {
+      try {
+        const record = suspendDestination(decodeURIComponent(suspendMatch[1]));
+        return json(req, res, 200, { ok: true, destination: record });
+      } catch (e) {
+        const msg = e instanceof Error ? e.message : String(e);
+        return json(req, res, msg === "not_found" ? 404 : 400, { error: msg });
+      }
+    }
+  }
+  {
+    const republishMatch = pathname.match(
+      /^\/v1\/destinations\/admin\/([^/]+)\/republish$/,
+    );
+    if (republishMatch && req.method === "POST") {
+      (async () => {
+        try {
+          const body = await readBody(req);
+          const record = republishDestination(
+            decodeURIComponent(republishMatch[1]),
+            { channel: body.channel || "preview" },
+          );
+          ensureCityEnrolled(record.destinationId);
+          refreshSupportedCities();
+          return json(req, res, 200, { ok: true, destination: record });
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          return json(req, res, msg === "not_found" ? 404 : 400, {
+            error: msg,
+          });
+        }
+      })();
+      return;
+    }
+  }
+  {
+    const patchMatch = pathname.match(/^\/v1\/destinations\/admin\/([^/]+)$/);
+    if (
+      patchMatch &&
+      patchMatch[1] !== "enroll" &&
+      req.method === "PATCH"
+    ) {
+      (async () => {
+        try {
+          const body = await readBody(req);
+          const record = patchDestination(
+            decodeURIComponent(patchMatch[1]),
+            body,
+          );
+          if (record.researchEnabled) {
+            ensureEnrollmentOnDisk();
+            ensureCityEnrolled(record.destinationId);
+            refreshSupportedCities();
+          }
+          return json(req, res, 200, { ok: true, destination: record });
+        } catch (e) {
+          const msg = e instanceof Error ? e.message : String(e);
+          return json(req, res, msg === "not_found" ? 404 : 400, {
+            error: msg,
+          });
+        }
+      })();
+      return;
+    }
   }
 
   // Destination Intelligence dashboard — public read on house (no secrets).

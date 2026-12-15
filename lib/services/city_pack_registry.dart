@@ -133,9 +133,18 @@ class CityPackRegistry extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Import a pack from JSON (admin / publish pipeline).
+  /// Import a pack from JSON (admin / publish pipeline / remote catalog).
   void registerCityPack(CityPack pack) {
-    _cities[pack.cityId] = pack;
+    // Do not clobber rich legacy Dart merges with sparse remote packs.
+    final existing = _cities[pack.cityId];
+    if (existing != null &&
+        (existing.experiences.isNotEmpty ||
+            existing.featuredExperienceIds.isNotEmpty ||
+            existing.districts.length > 1)) {
+      // Keep legacy content; still ensure state membership below.
+    } else {
+      _cities[pack.cityId] = pack;
+    }
     final state = _states[pack.stateId];
     if (state != null &&
         !state.cityIds.contains(pack.cityId)) {
@@ -146,8 +155,24 @@ class CityPackRegistry extends ChangeNotifier {
         destinationCount: state.cityIds.length + 1,
         cityIds: [...state.cityIds, pack.cityId],
       );
+    } else if (state == null && pack.stateId.isNotEmpty) {
+      _states[pack.stateId] = StatePack(
+        stateId: pack.stateId,
+        stateName: pack.stateId,
+        destinationCount: 1,
+        cityIds: [pack.cityId],
+      );
     }
     notifyListeners();
+  }
+
+  /// Merge house-published destinations that are not in the bundled catalog.
+  Future<void> mergeRemoteCatalog(
+    Iterable<CityPack> packs,
+  ) async {
+    for (final pack in packs) {
+      registerCityPack(pack);
+    }
   }
 
   void registerStatePack(StatePack state) {

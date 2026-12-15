@@ -33,6 +33,13 @@ concierge_fn = (
 house_base = (os.environ.get("LUXORA_HOUSE_API_BASE") or "").strip()
 house_token = (os.environ.get("LUXORA_HOUSE_API_TOKEN") or "").strip()
 ticket_cdn = (os.environ.get("TICKET_DEALS_CDN_BASE") or "").strip()
+# Customer / closed-test builds ALWAYS consume production destination manifests.
+# Preview catalog (acceptance cities) requires an explicit founder override:
+#   LUXORA_DESTINATION_CHANNEL=preview
+# Never default Codemagic to preview — unpublished destinations must not leak.
+dest_channel = (os.environ.get("LUXORA_DESTINATION_CHANNEL") or "production").strip().lower()
+if dest_channel not in ("production", "preview"):
+    dest_channel = "production"
 allow = (os.environ.get("ALLOW_MISSING_LUXORA_KEYS") or "").strip().lower() in (
     "1",
     "true",
@@ -57,6 +64,7 @@ payload = {
     "LUXORA_HOUSE_API_BASE": house_base,
     "LUXORA_HOUSE_API_TOKEN": house_token,
     "TICKET_DEALS_CDN_BASE": ticket_cdn,
+    "LUXORA_DESTINATION_CHANNEL": dest_channel,
 }
 with open(out, "w", encoding="utf-8") as f:
     json.dump(payload, f, ensure_ascii=False)

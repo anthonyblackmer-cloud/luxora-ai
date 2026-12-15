@@ -1,12 +1,16 @@
 import 'package:flutter/foundation.dart';
 import 'package:luxora_ai/data/orlando/orlando_addon_catalog.dart';
 import 'package:luxora_ai/services/paywall_bypass.dart';
+import 'package:luxora_ai/services/remote_destination_catalog.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _unlockedCitiesKey = 'luxora_unlocked_city_pack_ids';
 const _unlockedAddonsKey = 'luxora_unlocked_orlando_addon_ids';
 
 /// Tracks one-time city pack unlocks — IAP will call [unlockCity] on purchase.
+///
+/// Free destinations from the remote registry unlock without a store product
+/// and without writing a fake purchase into [_unlocked].
 class CityPackEntitlementStore extends ChangeNotifier {
   CityPackEntitlementStore._();
 
@@ -20,10 +24,18 @@ class CityPackEntitlementStore extends ChangeNotifier {
   Set<String> get unlockedCityIds => Set.unmodifiable(_unlocked);
   Set<String> get unlockedAddonIds => Set.unmodifiable(_unlockedAddons);
 
-  bool isUnlocked(String cityId) =>
-      PaywallBypass.enabled || hasStoredCityUnlock(cityId);
+  /// True when the destination is free in the remote registry (published).
+  bool isRemoteFreeDestination(String cityId) {
+    final remote = RemoteDestinationCatalog.instance.byId(cityId);
+    return remote != null && remote.isFree;
+  }
 
-  /// Purchased unlock only — ignores debug bypass flags.
+  bool isUnlocked(String cityId) =>
+      PaywallBypass.enabled ||
+      isRemoteFreeDestination(cityId) ||
+      hasStoredCityUnlock(cityId);
+
+  /// Purchased unlock only — ignores debug bypass and free remote grants.
   bool hasStoredCityUnlock(String cityId) => _unlocked.contains(cityId);
 
   bool isAddonUnlocked(String addonId) {

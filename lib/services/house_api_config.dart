@@ -29,6 +29,17 @@ abstract final class HouseApiConfig {
 
   static Uri healthUri() => Uri.parse('$normalizedBase/health');
 
+  static Uri destinationsManifestUri({String channel = 'production'}) =>
+      Uri.parse(
+        '$normalizedBase/v1/destinations/manifest'
+        '?channel=${Uri.encodeQueryComponent(channel)}',
+      );
+
+  static Uri destinationPackUri(String destinationId) => Uri.parse(
+        '$normalizedBase/v1/destinations/'
+        '${Uri.encodeComponent(destinationId)}/pack',
+      );
+
   static Uri intelligenceItineraryUri() =>
       Uri.parse('$normalizedBase/v1/intelligence/itinerary');
 

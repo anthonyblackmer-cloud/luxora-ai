@@ -3,10 +3,10 @@
  */
 
 const CHROME_RE =
-  /^(things to do|this season|start planning|stay (&|and|&amp;) save|explore by interest|interactive map|win a trip|report a problem|public safety|trash|recycling|parking|transportation|building|development|parks (&|and|&amp;) the environment|who should visit|holly jolly|cookie|subscribe|sign in|privacy|menu|search|home|about us|contact|newsletter|book now|shop|cart|login|log in|data title|nights of lights|breaking news|latest news|read more|see all|view all)$/i;
+  /^(things to do|this season|start planning|stay (&|and|&amp;) save|explore by interest|interactive map|win a trip|report a problem|public safety|trash|recycling|parking|transportation|building|development|parks (&|and|&amp;) the environment|who should visit|holly jolly|cookie|subscribe|sign in|privacy|menu|search|home|about us|contact|newsletter|book now|shop|cart|login|log in|data title|nights of lights|breaking news|latest news|read more|see all|view all|jump to content|see also|external links|further reading|works cited|references|notes|bibliography|sister city|sister cities|notable (people|residents)|print media|places of interest|get around|stay safe|go next|understand|get in|by plane|by train|by car|by bus|eat|drink|sleep|buy|connect|cope|respect|talk|history|demographics|geography|climate|government|economy|education|media|sports|health care|pre-?columbian era|colonial era|united states of america|new zealand|\d{4} census|\d+(st|nd|rd|th) century)$/i;
 
 const CHROME_CONTAINS_RE =
-  /\b(cookie|subscribe|sign[- ]?in|privacy policy|terms of use|accessibility statement|skip to content|javascript|enable cookies|breaking news)\b/i;
+  /\b(cookie|subscribe|sign[- ]?in|privacy policy|terms of use|accessibility statement|skip to content|jump to content|javascript|enable cookies|breaking news|external links|see also|further reading|works cited|sister cit)\b/i;
 
 export function isChromeCandidate(title) {
   const t = String(title || "").replace(/\s+/g, " ").trim();

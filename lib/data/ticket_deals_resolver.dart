@@ -11,6 +11,7 @@ import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/customer_facing_offer.dart';
 import 'package:luxora_ai/services/orlando_addon_service.dart';
+import 'package:luxora_ai/services/ticket_deals_remote_config.dart';
 import 'package:luxora_ai/services/ticket_deals_repository.dart';
 
 /// Unified ticket deal lookup — customer browse never falls back to estimated
@@ -43,17 +44,7 @@ abstract final class TicketDealsResolver {
   /// Deep-link / restore lookup — may consult legacy Dart catalogs for old IDs
   /// but still refuses estimated rows for customer presentation.
   static TicketDeal? byIdAnyCity(String id) {
-    for (final cityId in [
-      'orlando',
-      'miami',
-      'florida-keys',
-      'tampa-bay',
-      'st-augustine',
-      'naples',
-      'destin-30a',
-      'nyc',
-      'vegas',
-    ]) {
+    for (final cityId in TicketDealsRemoteConfig.supportedCityIds) {
       for (final d in TicketDealsRepository.instance.dealsForCity(cityId)) {
         if (d.id == id) {
           return CustomerFacingOffer.isCustomerFacing(d) ? d : null;

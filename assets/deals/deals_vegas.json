@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "vegas",
-  "updatedAt": "2026-12-15T05:16:18.491Z",
+  "updatedAt": "2026-12-15T05:26:34.755Z",
   "deals": [
     {
       "id": "deal-vegas-atomic-museum",
@@ -23,13 +23,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.056Z",
         "lastMaintainedAt": "2026-12-15T04:41:03.722Z",
         "termsFingerprint": "d86c26106635e2647bcf",
         "nextMaintenanceDueAt": "2026-12-18T04:41:03.720Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.056Z",
       "cityId": "vegas",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -47,7 +47,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.atomictestingmuseum.org/visit",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.056Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -67,7 +67,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.056Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.785Z",
         "lastContentCheckedAt": "2026-12-15T04:41:03.785Z",
@@ -88,7 +88,7 @@
       "customerFacing": false,
       "merchant": "visitlasvegas_deals",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.056Z",
       "location": "vegas",
       "offerDescription": "Winter Offer: Up to 20% Off Room Rates This is the perfect reason to stay, dine, play, and enjoy Las",
       "originalPriceUsd": 0,
@@ -103,7 +103,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.056Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "Winter Offer: Up to 20% Off Room Rates This is the perfect reason to stay, dine, play, and enjoy Las"
@@ -121,7 +121,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.791Z",
         "lastContentCheckedAt": "2026-12-15T04:41:03.791Z",
@@ -142,7 +142,7 @@
       "customerFacing": false,
       "merchant": "visitlasvegas_deals",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "location": "vegas",
       "offerDescription": "t & Casino Enjoy Up To 30% Off + $75 Daily Dining Credit Bright Lights and Dining Delights with this",
       "originalPriceUsd": 0,
@@ -157,7 +157,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "t & Casino Enjoy Up To 30% Off + $75 Daily Dining Credit Bright Lights and Dining Delights with this"
@@ -175,7 +175,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.793Z",
         "lastContentCheckedAt": "2026-12-15T04:41:03.793Z",
@@ -196,7 +196,7 @@
       "customerFacing": false,
       "merchant": "visitlasvegas_deals",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "location": "vegas",
       "offerDescription": "f outlets and restaurants! Valid For 01/12/2026 &ndash; 01/12/2027 Book Now Palms Casino Resort Let'",
       "originalPriceUsd": 0,
@@ -211,7 +211,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "f outlets and restaurants! Valid For 01/12/2026 &ndash; 01/12/2027 Book Now Palms Casino Resort Let'"
@@ -229,7 +229,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.797Z",
         "lastContentCheckedAt": "2026-12-15T04:41:03.797Z",
@@ -250,7 +250,7 @@
       "customerFacing": false,
       "merchant": "visitlasvegas_deals",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "location": "vegas",
       "offerDescription": "ceive Up To 26% Off Room Rates, $26 Dining Credit, and $26 Free Bet Get away to Vegas with our best ",
       "originalPriceUsd": 0,
@@ -265,7 +265,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "ceive Up To 26% Off Room Rates, $26 Dining Credit, and $26 Free Bet Get away to Vegas with our best "
@@ -284,7 +284,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.671Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "note": "Merchant/promo language on allowlisted page — prices not fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.797Z",
         "termsFingerprint": "39b7e88fe07e7ef69b1a",
@@ -304,7 +304,7 @@
       "cityId": "vegas",
       "offerDescription": "and Dining Delights with this exclusive Las Vegas deal—enjoy up to 30% off, plus a $75.00 daily dining credit at a large selection of",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.671Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "location": "vegas",
       "originalPriceUsd": 0,
       "discountedPriceUsd": 0,
@@ -318,7 +318,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.671Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "Las Vegas — promotional mention (unverified)"
@@ -336,7 +336,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.672Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:41:03.797Z",
         "termsFingerprint": "10a79d473141449fdb9e",
@@ -355,7 +355,7 @@
       "customerFacing": false,
       "merchant": "visitlasvegas_offers",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.672Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "location": "vegas",
       "offerDescription": "Here, you can&nbsp;book&nbsp;the latest deals directly through the hotels.",
       "originalPriceUsd": 0,
@@ -370,7 +370,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/hotels-casinos/hotel-deals-packages/",
       "supportingSource": "visitlasvegas_offers",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.672Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "Here, you can&nbsp;book&nbsp;the latest deals directly through the hotels."
@@ -394,7 +394,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:16:15.672Z",
+        "checkedAt": "2026-12-15T05:26:32.057Z",
         "offerKind": "verified_percentage_discount",
         "evidenceSnippet": "e=\"button\" > MGM Grand Hotel and Casino Winter Offer: Up to 20% Off Room Rates This is the perfect reason to stay, dine, play, and enjoy Las Vegas",
         "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented | QA repair: restore typed verified confidence",
@@ -417,7 +417,7 @@
       "eligibility": null,
       "offerDescription": "e=\"button\" > MGM Grand Hotel and Casino Winter Offer: Up to 20% Off Room Rates This is the perfect reason to stay, dine, play, and enjoy Las Vegas",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:16:15.672Z",
+      "expiresAt": "2026-12-29T05:26:32.057Z",
       "cityId": "vegas",
       "_claimIndex": 0,
       "location": "vegas",
@@ -431,7 +431,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visitlasvegas.com/deals/",
       "supportingSource": "visitlasvegas_deals",
-      "lastVerifiedAtUtc": "2026-12-15T05:16:15.672Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:26:32.057Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "20% off — e=\"button\" > MGM Grand Hotel and Casino Winter Offer: Up to 20% Off Ro"
@@ -448,8 +448,8 @@
   },
   "intelligence": {
     "reason": "startup",
-    "startedAt": "2026-12-15T05:14:07.072Z",
-    "finishedAt": "2026-12-15T05:16:18.491Z",
+    "startedAt": "2026-12-15T05:24:47.250Z",
+    "finishedAt": "2026-12-15T05:26:34.755Z",
     "probes": [
       {
         "dealId": "deal-vegas-atomic-museum",

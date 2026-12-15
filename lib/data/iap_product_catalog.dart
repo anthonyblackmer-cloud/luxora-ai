@@ -1,13 +1,19 @@
+import 'package:flutter/foundation.dart';
 import 'package:luxora_ai/data/city_pack_ui_catalog.dart';
+import 'package:luxora_ai/services/remote_destination_catalog.dart';
 
-/// Store product IDs — must match App Store Connect & Google Play Console.
+/// Store product IDs — bundled launch SKUs + remote associations.
 ///
 /// Bundle id: `com.luxora.luxoraAi`
+///
+/// Remote premium destinations may declare product IDs in the house registry.
+/// Store console product creation remains required for paid unlocks; that is
+/// not the same as a mobile application rebuild.
 abstract final class IapProductCatalog {
   static const _prefix = 'com.luxora.luxoraAi';
 
-  /// City packs offered for new purchase in the UI (Phase 1 growth markets).
-  static const launchCityIds = CityPackUiCatalog.uiVisibleCityIds;
+  /// City packs offered for new purchase in the UI (legacy launch set).
+  static const launchCityIds = CityPackUiCatalog.legacyVisibleCityIds;
 
   static const cityProducts = <String, String>{
     'orlando': '$_prefix.city.orlando',
@@ -25,21 +31,55 @@ abstract final class IapProductCatalog {
     'theme-parks': '$_prefix.addon.orlando_theme_parks',
   };
 
-  static Set<String> get allProductIds => {
-        ...cityProducts.values,
-        ...addonProducts.values,
-      };
+  static String? _remoteProductIdForCity(String cityId) {
+    final remote = RemoteDestinationCatalog.instance.byId(cityId);
+    if (remote == null || remote.isFree) return null;
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      return remote.iosProductId ?? remote.androidProductId;
+    }
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return remote.androidProductId ?? remote.iosProductId;
+    }
+    return remote.iosProductId ?? remote.androidProductId;
+  }
 
-  static bool hasStoreProductForCity(String cityId) =>
-      launchCityIds.contains(cityId) && cityProducts.containsKey(cityId);
+  static Set<String> get allProductIds {
+    final ids = <String>{
+      ...cityProducts.values,
+      ...addonProducts.values,
+    };
+    for (final d in RemoteDestinationCatalog.instance.destinations) {
+      if (d.isFree) continue;
+      if (d.iosProductId != null && d.iosProductId!.isNotEmpty) {
+        ids.add(d.iosProductId!);
+      }
+      if (d.androidProductId != null && d.androidProductId!.isNotEmpty) {
+        ids.add(d.androidProductId!);
+      }
+    }
+    return ids;
+  }
 
-  static String? productIdForCity(String cityId) => cityProducts[cityId];
+  static bool hasStoreProductForCity(String cityId) {
+    final remote = RemoteDestinationCatalog.instance.byId(cityId);
+    if (remote != null && remote.isFree) return false;
+    if (cityProducts.containsKey(cityId)) return true;
+    return _remoteProductIdForCity(cityId) != null;
+  }
+
+  static String? productIdForCity(String cityId) =>
+      cityProducts[cityId] ?? _remoteProductIdForCity(cityId);
 
   static String? productIdForAddon(String addonId) => addonProducts[addonId];
 
   static String? cityIdForProduct(String productId) {
     for (final entry in cityProducts.entries) {
       if (entry.value == productId) return entry.key;
+    }
+    for (final d in RemoteDestinationCatalog.instance.destinations) {
+      if (d.iosProductId == productId || d.androidProductId == productId) {
+        return d.destinationId;
+      }
     }
     return null;
   }

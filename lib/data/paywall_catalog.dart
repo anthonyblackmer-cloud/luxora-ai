@@ -1,7 +1,8 @@
 ﻿import 'package:luxora_ai/data/city_pack_ui_catalog.dart';
 import 'package:luxora_ai/models/paywall/paywall_city_offer.dart';
+import 'package:luxora_ai/services/remote_destination_catalog.dart';
 
-/// Bundled city-pack offers â€” swap JSON/admin pipeline later without UI changes.
+/// City-pack offers — bundled legacy + remote destination registry.
 abstract final class PaywallCatalog {
   static const defaultPriceUsd = 9.99;
 
@@ -136,17 +137,43 @@ abstract final class PaywallCatalog {
     ),
   };
 
+  static PaywallCityOffer _offerFromRemote(String cityId) {
+    final remote = RemoteDestinationCatalog.instance.byId(cityId);
+    if (remote == null) {
+      return PaywallCityOffer(
+        cityId: cityId,
+        cityName: cityId,
+        regionLabel: '',
+        heroUnsplashId: 'xEaAoizNFV8',
+        priceUsd: defaultPriceUsd,
+        vacationCostMinUsd: 1000,
+        vacationCostMaxUsd: 4000,
+      );
+    }
+    return PaywallCityOffer(
+      cityId: remote.destinationId,
+      cityName: remote.city,
+      regionLabel: remote.region,
+      heroUnsplashId: remote.unsplashId ?? 'xEaAoizNFV8',
+      priceUsd: remote.isFree ? 0 : defaultPriceUsd,
+      vacationCostMinUsd: 1000,
+      vacationCostMaxUsd: 4000,
+    );
+  }
+
   static PaywallCityOffer offerFor(String cityId) =>
-      offers[cityId] ?? offers['orlando']!;
+      offers[cityId] ?? _offerFromRemote(cityId);
 
-  static bool isSupported(String cityId) => offers.containsKey(cityId);
+  static bool isSupported(String cityId) =>
+      offers.containsKey(cityId) ||
+      RemoteDestinationCatalog.instance.byId(cityId) != null;
 
-  /// Destinations travelers can pick in the UI (subset of [offers]).
+  /// Destinations travelers can pick in the UI (remote SoT + legacy).
   static List<PaywallCityOffer> get uiSelectableOffers {
-    final list = offers.values
-        .where((o) => CityPackUiCatalog.isVisibleInUi(o.cityId))
-        .toList()
-      ..sort((a, b) {
+    final ids = CityPackUiCatalog.uiSelectableCityIds;
+    final list = <PaywallCityOffer>[
+      for (final id in ids) offerFor(id),
+    ]..sort((a, b) {
         final byRegion = a.regionLabel.compareTo(b.regionLabel);
         if (byRegion != 0) return byRegion;
         return a.cityName.compareTo(b.cityName);

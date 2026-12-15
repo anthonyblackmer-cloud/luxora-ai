@@ -1,0 +1,59 @@
+{
+  "schema": "luxora_destination_registry_v1",
+  "description": "Authoritative house destination registry — research, publication, entitlements, and mobile manifest.",
+  "publicationStatus": [
+    "draft",
+    "research_only",
+    "published_preview",
+    "published_production",
+    "suspended"
+  ],
+  "accessTier": ["free", "premium"],
+  "channels": {
+    "production": ["published_production"],
+    "preview": ["published_production", "published_preview"]
+  },
+  "record": {
+    "destinationId": "string slug, permanent",
+    "city": "string",
+    "region": "string state or region",
+    "country": "string ISO or name",
+    "geo": {
+      "hubLat": "number",
+      "hubLng": "number",
+      "radiusMiles": "number",
+      "bbox": "optional [west,south,east,north]"
+    },
+    "timezone": "IANA tz",
+    "currency": "ISO 4217",
+    "descriptions": { "<locale>": "string" },
+    "imagery": { "heroUrl": "string?", "attribution": "string?", "unsplashId": "string?" },
+    "researchEnabled": "boolean — independent of publication",
+    "readiness": { "score": "0-100", "deficiencies": ["string"] },
+    "accessTier": "free|premium",
+    "iap": { "iosProductId": "string?", "androidProductId": "string?" },
+    "publicationStatus": "enum",
+    "contentVersion": "integer monotonic",
+    "updatedAtUtc": "ISO-8601",
+    "suspendedAtUtc": "ISO-8601?",
+    "rollbackToVersion": "integer?",
+    "legacyBundled": "boolean — offline fallback exists in app"
+  },
+  "endpoints": {
+    "adminList": "GET /v1/destinations/admin",
+    "enroll": "POST /v1/destinations/admin/enroll",
+    "patch": "PATCH /v1/destinations/admin/{id}",
+    "publish": "POST /v1/destinations/admin/{id}/publish",
+    "suspend": "POST /v1/destinations/admin/{id}/suspend",
+    "republish": "POST /v1/destinations/admin/{id}/republish",
+    "manifest": "GET /v1/destinations/manifest?channel=production|preview",
+    "pack": "GET /v1/destinations/{id}/pack"
+  },
+  "principles": [
+    "House registry is source of truth; UI_SUPPORTED_DESTINATIONS is seed-only.",
+    "Research enrollment is independent of customer publication.",
+    "Never fabricate content to satisfy readiness.",
+    "Free destinations unlock without store SKUs; premium still requires store products.",
+    "Production publish of acceptance cities requires explicit founder OK."
+  ]
+}

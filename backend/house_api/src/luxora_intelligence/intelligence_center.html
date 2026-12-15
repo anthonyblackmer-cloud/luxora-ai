@@ -171,45 +171,181 @@
       `;
     }
 
-    function renderDestinations(list) {
+    async function postJson(path, body) {
+      return api(path, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+    }
+    async function patchJson(path, body) {
+      return api(path, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body || {}),
+      });
+    }
+
+    async function renderDestinations(list) {
+      let registry = { destinations: [] };
+      try {
+        registry = await api("/v1/destinations/admin");
+      } catch (e) {
+        registry = { error: String(e.message || e) };
+      }
+      const researchById = Object.fromEntries(
+        (list || []).map((d) => [d.cityId, d]),
+      );
+      const rows = registry.destinations || [];
       $("tab-destinations").innerHTML = `
         <div class="panel">
-          <p class="muted">Click a destination for depth, gaps, and facet coverage. New UI-supported cities auto-enroll via registry.</p>
+          <p class="muted"><strong>House registry is source of truth.</strong>
+            Research enrollment is independent of customer publication.
+            Preview ≠ production. Acceptance cities must not be published to production without founder OK.
+            Customer apps with <code>LUXORA_DESTINATION_CHANNEL=preview</code> see preview-published destinations.</p>
+          <h2>Enroll destination</h2>
+          <div class="row" style="align-items:flex-end">
+            <label class="muted">City<br/><input id="enrollCity" placeholder="Frankenmuth" /></label>
+            <label class="muted">State / region<br/><input id="enrollRegion" placeholder="Michigan" /></label>
+            <label class="muted">Country<br/><input id="enrollCountry" value="United States" /></label>
+            <label class="muted">Access<br/>
+              <select id="enrollTier"><option value="premium">premium</option><option value="free">free</option></select>
+            </label>
+            <label class="muted">Research<br/>
+              <select id="enrollResearch"><option value="true">on</option><option value="false">off</option></select>
+            </label>
+            <button type="button" class="action" id="enrollBtn">Enroll</button>
+          </div>
+          <p id="enrollMsg" class="muted"></p>
+        </div>
+        <div class="panel">
+          <h2>Registry (${rows.length})</h2>
+          ${registry.error ? `<p class="bad">${registry.error}</p>` : ""}
           <table>
             <thead><tr>
-              <th>Destination</th><th>Status</th><th>Ready</th><th>Awaiting</th><th>Rejected</th>
-              <th>Outside catalog</th><th>Last research</th><th>Gap</th>
+              <th>Destination</th><th>Publication</th><th>Research</th><th>Tier</th>
+              <th>Ready score</th><th>Lane ready</th><th>Actions</th>
             </tr></thead>
             <tbody>
-              ${(list || []).map((d) => `
-                <tr>
-                  <td><a class="city" data-city="${d.cityId}">${d.cityName}</a></td>
-                  <td>${d.status}${d.researchEligible ? "" : ' <span class="pill">not eligible</span>'}</td>
-                  <td class="ok">${d.laneCounts?.itinerary_ready ?? 0}</td>
-                  <td class="pend">${d.laneCounts?.awaiting_corroboration ?? 0}</td>
-                  <td class="bad">${d.laneCounts?.rejected ?? 0}</td>
-                  <td>${d.outsideCatalogN ?? 0}</td>
-                  <td>${d.lastResearchAtUtc ? d.lastResearchAtUtc.slice(0, 16) : "—"}</td>
-                  <td>${d.outstandingDeficiency || "—"}</td>
-                </tr>`).join("")}
+              ${rows.map((d) => {
+                const r = researchById[d.destinationId] || {};
+                return `<tr data-id="${d.destinationId}">
+                  <td>
+                    <a class="city" data-city="${d.destinationId}">${d.city}</a>
+                    <div class="muted">${d.region || ""}${d.country ? ", " + d.country : ""}</div>
+                  </td>
+                  <td><span class="pill">${d.publicationStatus}</span></td>
+                  <td>${d.researchEnabled ? '<span class="ok">on</span>' : '<span class="pend">off</span>'}</td>
+                  <td>${d.accessTier}</td>
+                  <td>${d.readiness?.score ?? 0}</td>
+                  <td class="ok">${r.laneCounts?.itinerary_ready ?? 0}</td>
+                  <td style="white-space:nowrap">
+                    <button type="button" class="ghost dest-research" data-id="${d.destinationId}" data-on="${d.researchEnabled ? "0" : "1"}">${d.researchEnabled ? "Pause research" : "Assign research"}</button>
+                    <button type="button" class="ghost dest-tier" data-id="${d.destinationId}" data-tier="${d.accessTier === "free" ? "premium" : "free"}">Make ${d.accessTier === "free" ? "premium" : "free"}</button>
+                    <button type="button" class="ghost dest-pub" data-id="${d.destinationId}" data-ch="preview">Publish preview</button>
+                    <button type="button" class="ghost dest-pub" data-id="${d.destinationId}" data-ch="production">Publish production</button>
+                    <button type="button" class="ghost dest-suspend" data-id="${d.destinationId}">Suspend</button>
+                    <button type="button" class="ghost dest-repub" data-id="${d.destinationId}">Republication</button>
+                  </td>
+                </tr>`;
+              }).join("") || "<tr><td colspan='7'>No destinations in registry</td></tr>"}
             </tbody>
           </table>
           <div id="destDetail" class="muted" style="margin-top:0.85rem"></div>
         </div>`;
+
+      $("enrollBtn")?.addEventListener("click", async () => {
+        const city = ($("enrollCity")?.value || "").trim();
+        const region = ($("enrollRegion")?.value || "").trim();
+        const country = ($("enrollCountry")?.value || "United States").trim();
+        const accessTier = $("enrollTier")?.value || "premium";
+        const researchEnabled = ($("enrollResearch")?.value || "true") === "true";
+        $("enrollMsg").textContent = "Enrolling…";
+        try {
+          const res = await postJson("/v1/destinations/admin/enroll", {
+            city, region, country, accessTier, researchEnabled,
+            publicationStatus: "research_only",
+          });
+          $("enrollMsg").textContent =
+            `Enrolled ${res.destination?.destinationId} — research ${researchEnabled ? "on" : "off"}, not customer-published.`;
+          const b = await api("/v1/intelligence/center/bundle");
+          bundle = b;
+          renderDestinations(b.destinations);
+        } catch (e) {
+          $("enrollMsg").textContent = "Enroll failed: " + (e.message || e);
+        }
+      });
+
+      const reload = async () => {
+        const b = await api("/v1/intelligence/center/bundle");
+        bundle = b;
+        await renderDestinations(b.destinations);
+      };
+
+      $("tab-destinations").querySelectorAll(".dest-research").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await patchJson("/v1/destinations/admin/" + btn.dataset.id, {
+            researchEnabled: btn.dataset.on === "1",
+          });
+          await reload();
+        });
+      });
+      $("tab-destinations").querySelectorAll(".dest-tier").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await patchJson("/v1/destinations/admin/" + btn.dataset.id, {
+            accessTier: btn.dataset.tier,
+          });
+          await reload();
+        });
+      });
+      $("tab-destinations").querySelectorAll(".dest-pub").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ch = btn.dataset.ch;
+          if (ch === "production") {
+            const ok = confirm(
+              "Publish " + btn.dataset.id + " to PRODUCTION customer manifests? Preview is preferred for acceptance tests.",
+            );
+            if (!ok) return;
+          }
+          await postJson("/v1/destinations/admin/" + btn.dataset.id + "/publish", {
+            channel: ch,
+          });
+          await reload();
+        });
+      });
+      $("tab-destinations").querySelectorAll(".dest-suspend").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await postJson("/v1/destinations/admin/" + btn.dataset.id + "/suspend", {});
+          await reload();
+        });
+      });
+      $("tab-destinations").querySelectorAll(".dest-repub").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await postJson("/v1/destinations/admin/" + btn.dataset.id + "/republish", {
+            channel: "preview",
+          });
+          await reload();
+        });
+      });
+
       $("tab-destinations").querySelectorAll("a.city").forEach((a) => {
         a.addEventListener("click", async () => {
           const detail = await api("/v1/intelligence/center/destination/" + a.dataset.city);
+          const admin = rows.find((d) => d.destinationId === a.dataset.city);
           const f = detail.facets || {};
           $("destDetail").innerHTML = `
             <h2>${detail.destination?.cityName || a.dataset.city}</h2>
+            <p>Publication: <strong>${admin?.publicationStatus || "—"}</strong> · Tier: <strong>${admin?.accessTier || "—"}</strong>
+               · Research: <strong>${admin?.researchEnabled ? "on" : "off"}</strong>
+               · contentVersion ${admin?.contentVersion ?? "—"}</p>
+            <p>IAP iOS: ${admin?.iap?.iosProductId || "—"} · Android: ${admin?.iap?.androidProductId || "—"}</p>
+            <p>Hub: ${admin?.geo?.hubLat}, ${admin?.geo?.hubLng} · ${admin?.timezone || ""} · ${admin?.currency || ""}</p>
+            <p>Deficiencies: ${(admin?.readiness?.deficiencies || []).join("; ") || "none listed"}</p>
             <p>Freshness: ${detail.researchDepth?.knowledgeFreshness || "—"} · Ready: ${detail.researchDepth?.recommendationReadiness ?? "—"}</p>
             <p>Facets — restaurants ${f.restaurants}, attractions ${f.attractions}, stays ${f.accommodations},
                hidden gems ${f.hiddenGems}, local ready ${f.localExperiences}, seasonal ${f.seasonalEvents},
                transit ${f.transportation}. Tickets: ${f.ticketPricing?.note || "—"}</p>
             <p>Category gaps: ${(detail.categoryGaps || []).join(", ") || "none listed"}</p>
-            <p>Origins: ${JSON.stringify(detail.knowledgeOrigins || {})}</p>
-            <p>Emergent geo (not in bootstrap map): ${(detail.geographicCoverage?.emergentAreas || []).slice(0, 8).map((a) => a.name).join(", ") || "—"}</p>
-            <p>Never complete: ${detail.geographicCoverage?.neverComplete ? "yes" : "—"} · lifetime limit: ${detail.geographicCoverage?.lifetimeResearchLimit ?? "none"}</p>
             <p>Weakness: ${detail.weaknessesAndGaps?.detail || detail.weaknessesAndGaps?.outstandingDeficiency || "—"}</p>
             <p>Next: ${detail.weaknessesAndGaps?.nextPriority || "—"}</p>`;
         });

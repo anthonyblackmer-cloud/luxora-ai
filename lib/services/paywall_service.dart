@@ -29,12 +29,21 @@ abstract final class PaywallService {
     return PaywallCatalog.offerFor(id);
   }
 
-  static bool needsUnlock(String cityId) =>
-      !CityPackEntitlementStore.instance.hasStoredCityUnlock(cityId);
+  static bool needsUnlock(String cityId) {
+    if (CityPackEntitlementStore.instance.isRemoteFreeDestination(cityId)) {
+      return false;
+    }
+    return !CityPackEntitlementStore.instance.hasStoredCityUnlock(cityId);
+  }
 
-  /// Whether this city has a live App Store / Play product (launch packs only).
-  static bool hasStoreListing(String cityId) =>
-      IapProductCatalog.hasStoreProductForCity(cityId);
+  /// Whether this city has a live App Store / Play product.
+  /// Free remote destinations never require a store listing.
+  static bool hasStoreListing(String cityId) {
+    if (CityPackEntitlementStore.instance.isRemoteFreeDestination(cityId)) {
+      return false;
+    }
+    return IapProductCatalog.hasStoreProductForCity(cityId);
+  }
 
   static String? storePriceForCity(String cityId) =>
       IapPurchaseService.instance.localizedPriceForCity(cityId);

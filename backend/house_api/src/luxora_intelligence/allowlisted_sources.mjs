@@ -13,6 +13,69 @@ export const SOURCE_POLICY = {
   preferPrimaryOperationalSources: true,
 };
 
+/**
+ * Destination-neutral fallbacks when a city has no curated allowlist entry.
+ * Used so net-new enrollments (Frankenmuth, etc.) research without per-city
+ * engineering. Wikipedia / Wikivoyage are public encyclopedia sources —
+ * individual article text still requires corroboration before itinerary_ready.
+ */
+export function genericSourcesForDestination({
+  destinationId,
+  city,
+  region,
+  country = "United States",
+} = {}) {
+  const cityName = String(city || destinationId || "").trim();
+  if (!cityName) return [];
+  const regionName = String(region || "").trim();
+  const wikiTitle = regionName
+    ? `${cityName.replace(/\s+/g, "_")},_${regionName.replace(/\s+/g, "_")}`
+    : cityName.replace(/\s+/g, "_");
+  const voyageTitle = cityName.replace(/\s+/g, "_");
+  const us = /united states|usa|u\.s\./i.test(String(country || ""));
+  const out = [
+    {
+      id: `wikipedia_${destinationId || voyageTitle}`,
+      name: `Wikipedia — ${cityName}`,
+      url: `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle).replace(/%2C/g, ",")}`,
+      kind: "encyclopedia",
+      use: ["attractions", "history", "overview"],
+      note: "Encyclopedia overview — not primary operational hours; corroborate before itinerary_ready",
+    },
+    {
+      id: `wikivoyage_${destinationId || voyageTitle}`,
+      name: `Wikivoyage — ${cityName}`,
+      url: `https://en.wikivoyage.org/wiki/${encodeURIComponent(voyageTitle)}`,
+      kind: "travel_guide",
+      use: ["attractions", "dining", "see", "do"],
+      note: "Community travel guide — verify with primary sources",
+    },
+  ];
+  if (us && regionName) {
+    out.push({
+      id: `visit_${destinationId || voyageTitle}_state_hint`,
+      name: `State tourism search context — ${regionName}`,
+      url: `https://en.wikipedia.org/wiki/${encodeURIComponent(regionName.replace(/\s+/g, "_"))}`,
+      kind: "encyclopedia",
+      use: ["regions", "context"],
+      note: "Regional context only; propose official CVB sources via source registry when identified",
+    });
+  }
+  return out;
+}
+
+/** Resolve allowlisted + generic sources for any enrolled destination. */
+export function sourcesForDestination(cityId, meta = {}) {
+  const curated = DESTINATION_SOURCE_ALLOWLIST[cityId] || [];
+  if (curated.length) return curated;
+  return genericSourcesForDestination({
+    destinationId: cityId,
+    city: meta.city || meta.cityName || cityId,
+    region: meta.region,
+    country: meta.country,
+  });
+}
+
 /** Official / tourism-authority style sources (research allowlist). */
 export const DESTINATION_SOURCE_ALLOWLIST = {
   orlando: [

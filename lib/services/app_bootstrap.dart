@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:luxora_ai/models/city_pack/city_pack.dart';
 import 'package:luxora_ai/services/active_day_flow_store.dart';
 import 'package:luxora_ai/services/active_trip_plan_store.dart';
 import 'package:luxora_ai/services/city_pack_entitlement_store.dart';
@@ -14,6 +15,7 @@ import 'package:luxora_ai/services/home_base_store.dart';
 import 'package:luxora_ai/services/iap_purchase_service.dart';
 import 'package:luxora_ai/services/paywall_bypass.dart';
 import 'package:luxora_ai/services/places_repository.dart';
+import 'package:luxora_ai/services/remote_destination_catalog.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
 import 'package:luxora_ai/services/saved_trips_store.dart';
 import 'package:luxora_ai/services/supabase_bootstrap.dart';
@@ -24,6 +26,7 @@ import 'package:luxora_ai/services/unsplash_photo_registry.dart';
 /// Minimal work before [runApp]; everything else loads after the first frame.
 abstract final class AppBootstrap {
   static Future<void> prepareForFirstFrame() async {
+    await RemoteDestinationCatalog.instance.loadCached();
     await CityPackRegistry.instance.load();
     await CityPackEntitlementStore.instance.load();
     if (PaywallBypass.forcePreviewMode) {
@@ -33,6 +36,9 @@ abstract final class AppBootstrap {
   }
 
   static Future<void> loadDeferredServices() async {
+    // Refresh remote destination registry before pickers / deals / IAP query.
+    unawaited(_refreshRemoteDestinations());
+
     await Future.wait([
       UnsplashPhotoRegistry.instance.ensureLoaded(),
       CityPackEntitlementStore.instance.load(),
@@ -59,5 +65,21 @@ abstract final class AppBootstrap {
     }
     await PlacesRepository.instance.initialize();
     await CityPackSync.bootstrapAfterLoad();
+  }
+
+  static Future<void> _refreshRemoteDestinations() async {
+    final catalog = RemoteDestinationCatalog.instance;
+    final ok = await catalog.refresh();
+    if (!ok && catalog.destinations.isEmpty) return;
+    final packs = <CityPack>[];
+    for (final d in catalog.destinations) {
+      if (d.legacyBundled) continue;
+      final fetched = await catalog.fetchPack(d.destinationId);
+      final pack = fetched ?? catalog.syntheticPack(d.destinationId);
+      if (pack != null) packs.add(pack);
+    }
+    await CityPackRegistry.instance.mergeRemoteCatalog(packs);
+    // Re-query store products so newly associated premium SKUs are discovered.
+    unawaited(IapPurchaseService.instance.refreshProducts());
   }
 }

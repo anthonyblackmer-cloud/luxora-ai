@@ -30,11 +30,25 @@ const BASE_SUPPORTED_CITIES = ["orlando", "miami"];
 function discoverDealCities() {
   const ids = new Set(BASE_SUPPORTED_CITIES);
   try {
-    const {
-      UI_SUPPORTED_DESTINATIONS,
-    } = requireCompatibleRegistry();
-    for (const d of UI_SUPPORTED_DESTINATIONS || []) {
-      if (d?.cityId) ids.add(d.cityId);
+    // Dynamic import avoided at top-level to keep deals store loadable alone;
+    // read durable registry file directly when present.
+    const registryPath = path.join(
+      LOCAL,
+      "intelligence",
+      "destination_registry.json",
+    );
+    if (existsSync(registryPath)) {
+      const doc = JSON.parse(readFileSync(registryPath, "utf8"));
+      for (const d of doc.destinations || []) {
+        if (
+          d?.destinationId &&
+          (d.researchEnabled === true ||
+            d.publicationStatus === "published_production" ||
+            d.publicationStatus === "published_preview")
+        ) {
+          ids.add(d.destinationId);
+        }
+      }
     }
   } catch {
     /* registry optional at cold import */
@@ -52,24 +66,6 @@ function discoverDealCities() {
     }
   }
   return [...ids];
-}
-
-function requireCompatibleRegistry() {
-  // ESM sync import via createRequire pattern avoided — dynamic read of registry file
-  // is done lazily in getter; for module load use static UI list mirror.
-  return {
-    UI_SUPPORTED_DESTINATIONS: [
-      { cityId: "orlando" },
-      { cityId: "miami" },
-      { cityId: "florida-keys" },
-      { cityId: "tampa-bay" },
-      { cityId: "st-augustine" },
-      { cityId: "naples" },
-      { cityId: "destin-30a" },
-      { cityId: "vegas" },
-      { cityId: "nyc" },
-    ],
-  };
 }
 
 /** Mutable list refreshed when dealsDir() / publish runs. */
