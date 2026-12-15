@@ -345,284 +345,287 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moreCardWeatherSub => 'Tahmine duyarlı gün rehberliği';
 
   @override
-  String get savingsCenterTitle => 'Savings Center';
+  String get savingsCenterTitle => 'Tasarruf Merkezi';
 
   @override
-  String get savingsCenterBrowse => 'Browse';
+  String get savingsCenterBrowse => 'Göz at';
 
   @override
-  String get savingsCenterMySavings => 'My Savings';
+  String get savingsCenterMySavings => 'Tasarruflarım';
 
   @override
-  String get savingsCenterEyebrow => 'SAVINGS CENTER';
+  String get savingsCenterEyebrow => 'TASARRUF MERKEZİ';
 
   @override
   String savingsCenterLiveUpdated(String when, String source) {
-    return 'Live offers · updated $when · $source';
+    return 'Canlı teklifler · güncellendi $when · $source';
   }
 
   @override
   String get savingsCenterPullToRefresh =>
-      'Pull to refresh live verified offers';
+      'Canlı doğrulanmış teklifleri yenilemek için çekin';
 
   @override
   String get savingsCenterRefreshIssue =>
-      'Refresh issue — showing last known offers';
+      'Yenileme sorunu — son bilinen teklifleri gösteriyor';
 
   @override
   String get savingsCenterEmptyFilter =>
-      'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.';
+      'Bu filtre için şu anda doğrulanmış müşteri teklifleri yok. Luxora resmi promosyonları araştırmaya devam ediyor.';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
-    return 'Potential saved offers: $count · Customer-confirmed: $amount (separate from estimates)';
+    return 'Potansiyel tasarruf edilen teklifler: $count · Müşteri onaylı: $amount (tahminlerden ayrı)';
   }
 
   @override
-  String get savingsCenterExpiringSoon => 'Expiring soon';
+  String get savingsCenterExpiringSoon => 'Yakında sona eriyor';
 
   @override
-  String get savingsCenterExpiresSoon => 'Expires soon';
+  String get savingsCenterExpiresSoon => 'Yakında sona eriyor';
 
   @override
-  String get savingsCenterSavedForTrips => 'Saved for trips';
+  String get savingsCenterSavedForTrips => 'Seyahatler için kaydedildi';
 
   @override
   String get savingsCenterSaveHint =>
-      'Save offers from Browse or Concierge to collect them here.';
+      'Burada toplamak için Göz at veya Concierge\'den teklifleri kaydedin.';
 
   @override
-  String get savingsCenterSummaryDownloaded => 'Summary downloaded';
+  String get savingsCenterSummaryDownloaded => 'Özet indirildi';
 
   @override
-  String get savingsCenterCouponDownloaded => 'Coupon downloaded';
+  String get savingsCenterCouponDownloaded => 'Kupon indirildi';
 
   @override
-  String get savingsCenterRedeemed => 'Redeemed';
+  String get savingsCenterRedeemed => 'Kullanıldı';
 
   @override
   String savingsCenterConfirmedUsd(String amount) {
-    return 'Confirmed $amount';
+    return 'Onaylı $amount';
   }
 
   @override
   String get savingsFilterAll => 'All';
 
   @override
-  String get savingsFilterNearby => 'Nearby';
+  String get savingsFilterNearby => 'Yakınlarda';
 
   @override
-  String get savingsFilterAccommodation => 'Stays / B&B';
+  String get savingsFilterAccommodation => 'Konaklama / B&B';
 
   @override
-  String get savingsFilterDining => 'Restaurants';
+  String get savingsFilterDining => 'Restoranlar';
 
   @override
   String get savingsFilterAttractions => 'Attractions';
 
   @override
-  String get savingsFilterRecreation => 'Mini golf / recreation';
+  String get savingsFilterRecreation => 'Mini golf / rekreasyon';
 
   @override
-  String get savingsFilterEntertainment => 'Entertainment';
+  String get savingsFilterEntertainment => 'Eğlence';
 
   @override
-  String get savingsFilterTransport => 'Transport';
+  String get savingsFilterTransport => 'Ulaşım';
 
   @override
-  String get savingsFilterShopping => 'Shopping';
+  String get savingsFilterShopping => 'Alışveriş';
 
   @override
-  String get savingsFilterFamily => 'Family';
+  String get savingsFilterFamily => 'Aile';
 
   @override
-  String get savingsFilterFree => 'Free';
+  String get savingsFilterFree => 'Ücretsiz';
 
   @override
-  String get savingsFilterEligibility => 'Eligibility';
+  String get savingsFilterEligibility => 'Uygunluk';
 
   @override
   String get savingsFilterNew => 'New';
 
   @override
-  String get savingsFilterExpiring => 'Expiring';
+  String get savingsFilterExpiring => 'Sona eriyor';
 
   @override
-  String get savingsOfferSave => 'Save offer';
+  String get savingsOfferSave => 'Teklifi kaydet';
 
   @override
-  String get savingsOfferSaved => 'Saved';
+  String get savingsOfferSaved => 'Kaydedildi';
 
   @override
-  String get savingsOfferOpenBooking => 'Open booking link';
+  String get savingsOfferOpenBooking => 'Rezervasyon bağlantısını aç';
 
   @override
-  String get savingsOfferDirections => 'Directions';
+  String get savingsOfferDirections => 'Yol tarifi';
 
   @override
-  String get savingsOfferAddItinerary => 'Add to itinerary';
+  String get savingsOfferAddItinerary => 'Güzergaha ekle';
 
   @override
-  String get savingsOfferShare => 'Share';
+  String get savingsOfferShare => 'Paylaş';
 
   @override
-  String get savingsOfferDownloadCoupon => 'Download coupon';
+  String get savingsOfferDownloadCoupon => 'Kuponu indir';
 
   @override
-  String get savingsOfferDownloadSummary => 'Download summary';
+  String get savingsOfferDownloadSummary => 'Özeti indir';
 
   @override
-  String get savingsOfferMarkRedeemed => 'Mark redeemed';
+  String get savingsOfferMarkRedeemed => 'Kullanıldı olarak işaretle';
 
   @override
   String get savingsOfferLinkedItinerary =>
-      'Offer linked for itinerary planning';
+      'Güzergah planlaması için teklif bağlantılı';
 
   @override
   String get savingsOfferSummarySaved =>
-      'Informational summary saved (not a merchant coupon)';
+      'Bilgilendirme özeti kaydedildi (bir satıcı kuponu değil)';
 
   @override
-  String get savingsOfferCouponSaved => 'Merchant coupon downloaded';
+  String get savingsOfferCouponSaved => 'Tüccar kuponu indirildi';
 
   @override
-  String get savingsOfferMarkedRedeemed => 'Marked redeemed';
+  String get savingsOfferMarkedRedeemed => 'İşaretlendi kullanıldı';
 
   @override
-  String get savingsOfferConfirmSavingsTitle => 'Confirm savings (optional)';
+  String get savingsOfferConfirmSavingsTitle =>
+      'Tasarrufları onayla (isteğe bağlı)';
 
   @override
-  String get savingsOfferConfirmSavingsHint => 'USD you actually saved';
+  String get savingsOfferConfirmSavingsHint =>
+      'Gerçekten tasarruf ettiğiniz USD';
 
   @override
-  String get savingsOfferSkip => 'Skip';
+  String get savingsOfferSkip => 'Atla';
 
   @override
-  String get savingsOfferSaveAction => 'Save';
+  String get savingsOfferSaveAction => 'Kaydet';
 
   @override
-  String get savingsOfferPromoCopied => 'Promo code copied';
+  String get savingsOfferPromoCopied => 'Promo kodu kopyalandı';
 
   @override
-  String get savingsOfferCopyCode => 'Copy code';
+  String get savingsOfferCopyCode => 'Kodu kopyala';
 
   @override
   String savingsOfferCodeLabel(String code) {
-    return 'Code: $code';
+    return 'Kod: $code';
   }
 
   @override
   String savingsOfferEligibilityConfirm(String detail) {
-    return 'Eligibility: $detail — confirm before claiming';
+    return 'Uygunluk: $detail — talep etmeden önce onaylayın';
   }
 
   @override
   String savingsOfferEligibility(String detail) {
-    return 'Eligibility: $detail';
+    return 'Uygunluk: $detail';
   }
 
   @override
   String savingsOfferBlackouts(String detail) {
-    return 'Blackouts: $detail';
+    return 'Kapatmalar: $detail';
   }
 
   @override
   String savingsOfferExpires(String when) {
-    return 'Expires $when';
+    return '$when tarihinde sona eriyor';
   }
 
   @override
   String savingsOfferVerified(String when) {
-    return 'Verified $when';
+    return '$when tarihinde onaylandı';
   }
 
   @override
-  String get savingsOfferMerchantConfirmed => 'Merchant-confirmed';
+  String get savingsOfferMerchantConfirmed => 'Tüccar tarafından onaylandı';
 
   @override
   String get savingsOfferPermanentAmenity =>
-      'Permanent amenity (not a promotional discount)';
+      'Kalıcı olanak (promosyon indirimi değil)';
 
   @override
   String get savingsOfferMerchantCouponAvailable =>
-      'Merchant-authorized coupon materials available';
+      'Tüccar onaylı kupon materyalleri mevcut';
 
   @override
   String get savingsOfferInformationalSummary =>
-      'Informational offer summary available — not a merchant-issued coupon';
+      'Bilgilendirici teklif özeti mevcut — tüccar tarafından verilmiş kupon değil';
 
   @override
-  String get mapMyLocation => 'My location';
+  String get mapMyLocation => 'Konumum';
 
   @override
-  String get mapShowDestination => 'Show destination';
+  String get mapShowDestination => 'Hedefi göster';
 
   @override
   String get mapLocationServicesOff =>
-      'Location services are off. Destination map still works.';
+      'Konum hizmetleri kapalı. Hedef haritası yine de çalışıyor.';
 
   @override
   String get mapLocationPermissionDenied =>
-      'Location permission denied. Destination map still works.';
+      'Konum izni reddedildi. Hedef haritası yine de çalışıyor.';
 
   @override
   String get mapLocationUnavailable =>
-      'Could not get your location. Destination map still works.';
+      'Konumunuzu alamadık. Hedef haritası yine de çalışıyor.';
 
   @override
-  String get settingsDeleteAccountTitle => 'Delete account & local data';
+  String get settingsDeleteAccountTitle => 'Hesabı ve yerel verileri sil';
 
   @override
   String get settingsDeleteAccountSubtitle =>
-      'Removes trips, saved offers, and preferences from this device. Purchases can be restored later.';
+      'Bu cihazdan seyahatleri, kaydedilmiş teklifleri ve tercihleri kaldırır. Satın alımlar daha sonra geri yüklenebilir.';
 
   @override
-  String get settingsDeleteAccountConfirmTitle => 'Delete your Luxora data?';
+  String get settingsDeleteAccountConfirmTitle =>
+      'Luxora verilerinizi silmek istiyor musunuz?';
 
   @override
   String get settingsDeleteAccountConfirmBody =>
-      'This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.';
+      'Bu, bu cihazdaki yerel seyahat verilerini, Tasarruflarımı ve tercihleri kalıcı olarak siler. App Store veya Play satın alımlarını iptal etmez. Bulut hesabı silme, giriş yaptıysanız, ayrı olarak talep edilir.';
 
   @override
-  String get settingsDeleteAccountConfirmAction => 'Delete data';
+  String get settingsDeleteAccountConfirmAction => 'Verileri sil';
 
   @override
-  String get settingsDeleteAccountDone => 'Local data deleted';
+  String get settingsDeleteAccountDone => 'Yerel veriler silindi';
 
   @override
-  String get settingsPrivacyPolicy => 'Privacy policy';
+  String get settingsPrivacyPolicy => 'Gizlilik politikası';
 
   @override
-  String get settingsRestorePurchases => 'Restore purchases';
+  String get settingsRestorePurchases => 'Satın alımları geri yükle';
 
   @override
   String get settingsRestorePurchasesSubtitle =>
-      'Re-apply city unlocks you already bought on this store account';
+      'Bu mağaza hesabında zaten satın aldığınız şehir kilitlerini yeniden uygulayın';
 
   @override
-  String get settingsRestorePurchasesDone => 'Purchases restored';
+  String get settingsRestorePurchasesDone => 'Satın alımlar geri yüklendi';
 
   @override
   String get settingsRestorePurchasesNone =>
-      'No prior purchases found for this store account';
+      'Bu mağaza hesabı için önceden satın alım bulunamadı';
 
   @override
   String get settingsRestorePurchasesFailed =>
-      'Could not restore purchases. Try again later.';
+      'Satın alımlar geri yüklenemedi. Daha sonra tekrar deneyin.';
 
   @override
-  String get cloudTripsDeleteAccount => 'Delete cloud account';
+  String get cloudTripsDeleteAccount => 'Bulut hesabını sil';
 
   @override
   String get cloudTripsDeleteAccountConfirm =>
-      'Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.';
+      'Luxora bulut hesabınızı ve senkronize edilmiş seyahatlerinizi silmek istiyor musunuz? Bu geri alınamaz. Mağaza satın alımları ayrı olup hala geri yüklenebilir.';
 
   @override
-  String get cloudTripsDeleteAccountDone => 'Cloud account deleted';
+  String get cloudTripsDeleteAccountDone => 'Bulut hesabı silindi';
 
   @override
   String get cloudTripsDeleteAccountPartial =>
-      'Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.';
+      'Senkronize edilmiş seyahatler kaldırıldı ve çıkış yapıldı. Tam yetki silme, delete_own_account veritabanı işlevini gerektirir — girişiniz hala çalışıyorsa destekle iletişime geçin.';
 
   @override
   String get moreCardProfileTitle => 'Seyahat profili';
@@ -824,17 +827,17 @@ class AppLocalizationsTr extends AppLocalizations {
   String get ticketConfidenceLimited => 'Sınırlı süre';
 
   @override
-  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+  String get ticketConfidenceEstimated => 'Tahmini — satıcıda doğrulayın';
 
   @override
-  String get ticketConfidenceHistorical => 'Historical — not current';
+  String get ticketConfidenceHistorical => 'Tarihsel — güncel değil';
 
   @override
   String get ticketAiInsightTitle => 'Luxora tavsiyesi';
 
   @override
   String ticketInsightDisneyPass(String amount) {
-    return 'Seyahat programınıza göre, tek günlük biletler yerine 3 günlük Walt Disney World pass bileti ailenize yaklaşık 120 USD tasarruf sağlayabilir.';
+    return 'Seyahat programınıza göre, tek günlük biletler yerine 3 günlük Walt Disney World pass bileti ailenize yaklaşık $amount tasarruf sağlayabilir.';
   }
 
   @override
@@ -996,17 +999,17 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count curated destinations · within $radius of Orlando';
+    return '$count özenle seçilmiş destinasyon · Orlando\'dan $radius içinde';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count curated destinations · within $radius of $hub';
+    return '$count özenle seçilmiş destinasyon · $hub yakınında $radius içinde';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count curated destinations · all Florida';
+    return '$count özenle seçilmiş destinasyon · tüm Florida';
   }
 
   @override
@@ -1223,7 +1226,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
+      'Yerel halkın koruduğu gizli keşifler — neden özel, ne zaman gidilmeli ve kartpostalda bulamayacağınız pratik ipuçları.';
 
   @override
   String get gemsPillHidden => 'Gizli yerler';
@@ -1235,7 +1238,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get gemsPillInsider => 'İçeriden ipuçları';
 
   @override
-  String get gemsPillCrowd => 'Timing tips';
+  String get gemsPillCrowd => 'Zamanlama ipuçları';
 
   @override
   String get gemsEmptyHint =>
@@ -1737,20 +1740,20 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeVoiceSettingsSubtitle =>
-      'Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.';
+      'Luxora\'nın konuşurken nasıl ses çıkarmasını istediğinizi seçin — aksan, ton ve hız. Doğal OpenAI sesi mevcut olduğunda varsayılandır; yine de cihaz içi sesleri kullanabilirsiniz.';
 
   @override
-  String get conciergeVoiceEngineSection => 'Voice quality';
+  String get conciergeVoiceEngineSection => 'Ses kalitesi';
 
   @override
-  String get conciergeVoiceEngineOpenAi => 'Natural · OpenAI';
+  String get conciergeVoiceEngineOpenAi => 'Doğal · OpenAI';
 
   @override
-  String get conciergeVoiceEngineDevice => 'On this device';
+  String get conciergeVoiceEngineDevice => 'Bu cihazda';
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).';
+      'Doğal, Luxora\'nın sunucuları aracılığıyla gerçekçi bir OpenAI sesi kullanır. Cihaz içi, telefonunuza yüklü sesleri kullanır (çevrimdışı çalışır).';
 
   @override
   String get conciergeVoiceRateLabel => 'Konuşma temposu';
@@ -1799,21 +1802,21 @@ class AppLocalizationsTr extends AppLocalizations {
       'Ses bulunamadı; Ayarlar\'dan paketleri indirin, ardından yenileyin.';
 
   @override
-  String get conciergeVoiceNaturalSection => 'Natural AI voices';
+  String get conciergeVoiceNaturalSection => 'Doğal AI sesleri';
 
   @override
   String get conciergeVoiceNaturalHint =>
-      'These voices are AI-generated by Luxora’s servers. Previews play a short saved sample and do not use the speech API.';
+      'Bu sesler, Luxora\'nın sunucuları tarafından üretilmiştir. Önizlemeler, kısa bir kaydedilmiş örneği çalar ve konuşma API\'sini kullanmaz.';
 
   @override
   String get conciergeVoiceAiDisclosure =>
-      'Concierge speech is AI-generated — not a human agent.';
+      'Concierge konuşması AI tarafından üretilmiştir — insan temsilcisi değildir.';
 
   @override
-  String get conciergeVoiceGenderFeminine => 'Feminine';
+  String get conciergeVoiceGenderFeminine => 'Dişil';
 
   @override
-  String get conciergeVoiceGenderMasculine => 'Masculine';
+  String get conciergeVoiceGenderMasculine => 'Erkek';
 
   @override
   String get conciergeVoiceNova => 'Nova · default';
@@ -1832,7 +1835,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeVoiceRequiresUpgrade =>
-      'Needs house TTS upgrade (not enabled)';
+      'Ev TTS yükseltmesi gerekiyor (etkin değil)';
 
   @override
   String get conciergeVoicePresetSection => 'Hızlı kişiler';
@@ -2023,19 +2026,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
+      'Luxora Concierge şu anda bu cihazda mevcut değil. Harita, güzergah ve kaydedilen geziler yine de çalışır — birazdan tekrar deneyin.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
+      'Luxora sizi duydu, ancak Concierge geçici olarak mevcut değil. Lütfen kısa süre içinde tekrar deneyin.';
 
   @override
   String get conciergeAiFunctionNotFound =>
-      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
+      'Luxora Concierge geçici olarak mevcut değil. Lütfen birazdan tekrar deneyin.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
+      'Luxora şu anda güvenli bir şekilde bağlanamadı. Bağlantınızı kontrol edin ve tekrar deneyin.';
 
   @override
   String get mapAiPowers => 'Yapay zeka harita güçleri';
@@ -2045,10 +2048,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
+      'Her Plan my day durağında park etme ve sürüş stresi ipuçları — ayrıca tek dokunuşla yön değiştirin.';
 
   @override
-  String get mapBookingTitle => 'Reservations';
+  String get mapBookingTitle => 'Rezervasyonlar';
 
   @override
   String get mapCapMoodTitle => 'Ruh halinize dayalı rotalar';
@@ -2076,14 +2079,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
+      'Gökyüzü koşullarına göre önümüzdeki 90 dakikada en iyi görünen altın saat.';
 
   @override
-  String get mapCapCrowdTitle => 'Timing tips';
+  String get mapCapCrowdTitle => 'Zamanlama ipuçları';
 
   @override
   String get mapCapCrowdDesc =>
-      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
+      'Popüler yerlerde daha sakin zaman dilimleri için editoryal zamanlama ipuçları — canlı kalabalık sensörleri değil.';
 
   @override
   String get mapCapGemsTitle => 'Yakındaki gizli mücevherler';
@@ -2100,11 +2103,11 @@ class AppLocalizationsTr extends AppLocalizations {
       'Seyahat hissiniz, hızınız ve bütçeniz haritayı gerçek zamanlı olarak yeniden şekillendirir.';
 
   @override
-  String get mapFutureCrowdTitle => 'Timing outlook';
+  String get mapFutureCrowdTitle => 'Zamanlama görünümü';
 
   @override
   String get mapFutureCrowdDesc =>
-      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
+      'Plan my day\'deki duraklar için sakin-yoğun zamanlama ipuçları.';
 
   @override
   String get mapFutureParkingTitle => 'Park etme zorluğu';
@@ -2125,7 +2128,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      'Weather shift? One tap to reshape the rest of your day.';
+      'Hava değişikliği mi? Gününüzün geri kalanını yeniden şekillendirmek için tek dokunuş.';
 
   @override
   String affiliateReserve(String category) {
@@ -2161,11 +2164,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
+      'Bir geziye dokunun ve anlık görüntü — sonraki an, zaman çizelgesi ve ipuçları görün. Canlı hava durumu bugüne uygulanır, aylara değil.';
 
   @override
   String get tripsFooter =>
-      'Trip covers from mood catalog · Cloud backup when signed in';
+      'Gezi ruh hali kataloğundan kapsar · Giriş yapıldığında bulut yedekleme';
 
   @override
   String get tripsPlanNew => 'Yeni bir gezi planlayın';
@@ -2337,7 +2340,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
+      'Bulut gezi yedekleme bu sürümde mevcut değil. Gezileriniz bu cihazda kaydedilmeye devam ediyor.';
 
   @override
   String get paywallFeatureCloudBackup => 'Bulut Gezisi Yedekleme';
@@ -3821,7 +3824,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'Hava Durumu Danışmanı';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Timing tips';
+  String get paywallFeatureCrowdIntel => 'Zamanlama ipuçları';
 
   @override
   String get paywallFeatureGpsNav => 'GPS Navigasyonu';

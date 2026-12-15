@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "Faça login para fazer backup de viagens salvas",
   "cloudTripsMoreSubSyncing": "Sincronizando…",
-  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
+  "cloudTripsNotConfigured": "O backup de viagem na nuvem não está disponível nesta versão ainda. Suas viagens ainda são salvas neste dispositivo.",
   "cloudTripsSendCode": "Enviar código de login",
   "cloudTripsSignOut": "sair",
   "cloudTripsSubtitle": "Suas viagens salvas são sincronizadas entre dispositivos quando você faz login, inclusive em qualquer desbloqueio de cidade.",
@@ -146,12 +146,12 @@
   "conciergeAgendaDealsSnack": "Ofertas de ingressos correspondentes à sua agenda",
   "conciergeAgendaSyncFailed": "Mapa e Agenda não foram atualizados. Experimente um pedido claro, por exemplo: Planeje uma viagem de 4 dias à Disney e à Universal.",
   "conciergeAgendaUpdatedSnack": "Sua agenda está pronta no Mapa e Agenda",
-  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
+  "conciergeAiAuthFailed": "Luxora não conseguiu se conectar com segurança no momento. Verifique sua conexão e tente novamente.",
   "conciergeAiError": "Não consegui falar com Luxora agora. Verifique sua conexão e tente novamente.",
   "conciergeAiErrorVoice": "Desculpe, não consegui entrar em contato com o concierge de Luxora agora.",
-  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
-  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "O Luxora Concierge está temporariamente indisponível. Por favor, tente novamente em um pouco.",
+  "conciergeAiNotConfigured": "O Luxora Concierge não está disponível neste dispositivo no momento. O mapa, o itinerário e as viagens salvas ainda funcionam — tente novamente em um momento.",
+  "conciergeAiOpenAiNotReady": "Luxora ouviu você, mas o Concierge está brevemente indisponível. Por favor, tente novamente em breve.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "Sua agenda está no Mapa e na Agenda. Arquivei este bate-papo e comecei do zero - ajuste o dia, encontre ofertas ou pergunte algo novo.",
   "conciergeGreetingAfternoon": "Boa tarde.",
@@ -319,11 +319,11 @@
   "conciergeVoiceRegionSpanish": "Espanhol",
   "conciergeVoiceRelease": "Liberar para enviar",
   "conciergeVoiceSend": "Enviar para Luxora",
-  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
-  "conciergeVoiceEngineSection": "Voice quality",
+  "conciergeVoiceSettingsSubtitle": "Escolha como Luxora soa quando fala — sotaque, tom e ritmo. A voz natural da OpenAI é o padrão quando disponível; você ainda pode usar vozes no dispositivo.",
+  "conciergeVoiceEngineSection": "Qualidade da voz",
   "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
-  "conciergeVoiceEngineDevice": "On this device",
-  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
+  "conciergeVoiceEngineDevice": "Neste dispositivo",
+  "conciergeVoiceEngineHint": "Natural usa uma voz realista da OpenAI através dos servidores da Luxora. No dispositivo usa vozes instaladas no seu telefone (funciona offline).",
   "conciergeVoiceSettingsTitle": "Voz Luxora",
   "conciergeVoiceShowAllLanguages": "Mostrar todos os idiomas",
   "conciergeVoiceSoon": "O concierge de voz chegará em breve – por enquanto, toque em um momento ou digite como deseja se sentir.",
@@ -562,12 +562,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Timing tips",
+  "gemsPillCrowd": "Dicas de tempo",
   "gemsPillHidden": "Lugares escondidos",
   "gemsPillInsider": "Dicas internas",
   "gemsPillLocal": "Somente local",
   "gemsSearchHint": "Pesquise joias e destinos escondidos…",
-  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
+  "gemsSubtitle": "Descobertas secretas que os locais guardam — por que é especial, quando ir e dicas práticas que você não encontrará em um cartão-postal.",
   "gemsTitle": "Joias escondidas",
   "goldenHourKindBeach": "Janela do pôr do sol da praia",
   "goldenHourKindRooftop": "Hora dourada na cobertura",
@@ -801,7 +801,7 @@
   "keysWaterDivingScore": "Mergulho",
   "keysWaterFishingScore": "Peixe",
   "keysWaterIntelTitle": "Chaves de Inteligência Hídrica",
-  "keysWaterSnorkelScore": "Snorkel",
+  "keysWaterSnorkelScore": "Mergulho",
   "keysWaterSunsetScore": "Pôr do sol",
   "keysWaterTemp": "Água: {note}",
   "@keysWaterTemp": {
@@ -838,9 +838,9 @@
   "localSecretWorldFoodTrucks": "Peça o peixe do dia, não o hambúrguer – a fila anda mais rápido na janela mais distante.",
   "mapAiPowers": "Poderes do mapa de IA",
   "mapBadge": "MAPA DE IA",
-  "mapBookingTitle": "Reservations",
-  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
-  "mapCapCrowdTitle": "Timing tips",
+  "mapBookingTitle": "Reservas",
+  "mapCapCrowdDesc": "Dicas editoriais de tempo para janelas mais tranquilas em pontos populares — não sensores de multidão ao vivo.",
+  "mapCapCrowdTitle": "Dicas de tempo",
   "mapCapDriveDesc": "Sequenciamento inteligente para que você passe o tempo sentindo, sem ficar parado no trânsito entre os destaques.",
   "mapCapDriveTitle": "Otimização do tempo de percurso",
   "mapCapGemsDesc": "Pins internos surgiram ao longo de sua rota - não apenas nas 10 principais paradas turísticas.",
@@ -849,7 +849,7 @@
   "mapCapMoodTitle": "Rotas baseadas no humor",
   "mapCapPersonalDesc": "A sensação, o ritmo e o orçamento da sua viagem remodelam o mapa em tempo real.",
   "mapCapPersonalTitle": "Personalização de rota",
-  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapSunsetDesc": "Onde a hora dourada parece melhor nos próximos 90 minutos com base nas condições do céu.",
   "mapCapSunsetTitle": "Melhor pôr do sol agora",
   "mapCapWeatherDesc": "Rotas alternativas de chuva e janelas dinâmicas para praias, telhados e nascentes.",
   "mapCapWeatherTitle": "Sugestões baseadas no clima",
@@ -873,18 +873,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
-  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "Dicas editoriais de tempo de tranquilo a movimentado para paradas no Planeje meu dia.",
+  "mapFutureCrowdTitle": "Perspectiva de tempo",
   "mapFutureParkingDesc": "Pontuação de atrito antes de você se comprometer - ponto ideal para manobrista, garagem ou compartilhamento de viagens.",
   "mapFutureParkingTitle": "Dificuldade de estacionamento",
-  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "mapFutureRerouteDesc": "Mudança no clima? Um toque para remodelar o resto do seu dia.",
   "mapFutureRerouteTitle": "Redirecionamento espontâneo",
   "mapFutureTrafficDesc": "Roteamento ponderado pelo estresse - não apenas minutos, mas como será a sensação da viagem.",
   "mapFutureTrafficTitle": "Pontuação de atrito do drive",
   "mapHotelIntelBannerBody": "Seu hotel determina os horários de viagem, o fluxo do dia e onde você come. Luxora ajuda você a escolher – sem pressão de reserva.",
   "mapHotelIntelBannerCta": "Explore a inteligência hoteleira",
   "mapHotelIntelBannerTitle": "Escolha a base certa",
-  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapNavLayerSubtitle": "Dicas de estacionamento e estresse de direção em cada parada do Planeje meu dia — além de redirecionamento com um toque.",
   "mapNavLayerTitle": "Camada de navegação AI (próximo)",
   "mapParkingAtStop": "Estacionamento: {level}",
   "@mapParkingAtStop": {
@@ -1167,7 +1167,7 @@
   "onboardPrefExpBoatTours": "Passeios de barco",
   "onboardPrefExpFishing": "Pesca",
   "onboardPrefExpFoodTours": "Passeios gastronômicos",
-  "onboardPrefExpGolf": "Golf",
+  "onboardPrefExpGolf": "Golfe",
   "onboardPrefExpKayaking": "Caiaque",
   "onboardPrefExpLiveShows": "Programas ao vivo",
   "onboardPrefExpMuseums": "Museus",
@@ -1398,7 +1398,7 @@
   "paywallEmotionalLine": "Você já está gastando milhares em suas férias. Não deixe a experiência ao acaso.",
   "paywallFeatureAiConcierge": "Concierge de IA",
   "paywallFeatureCloudBackup": "Backup de viagem na nuvem",
-  "paywallFeatureCrowdIntel": "Timing tips",
+  "paywallFeatureCrowdIntel": "Dicas de tempo",
   "paywallFeatureDining": "Recomendações gastronômicas",
   "paywallFeatureGpsNav": "Navegação GPS",
   "paywallFeatureHiddenGems": "Joias escondidas",
@@ -1703,7 +1703,7 @@
   "rightNowTapForDetails": "Toque para detalhes",
   "savedFavoritesEmpty": "Marque destinos no mapa ou feed — eles aparecerão aqui.",
   "savedFavoritesTitle": "Favoritos salvos",
-  "scopeDestinationsAll": "{count} curated destinations · all Florida",
+  "scopeDestinationsAll": "{count} destinos selecionados · toda a Flórida",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1711,7 +1711,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadius": "{count} destinos selecionados · dentro de {radius} de Orlando",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1722,7 +1722,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
+  "scopeDestinationsRadiusHub": "{count} destinos selecionados · dentro de {radius} de {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -1933,7 +1933,7 @@
   "ticketFilterThemeParks": "Parques temáticos",
   "ticketFilterTours": "Passeios",
   "ticketFilterWaterParks": "Parques aquáticos",
-  "ticketInsightDisneyPass": "Com base no seu itinerário, um passe de 3 dias para o Walt Disney World em vez de ingressos de um dia pode economizar aproximadamente US$ 120 para sua família.",
+  "ticketInsightDisneyPass": "Com base no seu itinerário, um passe de 3 dias para o Walt Disney World em vez de ingressos de um dia pode economizar aproximadamente {amount} para sua família.",
   "ticketInsightGeneric": "Luxora combinou economias com paradas em seu itinerário – compare antes de comprar no portão.",
   "ticketInsightMiamiCulture": "A cultura pára no seu plano – as ofertas de parceiros Vizcaya e PAMM podem superar o preço inicial esta semana.",
   "ticketInsightMiamiEverglades": "Dia de Everglades em seu itinerário – os horários matinais do aerobarco geralmente ficam mais baratos no meio da semana.",
@@ -2063,7 +2063,7 @@
   "tripsEditDates": "Datas da viagem",
   "tripsEmptyBody": "Planeje sua primeira viagem e ela aparecerá aqui, pronta para revisitar a qualquer momento.",
   "tripsEmptyTitle": "Ainda não há viagens salvas",
-  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
+  "tripsFooter": "A viagem cobre do catálogo de humor · Backup na nuvem quando conectado",
   "tripsLiveWeather": "Clima ao vivo",
   "tripsNextUp": "Próximo",
   "tripsOpenAgenda": "Abrir agenda completa",
@@ -2072,7 +2072,7 @@
   "tripsPlanNew": "Planeje uma nova viagem",
   "tripsSaveDates": "Salvar datas",
   "tripsShare": "Compartilhar",
-  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
+  "tripsSubtitle": "Toque em uma viagem para uma visão geral — próximo momento, linha do tempo e dicas. O clima ao vivo se aplica a hoje, não a meses à frente.",
   "tripsSunsetWindow": "Janela do pôr do sol",
   "tripsTimelineSnapshot": "Instantâneo da linha do tempo",
   "tripsTitle": "Viagens salvas",
@@ -2201,7 +2201,7 @@
   "weatherOverlayWind": "Vento",
   "weatherPackHat": "Chapéu",
   "weatherPackLightJacket": "Jaqueta leve",
-  "weatherPackPoncho": "Poncho",
+  "weatherPackPoncho": "Capa de chuva",
   "weatherPackShoes": "Sapatos confortáveis",
   "weatherPackSunglasses": "Óculos de sol",
   "weatherPackSunscreen": "Protetor solar",
@@ -2623,27 +2623,27 @@
   "paywallSocialProofHeading": "Valeu a pena antes mesmo de pousar",
   "paywallRestorePreviewDisabled": "Restaurar está desativado no modo de pré-visualização — use uma build completa para testar.",
   "onboardNeedChoiceHint": "Escolha pelo menos uma opção para continuar.",
-  "savingsCenterTitle": "Savings Center",
-  "savingsCenterBrowse": "Browse",
-  "savingsCenterMySavings": "My Savings",
-  "settingsDeleteAccountTitle": "Delete account & local data",
-  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
-  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
-  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
-  "settingsDeleteAccountConfirmAction": "Delete data",
-  "settingsDeleteAccountDone": "Local data deleted",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsRestorePurchases": "Restore purchases",
-  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
-  "settingsRestorePurchasesDone": "Purchases restored",
-  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
-  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
-  "cloudTripsDeleteAccount": "Delete cloud account",
-  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
-  "cloudTripsDeleteAccountDone": "Cloud account deleted",
-  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
-  "savingsCenterEyebrow": "SAVINGS CENTER",
-  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "savingsCenterTitle": "Centro de Economia",
+  "savingsCenterBrowse": "Navegar",
+  "savingsCenterMySavings": "Minhas Economias",
+  "settingsDeleteAccountTitle": "Excluir conta e dados locais",
+  "settingsDeleteAccountSubtitle": "Remove viagens, ofertas salvas e preferências deste dispositivo. Compras podem ser restauradas posteriormente.",
+  "settingsDeleteAccountConfirmTitle": "Excluir seus dados da Luxora?",
+  "settingsDeleteAccountConfirmBody": "Isso limpa permanentemente os dados locais de viagem, Minhas Economias e preferências neste dispositivo. Não cancela compras da App Store ou Play. A exclusão da conta na nuvem, se conectado, é solicitada separadamente.",
+  "settingsDeleteAccountConfirmAction": "Excluir dados",
+  "settingsDeleteAccountDone": "Dados locais excluídos",
+  "settingsPrivacyPolicy": "Política de privacidade",
+  "settingsRestorePurchases": "Restaurar compras",
+  "settingsRestorePurchasesSubtitle": "Reaplicar desbloqueios de cidade que você já comprou nesta conta de loja",
+  "settingsRestorePurchasesDone": "Compras restauradas",
+  "settingsRestorePurchasesNone": "Nenhuma compra anterior encontrada para esta conta de loja",
+  "settingsRestorePurchasesFailed": "Não foi possível restaurar as compras. Tente novamente mais tarde.",
+  "cloudTripsDeleteAccount": "Excluir conta na nuvem",
+  "cloudTripsDeleteAccountConfirm": "Excluir sua conta na nuvem da Luxora e viagens sincronizadas? Isso não pode ser desfeito. Compras na loja são separadas e ainda podem ser restauradas.",
+  "cloudTripsDeleteAccountDone": "Conta na nuvem excluída",
+  "cloudTripsDeleteAccountPartial": "Viagens sincronizadas removidas e desconectadas. A exclusão total da autenticação precisa da função de banco de dados delete_own_account — entre em contato com o suporte se seu login ainda funcionar.",
+  "savingsCenterEyebrow": "CENTRO DE ECONOMIA",
+  "savingsCenterLiveUpdated": "Ofertas ao vivo · atualizado {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
       "when": {
@@ -2654,10 +2654,10 @@
       }
     }
   },
-  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
-  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
-  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "savingsCenterPullToRefresh": "Puxe para atualizar ofertas verificadas ao vivo",
+  "savingsCenterRefreshIssue": "Problema de atualização — mostrando as últimas ofertas conhecidas",
+  "savingsCenterEmptyFilter": "Nenhuma oferta verificada para o cliente disponível para este filtro no momento. A Luxora continua pesquisando promoções oficiais.",
+  "savingsCenterPotentialConfirmed": "Ofertas potenciais salvas: {count} · Confirmadas pelo cliente: {amount} (separadas das estimativas)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
       "count": {
@@ -2668,14 +2668,14 @@
       }
     }
   },
-  "savingsCenterExpiringSoon": "Expiring soon",
-  "savingsCenterExpiresSoon": "Expires soon",
-  "savingsCenterSavedForTrips": "Saved for trips",
-  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
-  "savingsCenterSummaryDownloaded": "Summary downloaded",
-  "savingsCenterCouponDownloaded": "Coupon downloaded",
-  "savingsCenterRedeemed": "Redeemed",
-  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "savingsCenterExpiringSoon": "Vencendo em breve",
+  "savingsCenterExpiresSoon": "Vence em breve",
+  "savingsCenterSavedForTrips": "Salvo para viagens",
+  "savingsCenterSaveHint": "Salve ofertas de Navegar ou Concierge para coletá-las aqui.",
+  "savingsCenterSummaryDownloaded": "Resumo baixado",
+  "savingsCenterCouponDownloaded": "Cupom baixado",
+  "savingsCenterRedeemed": "Resgatado",
+  "savingsCenterConfirmedUsd": "Confirmado {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
       "amount": {
@@ -2684,39 +2684,39 @@
     }
   },
   "savingsFilterAll": "All",
-  "savingsFilterNearby": "Nearby",
-  "savingsFilterAccommodation": "Stays / B&B",
-  "savingsFilterDining": "Restaurants",
-  "savingsFilterAttractions": "Attractions",
-  "savingsFilterRecreation": "Mini golf / recreation",
-  "savingsFilterEntertainment": "Entertainment",
-  "savingsFilterTransport": "Transport",
-  "savingsFilterShopping": "Shopping",
-  "savingsFilterFamily": "Family",
-  "savingsFilterFree": "Free",
-  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNearby": "Próximo",
+  "savingsFilterAccommodation": "Estadias / B&B",
+  "savingsFilterDining": "Restaurantes",
+  "savingsFilterAttractions": "Atrações",
+  "savingsFilterRecreation": "Mini golfe / recreação",
+  "savingsFilterEntertainment": "Entretenimento",
+  "savingsFilterTransport": "Transporte",
+  "savingsFilterShopping": "Compras",
+  "savingsFilterFamily": "Família",
+  "savingsFilterFree": "Grátis",
+  "savingsFilterEligibility": "Elegibilidade",
   "savingsFilterNew": "New",
-  "savingsFilterExpiring": "Expiring",
-  "savingsOfferSave": "Save offer",
-  "savingsOfferSaved": "Saved",
-  "savingsOfferOpenBooking": "Open booking link",
-  "savingsOfferDirections": "Directions",
-  "savingsOfferAddItinerary": "Add to itinerary",
-  "savingsOfferShare": "Share",
-  "savingsOfferDownloadCoupon": "Download coupon",
-  "savingsOfferDownloadSummary": "Download summary",
-  "savingsOfferMarkRedeemed": "Mark redeemed",
-  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
-  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
-  "savingsOfferCouponSaved": "Merchant coupon downloaded",
-  "savingsOfferMarkedRedeemed": "Marked redeemed",
-  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
-  "savingsOfferConfirmSavingsHint": "USD you actually saved",
-  "savingsOfferSkip": "Skip",
-  "savingsOfferSaveAction": "Save",
-  "savingsOfferPromoCopied": "Promo code copied",
-  "savingsOfferCopyCode": "Copy code",
-  "savingsOfferCodeLabel": "Code: {code}",
+  "savingsFilterExpiring": "Vencendo",
+  "savingsOfferSave": "Salvar oferta",
+  "savingsOfferSaved": "Salvo",
+  "savingsOfferOpenBooking": "Abrir link de reserva",
+  "savingsOfferDirections": "Direções",
+  "savingsOfferAddItinerary": "Adicionar ao itinerário",
+  "savingsOfferShare": "Compartilhar",
+  "savingsOfferDownloadCoupon": "Baixar cupom",
+  "savingsOfferDownloadSummary": "Baixar resumo",
+  "savingsOfferMarkRedeemed": "Marcar como resgatado",
+  "savingsOfferLinkedItinerary": "Oferta vinculada para planejamento de itinerário",
+  "savingsOfferSummarySaved": "Resumo informativo salvo (não é um cupom de comerciante)",
+  "savingsOfferCouponSaved": "Cupom do comerciante baixado",
+  "savingsOfferMarkedRedeemed": "Marcado como resgatado",
+  "savingsOfferConfirmSavingsTitle": "Confirmar economia (opcional)",
+  "savingsOfferConfirmSavingsHint": "USD que você realmente economizou",
+  "savingsOfferSkip": "Pular",
+  "savingsOfferSaveAction": "Salvar",
+  "savingsOfferPromoCopied": "Código promocional copiado",
+  "savingsOfferCopyCode": "Copiar código",
+  "savingsOfferCodeLabel": "Código: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
       "code": {
@@ -2724,7 +2724,7 @@
       }
     }
   },
-  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "savingsOfferEligibilityConfirm": "Elegibilidade: {detail} — confirme antes de reivindicar",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
       "detail": {
@@ -2732,7 +2732,7 @@
       }
     }
   },
-  "savingsOfferEligibility": "Eligibility: {detail}",
+  "savingsOfferEligibility": "Elegibilidade: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
       "detail": {
@@ -2740,7 +2740,7 @@
       }
     }
   },
-  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "savingsOfferBlackouts": "Restrições: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
       "detail": {
@@ -2748,7 +2748,7 @@
       }
     }
   },
-  "savingsOfferExpires": "Expires {when}",
+  "savingsOfferExpires": "Expira {when}",
   "@savingsOfferExpires": {
     "placeholders": {
       "when": {
@@ -2756,7 +2756,7 @@
       }
     }
   },
-  "savingsOfferVerified": "Verified {when}",
+  "savingsOfferVerified": "Verificado {when}",
   "@savingsOfferVerified": {
     "placeholders": {
       "when": {
@@ -2764,13 +2764,26 @@
       }
     }
   },
-  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
-  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
-  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
-  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
-  "mapMyLocation": "My location",
-  "mapShowDestination": "Show destination",
-  "mapLocationServicesOff": "Location services are off. Destination map still works.",
-  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
-  "mapLocationUnavailable": "Could not get your location. Destination map still works."
+  "savingsOfferMerchantConfirmed": "Confirmado pelo comerciante",
+  "savingsOfferPermanentAmenity": "Amenidade permanente (não um desconto promocional)",
+  "savingsOfferMerchantCouponAvailable": "Materiais de cupom autorizados pelo comerciante disponíveis",
+  "savingsOfferInformationalSummary": "Resumo informativo da oferta disponível — não é um cupom emitido pelo comerciante",
+  "mapMyLocation": "Minha localização",
+  "mapShowDestination": "Mostrar destino",
+  "mapLocationServicesOff": "Os serviços de localização estão desligados. O mapa do destino ainda funciona.",
+  "mapLocationPermissionDenied": "Permissão de localização negada. O mapa do destino ainda funciona.",
+  "mapLocationUnavailable": "Não foi possível obter sua localização. O mapa do destino ainda funciona.",
+  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceMarin": "Marin",
+  "conciergeVoiceCoral": "Coral",
+  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceAsh": "Ash",
+  "ticketConfidenceEstimated": "Estimado — verifique com o vendedor",
+  "ticketConfidenceHistorical": "Histórico — não atual",
+  "conciergeVoiceNaturalSection": "Vozes AI naturais",
+  "conciergeVoiceNaturalHint": "Essas vozes são geradas por IA nos servidores da Luxora. As prévias reproduzem um curto trecho salvo e não utilizam a API de fala.",
+  "conciergeVoiceAiDisclosure": "A fala do concierge é gerada por IA — não é um agente humano.",
+  "conciergeVoiceGenderFeminine": "Feminino",
+  "conciergeVoiceGenderMasculine": "Masculino",
+  "conciergeVoiceRequiresUpgrade": "Necessita de atualização de TTS da casa (não habilitada)"
 }

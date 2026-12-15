@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "保存した旅行をバックアップするにはサインインしてください",
   "cloudTripsMoreSubSyncing": "同期中…",
-  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
+  "cloudTripsNotConfigured": "クラウド旅行バックアップはこのビルドではまだ利用できません。あなたの旅行はこのデバイスに保存されます。",
   "cloudTripsSendCode": "サインインコードを送信する",
   "cloudTripsSignOut": "サインアウト",
   "cloudTripsSubtitle": "保存した旅行は、サインインするとデバイス間で同期されます。これは都市のロック解除に含まれます。",
@@ -146,12 +146,12 @@
   "conciergeAgendaDealsSnack": "あなたの予定に合わせたチケット取引",
   "conciergeAgendaSyncFailed": "マップとアジェンダが更新されませんでした。明確なリクエストを 1 つ試してください。たとえば、4 日間のディズニーとユニバーサル旅行を計画してください。",
   "conciergeAgendaUpdatedSnack": "あなたの予定はマップと予定表で準備完了です",
-  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
+  "conciergeAiAuthFailed": "Luxoraは現在安全に接続できませんでした。接続を確認して再試行してください。",
   "conciergeAiError": "今はルクソラに行けません。接続を確認して、もう一度試してください。",
   "conciergeAiErrorVoice": "申し訳ありませんが、今 Luxora のコンシェルジュに接続できませんでした。",
-  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
-  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "Luxora Conciergeは一時的に利用できません。しばらくしてから再試行してください。",
+  "conciergeAiNotConfigured": "Luxora Conciergeは現在このデバイスでは利用できません。地図、旅程、および保存された旅行は引き続き機能します — しばらくしてから再試行してください。",
+  "conciergeAiOpenAiNotReady": "Luxoraはあなたの声を聞きましたが、Conciergeは一時的に利用できません。しばらくしてから再試行してください。",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "あなたの予定は地図と予定表にあります。このチャットをアーカイブして、その日を微調整したり、取引を見つけたり、何か新しいことを質問したりして、新たに始めました。",
   "conciergeGreetingAfternoon": "こんにちは。",
@@ -319,11 +319,11 @@
   "conciergeVoiceRegionSpanish": "スペイン語",
   "conciergeVoiceRelease": "リリースして送信する",
   "conciergeVoiceSend": "ルクソラに送る",
-  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
-  "conciergeVoiceEngineSection": "Voice quality",
-  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
-  "conciergeVoiceEngineDevice": "On this device",
-  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
+  "conciergeVoiceSettingsSubtitle": "Luxoraが話すときの声の選択 — アクセント、トーン、ペース。利用可能な場合は自然なOpenAIの声がデフォルトです。デバイス内の声も使用できます。",
+  "conciergeVoiceEngineSection": "音声の品質",
+  "conciergeVoiceEngineOpenAi": "自然 · OpenAI",
+  "conciergeVoiceEngineDevice": "このデバイスで",
+  "conciergeVoiceEngineHint": "自然はLuxoraのサーバーを通じてリアルなOpenAIの声を使用します。デバイス内はあなたの電話にインストールされた声を使用します（オフラインで動作します）。",
   "conciergeVoiceSettingsTitle": "ルクソラの声",
   "conciergeVoiceShowAllLanguages": "すべての言語を表示",
   "conciergeVoiceSoon": "音声コンシェルジュが間もなく登場します。今のところは、瞬間をタップするか、感じたいことを入力してください。",
@@ -562,12 +562,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Timing tips",
+  "gemsPillCrowd": "タイミングのヒント",
   "gemsPillHidden": "隠れた場所",
   "gemsPillInsider": "内部情報",
   "gemsPillLocal": "ローカルのみ",
   "gemsSearchHint": "隠された宝石や目的地を検索…",
-  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
+  "gemsSubtitle": "地元の人々が守る秘密の発見 — 特別な理由、訪れるべき時期、そしてポストカードでは見つからない実用的なヒント。",
   "gemsTitle": "隠された宝石",
   "goldenHourKindBeach": "ビーチの夕日の窓",
   "goldenHourKindRooftop": "屋上のゴールデンアワー",
@@ -838,9 +838,9 @@
   "localSecretWorldFoodTrucks": "ハンバーガーではなく、その日獲れたものを注文してください。列は、遠い窓口ほど早く進みます。",
   "mapAiPowers": "AI マップの力",
   "mapBadge": "AIマップ",
-  "mapBookingTitle": "Reservations",
-  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
-  "mapCapCrowdTitle": "Timing tips",
+  "mapBookingTitle": "予約",
+  "mapCapCrowdDesc": "人気スポットでの静かな時間帯のための編集タイミングのヒント — ライブの混雑センサーではありません。",
+  "mapCapCrowdTitle": "タイミングのヒント",
   "mapCapDriveDesc": "スマートなシーケンスにより、ハイライト間の渋滞に巻き込まれずに、時間を感じながら過ごすことができます。",
   "mapCapDriveTitle": "運転時間の最適化",
   "mapCapGemsDesc": "トップ 10 の観光スポットだけでなく、あなたのルートに沿ってインサイダー ピンが表示されました。",
@@ -849,7 +849,7 @@
   "mapCapMoodTitle": "気分ベースのルート",
   "mapCapPersonalDesc": "旅行の気分、ペース、予算に応じて地図がリアルタイムで再形成されます。",
   "mapCapPersonalTitle": "ルートのパーソナライゼーション",
-  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapSunsetDesc": "空の状態に基づいて、次の90分でゴールデンアワーが最も美しく見える場所。",
   "mapCapSunsetTitle": "今が最高の夕日",
   "mapCapWeatherDesc": "雨のバックアップルートと、ビーチ、屋上、泉のライブウィンドウ。",
   "mapCapWeatherTitle": "天候に応じた提案",
@@ -873,18 +873,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
-  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "「私の一日を計画する」ストップのための編集された静かな時間から混雑する時間へのヒント。",
+  "mapFutureCrowdTitle": "タイミングの見通し",
   "mapFutureParkingDesc": "コミットする前の摩擦スコア - 係員付きサービス、ガレージ、またはライドシェアのスイート スポット。",
   "mapFutureParkingTitle": "駐車の困難さ",
-  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "mapFutureRerouteDesc": "天候の変化？残りの一日を再構成するためのワンタップ。",
   "mapFutureRerouteTitle": "自発的な再ルート",
   "mapFutureTrafficDesc": "ストレスを加重したルーティング — 単なる分ではなく、ドライブの感触を考慮します。",
   "mapFutureTrafficTitle": "ドライブフリクションスコア",
   "mapHotelIntelBannerBody": "ホテルによって、車での移動時間、一日の流れ、食事場所が決まります。 Luxora は、予約にプレッシャーをかけることなく、商品選びをお手伝いします。",
   "mapHotelIntelBannerCta": "ホテル インテリジェンスを探索する",
   "mapHotelIntelBannerTitle": "適切なホームベースを選択する",
-  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapNavLayerSubtitle": "各「私の一日を計画する」ストップでの駐車と運転ストレスのヒント — さらにワンタップで再ルート。",
   "mapNavLayerTitle": "AI ナビゲーション層 (次)",
   "mapParkingAtStop": "駐車場: {level}",
   "@mapParkingAtStop": {
@@ -1398,7 +1398,7 @@
   "paywallEmotionalLine": "あなたはすでに休暇に何千ドルも費やしています。経験を偶然に任せないでください。",
   "paywallFeatureAiConcierge": "AIコンシェルジュ",
   "paywallFeatureCloudBackup": "クラウドトリップバックアップ",
-  "paywallFeatureCrowdIntel": "Timing tips",
+  "paywallFeatureCrowdIntel": "タイミングのヒント",
   "paywallFeatureDining": "おすすめのダイニング",
   "paywallFeatureGpsNav": "GPSナビゲーション",
   "paywallFeatureHiddenGems": "隠された宝石",
@@ -1703,7 +1703,7 @@
   "rightNowTapForDetails": "タップすると詳細が表示されます",
   "savedFavoritesEmpty": "地図またはフィード上の目的地をブックマークします。それらはここに表示されます。",
   "savedFavoritesTitle": "保存されたお気に入り",
-  "scopeDestinationsAll": "{count} curated destinations · all Florida",
+  "scopeDestinationsAll": "{count} のキュレーションされた目的地 · フロリダ全域",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1711,7 +1711,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadius": "{count}のキュレーションされた目的地 · オーランドから{radius}以内",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1722,7 +1722,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
+  "scopeDestinationsRadiusHub": "{count} のキュレーションされた目的地 · {hub} の {radius} 内",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -1933,7 +1933,7 @@
   "ticketFilterThemeParks": "テーマパーク",
   "ticketFilterTours": "ツアー",
   "ticketFilterWaterParks": "ウォーターパーク",
-  "ticketInsightDisneyPass": "旅程に基づいて、1 日チケットの代わりに 3 日間のウォルト ディズニー ワールド パスを購入すると、家族は約 120 米ドルを節約できる可能性があります。",
+  "ticketInsightDisneyPass": "旅程に基づいて、1 日チケットの代わりに 3 日間のウォルト ディズニー ワールド パスを購入すると、家族は約 {amount}を節約できる可能性があります。",
   "ticketInsightGeneric": "Luxora は、旅程の目的地に応じて割引額を節約します。ゲートで購入する前に比較してください。",
   "ticketInsightMiamiCulture": "あなたのプランでは文化が止まります - 今週、ビスカヤと PAMM パートナーのオファーがゲート価格を上回る可能性があります。",
   "ticketInsightMiamiEverglades": "旅程にエバーグレーズの日が含まれている場合、午前中のエアボートのスロットは週半ばに安くなることがよくあります。",
@@ -2063,7 +2063,7 @@
   "tripsEditDates": "旅行日程",
   "tripsEmptyBody": "初めての旅行を計画するとここに表示され、いつでも再訪できます。",
   "tripsEmptyTitle": "保存された旅行はまだありません",
-  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
+  "tripsFooter": "旅行はムードカタログからカバー · サインイン時のクラウドバックアップ",
   "tripsLiveWeather": "ライブ天気",
   "tripsNextUp": "次は",
   "tripsOpenAgenda": "全ての議題を開く",
@@ -2072,7 +2072,7 @@
   "tripsPlanNew": "新しい旅行を計画する",
   "tripsSaveDates": "日付を保存する",
   "tripsShare": "共有",
-  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
+  "tripsSubtitle": "旅行をタップしてスナップショットを取得 — 次の瞬間、タイムライン、ヒント。ライブ天気は今日に適用され、数ヶ月先には適用されません。",
   "tripsSunsetWindow": "夕焼けの窓",
   "tripsTimelineSnapshot": "タイムラインのスナップショット",
   "tripsTitle": "保存された旅行",
@@ -2623,27 +2623,27 @@
   "paywallSocialProofHeading": "着陸前から価値あり",
   "paywallRestorePreviewDisabled": "プレビューモードでは復元は無効です — 完全ビルドでテストしてください。",
   "onboardNeedChoiceHint": "続けるには、少なくとも1つ選択してください。",
-  "savingsCenterTitle": "Savings Center",
-  "savingsCenterBrowse": "Browse",
-  "savingsCenterMySavings": "My Savings",
-  "settingsDeleteAccountTitle": "Delete account & local data",
-  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
-  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
-  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
-  "settingsDeleteAccountConfirmAction": "Delete data",
-  "settingsDeleteAccountDone": "Local data deleted",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsRestorePurchases": "Restore purchases",
-  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
-  "settingsRestorePurchasesDone": "Purchases restored",
-  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
-  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
-  "cloudTripsDeleteAccount": "Delete cloud account",
-  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
-  "cloudTripsDeleteAccountDone": "Cloud account deleted",
-  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
-  "savingsCenterEyebrow": "SAVINGS CENTER",
-  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "savingsCenterTitle": "節約センター",
+  "savingsCenterBrowse": "ブラウズ",
+  "savingsCenterMySavings": "私の節約",
+  "settingsDeleteAccountTitle": "アカウントとローカルデータを削除",
+  "settingsDeleteAccountSubtitle": "このデバイスから旅行、保存されたオファー、および設定を削除します。購入は後で復元できます。",
+  "settingsDeleteAccountConfirmTitle": "Luxoraのデータを削除しますか？",
+  "settingsDeleteAccountConfirmBody": "これにより、このデバイス上のローカルトリップデータ、マイセービングス、および設定が永久にクリアされます。App StoreまたはPlayの購入はキャンセルされません。サインインしている場合、クラウドアカウントの削除は別途リクエストされます。",
+  "settingsDeleteAccountConfirmAction": "データを削除",
+  "settingsDeleteAccountDone": "ローカルデータが削除されました",
+  "settingsPrivacyPolicy": "プライバシーポリシー",
+  "settingsRestorePurchases": "購入を復元",
+  "settingsRestorePurchasesSubtitle": "このストアアカウントで既に購入した都市のロックを再適用します",
+  "settingsRestorePurchasesDone": "購入が復元されました",
+  "settingsRestorePurchasesNone": "このストアアカウントに対する以前の購入は見つかりませんでした",
+  "settingsRestorePurchasesFailed": "購入を復元できませんでした。後でもう一度お試しください。",
+  "cloudTripsDeleteAccount": "クラウドアカウントを削除",
+  "cloudTripsDeleteAccountConfirm": "Luxoraのクラウドアカウントと同期された旅行を削除しますか？これは元に戻せません。ストアの購入は別で、まだ復元できます。",
+  "cloudTripsDeleteAccountDone": "クラウドアカウントが削除されました",
+  "cloudTripsDeleteAccountPartial": "同期された旅行が削除され、サインアウトされました。完全な認証削除にはdelete_own_accountデータベース機能が必要です — ログインがまだ機能する場合はサポートに連絡してください。",
+  "savingsCenterEyebrow": "節約センター",
+  "savingsCenterLiveUpdated": "ライブオファー · 更新日 {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
       "when": {
@@ -2654,10 +2654,10 @@
       }
     }
   },
-  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
-  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
-  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "savingsCenterPullToRefresh": "プルしてライブ確認済みオファーを更新",
+  "savingsCenterRefreshIssue": "更新の問題 — 最後に確認されたオファーを表示中",
+  "savingsCenterEmptyFilter": "このフィルターに対する確認済みの顧客向けオファーは現在ありません。Luxoraは公式プロモーションを引き続き調査しています。",
+  "savingsCenterPotentialConfirmed": "潜在的な節約オファー: {count} · 顧客確認済み: {amount} (見積もりとは別)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
       "count": {
@@ -2668,14 +2668,14 @@
       }
     }
   },
-  "savingsCenterExpiringSoon": "Expiring soon",
-  "savingsCenterExpiresSoon": "Expires soon",
-  "savingsCenterSavedForTrips": "Saved for trips",
-  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
-  "savingsCenterSummaryDownloaded": "Summary downloaded",
-  "savingsCenterCouponDownloaded": "Coupon downloaded",
-  "savingsCenterRedeemed": "Redeemed",
-  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "savingsCenterExpiringSoon": "まもなく期限切れ",
+  "savingsCenterExpiresSoon": "まもなく期限切れ",
+  "savingsCenterSavedForTrips": "旅行のために保存",
+  "savingsCenterSaveHint": "ブラウズまたはコンシェルジュからオファーを保存して、ここに集めてください。",
+  "savingsCenterSummaryDownloaded": "サマリーがダウンロードされました",
+  "savingsCenterCouponDownloaded": "クーポンがダウンロードされました",
+  "savingsCenterRedeemed": "引き換え済み",
+  "savingsCenterConfirmedUsd": "確認済み {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
       "amount": {
@@ -2684,39 +2684,39 @@
     }
   },
   "savingsFilterAll": "All",
-  "savingsFilterNearby": "Nearby",
-  "savingsFilterAccommodation": "Stays / B&B",
-  "savingsFilterDining": "Restaurants",
-  "savingsFilterAttractions": "Attractions",
-  "savingsFilterRecreation": "Mini golf / recreation",
-  "savingsFilterEntertainment": "Entertainment",
-  "savingsFilterTransport": "Transport",
-  "savingsFilterShopping": "Shopping",
-  "savingsFilterFamily": "Family",
-  "savingsFilterFree": "Free",
-  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNearby": "近く",
+  "savingsFilterAccommodation": "宿泊 / B&B",
+  "savingsFilterDining": "レストラン",
+  "savingsFilterAttractions": "アトラクション",
+  "savingsFilterRecreation": "ミニゴルフ / レクリエーション",
+  "savingsFilterEntertainment": "エンターテインメント",
+  "savingsFilterTransport": "交通",
+  "savingsFilterShopping": "ショッピング",
+  "savingsFilterFamily": "家族",
+  "savingsFilterFree": "無料",
+  "savingsFilterEligibility": "資格",
   "savingsFilterNew": "New",
-  "savingsFilterExpiring": "Expiring",
-  "savingsOfferSave": "Save offer",
-  "savingsOfferSaved": "Saved",
-  "savingsOfferOpenBooking": "Open booking link",
-  "savingsOfferDirections": "Directions",
-  "savingsOfferAddItinerary": "Add to itinerary",
-  "savingsOfferShare": "Share",
-  "savingsOfferDownloadCoupon": "Download coupon",
-  "savingsOfferDownloadSummary": "Download summary",
-  "savingsOfferMarkRedeemed": "Mark redeemed",
-  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
-  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
-  "savingsOfferCouponSaved": "Merchant coupon downloaded",
-  "savingsOfferMarkedRedeemed": "Marked redeemed",
-  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
-  "savingsOfferConfirmSavingsHint": "USD you actually saved",
-  "savingsOfferSkip": "Skip",
-  "savingsOfferSaveAction": "Save",
-  "savingsOfferPromoCopied": "Promo code copied",
-  "savingsOfferCopyCode": "Copy code",
-  "savingsOfferCodeLabel": "Code: {code}",
+  "savingsFilterExpiring": "期限切れ",
+  "savingsOfferSave": "オファーを保存",
+  "savingsOfferSaved": "保存されました",
+  "savingsOfferOpenBooking": "予約リンクを開く",
+  "savingsOfferDirections": "道順",
+  "savingsOfferAddItinerary": "旅程に追加",
+  "savingsOfferShare": "共有",
+  "savingsOfferDownloadCoupon": "クーポンをダウンロード",
+  "savingsOfferDownloadSummary": "サマリーをダウンロード",
+  "savingsOfferMarkRedeemed": "引き換え済みとしてマーク",
+  "savingsOfferLinkedItinerary": "旅程計画のためにリンクされたオファー",
+  "savingsOfferSummarySaved": "情報サマリーが保存されました（商業クーポンではありません）",
+  "savingsOfferCouponSaved": "マーチャントクーポンがダウンロードされました",
+  "savingsOfferMarkedRedeemed": "使用済みとしてマークしました",
+  "savingsOfferConfirmSavingsTitle": "節約を確認する（オプション）",
+  "savingsOfferConfirmSavingsHint": "実際に節約したUSD",
+  "savingsOfferSkip": "スキップ",
+  "savingsOfferSaveAction": "保存",
+  "savingsOfferPromoCopied": "プロモコードがコピーされました",
+  "savingsOfferCopyCode": "コードをコピー",
+  "savingsOfferCodeLabel": "コード: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
       "code": {
@@ -2724,7 +2724,7 @@
       }
     }
   },
-  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "savingsOfferEligibilityConfirm": "適格性: {detail} — 請求前に確認",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
       "detail": {
@@ -2732,7 +2732,7 @@
       }
     }
   },
-  "savingsOfferEligibility": "Eligibility: {detail}",
+  "savingsOfferEligibility": "適格性: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
       "detail": {
@@ -2740,7 +2740,7 @@
       }
     }
   },
-  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "savingsOfferBlackouts": "ブラックアウト: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
       "detail": {
@@ -2748,7 +2748,7 @@
       }
     }
   },
-  "savingsOfferExpires": "Expires {when}",
+  "savingsOfferExpires": "{when}に期限切れ",
   "@savingsOfferExpires": {
     "placeholders": {
       "when": {
@@ -2756,7 +2756,7 @@
       }
     }
   },
-  "savingsOfferVerified": "Verified {when}",
+  "savingsOfferVerified": "{when}に確認済み",
   "@savingsOfferVerified": {
     "placeholders": {
       "when": {
@@ -2764,13 +2764,26 @@
       }
     }
   },
-  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
-  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
-  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
-  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
-  "mapMyLocation": "My location",
-  "mapShowDestination": "Show destination",
-  "mapLocationServicesOff": "Location services are off. Destination map still works.",
-  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
-  "mapLocationUnavailable": "Could not get your location. Destination map still works."
+  "savingsOfferMerchantConfirmed": "マーチャント確認済み",
+  "savingsOfferPermanentAmenity": "恒久的なアメニティ（プロモーション割引ではありません）",
+  "savingsOfferMerchantCouponAvailable": "マーチャント承認のクーポン資料が利用可能",
+  "savingsOfferInformationalSummary": "情報提供のオファー概要が利用可能 — マーチャント発行のクーポンではありません",
+  "mapMyLocation": "私の位置",
+  "mapShowDestination": "目的地を表示",
+  "mapLocationServicesOff": "位置情報サービスがオフです。目的地マップは引き続き機能します。",
+  "mapLocationPermissionDenied": "位置情報の許可が拒否されました。目的地マップは引き続き機能します。",
+  "mapLocationUnavailable": "位置情報を取得できませんでした。目的地マップは引き続き機能します。",
+  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceMarin": "Marin",
+  "conciergeVoiceCoral": "Coral",
+  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceAsh": "Ash",
+  "ticketConfidenceEstimated": "推定 — 売り手で確認してください",
+  "ticketConfidenceHistorical": "履歴 — 現在ではありません",
+  "conciergeVoiceNaturalSection": "自然なAI音声",
+  "conciergeVoiceNaturalHint": "これらの音声はLuxoraのサーバーによって生成されたAI音声です。プレビューは短い保存されたサンプルを再生し、音声APIは使用していません。",
+  "conciergeVoiceAiDisclosure": "コンシェルジュの音声はAI生成です — 人間のエージェントではありません。",
+  "conciergeVoiceGenderFeminine": "女性的",
+  "conciergeVoiceGenderMasculine": "男性的",
+  "conciergeVoiceRequiresUpgrade": "ハウスTTSのアップグレードが必要です（有効ではありません）"
 }

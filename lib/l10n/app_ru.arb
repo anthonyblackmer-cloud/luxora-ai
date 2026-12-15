@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "Войдите в систему, чтобы создать резервную копию сохраненных поездок.",
   "cloudTripsMoreSubSyncing": "Синхронизация…",
-  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
+  "cloudTripsNotConfigured": "Облачное резервное копирование поездок пока недоступно в этой версии. Ваши поездки все еще сохраняются на этом устройстве.",
   "cloudTripsSendCode": "Отправить код входа",
   "cloudTripsSignOut": "выход",
   "cloudTripsSubtitle": "Ваши сохраненные поездки синхронизируются на всех устройствах при входе в систему — это включено в любую разблокировку города.",
@@ -146,12 +146,12 @@
   "conciergeAgendaDealsSnack": "Предложения по билетам, соответствующие вашей программе",
   "conciergeAgendaSyncFailed": "Карта и повестка дня не обновлялись. Попробуйте, например, один четкий запрос: запланируйте четырехдневную поездку в Disney и Universal.",
   "conciergeAgendaUpdatedSnack": "Ваша программа готова на карте и в повестке дня.",
-  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
+  "conciergeAiAuthFailed": "Luxora не смогла подключиться безопасно в данный момент. Проверьте ваше соединение и попробуйте снова.",
   "conciergeAiError": "Я не мог связаться с Луксорой прямо сейчас. Проверьте подключение и повторите попытку.",
   "conciergeAiErrorVoice": "Извините, мне сейчас не удалось связаться с консьержем Луксоры.",
-  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
-  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge временно недоступен. Пожалуйста, попробуйте снова через некоторое время.",
+  "conciergeAiNotConfigured": "Luxora Concierge в данный момент недоступен на этом устройстве. Карта, маршрут и сохраненные поездки все еще работают — попробуйте снова через мгновение.",
+  "conciergeAiOpenAiNotReady": "Luxora вас услышала, но Concierge временно недоступен. Пожалуйста, попробуйте снова через некоторое время.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "Ваша повестка дня находится на карте и в повестке дня. Я заархивировал этот чат и начал все сначала: настройте день, найдите специальные предложения или спросите что-то новое.",
   "conciergeGreetingAfternoon": "Добрый день.",
@@ -319,11 +319,11 @@
   "conciergeVoiceRegionSpanish": "испанский",
   "conciergeVoiceRelease": "Отпустите для отправки",
   "conciergeVoiceSend": "Отправить в Луксору",
-  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
-  "conciergeVoiceEngineSection": "Voice quality",
-  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
-  "conciergeVoiceEngineDevice": "On this device",
-  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
+  "conciergeVoiceSettingsSubtitle": "Выберите, как Luxora звучит, когда она говорит — акцент, тон и скорость. Естественный голос OpenAI по умолчанию, когда доступен; вы все равно можете использовать голоса на устройстве.",
+  "conciergeVoiceEngineSection": "Качество голоса",
+  "conciergeVoiceEngineOpenAi": "Естественный · OpenAI",
+  "conciergeVoiceEngineDevice": "На этом устройстве",
+  "conciergeVoiceEngineHint": "Естественный использует реалистичный голос OpenAI через серверы Luxora. На устройстве используются голоса, установленные на вашем телефоне (работает в оффлайне).",
   "conciergeVoiceSettingsTitle": "Луксора голос",
   "conciergeVoiceShowAllLanguages": "Показать все языки",
   "conciergeVoiceSoon": "Скоро появится голосовой консьерж — а пока коснитесь момента или введите, что вы хотите чувствовать.",
@@ -562,12 +562,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Timing tips",
+  "gemsPillCrowd": "Советы по времени",
   "gemsPillHidden": "Скрытые места",
   "gemsPillInsider": "Советы инсайдера",
   "gemsPillLocal": "Только для местного населения",
   "gemsSearchHint": "Ищите скрытые сокровища и направления…",
-  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
+  "gemsSubtitle": "Секретные открытия, которые охраняют местные жители — почему это особенное, когда лучше всего посетить и практические советы, которые вы не найдете на открытке.",
   "gemsTitle": "Скрытые сокровища",
   "goldenHourKindBeach": "Окно заката на пляже",
   "goldenHourKindRooftop": "Золотой час на крыше",
@@ -838,9 +838,9 @@
   "localSecretWorldFoodTrucks": "Заказывайте ежедневный улов, а не гамбургер — у дальнего окна очередь движется быстрее.",
   "mapAiPowers": "Силы карты ИИ",
   "mapBadge": "ИИ КАРТА",
-  "mapBookingTitle": "Reservations",
-  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
-  "mapCapCrowdTitle": "Timing tips",
+  "mapBookingTitle": "Резервирования",
+  "mapCapCrowdDesc": "Редакционные советы по времени для более спокойных периодов в популярных местах — не живые датчики толпы.",
+  "mapCapCrowdTitle": "Советы по времени",
   "mapCapDriveDesc": "Интеллектуальная последовательность, позволяющая проводить время с чувствами, а не сидеть в пробке между основными моментами.",
   "mapCapDriveTitle": "Оптимизация времени в пути",
   "mapCapGemsDesc": "На вашем маршруте появлялись инсайдерские значки, а не только топ-10 туристических остановок.",
@@ -849,7 +849,7 @@
   "mapCapMoodTitle": "Маршруты по настроению",
   "mapCapPersonalDesc": "Ощущение, темп и бюджет вашей поездки меняют карту в реальном времени.",
   "mapCapPersonalTitle": "Персонализация маршрута",
-  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapSunsetDesc": "Где золотой час выглядит лучше всего в следующие 90 минут в зависимости от погодных условий.",
   "mapCapSunsetTitle": "Лучший закат прямо сейчас",
   "mapCapWeatherDesc": "Резервные маршруты от дождя и живые окна для пляжей, крыш и источников.",
   "mapCapWeatherTitle": "Предложения с учетом погоды",
@@ -873,18 +873,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
-  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "Редакционные советы по времени для более спокойных и загруженных периодов на остановках в 'Планируйте мой день'.",
+  "mapFutureCrowdTitle": "Прогноз по времени",
   "mapFutureParkingDesc": "Оценка трения перед совершением сделки — золотая середина для парковщика, гаража или совместного использования автомобилей.",
   "mapFutureParkingTitle": "Сложность парковки",
-  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "mapFutureRerouteDesc": "Изменение погоды? Одно нажатие, чтобы изменить остальную часть вашего дня.",
   "mapFutureRerouteTitle": "Спонтанное перенаправление",
   "mapFutureTrafficDesc": "Маршрутизация с учетом стресса — не просто минуты, а то, как будет ощущаться поездка.",
   "mapFutureTrafficTitle": "Оценка трения привода",
   "mapHotelIntelBannerBody": "Ваш отель определяет время поездки, дневной поток и то, где вы едите. Luxora поможет вам сделать выбор без давления на бронирование.",
   "mapHotelIntelBannerCta": "Изучите информацию об отеле",
   "mapHotelIntelBannerTitle": "Выберите правильную базу",
-  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapNavLayerSubtitle": "Советы по парковке и снижению стресса при вождении на каждой остановке 'Планируйте мой день' — плюс одно нажатие для изменения маршрута.",
   "mapNavLayerTitle": "Слой навигации AI (следующий)",
   "mapParkingAtStop": "Парковка: {level}",
   "@mapParkingAtStop": {
@@ -1398,7 +1398,7 @@
   "paywallEmotionalLine": "Вы уже тратите тысячи на отпуск. Не оставляйте этот опыт на волю случая.",
   "paywallFeatureAiConcierge": "ИИ-консьерж",
   "paywallFeatureCloudBackup": "Резервное копирование в облаке",
-  "paywallFeatureCrowdIntel": "Timing tips",
+  "paywallFeatureCrowdIntel": "Советы по времени",
   "paywallFeatureDining": "Рекомендации по питанию",
   "paywallFeatureGpsNav": "GPS-навигация",
   "paywallFeatureHiddenGems": "Скрытые сокровища",
@@ -1703,7 +1703,7 @@
   "rightNowTapForDetails": "Нажмите, чтобы узнать подробности",
   "savedFavoritesEmpty": "Добавьте пункты назначения в закладки на карте или в ленте — они появятся здесь.",
   "savedFavoritesTitle": "Сохраненные избранные",
-  "scopeDestinationsAll": "{count} curated destinations · all Florida",
+  "scopeDestinationsAll": "{count} кураторских направлений · вся Флорида",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1711,7 +1711,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadius": "{count} кураторских направлений · в пределах {radius} от Орландо",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1722,7 +1722,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
+  "scopeDestinationsRadiusHub": "{count} кураторских направлений · в пределах {radius} от {hub}",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -1933,7 +1933,7 @@
   "ticketFilterThemeParks": "Тематические парки",
   "ticketFilterTours": "Туры",
   "ticketFilterWaterParks": "Аквапарки",
-  "ticketInsightDisneyPass": "В зависимости от вашего маршрута трехдневный пропуск в Мир Уолта Диснея вместо однодневных билетов может сэкономить вашей семье примерно 120 долларов США.",
+  "ticketInsightDisneyPass": "В зависимости от вашего маршрута трехдневный пропуск в Мир Уолта Диснея вместо однодневных билетов может сэкономить вашей семье примерно {amount}.",
   "ticketInsightGeneric": "Луксора сопоставила экономию с остановками вашего маршрута — сравните, прежде чем покупать у ворот.",
   "ticketInsightMiamiCulture": "Культура не входит в ваш план — предложения партнеров Vizcaya и ПАММ могут превзойти цены на ворота на этой неделе.",
   "ticketInsightMiamiEverglades": "День Эверглейдс в вашем маршруте — утренние места на аэроглиссере часто стоят дешевле в середине недели.",
@@ -2063,7 +2063,7 @@
   "tripsEditDates": "Даты поездки",
   "tripsEmptyBody": "Спланируйте свою первую поездку, и она появится здесь, и вы сможете вернуться к ней в любое время.",
   "tripsEmptyTitle": "Сохраненных поездок пока нет.",
-  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
+  "tripsFooter": "Поездка охватывает из каталога настроений · Облачное резервное копирование при входе в систему",
   "tripsLiveWeather": "Живая погода",
   "tripsNextUp": "Дальше",
   "tripsOpenAgenda": "Открыть полную повестку дня",
@@ -2072,7 +2072,7 @@
   "tripsPlanNew": "Планируйте новую поездку",
   "tripsSaveDates": "Сохранить даты",
   "tripsShare": "Делиться",
-  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
+  "tripsSubtitle": "Нажмите на поездку для мгновенного просмотра — следующий момент, временная шкала и советы. Живая погода применяется к сегодняшнему дню, а не к месяцам вперед.",
   "tripsSunsetWindow": "Окно заката",
   "tripsTimelineSnapshot": "Снимок временной шкалы",
   "tripsTitle": "Сохраненные поездки",
@@ -2623,27 +2623,27 @@
   "paywallSocialProofHeading": "Окупилось ещё до приземления",
   "paywallRestorePreviewDisabled": "Восстановление отключено в режиме предпросмотра — протестируйте в полной сборке.",
   "onboardNeedChoiceHint": "Выберите хотя бы один вариант, чтобы продолжить.",
-  "savingsCenterTitle": "Savings Center",
-  "savingsCenterBrowse": "Browse",
-  "savingsCenterMySavings": "My Savings",
-  "settingsDeleteAccountTitle": "Delete account & local data",
-  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
-  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
-  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
-  "settingsDeleteAccountConfirmAction": "Delete data",
-  "settingsDeleteAccountDone": "Local data deleted",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsRestorePurchases": "Restore purchases",
-  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
-  "settingsRestorePurchasesDone": "Purchases restored",
-  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
-  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
-  "cloudTripsDeleteAccount": "Delete cloud account",
-  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
-  "cloudTripsDeleteAccountDone": "Cloud account deleted",
-  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
-  "savingsCenterEyebrow": "SAVINGS CENTER",
-  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "savingsCenterTitle": "Центр Сбережений",
+  "savingsCenterBrowse": "Просмотр",
+  "savingsCenterMySavings": "Мои Сбережения",
+  "settingsDeleteAccountTitle": "Удалить аккаунт и локальные данные",
+  "settingsDeleteAccountSubtitle": "Удаляет поездки, сохраненные предложения и предпочтения с этого устройства. Покупки могут быть восстановлены позже.",
+  "settingsDeleteAccountConfirmTitle": "Удалить ваши данные Luxora?",
+  "settingsDeleteAccountConfirmBody": "Это навсегда очистит локальные данные поездок, Мои Сбережения и предпочтения на этом устройстве. Это не отменяет покупки в App Store или Play. Удаление облачного аккаунта, если вы вошли в систему, запрашивается отдельно.",
+  "settingsDeleteAccountConfirmAction": "Удалить данные",
+  "settingsDeleteAccountDone": "Локальные данные удалены",
+  "settingsPrivacyPolicy": "Политика конфиденциальности",
+  "settingsRestorePurchases": "Восстановить покупки",
+  "settingsRestorePurchasesSubtitle": "Повторно применить разблокировки города, которые вы уже купили на этом аккаунте магазина",
+  "settingsRestorePurchasesDone": "Покупки восстановлены",
+  "settingsRestorePurchasesNone": "Предыдущие покупки для этого аккаунта магазина не найдены",
+  "settingsRestorePurchasesFailed": "Не удалось восстановить покупки. Попробуйте позже.",
+  "cloudTripsDeleteAccount": "Удалить облачный аккаунт",
+  "cloudTripsDeleteAccountConfirm": "Удалить ваш облачный аккаунт Luxora и синхронизированные поездки? Это действие нельзя отменить. Покупки в магазине отдельны и могут быть восстановлены.",
+  "cloudTripsDeleteAccountDone": "Облачный аккаунт удален",
+  "cloudTripsDeleteAccountPartial": "Синхронизированные поездки удалены и вы вышли из системы. Полное удаление авторизации требует функции удаления_собственного_аккаунта в базе данных — свяжитесь с поддержкой, если ваш логин все еще работает.",
+  "savingsCenterEyebrow": "ЦЕНТР СБЕРЕЖЕНИЙ",
+  "savingsCenterLiveUpdated": "Актуальные предложения · обновлено {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
       "when": {
@@ -2654,10 +2654,10 @@
       }
     }
   },
-  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
-  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
-  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "savingsCenterPullToRefresh": "Потяните, чтобы обновить актуальные проверенные предложения",
+  "savingsCenterRefreshIssue": "Проблема с обновлением — показываются последние известные предложения",
+  "savingsCenterEmptyFilter": "В данный момент нет проверенных предложений для этого фильтра. Luxora продолжает исследовать официальные акции.",
+  "savingsCenterPotentialConfirmed": "Потенциальные сэкономленные предложения: {count} · Подтверждено клиентами: {amount} (отдельно от оценок)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
       "count": {
@@ -2668,14 +2668,14 @@
       }
     }
   },
-  "savingsCenterExpiringSoon": "Expiring soon",
-  "savingsCenterExpiresSoon": "Expires soon",
-  "savingsCenterSavedForTrips": "Saved for trips",
-  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
-  "savingsCenterSummaryDownloaded": "Summary downloaded",
-  "savingsCenterCouponDownloaded": "Coupon downloaded",
-  "savingsCenterRedeemed": "Redeemed",
-  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "savingsCenterExpiringSoon": "Скоро истекает",
+  "savingsCenterExpiresSoon": "Скоро истечет",
+  "savingsCenterSavedForTrips": "Сохранено для поездок",
+  "savingsCenterSaveHint": "Сохраняйте предложения из Просмотра или Консьержа, чтобы собрать их здесь.",
+  "savingsCenterSummaryDownloaded": "Сводка загружена",
+  "savingsCenterCouponDownloaded": "Купон загружен",
+  "savingsCenterRedeemed": "Погашено",
+  "savingsCenterConfirmedUsd": "Подтверждено {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
       "amount": {
@@ -2684,39 +2684,39 @@
     }
   },
   "savingsFilterAll": "All",
-  "savingsFilterNearby": "Nearby",
-  "savingsFilterAccommodation": "Stays / B&B",
-  "savingsFilterDining": "Restaurants",
-  "savingsFilterAttractions": "Attractions",
-  "savingsFilterRecreation": "Mini golf / recreation",
-  "savingsFilterEntertainment": "Entertainment",
-  "savingsFilterTransport": "Transport",
-  "savingsFilterShopping": "Shopping",
-  "savingsFilterFamily": "Family",
-  "savingsFilterFree": "Free",
-  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNearby": "Рядом",
+  "savingsFilterAccommodation": "Проживание / B&B",
+  "savingsFilterDining": "Рестораны",
+  "savingsFilterAttractions": "Достопримечательности",
+  "savingsFilterRecreation": "Мини-гольф / отдых",
+  "savingsFilterEntertainment": "Развлечения",
+  "savingsFilterTransport": "Транспорт",
+  "savingsFilterShopping": "Шопинг",
+  "savingsFilterFamily": "Семейные",
+  "savingsFilterFree": "Бесплатно",
+  "savingsFilterEligibility": "Право на участие",
   "savingsFilterNew": "New",
-  "savingsFilterExpiring": "Expiring",
-  "savingsOfferSave": "Save offer",
-  "savingsOfferSaved": "Saved",
-  "savingsOfferOpenBooking": "Open booking link",
-  "savingsOfferDirections": "Directions",
-  "savingsOfferAddItinerary": "Add to itinerary",
-  "savingsOfferShare": "Share",
-  "savingsOfferDownloadCoupon": "Download coupon",
-  "savingsOfferDownloadSummary": "Download summary",
-  "savingsOfferMarkRedeemed": "Mark redeemed",
-  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
-  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
-  "savingsOfferCouponSaved": "Merchant coupon downloaded",
-  "savingsOfferMarkedRedeemed": "Marked redeemed",
-  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
-  "savingsOfferConfirmSavingsHint": "USD you actually saved",
-  "savingsOfferSkip": "Skip",
-  "savingsOfferSaveAction": "Save",
-  "savingsOfferPromoCopied": "Promo code copied",
-  "savingsOfferCopyCode": "Copy code",
-  "savingsOfferCodeLabel": "Code: {code}",
+  "savingsFilterExpiring": "Истекает",
+  "savingsOfferSave": "Сохранить предложение",
+  "savingsOfferSaved": "Сохранено",
+  "savingsOfferOpenBooking": "Открыть ссылку на бронирование",
+  "savingsOfferDirections": "Направления",
+  "savingsOfferAddItinerary": "Добавить в маршрут",
+  "savingsOfferShare": "Поделиться",
+  "savingsOfferDownloadCoupon": "Скачать купон",
+  "savingsOfferDownloadSummary": "Скачать сводку",
+  "savingsOfferMarkRedeemed": "Отметить как погашенное",
+  "savingsOfferLinkedItinerary": "Предложение связано для планирования маршрута",
+  "savingsOfferSummarySaved": "Информационная сводка сохранена (не купон продавца)",
+  "savingsOfferCouponSaved": "Купон продавца загружен",
+  "savingsOfferMarkedRedeemed": "Отмечено как использованное",
+  "savingsOfferConfirmSavingsTitle": "Подтвердите экономию (по желанию)",
+  "savingsOfferConfirmSavingsHint": "USD, которые вы действительно сэкономили",
+  "savingsOfferSkip": "Пропустить",
+  "savingsOfferSaveAction": "Сохранить",
+  "savingsOfferPromoCopied": "Промокод скопирован",
+  "savingsOfferCopyCode": "Скопировать код",
+  "savingsOfferCodeLabel": "Код: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
       "code": {
@@ -2724,7 +2724,7 @@
       }
     }
   },
-  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "savingsOfferEligibilityConfirm": "Право на участие: {detail} — подтвердите перед получением",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
       "detail": {
@@ -2732,7 +2732,7 @@
       }
     }
   },
-  "savingsOfferEligibility": "Eligibility: {detail}",
+  "savingsOfferEligibility": "Право на участие: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
       "detail": {
@@ -2740,7 +2740,7 @@
       }
     }
   },
-  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "savingsOfferBlackouts": "Исключения: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
       "detail": {
@@ -2748,7 +2748,7 @@
       }
     }
   },
-  "savingsOfferExpires": "Expires {when}",
+  "savingsOfferExpires": "Истекает {when}",
   "@savingsOfferExpires": {
     "placeholders": {
       "when": {
@@ -2756,7 +2756,7 @@
       }
     }
   },
-  "savingsOfferVerified": "Verified {when}",
+  "savingsOfferVerified": "Подтверждено {when}",
   "@savingsOfferVerified": {
     "placeholders": {
       "when": {
@@ -2764,13 +2764,26 @@
       }
     }
   },
-  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
-  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
-  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
-  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
-  "mapMyLocation": "My location",
-  "mapShowDestination": "Show destination",
-  "mapLocationServicesOff": "Location services are off. Destination map still works.",
-  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
-  "mapLocationUnavailable": "Could not get your location. Destination map still works."
+  "savingsOfferMerchantConfirmed": "Подтверждено продавцом",
+  "savingsOfferPermanentAmenity": "Постоянное удобство (не рекламная скидка)",
+  "savingsOfferMerchantCouponAvailable": "Доступны купонные материалы, авторизованные продавцом",
+  "savingsOfferInformationalSummary": "Доступно информационное резюме предложения — не купон, выданный продавцом",
+  "mapMyLocation": "Мое местоположение",
+  "mapShowDestination": "Показать пункт назначения",
+  "mapLocationServicesOff": "Службы определения местоположения отключены. Карта назначения все равно работает.",
+  "mapLocationPermissionDenied": "Разрешение на определение местоположения отклонено. Карта назначения все равно работает.",
+  "mapLocationUnavailable": "Не удалось получить ваше местоположение. Карта назначения все равно работает.",
+  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceMarin": "Marin",
+  "conciergeVoiceCoral": "Coral",
+  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceAsh": "Ash",
+  "ticketConfidenceEstimated": "Оценка — проверьте у продавца",
+  "ticketConfidenceHistorical": "Исторические данные — не актуально",
+  "conciergeVoiceNaturalSection": "Естественные AI голоса",
+  "conciergeVoiceNaturalHint": "Эти голоса генерируются AI-серверами Luxora. Превью воспроизводит короткий сохранённый фрагмент и не использует API для речи.",
+  "conciergeVoiceAiDisclosure": "Речь консьержа сгенерирована AI — не человеческий агент.",
+  "conciergeVoiceGenderFeminine": "Женский",
+  "conciergeVoiceGenderMasculine": "Мужской",
+  "conciergeVoiceRequiresUpgrade": "Требуется обновление TTS для дома (не включено)"
 }

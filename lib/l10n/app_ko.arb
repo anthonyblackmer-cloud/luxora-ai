@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "저장된 여행을 백업하려면 로그인하세요.",
   "cloudTripsMoreSubSyncing": "동기화 중…",
-  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
+  "cloudTripsNotConfigured": "클라우드 여행 백업은 이 빌드에서 아직 사용할 수 없습니다. 당신의 여행은 여전히 이 기기에 저장됩니다.",
   "cloudTripsSendCode": "로그인 코드 보내기",
   "cloudTripsSignOut": "로그아웃",
   "cloudTripsSubtitle": "로그인하면 저장된 여행이 여러 기기에서 동기화되며 모든 도시 잠금 해제에 포함됩니다.",
@@ -146,12 +146,12 @@
   "conciergeAgendaDealsSnack": "귀하의 일정에 맞는 티켓 거래",
   "conciergeAgendaSyncFailed": "지도와 일정목록이 업데이트되지 않았습니다. 예를 들어 4일간의 디즈니 및 유니버셜 여행을 계획해 보세요.",
   "conciergeAgendaUpdatedSnack": "귀하의 의제가 지도 및 의제에 준비되어 있습니다",
-  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
+  "conciergeAiAuthFailed": "Luxora가 현재 안전하게 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.",
   "conciergeAiError": "지금은 Luxora에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.",
   "conciergeAiErrorVoice": "죄송합니다. 지금은 Luxora의 컨시어지에 연결할 수 없습니다.",
-  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
-  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "Luxora Concierge가 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
+  "conciergeAiNotConfigured": "현재 이 기기에서 Luxora Concierge를 사용할 수 없습니다. 지도, 일정 및 저장된 여행은 여전히 작동합니다 — 잠시 후 다시 시도하세요.",
+  "conciergeAiOpenAiNotReady": "Luxora가 당신의 말을 들었지만, Concierge가 잠시 사용할 수 없습니다. 잠시 후 다시 시도하세요.",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "귀하의 의제는 지도와 의제에 있습니다. 저는 이 채팅을 보관하고 새로 시작했습니다. 하루를 조정하고, 거래를 찾고, 새로운 것을 물어보세요.",
   "conciergeGreetingAfternoon": "좋은 오후에요.",
@@ -319,11 +319,11 @@
   "conciergeVoiceRegionSpanish": "스페인 사람",
   "conciergeVoiceRelease": "보내려면 손을 떼세요",
   "conciergeVoiceSend": "룩소라로 보내기",
-  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
-  "conciergeVoiceEngineSection": "Voice quality",
-  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
-  "conciergeVoiceEngineDevice": "On this device",
-  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
+  "conciergeVoiceSettingsSubtitle": "Luxora가 말할 때의 음성 — 억양, 톤, 속도를 선택하세요. 자연스러운 OpenAI 음성이 사용 가능한 경우 기본값입니다; 여전히 기기 내 음성을 사용할 수 있습니다.",
+  "conciergeVoiceEngineSection": "음성 품질",
+  "conciergeVoiceEngineOpenAi": "자연스러운 · OpenAI",
+  "conciergeVoiceEngineDevice": "이 기기에서",
+  "conciergeVoiceEngineHint": "자연스러운 음성은 Luxora의 서버를 통해 현실적인 OpenAI 음성을 사용합니다. 기기 내 음성은 전화에 설치된 음성을 사용합니다 (오프라인 작동).",
   "conciergeVoiceSettingsTitle": "룩소라 목소리",
   "conciergeVoiceShowAllLanguages": "모든 언어 표시",
   "conciergeVoiceSoon": "음성 컨시어지가 곧 출시됩니다. 지금은 순간을 탭하거나 원하는 느낌을 입력하세요.",
@@ -562,12 +562,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Timing tips",
+  "gemsPillCrowd": "타이밍 팁",
   "gemsPillHidden": "숨겨진 장소",
   "gemsPillInsider": "내부자 팁",
   "gemsPillLocal": "로컬 전용",
   "gemsSearchHint": "숨겨진 보석과 목적지를 검색하세요…",
-  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
+  "gemsSubtitle": "현지인들이 지키는 비밀 발견 — 특별한 이유, 방문 시기, 엽서에서는 찾을 수 없는 실용적인 팁.",
   "gemsTitle": "숨겨진 보석",
   "goldenHourKindBeach": "해변 일몰 창",
   "goldenHourKindRooftop": "루프탑 골든아워",
@@ -838,9 +838,9 @@
   "localSecretWorldFoodTrucks": "버거가 아닌 매일 캐치를 주문하십시오. 줄은 먼 창에서 더 빠르게 움직입니다.",
   "mapAiPowers": "AI 지도의 힘",
   "mapBadge": "AI 지도",
-  "mapBookingTitle": "Reservations",
-  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
-  "mapCapCrowdTitle": "Timing tips",
+  "mapBookingTitle": "예약",
+  "mapCapCrowdDesc": "인기 장소에서 조용한 시간대에 대한 편집 타이밍 팁 — 실시간 군중 센서는 아님.",
+  "mapCapCrowdTitle": "타이밍 팁",
   "mapCapDriveDesc": "스마트한 순서로 하이라이트 사이에 교통 체증을 겪지 않고 감정을 느끼며 시간을 보낼 수 있습니다.",
   "mapCapDriveTitle": "운전 시간 최적화",
   "mapCapGemsDesc": "상위 10개 관광 명소뿐만 아니라 경로를 따라 내부자 핀이 표시됩니다.",
@@ -849,7 +849,7 @@
   "mapCapMoodTitle": "기분 기반 경로",
   "mapCapPersonalDesc": "여행 느낌, 속도 및 예산이 지도를 실시간으로 재구성합니다.",
   "mapCapPersonalTitle": "경로 개인화",
-  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapSunsetDesc": "하늘 상태에 따라 다음 90분 동안 황금 시간이 가장 잘 보이는 곳.",
   "mapCapSunsetTitle": "지금 최고의 일몰",
   "mapCapWeatherDesc": "해변, 옥상, 샘을 위한 비 백업 경로와 실시간 창문.",
   "mapCapWeatherTitle": "날씨 인식 제안",
@@ -873,18 +873,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
-  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "내 하루 계획의 정류장에 대한 편집 조용함-혼잡 타이밍 팁.",
+  "mapFutureCrowdTitle": "타이밍 전망",
   "mapFutureParkingDesc": "약속하기 전 마찰 점수 - 주차 대행, 차고 또는 차량 공유 최적의 장소.",
   "mapFutureParkingTitle": "주차난이도",
-  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "mapFutureRerouteDesc": "날씨 변화? 하루의 나머지를 재구성하는 원터치.",
   "mapFutureRerouteTitle": "자발적인 경로 변경",
   "mapFutureTrafficDesc": "스트레스 가중치 라우팅 - 단지 몇 분이 아니라 드라이브의 느낌이 어떻게 될지.",
   "mapFutureTrafficTitle": "드라이브 마찰 점수",
   "mapHotelIntelBannerBody": "호텔은 운전 시간, 하루 흐름, 식사 장소를 결정합니다. Luxora는 예약에 대한 압박 없이 선택을 도와드립니다.",
   "mapHotelIntelBannerCta": "Hotel Intelligence 살펴보기",
   "mapHotelIntelBannerTitle": "올바른 본거지를 선택하세요",
-  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapNavLayerSubtitle": "각 '내 하루 계획' 정류장에서 주차 및 운전 스트레스 팁 — 원터치 우회.",
   "mapNavLayerTitle": "AI 탐색 레이어(다음)",
   "mapParkingAtStop": "주차: {level}",
   "@mapParkingAtStop": {
@@ -1398,7 +1398,7 @@
   "paywallEmotionalLine": "당신은 이미 휴가에 수천 달러를 지출하고 있습니다. 경험을 우연에 맡기지 마십시오.",
   "paywallFeatureAiConcierge": "AI 컨시어지",
   "paywallFeatureCloudBackup": "클라우드 트립 백업",
-  "paywallFeatureCrowdIntel": "Timing tips",
+  "paywallFeatureCrowdIntel": "타이밍 팁",
   "paywallFeatureDining": "식사 추천",
   "paywallFeatureGpsNav": "GPS 네비게이션",
   "paywallFeatureHiddenGems": "숨겨진 보석",
@@ -1703,7 +1703,7 @@
   "rightNowTapForDetails": "세부정보를 보려면 탭하세요.",
   "savedFavoritesEmpty": "지도나 피드의 목적지를 북마크하세요. 여기에 표시됩니다.",
   "savedFavoritesTitle": "저장된 즐겨찾기",
-  "scopeDestinationsAll": "{count} curated destinations · all Florida",
+  "scopeDestinationsAll": "{count} 개의 큐레이션된 목적지 · 플로리다 전역",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1711,7 +1711,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadius": "{count} 개의 큐레이션된 목적지 · 올랜도에서 {radius} 이내",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1722,7 +1722,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
+  "scopeDestinationsRadiusHub": "{count} 개의 큐레이션된 목적지 · {hub}에서 {radius} 이내",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -1933,7 +1933,7 @@
   "ticketFilterThemeParks": "테마파크",
   "ticketFilterTours": "투어",
   "ticketFilterWaterParks": "워터파크",
-  "ticketInsightDisneyPass": "여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 120달러를 절약할 수 있습니다.",
+  "ticketInsightDisneyPass": "여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 {amount}를 절약할 수 있습니다.",
   "ticketInsightGeneric": "Luxora는 여행 일정에 맞춰 할인된 가격을 제공합니다. 게이트에서 구매하기 전에 비교해 보세요.",
   "ticketInsightMiamiCulture": "귀하의 계획에서 문화가 중단됩니다. Vizcaya 및 PAMM 파트너 제안은 이번 주에 게이트 가격보다 높을 수 있습니다.",
   "ticketInsightMiamiEverglades": "여행 일정에 포함된 에버글레이즈 데이 — 아침 에어보트 슬롯은 종종 주중에 더 저렴하게 운영됩니다.",
@@ -2063,7 +2063,7 @@
   "tripsEditDates": "여행 날짜",
   "tripsEmptyBody": "첫 번째 여행을 계획하면 여기에 표시되어 언제든지 다시 방문할 수 있습니다.",
   "tripsEmptyTitle": "아직 저장된 여행이 없습니다.",
-  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
+  "tripsFooter": "여행은 기분 카탈로그에서 커버됨 · 로그인 시 클라우드 백업",
   "tripsLiveWeather": "실시간 날씨",
   "tripsNextUp": "다음은",
   "tripsOpenAgenda": "전체 안건 열기",
@@ -2072,7 +2072,7 @@
   "tripsPlanNew": "새로운 여행을 계획해보세요",
   "tripsSaveDates": "날짜 저장",
   "tripsShare": "공유하다",
-  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
+  "tripsSubtitle": "여행을 탭하여 스냅샷 보기 — 다음 순간, 타임라인 및 팁. 실시간 날씨는 오늘에 적용되며, 몇 달 후에는 적용되지 않습니다.",
   "tripsSunsetWindow": "일몰창",
   "tripsTimelineSnapshot": "타임라인 스냅샷",
   "tripsTitle": "저장된 여행",
@@ -2623,27 +2623,27 @@
   "paywallSocialProofHeading": "착륙 전부터 그만한 가치",
   "paywallRestorePreviewDisabled": "미리보기 모드에서는 복원이 비활성화됩니다 — 전체 빌드에서 테스트하세요.",
   "onboardNeedChoiceHint": "계속하려면 최소 한 가지를 선택해 주세요.",
-  "savingsCenterTitle": "Savings Center",
-  "savingsCenterBrowse": "Browse",
-  "savingsCenterMySavings": "My Savings",
-  "settingsDeleteAccountTitle": "Delete account & local data",
-  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
-  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
-  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
-  "settingsDeleteAccountConfirmAction": "Delete data",
-  "settingsDeleteAccountDone": "Local data deleted",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsRestorePurchases": "Restore purchases",
-  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
-  "settingsRestorePurchasesDone": "Purchases restored",
-  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
-  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
-  "cloudTripsDeleteAccount": "Delete cloud account",
-  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
-  "cloudTripsDeleteAccountDone": "Cloud account deleted",
-  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
-  "savingsCenterEyebrow": "SAVINGS CENTER",
-  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "savingsCenterTitle": "절약 센터",
+  "savingsCenterBrowse": "탐색",
+  "savingsCenterMySavings": "내 절약",
+  "settingsDeleteAccountTitle": "계정 및 로컬 데이터 삭제",
+  "settingsDeleteAccountSubtitle": "이 장치에서 여행, 저장된 제안 및 기본 설정을 제거합니다. 구매는 나중에 복원할 수 있습니다.",
+  "settingsDeleteAccountConfirmTitle": "Luxora 데이터를 삭제하시겠습니까?",
+  "settingsDeleteAccountConfirmBody": "이 작업은 이 장치에서 로컬 여행 데이터, 내 절약 및 기본 설정을 영구적으로 지웁니다. App Store 또는 Play 구매는 취소되지 않습니다. 클라우드 계정 삭제는 별도로 요청됩니다.",
+  "settingsDeleteAccountConfirmAction": "데이터 삭제",
+  "settingsDeleteAccountDone": "로컬 데이터 삭제 완료",
+  "settingsPrivacyPolicy": "개인정보 처리방침",
+  "settingsRestorePurchases": "구매 복원",
+  "settingsRestorePurchasesSubtitle": "이 스토어 계정에서 이미 구매한 도시 잠금을 다시 적용합니다.",
+  "settingsRestorePurchasesDone": "구매 복원 완료",
+  "settingsRestorePurchasesNone": "이 스토어 계정에 대한 이전 구매가 없습니다.",
+  "settingsRestorePurchasesFailed": "구매를 복원할 수 없습니다. 나중에 다시 시도하세요.",
+  "cloudTripsDeleteAccount": "클라우드 계정 삭제",
+  "cloudTripsDeleteAccountConfirm": "Luxora 클라우드 계정 및 동기화된 여행을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 스토어 구매는 별도로 처리되며 여전히 복원할 수 있습니다.",
+  "cloudTripsDeleteAccountDone": "클라우드 계정 삭제 완료",
+  "cloudTripsDeleteAccountPartial": "동기화된 여행이 제거되고 로그아웃되었습니다. 전체 인증 삭제는 delete_own_account 데이터베이스 기능이 필요합니다 — 로그인 문제가 계속되면 지원팀에 문의하세요.",
+  "savingsCenterEyebrow": "절약 센터",
+  "savingsCenterLiveUpdated": "실시간 제공 · 업데이트 {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
       "when": {
@@ -2654,10 +2654,10 @@
       }
     }
   },
-  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
-  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
-  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "savingsCenterPullToRefresh": "당겨서 실시간 검증된 제공 새로 고침",
+  "savingsCenterRefreshIssue": "새로 고침 문제 — 마지막으로 알려진 제공 표시",
+  "savingsCenterEmptyFilter": "현재 이 필터에 대한 검증된 고객 대면 제공이 없습니다. Luxora는 공식 프로모션을 계속 조사하고 있습니다.",
+  "savingsCenterPotentialConfirmed": "잠재적으로 절약된 제공: {count} · 고객 확인: {amount} (추정치와 별개)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
       "count": {
@@ -2668,14 +2668,14 @@
       }
     }
   },
-  "savingsCenterExpiringSoon": "Expiring soon",
-  "savingsCenterExpiresSoon": "Expires soon",
-  "savingsCenterSavedForTrips": "Saved for trips",
-  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
-  "savingsCenterSummaryDownloaded": "Summary downloaded",
-  "savingsCenterCouponDownloaded": "Coupon downloaded",
-  "savingsCenterRedeemed": "Redeemed",
-  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "savingsCenterExpiringSoon": "곧 만료됨",
+  "savingsCenterExpiresSoon": "곧 만료됨",
+  "savingsCenterSavedForTrips": "여행을 위해 저장됨",
+  "savingsCenterSaveHint": "탐색 또는 컨시어지에서 제공을 저장하여 여기에 모아두세요.",
+  "savingsCenterSummaryDownloaded": "요약 다운로드됨",
+  "savingsCenterCouponDownloaded": "쿠폰 다운로드됨",
+  "savingsCenterRedeemed": "사용됨",
+  "savingsCenterConfirmedUsd": "확인된 {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
       "amount": {
@@ -2684,39 +2684,39 @@
     }
   },
   "savingsFilterAll": "All",
-  "savingsFilterNearby": "Nearby",
-  "savingsFilterAccommodation": "Stays / B&B",
-  "savingsFilterDining": "Restaurants",
-  "savingsFilterAttractions": "Attractions",
-  "savingsFilterRecreation": "Mini golf / recreation",
-  "savingsFilterEntertainment": "Entertainment",
-  "savingsFilterTransport": "Transport",
-  "savingsFilterShopping": "Shopping",
-  "savingsFilterFamily": "Family",
-  "savingsFilterFree": "Free",
-  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNearby": "근처",
+  "savingsFilterAccommodation": "숙박 / B&B",
+  "savingsFilterDining": "레스토랑",
+  "savingsFilterAttractions": "명소",
+  "savingsFilterRecreation": "미니 골프 / 레크리에이션",
+  "savingsFilterEntertainment": "엔터테인먼트",
+  "savingsFilterTransport": "교통",
+  "savingsFilterShopping": "쇼핑",
+  "savingsFilterFamily": "가족",
+  "savingsFilterFree": "무료",
+  "savingsFilterEligibility": "자격",
   "savingsFilterNew": "New",
-  "savingsFilterExpiring": "Expiring",
-  "savingsOfferSave": "Save offer",
-  "savingsOfferSaved": "Saved",
-  "savingsOfferOpenBooking": "Open booking link",
-  "savingsOfferDirections": "Directions",
-  "savingsOfferAddItinerary": "Add to itinerary",
-  "savingsOfferShare": "Share",
-  "savingsOfferDownloadCoupon": "Download coupon",
-  "savingsOfferDownloadSummary": "Download summary",
-  "savingsOfferMarkRedeemed": "Mark redeemed",
-  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
-  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
-  "savingsOfferCouponSaved": "Merchant coupon downloaded",
-  "savingsOfferMarkedRedeemed": "Marked redeemed",
-  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
-  "savingsOfferConfirmSavingsHint": "USD you actually saved",
-  "savingsOfferSkip": "Skip",
-  "savingsOfferSaveAction": "Save",
-  "savingsOfferPromoCopied": "Promo code copied",
-  "savingsOfferCopyCode": "Copy code",
-  "savingsOfferCodeLabel": "Code: {code}",
+  "savingsFilterExpiring": "만료 예정",
+  "savingsOfferSave": "제공 저장",
+  "savingsOfferSaved": "저장됨",
+  "savingsOfferOpenBooking": "예약 링크 열기",
+  "savingsOfferDirections": "길 안내",
+  "savingsOfferAddItinerary": "일정에 추가",
+  "savingsOfferShare": "공유",
+  "savingsOfferDownloadCoupon": "쿠폰 다운로드",
+  "savingsOfferDownloadSummary": "요약 다운로드",
+  "savingsOfferMarkRedeemed": "사용됨으로 표시",
+  "savingsOfferLinkedItinerary": "일정 계획을 위한 제공 링크됨",
+  "savingsOfferSummarySaved": "정보 요약 저장됨 (상인 쿠폰 아님)",
+  "savingsOfferCouponSaved": "상인 쿠폰 다운로드 완료",
+  "savingsOfferMarkedRedeemed": "사용 완료로 표시됨",
+  "savingsOfferConfirmSavingsTitle": "절약 확인 (선택 사항)",
+  "savingsOfferConfirmSavingsHint": "실제로 절약한 USD",
+  "savingsOfferSkip": "건너뛰기",
+  "savingsOfferSaveAction": "저장",
+  "savingsOfferPromoCopied": "프로모 코드 복사됨",
+  "savingsOfferCopyCode": "코드 복사",
+  "savingsOfferCodeLabel": "코드: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
       "code": {
@@ -2724,7 +2724,7 @@
       }
     }
   },
-  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "savingsOfferEligibilityConfirm": "자격: {detail} — 청구 전에 확인",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
       "detail": {
@@ -2732,7 +2732,7 @@
       }
     }
   },
-  "savingsOfferEligibility": "Eligibility: {detail}",
+  "savingsOfferEligibility": "자격: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
       "detail": {
@@ -2740,7 +2740,7 @@
       }
     }
   },
-  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "savingsOfferBlackouts": "블랙아웃: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
       "detail": {
@@ -2748,7 +2748,7 @@
       }
     }
   },
-  "savingsOfferExpires": "Expires {when}",
+  "savingsOfferExpires": "만료: {when}",
   "@savingsOfferExpires": {
     "placeholders": {
       "when": {
@@ -2756,7 +2756,7 @@
       }
     }
   },
-  "savingsOfferVerified": "Verified {when}",
+  "savingsOfferVerified": "확인됨: {when}",
   "@savingsOfferVerified": {
     "placeholders": {
       "when": {
@@ -2764,13 +2764,26 @@
       }
     }
   },
-  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
-  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
-  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
-  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
-  "mapMyLocation": "My location",
-  "mapShowDestination": "Show destination",
-  "mapLocationServicesOff": "Location services are off. Destination map still works.",
-  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
-  "mapLocationUnavailable": "Could not get your location. Destination map still works."
+  "savingsOfferMerchantConfirmed": "상인 확인됨",
+  "savingsOfferPermanentAmenity": "영구 편의 시설 (프로모션 할인 아님)",
+  "savingsOfferMerchantCouponAvailable": "상인 승인 쿠폰 자료 사용 가능",
+  "savingsOfferInformationalSummary": "정보 제공용 제안 요약 사용 가능 — 상인 발행 쿠폰 아님",
+  "mapMyLocation": "내 위치",
+  "mapShowDestination": "목적지 표시",
+  "mapLocationServicesOff": "위치 서비스가 꺼져 있습니다. 목적지 지도는 여전히 작동합니다.",
+  "mapLocationPermissionDenied": "위치 권한이 거부되었습니다. 목적지 지도는 여전히 작동합니다.",
+  "mapLocationUnavailable": "위치를 가져올 수 없습니다. 목적지 지도는 여전히 작동합니다.",
+  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceMarin": "Marin",
+  "conciergeVoiceCoral": "Coral",
+  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceAsh": "Ash",
+  "ticketConfidenceEstimated": "예상 — 판매자에게 확인하세요",
+  "ticketConfidenceHistorical": "과거 — 현재 아님",
+  "conciergeVoiceNaturalSection": "자연스러운 AI 음성",
+  "conciergeVoiceNaturalHint": "이 음성은 Luxora의 서버에서 생성된 AI 음성입니다. 미리보기는 짧은 저장 샘플을 재생하며 음성 API를 사용하지 않습니다.",
+  "conciergeVoiceAiDisclosure": "컨시어지 음성은 AI로 생성된 것입니다 — 인간 에이전트가 아닙니다.",
+  "conciergeVoiceGenderFeminine": "여성",
+  "conciergeVoiceGenderMasculine": "남성",
+  "conciergeVoiceRequiresUpgrade": "주택 TTS 업그레이드 필요 (활성화되지 않음)"
 }

@@ -123,7 +123,7 @@
   },
   "cloudTripsMoreSubSignedOut": "सहेजी गई यात्राओं का बैकअप लेने के लिए साइन इन करें",
   "cloudTripsMoreSubSyncing": "सिंक हो रहा है...",
-  "cloudTripsNotConfigured": "Cloud trip backup isn't available on this build yet. Your trips still save on this device.",
+  "cloudTripsNotConfigured": "क्लाउड यात्रा बैकअप इस बिल्ड पर अभी उपलब्ध नहीं है। आपकी यात्राएँ अभी भी इस डिवाइस पर सहेजी जाती हैं।",
   "cloudTripsSendCode": "साइन-इन कोड भेजें",
   "cloudTripsSignOut": "साइन आउट",
   "cloudTripsSubtitle": "जब आप साइन इन करते हैं तो आपकी सहेजी गई यात्राएं सभी डिवाइसों में सिंक हो जाती हैं - किसी भी शहर अनलॉक के साथ शामिल होती हैं।",
@@ -146,12 +146,12 @@
   "conciergeAgendaDealsSnack": "टिकट सौदे आपके एजेंडे से मेल खाते हैं",
   "conciergeAgendaSyncFailed": "मानचित्र व एजेंडा अपडेट नहीं हुआ। उदाहरण के लिए, एक स्पष्ट अनुरोध आज़माएँ: 4-दिवसीय डिज़्नी और यूनिवर्सल यात्रा की योजना बनाएं।",
   "conciergeAgendaUpdatedSnack": "आपका एजेंडा मानचित्र और एजेंडा पर तैयार है",
-  "conciergeAiAuthFailed": "Luxora couldn't connect securely right now. Check your connection and try again.",
+  "conciergeAiAuthFailed": "लक्सोरा अभी सुरक्षित रूप से कनेक्ट नहीं कर सका। अपने कनेक्शन की जांच करें और फिर से प्रयास करें।",
   "conciergeAiError": "मैं अभी लक्सोरा नहीं पहुँच सका। अपना कनेक्शन जांचें और पुनः प्रयास करें।",
   "conciergeAiErrorVoice": "क्षमा करें - मैं अभी लक्सोरा के दरबान से संपर्क नहीं कर सका।",
-  "conciergeAiFunctionNotFound": "Luxora Concierge is temporarily unavailable. Please try again in a little while.",
-  "conciergeAiNotConfigured": "Luxora Concierge isn't available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.",
-  "conciergeAiOpenAiNotReady": "Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.",
+  "conciergeAiFunctionNotFound": "लक्सोरा कंसीयर्ज अस्थायी रूप से अनुपलब्ध है। कृपया थोड़ी देर बाद फिर से प्रयास करें।",
+  "conciergeAiNotConfigured": "लक्सोरा कंसीयर्ज इस डिवाइस पर अभी उपलब्ध नहीं है। मानचित्र, यात्रा कार्यक्रम, और सहेजे गए यात्रा अभी भी काम करते हैं — थोड़ी देर बाद फिर से प्रयास करें।",
+  "conciergeAiOpenAiNotReady": "लक्सोरा ने आपको सुना, लेकिन कंसीयर्ज थोड़ी देर के लिए अनुपलब्ध है। कृपया थोड़ी देर बाद फिर से प्रयास करें।",
   "conciergeBrand": "LUXORA",
   "conciergeFreshThread": "आपका एजेंडा मानचित्र और एजेंडा पर है. मैंने इस चैट को संग्रहीत कर लिया है और नए सिरे से शुरुआत की है - दिन में बदलाव करें, सौदे खोजें, या कुछ नया पूछें।",
   "conciergeGreetingAfternoon": "शुभ दोपहर।",
@@ -319,11 +319,11 @@
   "conciergeVoiceRegionSpanish": "स्पैनिश",
   "conciergeVoiceRelease": "भेजने के लिए जारी करें",
   "conciergeVoiceSend": "लक्सोरा को भेजें",
-  "conciergeVoiceSettingsSubtitle": "Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.",
-  "conciergeVoiceEngineSection": "Voice quality",
-  "conciergeVoiceEngineOpenAi": "Natural · OpenAI",
-  "conciergeVoiceEngineDevice": "On this device",
-  "conciergeVoiceEngineHint": "Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).",
+  "conciergeVoiceSettingsSubtitle": "चुनें कि लक्सोरा जब बोलती है तो वह कैसी सुनाई देती है — लहजा, स्वर, और गति। प्राकृतिक OpenAI आवाज़ डिफ़ॉल्ट है जब उपलब्ध हो; आप अभी भी डिवाइस पर आवाज़ें उपयोग कर सकते हैं।",
+  "conciergeVoiceEngineSection": "आवाज गुणवत्ता",
+  "conciergeVoiceEngineOpenAi": "प्राकृतिक · OpenAI",
+  "conciergeVoiceEngineDevice": "इस डिवाइस पर",
+  "conciergeVoiceEngineHint": "प्राकृतिक लक्सोरा के सर्वरों के माध्यम से एक यथार्थवादी OpenAI आवाज़ का उपयोग करता है। डिवाइस पर उपयोग करता है जो आपकी फोन पर स्थापित आवाज़ें हैं (ऑफलाइन काम करता है)।",
   "conciergeVoiceSettingsTitle": "लक्सोरा आवाज",
   "conciergeVoiceShowAllLanguages": "सभी भाषाएँ दिखाएँ",
   "conciergeVoiceSoon": "वॉयस कंसीयज जल्द ही आ रहा है - अभी के लिए, एक क्षण टैप करें या टाइप करें कि आप कैसा महसूस करना चाहते हैं।",
@@ -562,12 +562,12 @@
       }
     }
   },
-  "gemsPillCrowd": "Timing tips",
+  "gemsPillCrowd": "समय निर्धारण सुझाव",
   "gemsPillHidden": "छुपे हुए स्थान",
   "gemsPillInsider": "अंदरूनी सूत्र युक्तियाँ",
   "gemsPillLocal": "स्थानीय केवल",
   "gemsSearchHint": "छिपे हुए रत्न और गंतव्य खोजें...",
-  "gemsSubtitle": "Secret discoveries locals guard — why it's special, when to go, and practical tips you won't find on a postcard.",
+  "gemsSubtitle": "गुप्त खोजें जो स्थानीय लोग रखते हैं — यह क्यों खास है, कब जाना है, और व्यावहारिक सुझाव जो आपको पोस्टकार्ड पर नहीं मिलेंगे।",
   "gemsTitle": "छुपे हुए रत्न",
   "goldenHourKindBeach": "समुद्रतट सूर्यास्त खिड़की",
   "goldenHourKindRooftop": "छत पर सुनहरा घंटा",
@@ -838,9 +838,9 @@
   "localSecretWorldFoodTrucks": "दैनिक कैच का ऑर्डर करें, बर्गर का नहीं - दूर की खिड़की पर लाइन तेजी से चलती है।",
   "mapAiPowers": "एआई मानचित्र शक्तियाँ",
   "mapBadge": "एआई मानचित्र",
-  "mapBookingTitle": "Reservations",
-  "mapCapCrowdDesc": "Editorial timing tips for quieter windows at popular spots — not live crowd sensors.",
-  "mapCapCrowdTitle": "Timing tips",
+  "mapBookingTitle": "आरक्षण",
+  "mapCapCrowdDesc": "लोकप्रिय स्थानों पर शांत समय के लिए संपादकीय समय निर्धारण सुझाव — लाइव भीड़ सेंसर नहीं।",
+  "mapCapCrowdTitle": "समय निर्धारण सुझाव",
   "mapCapDriveDesc": "स्मार्ट अनुक्रमण ताकि आप हाइलाइट्स के बीच ट्रैफ़िक में बैठे रहने के बजाय, महसूस करने में समय व्यतीत करें।",
   "mapCapDriveTitle": "ड्राइव-समय अनुकूलन",
   "mapCapGemsDesc": "आपके मार्ग में इनसाइडर पिन सामने आए - न कि केवल शीर्ष-10 पर्यटक स्टॉप।",
@@ -849,7 +849,7 @@
   "mapCapMoodTitle": "मूड आधारित मार्ग",
   "mapCapPersonalDesc": "आपकी यात्रा का अनुभव, गति और बजट वास्तविक समय में मानचित्र को नया आकार देते हैं।",
   "mapCapPersonalTitle": "मार्ग वैयक्तिकरण",
-  "mapCapSunsetDesc": "Where golden hour looks best in the next 90 minutes based on sky conditions.",
+  "mapCapSunsetDesc": "अगले 90 मिनट में आकाश की स्थिति के आधार पर सुनहरी घंटे का सबसे अच्छा दृश्य।",
   "mapCapSunsetTitle": "अभी सबसे अच्छा सूर्यास्त",
   "mapCapWeatherDesc": "समुद्र तटों, छतों और झरनों के लिए वर्षा बैकअप मार्ग और लाइव विंडो।",
   "mapCapWeatherTitle": "मौसम के प्रति जागरूक सुझाव",
@@ -873,18 +873,18 @@
       }
     }
   },
-  "mapFutureCrowdDesc": "Editorial quiet-to-busy timing tips for stops in Plan my day.",
-  "mapFutureCrowdTitle": "Timing outlook",
+  "mapFutureCrowdDesc": "मेरे दिन की योजना में स्टॉप के लिए संपादकीय शांत-से-व्यस्त समय निर्धारण सुझाव।",
+  "mapFutureCrowdTitle": "समय की दृष्टि",
   "mapFutureParkingDesc": "आपके प्रतिबद्ध होने से पहले घर्षण स्कोर - वैलेट, गेराज, या राइडशेयर स्वीट स्पॉट।",
   "mapFutureParkingTitle": "पार्किंग की कठिनाई",
-  "mapFutureRerouteDesc": "Weather shift? One tap to reshape the rest of your day.",
+  "mapFutureRerouteDesc": "मौसम में बदलाव? अपने दिन के बाकी हिस्से को फिर से आकार देने के लिए एक टैप।",
   "mapFutureRerouteTitle": "स्वतःस्फूर्त पुनः मार्ग",
   "mapFutureTrafficDesc": "तनाव-भारित रूटिंग - न केवल मिनट, बल्कि ड्राइव कैसा महसूस करेगी।",
   "mapFutureTrafficTitle": "ड्राइव घर्षण स्कोर",
   "mapHotelIntelBannerBody": "आपके होटल का आकार, यात्रा का समय, दिन का प्रवाह और आप कहाँ खाते हैं। लक्सोरा आपको चुनने में मदद करता है - बुकिंग के दबाव के बिना।",
   "mapHotelIntelBannerCta": "होटल इंटेलिजेंस का अन्वेषण करें",
   "mapHotelIntelBannerTitle": "सही घरेलू आधार चुनें",
-  "mapNavLayerSubtitle": "Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.",
+  "mapNavLayerSubtitle": "प्रत्येक 'मेरे दिन की योजना' स्टॉप पर पार्किंग और ड्राइव-तनाव सुझाव — एक-टैप रीरूट के साथ।",
   "mapNavLayerTitle": "एआई नेविगेशन परत (अगला)",
   "mapParkingAtStop": "पार्किंग: {level}",
   "@mapParkingAtStop": {
@@ -1347,7 +1347,7 @@
   "onboardV2StepStyleEyebrow": "चरण दो",
   "onboardV2StepStyleSubtitle": "वह सब कुछ चुनें जो आपको उत्साहित करता हो।",
   "onboardV2StepStyleTitle": "आप किस प्रकार की यात्रा की तलाश में हैं?",
-  "onboardV2StepSummaryEyebrow": "LUXORA",
+  "onboardV2StepSummaryEyebrow": "लक्सोरा",
   "onboardV2StepSummarySubtitle": "मैंने थोड़ा सीखा है कि आप किस तरह के यात्री हैं।\n\nअब मैं आपकी पसंद के अनुसार स्थान, अनुभव, रेस्तरां और hidden gems सुझाऊँगी।\n\nहर सिफारिश विशेष रूप से आपके लिए होगी।\n\nदेखते हैं क्या खोज सकते हैं।",
   "onboardV2StepSummaryTitle": "बढ़िया, {name}.",
   "onboardV2StepTravelerEyebrow": "स्टेप 1",
@@ -1398,7 +1398,7 @@
   "paywallEmotionalLine": "आप पहले से ही अपनी छुट्टियों पर हजारों खर्च कर रहे हैं। अनुभव को संयोग पर मत छोड़ो।",
   "paywallFeatureAiConcierge": "ऐ दरबान",
   "paywallFeatureCloudBackup": "क्लाउड ट्रिप बैकअप",
-  "paywallFeatureCrowdIntel": "Timing tips",
+  "paywallFeatureCrowdIntel": "समय निर्धारण सुझाव",
   "paywallFeatureDining": "भोजन संबंधी सिफ़ारिशें",
   "paywallFeatureGpsNav": "जीपीएस नेविगेशन",
   "paywallFeatureHiddenGems": "छुपे हुए रत्न",
@@ -1703,7 +1703,7 @@
   "rightNowTapForDetails": "विवरण के लिए टैप करें",
   "savedFavoritesEmpty": "मानचित्र या फ़ीड पर गंतव्यों को बुकमार्क करें - वे यहां दिखाई देंगे।",
   "savedFavoritesTitle": "पसंदीदा सहेजा गया",
-  "scopeDestinationsAll": "{count} curated destinations · all Florida",
+  "scopeDestinationsAll": "{count} क्यूरेटेड गंतव्य · सभी फ्लोरिडा",
   "@scopeDestinationsAll": {
     "placeholders": {
       "count": {
@@ -1711,7 +1711,7 @@
       }
     }
   },
-  "scopeDestinationsRadius": "{count} curated destinations · within {radius} of Orlando",
+  "scopeDestinationsRadius": "{count} क्यूरेटेड गंतव्य · Orlando के {radius} के भीतर",
   "@scopeDestinationsRadius": {
     "placeholders": {
       "count": {
@@ -1722,7 +1722,7 @@
       }
     }
   },
-  "scopeDestinationsRadiusHub": "{count} curated destinations · within {radius} of {hub}",
+  "scopeDestinationsRadiusHub": "{count} क्यूरेटेड गंतव्य · {hub} के {radius} के भीतर",
   "@scopeDestinationsRadiusHub": {
     "placeholders": {
       "count": {
@@ -1933,7 +1933,7 @@
   "ticketFilterThemeParks": "थीम पार्क",
   "ticketFilterTours": "टूर्स",
   "ticketFilterWaterParks": "जल पार्क",
-  "ticketInsightDisneyPass": "आपके यात्रा कार्यक्रम के आधार पर, एक दिन के टिकट के बजाय 3-दिवसीय वॉल्ट डिज़्नी वर्ल्ड पास आपके परिवार को लगभग 120 USD बचा सकता है।",
+  "ticketInsightDisneyPass": "आपके यात्रा कार्यक्रम के आधार पर, एक दिन के टिकट के बजाय 3-दिवसीय वॉल्ट डिज़्नी वर्ल्ड पास आपके परिवार को लगभग {amount} बचा सकता है।",
   "ticketInsightGeneric": "लक्सोरा ने आपके यात्रा कार्यक्रम के स्टॉप से ​​​​बचत का मिलान किया - गेट पर खरीदने से पहले तुलना करें।",
   "ticketInsightMiamiCulture": "संस्कृति आपकी योजना पर रुक जाती है - विजकाया और PAMM पार्टनर ऑफर इस सप्ताह गेट प्राइसिंग को मात दे सकते हैं।",
   "ticketInsightMiamiEverglades": "आपके यात्रा कार्यक्रम में एवरग्लेड्स डे - सुबह के एयरबोट स्लॉट अक्सर सप्ताह के मध्य में सस्ते होते हैं।",
@@ -2063,7 +2063,7 @@
   "tripsEditDates": "यात्रा की तारीखें",
   "tripsEmptyBody": "अपनी पहली यात्रा की योजना बनाएं और वह यहां दिखाई देगी, किसी भी समय दोबारा आने के लिए तैयार।",
   "tripsEmptyTitle": "अभी तक कोई सहेजी गई यात्रा नहीं",
-  "tripsFooter": "Trip covers from mood catalog · Cloud backup when signed in",
+  "tripsFooter": "यात्रा मूड कैटलॉग से कवर करती है · साइन इन करने पर क्लाउड बैकअप",
   "tripsLiveWeather": "लाइव मौसम",
   "tripsNextUp": "अगला",
   "tripsOpenAgenda": "पूरा एजेंडा खोलें",
@@ -2072,7 +2072,7 @@
   "tripsPlanNew": "नई यात्रा की योजना बनाएं",
   "tripsSaveDates": "तारीखें सहेजें",
   "tripsShare": "शेयर करना",
-  "tripsSubtitle": "Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.",
+  "tripsSubtitle": "एक यात्रा पर टैप करें एक स्नैपशॉट के लिए — अगला क्षण, समयरेखा, और सुझाव। आज के लिए लाइव मौसम लागू होता है, महीनों आगे नहीं।",
   "tripsSunsetWindow": "सूर्यास्त खिड़की",
   "tripsTimelineSnapshot": "टाइमलाइन स्नैपशॉट",
   "tripsTitle": "सहेजी गई यात्राएँ",
@@ -2473,7 +2473,7 @@
       }
     }
   },
-  "onboardWelcomeEyebrow": "LUXORA",
+  "onboardWelcomeEyebrow": "लक्सोरा",
   "onboardWelcomeTitle": "नमस्ते, मैं Luxora हूँ।",
   "onboardWelcomeTagline": "आपकी personal travel concierge.",
   "onboardWelcomeBody": "मैं अद्भुत जगहें खोजने, tourist traps से बचने और ऐसी छुट्टी बनाने में मदद करती हूँ जिसे आप सालों तक याद रखेंगे।\n\nचलिए कुछ अविस्मरणीय plan करें।",
@@ -2623,27 +2623,27 @@
   "paywallSocialProofHeading": "उतरने से पहले ही फायदेमंद",
   "paywallRestorePreviewDisabled": "पूर्वावलोकन मोड में restore अक्षम है — पूर्ण बिल्ड में परीक्षण करें।",
   "onboardNeedChoiceHint": "आगे बढ़ने के लिए कम से कम एक विकल्प चुनें।",
-  "savingsCenterTitle": "Savings Center",
-  "savingsCenterBrowse": "Browse",
-  "savingsCenterMySavings": "My Savings",
-  "settingsDeleteAccountTitle": "Delete account & local data",
-  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
-  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
-  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
-  "settingsDeleteAccountConfirmAction": "Delete data",
-  "settingsDeleteAccountDone": "Local data deleted",
-  "settingsPrivacyPolicy": "Privacy policy",
-  "settingsRestorePurchases": "Restore purchases",
-  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
-  "settingsRestorePurchasesDone": "Purchases restored",
-  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
-  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
-  "cloudTripsDeleteAccount": "Delete cloud account",
-  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
-  "cloudTripsDeleteAccountDone": "Cloud account deleted",
-  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
-  "savingsCenterEyebrow": "SAVINGS CENTER",
-  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "savingsCenterTitle": "सहेजने का केंद्र",
+  "savingsCenterBrowse": "ब्राउज़ करें",
+  "savingsCenterMySavings": "मेरी बचत",
+  "settingsDeleteAccountTitle": "खाता और स्थानीय डेटा हटाएँ",
+  "settingsDeleteAccountSubtitle": "इस डिवाइस से यात्रा, सहेजे गए ऑफ़र और प्राथमिकताएँ हटा देता है। खरीदारी बाद में पुनर्स्थापित की जा सकती है।",
+  "settingsDeleteAccountConfirmTitle": "क्या आप अपना Luxora डेटा हटाना चाहते हैं?",
+  "settingsDeleteAccountConfirmBody": "यह स्थानीय यात्रा डेटा, मेरी बचत और इस डिवाइस पर प्राथमिकताएँ स्थायी रूप से साफ़ करता है। यह ऐप स्टोर या प्ले खरीदारी को रद्द नहीं करता है। यदि साइन इन किया गया है, तो क्लाउड खाता हटाने का अनुरोध अलग से किया जाता है।",
+  "settingsDeleteAccountConfirmAction": "डेटा हटाएँ",
+  "settingsDeleteAccountDone": "स्थानीय डेटा हटा दिया गया",
+  "settingsPrivacyPolicy": "गोपनीयता नीति",
+  "settingsRestorePurchases": "खरीदें पुनर्स्थापित करें",
+  "settingsRestorePurchasesSubtitle": "इस स्टोर खाते पर पहले खरीदी गई शहर की अनलॉक को फिर से लागू करें",
+  "settingsRestorePurchasesDone": "खरीदें पुनर्स्थापित की गईं",
+  "settingsRestorePurchasesNone": "इस स्टोर खाते के लिए कोई पूर्व खरीदारी नहीं मिली",
+  "settingsRestorePurchasesFailed": "खरीदें पुनर्स्थापित नहीं की जा सकीं। कृपया बाद में फिर से प्रयास करें।",
+  "cloudTripsDeleteAccount": "क्लाउड खाता हटाएँ",
+  "cloudTripsDeleteAccountConfirm": "क्या आप अपना Luxora क्लाउड खाता और समन्वयित यात्राएँ हटाना चाहते हैं? यह पूर्ववत नहीं किया जा सकता। स्टोर खरीदारी अलग हैं और अभी भी पुनर्स्थापित की जा सकती हैं।",
+  "cloudTripsDeleteAccountDone": "क्लाउड खाता हटा दिया गया",
+  "cloudTripsDeleteAccountPartial": "समन्वयित यात्राएँ हटा दी गईं और साइन आउट किया गया। पूर्ण प्रमाणीकरण हटाने के लिए delete_own_account डेटाबेस फ़ंक्शन की आवश्यकता है — यदि आपका लॉगिन अभी भी काम करता है तो सहायता से संपर्क करें।",
+  "savingsCenterEyebrow": "सहेजने का केंद्र",
+  "savingsCenterLiveUpdated": "लाइव ऑफ़र · अद्यतन {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
       "when": {
@@ -2654,10 +2654,10 @@
       }
     }
   },
-  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
-  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
-  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "savingsCenterPullToRefresh": "लाइव सत्यापित ऑफ़र को ताज़ा करने के लिए खींचें",
+  "savingsCenterRefreshIssue": "ताज़ा करने में समस्या — अंतिम ज्ञात ऑफ़र दिखा रहा है",
+  "savingsCenterEmptyFilter": "इस फ़िल्टर के लिए अभी कोई सत्यापित ग्राहक-फेसिंग ऑफ़र नहीं हैं। Luxora आधिकारिक प्रचारों पर शोध करता रहता है।",
+  "savingsCenterPotentialConfirmed": "संभावित बचत ऑफ़र: {count} · ग्राहक-सत्यापित: {amount} (अनुमानों से अलग)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
       "count": {
@@ -2668,14 +2668,14 @@
       }
     }
   },
-  "savingsCenterExpiringSoon": "Expiring soon",
-  "savingsCenterExpiresSoon": "Expires soon",
-  "savingsCenterSavedForTrips": "Saved for trips",
-  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
-  "savingsCenterSummaryDownloaded": "Summary downloaded",
-  "savingsCenterCouponDownloaded": "Coupon downloaded",
-  "savingsCenterRedeemed": "Redeemed",
-  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "savingsCenterExpiringSoon": "जल्द ही समाप्त होने वाला",
+  "savingsCenterExpiresSoon": "जल्द ही समाप्त होता है",
+  "savingsCenterSavedForTrips": "यात्राओं के लिए सहेजा गया",
+  "savingsCenterSaveHint": "यहां इकट्ठा करने के लिए ब्राउज़ या कंसीयज से ऑफ़र सहेजें।",
+  "savingsCenterSummaryDownloaded": "सारांश डाउनलोड किया गया",
+  "savingsCenterCouponDownloaded": "कूपन डाउनलोड किया गया",
+  "savingsCenterRedeemed": "भुनाया गया",
+  "savingsCenterConfirmedUsd": "सत्यापित {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
       "amount": {
@@ -2684,39 +2684,39 @@
     }
   },
   "savingsFilterAll": "All",
-  "savingsFilterNearby": "Nearby",
-  "savingsFilterAccommodation": "Stays / B&B",
-  "savingsFilterDining": "Restaurants",
-  "savingsFilterAttractions": "Attractions",
-  "savingsFilterRecreation": "Mini golf / recreation",
-  "savingsFilterEntertainment": "Entertainment",
-  "savingsFilterTransport": "Transport",
-  "savingsFilterShopping": "Shopping",
-  "savingsFilterFamily": "Family",
-  "savingsFilterFree": "Free",
-  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNearby": "नज़दीकी",
+  "savingsFilterAccommodation": "रहने की जगह / बी एंड बी",
+  "savingsFilterDining": "रेस्तरां",
+  "savingsFilterAttractions": "आकर्षण",
+  "savingsFilterRecreation": "मिनी गोल्फ / मनोरंजन",
+  "savingsFilterEntertainment": "मनोरंजन",
+  "savingsFilterTransport": "परिवहन",
+  "savingsFilterShopping": "खरीदारी",
+  "savingsFilterFamily": "परिवार",
+  "savingsFilterFree": "मुफ्त",
+  "savingsFilterEligibility": "योग्यता",
   "savingsFilterNew": "New",
-  "savingsFilterExpiring": "Expiring",
-  "savingsOfferSave": "Save offer",
-  "savingsOfferSaved": "Saved",
-  "savingsOfferOpenBooking": "Open booking link",
-  "savingsOfferDirections": "Directions",
-  "savingsOfferAddItinerary": "Add to itinerary",
-  "savingsOfferShare": "Share",
-  "savingsOfferDownloadCoupon": "Download coupon",
-  "savingsOfferDownloadSummary": "Download summary",
-  "savingsOfferMarkRedeemed": "Mark redeemed",
-  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
-  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
-  "savingsOfferCouponSaved": "Merchant coupon downloaded",
-  "savingsOfferMarkedRedeemed": "Marked redeemed",
-  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
-  "savingsOfferConfirmSavingsHint": "USD you actually saved",
-  "savingsOfferSkip": "Skip",
-  "savingsOfferSaveAction": "Save",
-  "savingsOfferPromoCopied": "Promo code copied",
-  "savingsOfferCopyCode": "Copy code",
-  "savingsOfferCodeLabel": "Code: {code}",
+  "savingsFilterExpiring": "समाप्त होने वाला",
+  "savingsOfferSave": "ऑफ़र सहेजें",
+  "savingsOfferSaved": "सहेजा गया",
+  "savingsOfferOpenBooking": "बुकिंग लिंक खोलें",
+  "savingsOfferDirections": "निर्देश",
+  "savingsOfferAddItinerary": "यात्रा कार्यक्रम में जोड़ें",
+  "savingsOfferShare": "शेयर करें",
+  "savingsOfferDownloadCoupon": "कूपन डाउनलोड करें",
+  "savingsOfferDownloadSummary": "सारांश डाउनलोड करें",
+  "savingsOfferMarkRedeemed": "भुनाया गया चिह्नित करें",
+  "savingsOfferLinkedItinerary": "यात्रा कार्यक्रम की योजना के लिए ऑफ़र लिंक किया गया",
+  "savingsOfferSummarySaved": "सूचनात्मक सारांश सहेजा गया (यह कोई व्यापारी कूपन नहीं है)",
+  "savingsOfferCouponSaved": "व्यापारी कूपन डाउनलोड किया गया",
+  "savingsOfferMarkedRedeemed": "मार्क किया गया रिडीम",
+  "savingsOfferConfirmSavingsTitle": "बचत की पुष्टि करें (वैकल्पिक)",
+  "savingsOfferConfirmSavingsHint": "USD जो आपने वास्तव में बचाया",
+  "savingsOfferSkip": "छोड़ें",
+  "savingsOfferSaveAction": "सहेजें",
+  "savingsOfferPromoCopied": "प्रोमो कोड कॉपी किया गया",
+  "savingsOfferCopyCode": "कोड कॉपी करें",
+  "savingsOfferCodeLabel": "कोड: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
       "code": {
@@ -2724,7 +2724,7 @@
       }
     }
   },
-  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "savingsOfferEligibilityConfirm": "योग्यता: {detail} — दावा करने से पहले पुष्टि करें",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
       "detail": {
@@ -2732,7 +2732,7 @@
       }
     }
   },
-  "savingsOfferEligibility": "Eligibility: {detail}",
+  "savingsOfferEligibility": "योग्यता: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
       "detail": {
@@ -2740,7 +2740,7 @@
       }
     }
   },
-  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "savingsOfferBlackouts": "ब्लैकआउट: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
       "detail": {
@@ -2748,7 +2748,7 @@
       }
     }
   },
-  "savingsOfferExpires": "Expires {when}",
+  "savingsOfferExpires": "समाप्त होता है {when}",
   "@savingsOfferExpires": {
     "placeholders": {
       "when": {
@@ -2756,7 +2756,7 @@
       }
     }
   },
-  "savingsOfferVerified": "Verified {when}",
+  "savingsOfferVerified": "पुष्टि किया गया {when}",
   "@savingsOfferVerified": {
     "placeholders": {
       "when": {
@@ -2764,13 +2764,26 @@
       }
     }
   },
-  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
-  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
-  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
-  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
-  "mapMyLocation": "My location",
-  "mapShowDestination": "Show destination",
-  "mapLocationServicesOff": "Location services are off. Destination map still works.",
-  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
-  "mapLocationUnavailable": "Could not get your location. Destination map still works."
+  "savingsOfferMerchantConfirmed": "व्यापारी द्वारा पुष्टि किया गया",
+  "savingsOfferPermanentAmenity": "स्थायी सुविधा (प्रोमोशनल छूट नहीं)",
+  "savingsOfferMerchantCouponAvailable": "व्यापारी द्वारा अधिकृत कूपन सामग्री उपलब्ध",
+  "savingsOfferInformationalSummary": "सूचनात्मक ऑफ़र सारांश उपलब्ध — व्यापारी द्वारा जारी कूपन नहीं",
+  "mapMyLocation": "मेरा स्थान",
+  "mapShowDestination": "गंतव्य दिखाएँ",
+  "mapLocationServicesOff": "स्थान सेवाएँ बंद हैं। गंतव्य मानचित्र अभी भी काम करता है।",
+  "mapLocationPermissionDenied": "स्थान अनुमति अस्वीकृत। गंतव्य मानचित्र अभी भी काम करता है।",
+  "mapLocationUnavailable": "आपका स्थान प्राप्त नहीं किया जा सका। गंतव्य मानचित्र अभी भी काम करता है।",
+  "conciergeVoiceNova": "Nova · default",
+  "conciergeVoiceMarin": "Marin",
+  "conciergeVoiceCoral": "Coral",
+  "conciergeVoiceCedar": "Cedar",
+  "conciergeVoiceAsh": "Ash",
+  "ticketConfidenceEstimated": "अनुमानित — विक्रेता पर सत्यापित करें",
+  "ticketConfidenceHistorical": "ऐतिहासिक — वर्तमान नहीं",
+  "conciergeVoiceNaturalSection": "प्राकृतिक एआई आवाज़ें",
+  "conciergeVoiceNaturalHint": "ये आवाज़ें Luxora के सर्वरों द्वारा एआई-जनित हैं। पूर्वावलोकन एक छोटा सहेजा गया नमूना चलाते हैं और भाषण एपीआई का उपयोग नहीं करते।",
+  "conciergeVoiceAiDisclosure": "कॉनसीयज भाषण एआई-जनित है — मानव एजेंट नहीं।",
+  "conciergeVoiceGenderFeminine": "महिला",
+  "conciergeVoiceGenderMasculine": "पुरुष",
+  "conciergeVoiceRequiresUpgrade": "घर TTS अपग्रेड की आवश्यकता है (सक्षम नहीं है)"
 }

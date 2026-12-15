@@ -334,284 +334,273 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moreCardWeatherSub => '일기예보를 고려한 요일 안내';
 
   @override
-  String get savingsCenterTitle => 'Savings Center';
+  String get savingsCenterTitle => '절약 센터';
 
   @override
-  String get savingsCenterBrowse => 'Browse';
+  String get savingsCenterBrowse => '탐색';
 
   @override
-  String get savingsCenterMySavings => 'My Savings';
+  String get savingsCenterMySavings => '내 절약';
 
   @override
-  String get savingsCenterEyebrow => 'SAVINGS CENTER';
+  String get savingsCenterEyebrow => '절약 센터';
 
   @override
   String savingsCenterLiveUpdated(String when, String source) {
-    return 'Live offers · updated $when · $source';
+    return '실시간 제공 · 업데이트 $when · $source';
   }
 
   @override
-  String get savingsCenterPullToRefresh =>
-      'Pull to refresh live verified offers';
+  String get savingsCenterPullToRefresh => '당겨서 실시간 검증된 제공 새로 고침';
 
   @override
-  String get savingsCenterRefreshIssue =>
-      'Refresh issue — showing last known offers';
+  String get savingsCenterRefreshIssue => '새로 고침 문제 — 마지막으로 알려진 제공 표시';
 
   @override
   String get savingsCenterEmptyFilter =>
-      'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.';
+      '현재 이 필터에 대한 검증된 고객 대면 제공이 없습니다. Luxora는 공식 프로모션을 계속 조사하고 있습니다.';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
-    return 'Potential saved offers: $count · Customer-confirmed: $amount (separate from estimates)';
+    return '잠재적으로 절약된 제공: $count · 고객 확인: $amount (추정치와 별개)';
   }
 
   @override
-  String get savingsCenterExpiringSoon => 'Expiring soon';
+  String get savingsCenterExpiringSoon => '곧 만료됨';
 
   @override
-  String get savingsCenterExpiresSoon => 'Expires soon';
+  String get savingsCenterExpiresSoon => '곧 만료됨';
 
   @override
-  String get savingsCenterSavedForTrips => 'Saved for trips';
+  String get savingsCenterSavedForTrips => '여행을 위해 저장됨';
 
   @override
-  String get savingsCenterSaveHint =>
-      'Save offers from Browse or Concierge to collect them here.';
+  String get savingsCenterSaveHint => '탐색 또는 컨시어지에서 제공을 저장하여 여기에 모아두세요.';
 
   @override
-  String get savingsCenterSummaryDownloaded => 'Summary downloaded';
+  String get savingsCenterSummaryDownloaded => '요약 다운로드됨';
 
   @override
-  String get savingsCenterCouponDownloaded => 'Coupon downloaded';
+  String get savingsCenterCouponDownloaded => '쿠폰 다운로드됨';
 
   @override
-  String get savingsCenterRedeemed => 'Redeemed';
+  String get savingsCenterRedeemed => '사용됨';
 
   @override
   String savingsCenterConfirmedUsd(String amount) {
-    return 'Confirmed $amount';
+    return '확인된 $amount';
   }
 
   @override
   String get savingsFilterAll => 'All';
 
   @override
-  String get savingsFilterNearby => 'Nearby';
+  String get savingsFilterNearby => '근처';
 
   @override
-  String get savingsFilterAccommodation => 'Stays / B&B';
+  String get savingsFilterAccommodation => '숙박 / B&B';
 
   @override
-  String get savingsFilterDining => 'Restaurants';
+  String get savingsFilterDining => '레스토랑';
 
   @override
-  String get savingsFilterAttractions => 'Attractions';
+  String get savingsFilterAttractions => '명소';
 
   @override
-  String get savingsFilterRecreation => 'Mini golf / recreation';
+  String get savingsFilterRecreation => '미니 골프 / 레크리에이션';
 
   @override
-  String get savingsFilterEntertainment => 'Entertainment';
+  String get savingsFilterEntertainment => '엔터테인먼트';
 
   @override
-  String get savingsFilterTransport => 'Transport';
+  String get savingsFilterTransport => '교통';
 
   @override
-  String get savingsFilterShopping => 'Shopping';
+  String get savingsFilterShopping => '쇼핑';
 
   @override
-  String get savingsFilterFamily => 'Family';
+  String get savingsFilterFamily => '가족';
 
   @override
-  String get savingsFilterFree => 'Free';
+  String get savingsFilterFree => '무료';
 
   @override
-  String get savingsFilterEligibility => 'Eligibility';
+  String get savingsFilterEligibility => '자격';
 
   @override
   String get savingsFilterNew => 'New';
 
   @override
-  String get savingsFilterExpiring => 'Expiring';
+  String get savingsFilterExpiring => '만료 예정';
 
   @override
-  String get savingsOfferSave => 'Save offer';
+  String get savingsOfferSave => '제공 저장';
 
   @override
-  String get savingsOfferSaved => 'Saved';
+  String get savingsOfferSaved => '저장됨';
 
   @override
-  String get savingsOfferOpenBooking => 'Open booking link';
+  String get savingsOfferOpenBooking => '예약 링크 열기';
 
   @override
-  String get savingsOfferDirections => 'Directions';
+  String get savingsOfferDirections => '길 안내';
 
   @override
-  String get savingsOfferAddItinerary => 'Add to itinerary';
+  String get savingsOfferAddItinerary => '일정에 추가';
 
   @override
-  String get savingsOfferShare => 'Share';
+  String get savingsOfferShare => '공유';
 
   @override
-  String get savingsOfferDownloadCoupon => 'Download coupon';
+  String get savingsOfferDownloadCoupon => '쿠폰 다운로드';
 
   @override
-  String get savingsOfferDownloadSummary => 'Download summary';
+  String get savingsOfferDownloadSummary => '요약 다운로드';
 
   @override
-  String get savingsOfferMarkRedeemed => 'Mark redeemed';
+  String get savingsOfferMarkRedeemed => '사용됨으로 표시';
 
   @override
-  String get savingsOfferLinkedItinerary =>
-      'Offer linked for itinerary planning';
+  String get savingsOfferLinkedItinerary => '일정 계획을 위한 제공 링크됨';
 
   @override
-  String get savingsOfferSummarySaved =>
-      'Informational summary saved (not a merchant coupon)';
+  String get savingsOfferSummarySaved => '정보 요약 저장됨 (상인 쿠폰 아님)';
 
   @override
-  String get savingsOfferCouponSaved => 'Merchant coupon downloaded';
+  String get savingsOfferCouponSaved => '상인 쿠폰 다운로드 완료';
 
   @override
-  String get savingsOfferMarkedRedeemed => 'Marked redeemed';
+  String get savingsOfferMarkedRedeemed => '사용 완료로 표시됨';
 
   @override
-  String get savingsOfferConfirmSavingsTitle => 'Confirm savings (optional)';
+  String get savingsOfferConfirmSavingsTitle => '절약 확인 (선택 사항)';
 
   @override
-  String get savingsOfferConfirmSavingsHint => 'USD you actually saved';
+  String get savingsOfferConfirmSavingsHint => '실제로 절약한 USD';
 
   @override
-  String get savingsOfferSkip => 'Skip';
+  String get savingsOfferSkip => '건너뛰기';
 
   @override
-  String get savingsOfferSaveAction => 'Save';
+  String get savingsOfferSaveAction => '저장';
 
   @override
-  String get savingsOfferPromoCopied => 'Promo code copied';
+  String get savingsOfferPromoCopied => '프로모 코드 복사됨';
 
   @override
-  String get savingsOfferCopyCode => 'Copy code';
+  String get savingsOfferCopyCode => '코드 복사';
 
   @override
   String savingsOfferCodeLabel(String code) {
-    return 'Code: $code';
+    return '코드: $code';
   }
 
   @override
   String savingsOfferEligibilityConfirm(String detail) {
-    return 'Eligibility: $detail — confirm before claiming';
+    return '자격: $detail — 청구 전에 확인';
   }
 
   @override
   String savingsOfferEligibility(String detail) {
-    return 'Eligibility: $detail';
+    return '자격: $detail';
   }
 
   @override
   String savingsOfferBlackouts(String detail) {
-    return 'Blackouts: $detail';
+    return '블랙아웃: $detail';
   }
 
   @override
   String savingsOfferExpires(String when) {
-    return 'Expires $when';
+    return '만료: $when';
   }
 
   @override
   String savingsOfferVerified(String when) {
-    return 'Verified $when';
+    return '확인됨: $when';
   }
 
   @override
-  String get savingsOfferMerchantConfirmed => 'Merchant-confirmed';
+  String get savingsOfferMerchantConfirmed => '상인 확인됨';
 
   @override
-  String get savingsOfferPermanentAmenity =>
-      'Permanent amenity (not a promotional discount)';
+  String get savingsOfferPermanentAmenity => '영구 편의 시설 (프로모션 할인 아님)';
 
   @override
-  String get savingsOfferMerchantCouponAvailable =>
-      'Merchant-authorized coupon materials available';
+  String get savingsOfferMerchantCouponAvailable => '상인 승인 쿠폰 자료 사용 가능';
 
   @override
   String get savingsOfferInformationalSummary =>
-      'Informational offer summary available — not a merchant-issued coupon';
+      '정보 제공용 제안 요약 사용 가능 — 상인 발행 쿠폰 아님';
 
   @override
-  String get mapMyLocation => 'My location';
+  String get mapMyLocation => '내 위치';
 
   @override
-  String get mapShowDestination => 'Show destination';
+  String get mapShowDestination => '목적지 표시';
 
   @override
-  String get mapLocationServicesOff =>
-      'Location services are off. Destination map still works.';
+  String get mapLocationServicesOff => '위치 서비스가 꺼져 있습니다. 목적지 지도는 여전히 작동합니다.';
 
   @override
   String get mapLocationPermissionDenied =>
-      'Location permission denied. Destination map still works.';
+      '위치 권한이 거부되었습니다. 목적지 지도는 여전히 작동합니다.';
 
   @override
-  String get mapLocationUnavailable =>
-      'Could not get your location. Destination map still works.';
+  String get mapLocationUnavailable => '위치를 가져올 수 없습니다. 목적지 지도는 여전히 작동합니다.';
 
   @override
-  String get settingsDeleteAccountTitle => 'Delete account & local data';
+  String get settingsDeleteAccountTitle => '계정 및 로컬 데이터 삭제';
 
   @override
   String get settingsDeleteAccountSubtitle =>
-      'Removes trips, saved offers, and preferences from this device. Purchases can be restored later.';
+      '이 장치에서 여행, 저장된 제안 및 기본 설정을 제거합니다. 구매는 나중에 복원할 수 있습니다.';
 
   @override
-  String get settingsDeleteAccountConfirmTitle => 'Delete your Luxora data?';
+  String get settingsDeleteAccountConfirmTitle => 'Luxora 데이터를 삭제하시겠습니까?';
 
   @override
   String get settingsDeleteAccountConfirmBody =>
-      'This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.';
+      '이 작업은 이 장치에서 로컬 여행 데이터, 내 절약 및 기본 설정을 영구적으로 지웁니다. App Store 또는 Play 구매는 취소되지 않습니다. 클라우드 계정 삭제는 별도로 요청됩니다.';
 
   @override
-  String get settingsDeleteAccountConfirmAction => 'Delete data';
+  String get settingsDeleteAccountConfirmAction => '데이터 삭제';
 
   @override
-  String get settingsDeleteAccountDone => 'Local data deleted';
+  String get settingsDeleteAccountDone => '로컬 데이터 삭제 완료';
 
   @override
-  String get settingsPrivacyPolicy => 'Privacy policy';
+  String get settingsPrivacyPolicy => '개인정보 처리방침';
 
   @override
-  String get settingsRestorePurchases => 'Restore purchases';
+  String get settingsRestorePurchases => '구매 복원';
 
   @override
   String get settingsRestorePurchasesSubtitle =>
-      'Re-apply city unlocks you already bought on this store account';
+      '이 스토어 계정에서 이미 구매한 도시 잠금을 다시 적용합니다.';
 
   @override
-  String get settingsRestorePurchasesDone => 'Purchases restored';
+  String get settingsRestorePurchasesDone => '구매 복원 완료';
 
   @override
-  String get settingsRestorePurchasesNone =>
-      'No prior purchases found for this store account';
+  String get settingsRestorePurchasesNone => '이 스토어 계정에 대한 이전 구매가 없습니다.';
 
   @override
-  String get settingsRestorePurchasesFailed =>
-      'Could not restore purchases. Try again later.';
+  String get settingsRestorePurchasesFailed => '구매를 복원할 수 없습니다. 나중에 다시 시도하세요.';
 
   @override
-  String get cloudTripsDeleteAccount => 'Delete cloud account';
+  String get cloudTripsDeleteAccount => '클라우드 계정 삭제';
 
   @override
   String get cloudTripsDeleteAccountConfirm =>
-      'Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.';
+      'Luxora 클라우드 계정 및 동기화된 여행을 삭제하시겠습니까? 이 작업은 취소할 수 없습니다. 스토어 구매는 별도로 처리되며 여전히 복원할 수 있습니다.';
 
   @override
-  String get cloudTripsDeleteAccountDone => 'Cloud account deleted';
+  String get cloudTripsDeleteAccountDone => '클라우드 계정 삭제 완료';
 
   @override
   String get cloudTripsDeleteAccountPartial =>
-      'Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.';
+      '동기화된 여행이 제거되고 로그아웃되었습니다. 전체 인증 삭제는 delete_own_account 데이터베이스 기능이 필요합니다 — 로그인 문제가 계속되면 지원팀에 문의하세요.';
 
   @override
   String get moreCardProfileTitle => '여행 프로필';
@@ -806,17 +795,17 @@ class AppLocalizationsKo extends AppLocalizations {
   String get ticketConfidenceLimited => '제한된 시간';
 
   @override
-  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+  String get ticketConfidenceEstimated => '예상 — 판매자에게 확인하세요';
 
   @override
-  String get ticketConfidenceHistorical => 'Historical — not current';
+  String get ticketConfidenceHistorical => '과거 — 현재 아님';
 
   @override
   String get ticketAiInsightTitle => '룩소라 추천';
 
   @override
   String ticketInsightDisneyPass(String amount) {
-    return '여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 120달러를 절약할 수 있습니다.';
+    return '여행 일정에 따라 1일 티켓 대신 월트 디즈니 월드 3일 패스를 선택하면 가족이 약 $amount를 절약할 수 있습니다.';
   }
 
   @override
@@ -977,17 +966,17 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count curated destinations · within $radius of Orlando';
+    return '$count 개의 큐레이션된 목적지 · 올랜도에서 $radius 이내';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count curated destinations · within $radius of $hub';
+    return '$count 개의 큐레이션된 목적지 · $hub에서 $radius 이내';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count curated destinations · all Florida';
+    return '$count 개의 큐레이션된 목적지 · 플로리다 전역';
   }
 
   @override
@@ -1200,7 +1189,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
+      '현지인들이 지키는 비밀 발견 — 특별한 이유, 방문 시기, 엽서에서는 찾을 수 없는 실용적인 팁.';
 
   @override
   String get gemsPillHidden => '숨겨진 장소';
@@ -1212,7 +1201,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gemsPillInsider => '내부자 팁';
 
   @override
-  String get gemsPillCrowd => 'Timing tips';
+  String get gemsPillCrowd => '타이밍 팁';
 
   @override
   String get gemsEmptyHint =>
@@ -1711,20 +1700,20 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeVoiceSettingsSubtitle =>
-      'Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.';
+      'Luxora가 말할 때의 음성 — 억양, 톤, 속도를 선택하세요. 자연스러운 OpenAI 음성이 사용 가능한 경우 기본값입니다; 여전히 기기 내 음성을 사용할 수 있습니다.';
 
   @override
-  String get conciergeVoiceEngineSection => 'Voice quality';
+  String get conciergeVoiceEngineSection => '음성 품질';
 
   @override
-  String get conciergeVoiceEngineOpenAi => 'Natural · OpenAI';
+  String get conciergeVoiceEngineOpenAi => '자연스러운 · OpenAI';
 
   @override
-  String get conciergeVoiceEngineDevice => 'On this device';
+  String get conciergeVoiceEngineDevice => '이 기기에서';
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).';
+      '자연스러운 음성은 Luxora의 서버를 통해 현실적인 OpenAI 음성을 사용합니다. 기기 내 음성은 전화에 설치된 음성을 사용합니다 (오프라인 작동).';
 
   @override
   String get conciergeVoiceRateLabel => '말하는 속도';
@@ -1773,21 +1762,21 @@ class AppLocalizationsKo extends AppLocalizations {
       '음성을 찾을 수 없습니다. 설정에서 팩을 다운로드한 다음 새로 고치세요.';
 
   @override
-  String get conciergeVoiceNaturalSection => 'Natural AI voices';
+  String get conciergeVoiceNaturalSection => '자연스러운 AI 음성';
 
   @override
   String get conciergeVoiceNaturalHint =>
-      'These voices are AI-generated by Luxora’s servers. Previews play a short saved sample and do not use the speech API.';
+      '이 음성은 Luxora의 서버에서 생성된 AI 음성입니다. 미리보기는 짧은 저장 샘플을 재생하며 음성 API를 사용하지 않습니다.';
 
   @override
   String get conciergeVoiceAiDisclosure =>
-      'Concierge speech is AI-generated — not a human agent.';
+      '컨시어지 음성은 AI로 생성된 것입니다 — 인간 에이전트가 아닙니다.';
 
   @override
-  String get conciergeVoiceGenderFeminine => 'Feminine';
+  String get conciergeVoiceGenderFeminine => '여성';
 
   @override
-  String get conciergeVoiceGenderMasculine => 'Masculine';
+  String get conciergeVoiceGenderMasculine => '남성';
 
   @override
   String get conciergeVoiceNova => 'Nova · default';
@@ -1805,8 +1794,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get conciergeVoiceAsh => 'Ash';
 
   @override
-  String get conciergeVoiceRequiresUpgrade =>
-      'Needs house TTS upgrade (not enabled)';
+  String get conciergeVoiceRequiresUpgrade => '주택 TTS 업그레이드 필요 (활성화되지 않음)';
 
   @override
   String get conciergeVoicePresetSection => '빠른 페르소나';
@@ -1991,19 +1979,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
+      '현재 이 기기에서 Luxora Concierge를 사용할 수 없습니다. 지도, 일정 및 저장된 여행은 여전히 작동합니다 — 잠시 후 다시 시도하세요.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
+      'Luxora가 당신의 말을 들었지만, Concierge가 잠시 사용할 수 없습니다. 잠시 후 다시 시도하세요.';
 
   @override
   String get conciergeAiFunctionNotFound =>
-      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
+      'Luxora Concierge가 일시적으로 사용할 수 없습니다. 잠시 후 다시 시도하세요.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
+      'Luxora가 현재 안전하게 연결할 수 없습니다. 연결 상태를 확인하고 다시 시도하세요.';
 
   @override
   String get mapAiPowers => 'AI 지도의 힘';
@@ -2013,10 +2001,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
+      '각 \'내 하루 계획\' 정류장에서 주차 및 운전 스트레스 팁 — 원터치 우회.';
 
   @override
-  String get mapBookingTitle => 'Reservations';
+  String get mapBookingTitle => '예약';
 
   @override
   String get mapCapMoodTitle => '기분 기반 경로';
@@ -2041,15 +2029,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapCapSunsetTitle => '지금 최고의 일몰';
 
   @override
-  String get mapCapSunsetDesc =>
-      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
+  String get mapCapSunsetDesc => '하늘 상태에 따라 다음 90분 동안 황금 시간이 가장 잘 보이는 곳.';
 
   @override
-  String get mapCapCrowdTitle => 'Timing tips';
+  String get mapCapCrowdTitle => '타이밍 팁';
 
   @override
-  String get mapCapCrowdDesc =>
-      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
+  String get mapCapCrowdDesc => '인기 장소에서 조용한 시간대에 대한 편집 타이밍 팁 — 실시간 군중 센서는 아님.';
 
   @override
   String get mapCapGemsTitle => '근처의 숨겨진 보석';
@@ -2064,11 +2050,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapCapPersonalDesc => '여행 느낌, 속도 및 예산이 지도를 실시간으로 재구성합니다.';
 
   @override
-  String get mapFutureCrowdTitle => 'Timing outlook';
+  String get mapFutureCrowdTitle => '타이밍 전망';
 
   @override
-  String get mapFutureCrowdDesc =>
-      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
+  String get mapFutureCrowdDesc => '내 하루 계획의 정류장에 대한 편집 조용함-혼잡 타이밍 팁.';
 
   @override
   String get mapFutureParkingTitle => '주차난이도';
@@ -2088,8 +2073,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mapFutureRerouteTitle => '자발적인 경로 변경';
 
   @override
-  String get mapFutureRerouteDesc =>
-      'Weather shift? One tap to reshape the rest of your day.';
+  String get mapFutureRerouteDesc => '날씨 변화? 하루의 나머지를 재구성하는 원터치.';
 
   @override
   String affiliateReserve(String category) {
@@ -2125,11 +2109,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
+      '여행을 탭하여 스냅샷 보기 — 다음 순간, 타임라인 및 팁. 실시간 날씨는 오늘에 적용되며, 몇 달 후에는 적용되지 않습니다.';
 
   @override
-  String get tripsFooter =>
-      'Trip covers from mood catalog · Cloud backup when signed in';
+  String get tripsFooter => '여행은 기분 카탈로그에서 커버됨 · 로그인 시 클라우드 백업';
 
   @override
   String get tripsPlanNew => '새로운 여행을 계획해보세요';
@@ -2290,7 +2273,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
+      '클라우드 여행 백업은 이 빌드에서 아직 사용할 수 없습니다. 당신의 여행은 여전히 이 기기에 저장됩니다.';
 
   @override
   String get paywallFeatureCloudBackup => '클라우드 트립 백업';
@@ -3726,7 +3709,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => '날씨 컨시어지';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Timing tips';
+  String get paywallFeatureCrowdIntel => '타이밍 팁';
 
   @override
   String get paywallFeatureGpsNav => 'GPS 네비게이션';

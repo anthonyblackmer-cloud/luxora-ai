@@ -344,284 +344,286 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moreCardWeatherSub => 'Orientação diária com base na previsão';
 
   @override
-  String get savingsCenterTitle => 'Savings Center';
+  String get savingsCenterTitle => 'Centro de Economia';
 
   @override
-  String get savingsCenterBrowse => 'Browse';
+  String get savingsCenterBrowse => 'Navegar';
 
   @override
-  String get savingsCenterMySavings => 'My Savings';
+  String get savingsCenterMySavings => 'Minhas Economias';
 
   @override
-  String get savingsCenterEyebrow => 'SAVINGS CENTER';
+  String get savingsCenterEyebrow => 'CENTRO DE ECONOMIA';
 
   @override
   String savingsCenterLiveUpdated(String when, String source) {
-    return 'Live offers · updated $when · $source';
+    return 'Ofertas ao vivo · atualizado $when · $source';
   }
 
   @override
   String get savingsCenterPullToRefresh =>
-      'Pull to refresh live verified offers';
+      'Puxe para atualizar ofertas verificadas ao vivo';
 
   @override
   String get savingsCenterRefreshIssue =>
-      'Refresh issue — showing last known offers';
+      'Problema de atualização — mostrando as últimas ofertas conhecidas';
 
   @override
   String get savingsCenterEmptyFilter =>
-      'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.';
+      'Nenhuma oferta verificada para o cliente disponível para este filtro no momento. A Luxora continua pesquisando promoções oficiais.';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
-    return 'Potential saved offers: $count · Customer-confirmed: $amount (separate from estimates)';
+    return 'Ofertas potenciais salvas: $count · Confirmadas pelo cliente: $amount (separadas das estimativas)';
   }
 
   @override
-  String get savingsCenterExpiringSoon => 'Expiring soon';
+  String get savingsCenterExpiringSoon => 'Vencendo em breve';
 
   @override
-  String get savingsCenterExpiresSoon => 'Expires soon';
+  String get savingsCenterExpiresSoon => 'Vence em breve';
 
   @override
-  String get savingsCenterSavedForTrips => 'Saved for trips';
+  String get savingsCenterSavedForTrips => 'Salvo para viagens';
 
   @override
   String get savingsCenterSaveHint =>
-      'Save offers from Browse or Concierge to collect them here.';
+      'Salve ofertas de Navegar ou Concierge para coletá-las aqui.';
 
   @override
-  String get savingsCenterSummaryDownloaded => 'Summary downloaded';
+  String get savingsCenterSummaryDownloaded => 'Resumo baixado';
 
   @override
-  String get savingsCenterCouponDownloaded => 'Coupon downloaded';
+  String get savingsCenterCouponDownloaded => 'Cupom baixado';
 
   @override
-  String get savingsCenterRedeemed => 'Redeemed';
+  String get savingsCenterRedeemed => 'Resgatado';
 
   @override
   String savingsCenterConfirmedUsd(String amount) {
-    return 'Confirmed $amount';
+    return 'Confirmado $amount';
   }
 
   @override
   String get savingsFilterAll => 'All';
 
   @override
-  String get savingsFilterNearby => 'Nearby';
+  String get savingsFilterNearby => 'Próximo';
 
   @override
-  String get savingsFilterAccommodation => 'Stays / B&B';
+  String get savingsFilterAccommodation => 'Estadias / B&B';
 
   @override
-  String get savingsFilterDining => 'Restaurants';
+  String get savingsFilterDining => 'Restaurantes';
 
   @override
-  String get savingsFilterAttractions => 'Attractions';
+  String get savingsFilterAttractions => 'Atrações';
 
   @override
-  String get savingsFilterRecreation => 'Mini golf / recreation';
+  String get savingsFilterRecreation => 'Mini golfe / recreação';
 
   @override
-  String get savingsFilterEntertainment => 'Entertainment';
+  String get savingsFilterEntertainment => 'Entretenimento';
 
   @override
-  String get savingsFilterTransport => 'Transport';
+  String get savingsFilterTransport => 'Transporte';
 
   @override
-  String get savingsFilterShopping => 'Shopping';
+  String get savingsFilterShopping => 'Compras';
 
   @override
-  String get savingsFilterFamily => 'Family';
+  String get savingsFilterFamily => 'Família';
 
   @override
-  String get savingsFilterFree => 'Free';
+  String get savingsFilterFree => 'Grátis';
 
   @override
-  String get savingsFilterEligibility => 'Eligibility';
+  String get savingsFilterEligibility => 'Elegibilidade';
 
   @override
   String get savingsFilterNew => 'New';
 
   @override
-  String get savingsFilterExpiring => 'Expiring';
+  String get savingsFilterExpiring => 'Vencendo';
 
   @override
-  String get savingsOfferSave => 'Save offer';
+  String get savingsOfferSave => 'Salvar oferta';
 
   @override
-  String get savingsOfferSaved => 'Saved';
+  String get savingsOfferSaved => 'Salvo';
 
   @override
-  String get savingsOfferOpenBooking => 'Open booking link';
+  String get savingsOfferOpenBooking => 'Abrir link de reserva';
 
   @override
-  String get savingsOfferDirections => 'Directions';
+  String get savingsOfferDirections => 'Direções';
 
   @override
-  String get savingsOfferAddItinerary => 'Add to itinerary';
+  String get savingsOfferAddItinerary => 'Adicionar ao itinerário';
 
   @override
-  String get savingsOfferShare => 'Share';
+  String get savingsOfferShare => 'Compartilhar';
 
   @override
-  String get savingsOfferDownloadCoupon => 'Download coupon';
+  String get savingsOfferDownloadCoupon => 'Baixar cupom';
 
   @override
-  String get savingsOfferDownloadSummary => 'Download summary';
+  String get savingsOfferDownloadSummary => 'Baixar resumo';
 
   @override
-  String get savingsOfferMarkRedeemed => 'Mark redeemed';
+  String get savingsOfferMarkRedeemed => 'Marcar como resgatado';
 
   @override
   String get savingsOfferLinkedItinerary =>
-      'Offer linked for itinerary planning';
+      'Oferta vinculada para planejamento de itinerário';
 
   @override
   String get savingsOfferSummarySaved =>
-      'Informational summary saved (not a merchant coupon)';
+      'Resumo informativo salvo (não é um cupom de comerciante)';
 
   @override
-  String get savingsOfferCouponSaved => 'Merchant coupon downloaded';
+  String get savingsOfferCouponSaved => 'Cupom do comerciante baixado';
 
   @override
-  String get savingsOfferMarkedRedeemed => 'Marked redeemed';
+  String get savingsOfferMarkedRedeemed => 'Marcado como resgatado';
 
   @override
-  String get savingsOfferConfirmSavingsTitle => 'Confirm savings (optional)';
+  String get savingsOfferConfirmSavingsTitle => 'Confirmar economia (opcional)';
 
   @override
-  String get savingsOfferConfirmSavingsHint => 'USD you actually saved';
+  String get savingsOfferConfirmSavingsHint =>
+      'USD que você realmente economizou';
 
   @override
-  String get savingsOfferSkip => 'Skip';
+  String get savingsOfferSkip => 'Pular';
 
   @override
-  String get savingsOfferSaveAction => 'Save';
+  String get savingsOfferSaveAction => 'Salvar';
 
   @override
-  String get savingsOfferPromoCopied => 'Promo code copied';
+  String get savingsOfferPromoCopied => 'Código promocional copiado';
 
   @override
-  String get savingsOfferCopyCode => 'Copy code';
+  String get savingsOfferCopyCode => 'Copiar código';
 
   @override
   String savingsOfferCodeLabel(String code) {
-    return 'Code: $code';
+    return 'Código: $code';
   }
 
   @override
   String savingsOfferEligibilityConfirm(String detail) {
-    return 'Eligibility: $detail — confirm before claiming';
+    return 'Elegibilidade: $detail — confirme antes de reivindicar';
   }
 
   @override
   String savingsOfferEligibility(String detail) {
-    return 'Eligibility: $detail';
+    return 'Elegibilidade: $detail';
   }
 
   @override
   String savingsOfferBlackouts(String detail) {
-    return 'Blackouts: $detail';
+    return 'Restrições: $detail';
   }
 
   @override
   String savingsOfferExpires(String when) {
-    return 'Expires $when';
+    return 'Expira $when';
   }
 
   @override
   String savingsOfferVerified(String when) {
-    return 'Verified $when';
+    return 'Verificado $when';
   }
 
   @override
-  String get savingsOfferMerchantConfirmed => 'Merchant-confirmed';
+  String get savingsOfferMerchantConfirmed => 'Confirmado pelo comerciante';
 
   @override
   String get savingsOfferPermanentAmenity =>
-      'Permanent amenity (not a promotional discount)';
+      'Amenidade permanente (não um desconto promocional)';
 
   @override
   String get savingsOfferMerchantCouponAvailable =>
-      'Merchant-authorized coupon materials available';
+      'Materiais de cupom autorizados pelo comerciante disponíveis';
 
   @override
   String get savingsOfferInformationalSummary =>
-      'Informational offer summary available — not a merchant-issued coupon';
+      'Resumo informativo da oferta disponível — não é um cupom emitido pelo comerciante';
 
   @override
-  String get mapMyLocation => 'My location';
+  String get mapMyLocation => 'Minha localização';
 
   @override
-  String get mapShowDestination => 'Show destination';
+  String get mapShowDestination => 'Mostrar destino';
 
   @override
   String get mapLocationServicesOff =>
-      'Location services are off. Destination map still works.';
+      'Os serviços de localização estão desligados. O mapa do destino ainda funciona.';
 
   @override
   String get mapLocationPermissionDenied =>
-      'Location permission denied. Destination map still works.';
+      'Permissão de localização negada. O mapa do destino ainda funciona.';
 
   @override
   String get mapLocationUnavailable =>
-      'Could not get your location. Destination map still works.';
+      'Não foi possível obter sua localização. O mapa do destino ainda funciona.';
 
   @override
-  String get settingsDeleteAccountTitle => 'Delete account & local data';
+  String get settingsDeleteAccountTitle => 'Excluir conta e dados locais';
 
   @override
   String get settingsDeleteAccountSubtitle =>
-      'Removes trips, saved offers, and preferences from this device. Purchases can be restored later.';
+      'Remove viagens, ofertas salvas e preferências deste dispositivo. Compras podem ser restauradas posteriormente.';
 
   @override
-  String get settingsDeleteAccountConfirmTitle => 'Delete your Luxora data?';
+  String get settingsDeleteAccountConfirmTitle =>
+      'Excluir seus dados da Luxora?';
 
   @override
   String get settingsDeleteAccountConfirmBody =>
-      'This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.';
+      'Isso limpa permanentemente os dados locais de viagem, Minhas Economias e preferências neste dispositivo. Não cancela compras da App Store ou Play. A exclusão da conta na nuvem, se conectado, é solicitada separadamente.';
 
   @override
-  String get settingsDeleteAccountConfirmAction => 'Delete data';
+  String get settingsDeleteAccountConfirmAction => 'Excluir dados';
 
   @override
-  String get settingsDeleteAccountDone => 'Local data deleted';
+  String get settingsDeleteAccountDone => 'Dados locais excluídos';
 
   @override
-  String get settingsPrivacyPolicy => 'Privacy policy';
+  String get settingsPrivacyPolicy => 'Política de privacidade';
 
   @override
-  String get settingsRestorePurchases => 'Restore purchases';
+  String get settingsRestorePurchases => 'Restaurar compras';
 
   @override
   String get settingsRestorePurchasesSubtitle =>
-      'Re-apply city unlocks you already bought on this store account';
+      'Reaplicar desbloqueios de cidade que você já comprou nesta conta de loja';
 
   @override
-  String get settingsRestorePurchasesDone => 'Purchases restored';
+  String get settingsRestorePurchasesDone => 'Compras restauradas';
 
   @override
   String get settingsRestorePurchasesNone =>
-      'No prior purchases found for this store account';
+      'Nenhuma compra anterior encontrada para esta conta de loja';
 
   @override
   String get settingsRestorePurchasesFailed =>
-      'Could not restore purchases. Try again later.';
+      'Não foi possível restaurar as compras. Tente novamente mais tarde.';
 
   @override
-  String get cloudTripsDeleteAccount => 'Delete cloud account';
+  String get cloudTripsDeleteAccount => 'Excluir conta na nuvem';
 
   @override
   String get cloudTripsDeleteAccountConfirm =>
-      'Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.';
+      'Excluir sua conta na nuvem da Luxora e viagens sincronizadas? Isso não pode ser desfeito. Compras na loja são separadas e ainda podem ser restauradas.';
 
   @override
-  String get cloudTripsDeleteAccountDone => 'Cloud account deleted';
+  String get cloudTripsDeleteAccountDone => 'Conta na nuvem excluída';
 
   @override
   String get cloudTripsDeleteAccountPartial =>
-      'Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.';
+      'Viagens sincronizadas removidas e desconectadas. A exclusão total da autenticação precisa da função de banco de dados delete_own_account — entre em contato com o suporte se seu login ainda funcionar.';
 
   @override
   String get moreCardProfileTitle => 'Perfil de viagem';
@@ -823,17 +825,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String get ticketConfidenceLimited => 'Tempo limitado';
 
   @override
-  String get ticketConfidenceEstimated => 'Estimated — verify on seller';
+  String get ticketConfidenceEstimated => 'Estimado — verifique com o vendedor';
 
   @override
-  String get ticketConfidenceHistorical => 'Historical — not current';
+  String get ticketConfidenceHistorical => 'Histórico — não atual';
 
   @override
   String get ticketAiInsightTitle => 'Recomendação Luxora';
 
   @override
   String ticketInsightDisneyPass(String amount) {
-    return 'Com base no seu itinerário, um passe de 3 dias para o Walt Disney World em vez de ingressos de um dia pode economizar aproximadamente US\$ 120 para sua família.';
+    return 'Com base no seu itinerário, um passe de 3 dias para o Walt Disney World em vez de ingressos de um dia pode economizar aproximadamente $amount para sua família.';
   }
 
   @override
@@ -996,17 +998,17 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String scopeDestinationsRadius(int count, String radius) {
-    return '$count curated destinations · within $radius of Orlando';
+    return '$count destinos selecionados · dentro de $radius de Orlando';
   }
 
   @override
   String scopeDestinationsRadiusHub(int count, String radius, String hub) {
-    return '$count curated destinations · within $radius of $hub';
+    return '$count destinos selecionados · dentro de $radius de $hub';
   }
 
   @override
   String scopeDestinationsAll(int count) {
-    return '$count curated destinations · all Florida';
+    return '$count destinos selecionados · toda a Flórida';
   }
 
   @override
@@ -1226,7 +1228,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gemsSubtitle =>
-      'Secret discoveries locals guard — why it\'s special, when to go, and practical tips you won\'t find on a postcard.';
+      'Descobertas secretas que os locais guardam — por que é especial, quando ir e dicas práticas que você não encontrará em um cartão-postal.';
 
   @override
   String get gemsPillHidden => 'Lugares escondidos';
@@ -1238,7 +1240,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get gemsPillInsider => 'Dicas internas';
 
   @override
-  String get gemsPillCrowd => 'Timing tips';
+  String get gemsPillCrowd => 'Dicas de tempo';
 
   @override
   String get gemsEmptyHint =>
@@ -1742,20 +1744,20 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get conciergeVoiceSettingsSubtitle =>
-      'Choose how Luxora sounds when she speaks — accent, tone, and pace. Natural OpenAI voice is the default when available; you can still use on-device voices.';
+      'Escolha como Luxora soa quando fala — sotaque, tom e ritmo. A voz natural da OpenAI é o padrão quando disponível; você ainda pode usar vozes no dispositivo.';
 
   @override
-  String get conciergeVoiceEngineSection => 'Voice quality';
+  String get conciergeVoiceEngineSection => 'Qualidade da voz';
 
   @override
   String get conciergeVoiceEngineOpenAi => 'Natural · OpenAI';
 
   @override
-  String get conciergeVoiceEngineDevice => 'On this device';
+  String get conciergeVoiceEngineDevice => 'Neste dispositivo';
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).';
+      'Natural usa uma voz realista da OpenAI através dos servidores da Luxora. No dispositivo usa vozes instaladas no seu telefone (funciona offline).';
 
   @override
   String get conciergeVoiceRateLabel => 'Ritmo de fala';
@@ -1805,21 +1807,21 @@ class AppLocalizationsPt extends AppLocalizations {
       'Nenhuma voz encontrada – baixe os pacotes em Configurações e atualize.';
 
   @override
-  String get conciergeVoiceNaturalSection => 'Natural AI voices';
+  String get conciergeVoiceNaturalSection => 'Vozes AI naturais';
 
   @override
   String get conciergeVoiceNaturalHint =>
-      'These voices are AI-generated by Luxora’s servers. Previews play a short saved sample and do not use the speech API.';
+      'Essas vozes são geradas por IA nos servidores da Luxora. As prévias reproduzem um curto trecho salvo e não utilizam a API de fala.';
 
   @override
   String get conciergeVoiceAiDisclosure =>
-      'Concierge speech is AI-generated — not a human agent.';
+      'A fala do concierge é gerada por IA — não é um agente humano.';
 
   @override
-  String get conciergeVoiceGenderFeminine => 'Feminine';
+  String get conciergeVoiceGenderFeminine => 'Feminino';
 
   @override
-  String get conciergeVoiceGenderMasculine => 'Masculine';
+  String get conciergeVoiceGenderMasculine => 'Masculino';
 
   @override
   String get conciergeVoiceNova => 'Nova · default';
@@ -1838,7 +1840,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get conciergeVoiceRequiresUpgrade =>
-      'Needs house TTS upgrade (not enabled)';
+      'Necessita de atualização de TTS da casa (não habilitada)';
 
   @override
   String get conciergeVoicePresetSection => 'Personagens rápidas';
@@ -2029,19 +2031,19 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get conciergeAiNotConfigured =>
-      'Luxora Concierge isn\'t available on this device right now. Map, itinerary, and saved trips still work — try again in a moment.';
+      'O Luxora Concierge não está disponível neste dispositivo no momento. O mapa, o itinerário e as viagens salvas ainda funcionam — tente novamente em um momento.';
 
   @override
   String get conciergeAiOpenAiNotReady =>
-      'Luxora heard you, but Concierge is briefly unavailable. Please try again shortly.';
+      'Luxora ouviu você, mas o Concierge está brevemente indisponível. Por favor, tente novamente em breve.';
 
   @override
   String get conciergeAiFunctionNotFound =>
-      'Luxora Concierge is temporarily unavailable. Please try again in a little while.';
+      'O Luxora Concierge está temporariamente indisponível. Por favor, tente novamente em um pouco.';
 
   @override
   String get conciergeAiAuthFailed =>
-      'Luxora couldn\'t connect securely right now. Check your connection and try again.';
+      'Luxora não conseguiu se conectar com segurança no momento. Verifique sua conexão e tente novamente.';
 
   @override
   String get mapAiPowers => 'Poderes do mapa de IA';
@@ -2051,10 +2053,10 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mapNavLayerSubtitle =>
-      'Parking and drive-stress tips on each Plan my day stop — plus one-tap reroute.';
+      'Dicas de estacionamento e estresse de direção em cada parada do Planeje meu dia — além de redirecionamento com um toque.';
 
   @override
-  String get mapBookingTitle => 'Reservations';
+  String get mapBookingTitle => 'Reservas';
 
   @override
   String get mapCapMoodTitle => 'Rotas baseadas no humor';
@@ -2082,14 +2084,14 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mapCapSunsetDesc =>
-      'Where golden hour looks best in the next 90 minutes based on sky conditions.';
+      'Onde a hora dourada parece melhor nos próximos 90 minutos com base nas condições do céu.';
 
   @override
-  String get mapCapCrowdTitle => 'Timing tips';
+  String get mapCapCrowdTitle => 'Dicas de tempo';
 
   @override
   String get mapCapCrowdDesc =>
-      'Editorial timing tips for quieter windows at popular spots — not live crowd sensors.';
+      'Dicas editoriais de tempo para janelas mais tranquilas em pontos populares — não sensores de multidão ao vivo.';
 
   @override
   String get mapCapGemsTitle => 'Jóias escondidas próximas';
@@ -2106,11 +2108,11 @@ class AppLocalizationsPt extends AppLocalizations {
       'A sensação, o ritmo e o orçamento da sua viagem remodelam o mapa em tempo real.';
 
   @override
-  String get mapFutureCrowdTitle => 'Timing outlook';
+  String get mapFutureCrowdTitle => 'Perspectiva de tempo';
 
   @override
   String get mapFutureCrowdDesc =>
-      'Editorial quiet-to-busy timing tips for stops in Plan my day.';
+      'Dicas editoriais de tempo de tranquilo a movimentado para paradas no Planeje meu dia.';
 
   @override
   String get mapFutureParkingTitle => 'Dificuldade de estacionamento';
@@ -2131,7 +2133,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mapFutureRerouteDesc =>
-      'Weather shift? One tap to reshape the rest of your day.';
+      'Mudança no clima? Um toque para remodelar o resto do seu dia.';
 
   @override
   String affiliateReserve(String category) {
@@ -2167,11 +2169,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tripsSubtitle =>
-      'Tap a trip for a snapshot — next moment, timeline, and tips. Live weather applies to today, not months ahead.';
+      'Toque em uma viagem para uma visão geral — próximo momento, linha do tempo e dicas. O clima ao vivo se aplica a hoje, não a meses à frente.';
 
   @override
   String get tripsFooter =>
-      'Trip covers from mood catalog · Cloud backup when signed in';
+      'A viagem cobre do catálogo de humor · Backup na nuvem quando conectado';
 
   @override
   String get tripsPlanNew => 'Planeje uma nova viagem';
@@ -2340,7 +2342,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get cloudTripsNotConfigured =>
-      'Cloud trip backup isn\'t available on this build yet. Your trips still save on this device.';
+      'O backup de viagem na nuvem não está disponível nesta versão ainda. Suas viagens ainda são salvas neste dispositivo.';
 
   @override
   String get paywallFeatureCloudBackup => 'Backup de viagem na nuvem';
@@ -3157,7 +3159,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get weatherPackHat => 'Chapéu';
 
   @override
-  String get weatherPackPoncho => 'Poncho';
+  String get weatherPackPoncho => 'Capa de chuva';
 
   @override
   String get weatherPackSwimwear => 'Trajes de banho';
@@ -3824,7 +3826,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get paywallFeatureWeatherConcierge => 'Portaria do tempo';
 
   @override
-  String get paywallFeatureCrowdIntel => 'Timing tips';
+  String get paywallFeatureCrowdIntel => 'Dicas de tempo';
 
   @override
   String get paywallFeatureGpsNav => 'Navegação GPS';
@@ -4142,7 +4144,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get keysWaterSnorkelScore => 'Snorkel';
+  String get keysWaterSnorkelScore => 'Mergulho';
 
   @override
   String get keysWaterDivingScore => 'Mergulho';
@@ -4714,7 +4716,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get onboardPrefExpWaterParks => 'Parques Aquáticos';
 
   @override
-  String get onboardPrefExpGolf => 'Golf';
+  String get onboardPrefExpGolf => 'Golfe';
 
   @override
   String get onboardPrefExpFishing => 'Pesca';
