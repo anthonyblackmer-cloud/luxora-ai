@@ -1551,7 +1551,7 @@
   "paywallWhyTravelersUnlock": "Por que os viajantes desbloqueiam Luxora",
   "photoBy": "Foto de",
   "photoClose": "Fechar",
-  "photoOn": "sobre",
+  "photoOn": "no",
   "photoViewDestination": "Ver destino",
   "placeCatAdventure": "Aventura",
   "placeCatBeach": "Praia",
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Puxe para atualizar ofertas verificadas ao vivo",
   "savingsCenterRefreshIssue": "Problema de atualização — mostrando as últimas ofertas conhecidas",
-  "savingsCenterEmptyFilter": "Nenhuma oferta verificada para o cliente disponível para este filtro no momento. A Luxora continua pesquisando promoções oficiais.",
+  "savingsCenterEmptyFilter": "Ainda não há ofertas verificadas para si aqui. A Luxora procura com diligência em sites oficiais e promoções de comerciantes descontos reais — assim que algo for confirmado, aparece em Poupanças.",
   "savingsCenterPotentialConfirmed": "Ofertas potenciais salvas: {count} · Confirmadas pelo cliente: {amount} (separadas das estimativas)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "A fala do concierge é gerada por IA — não é um agente humano.",
   "conciergeVoiceGenderFeminine": "Feminino",
   "conciergeVoiceGenderMasculine": "Masculino",
-  "conciergeVoiceRequiresUpgrade": "Necessita de atualização de TTS da casa (não habilitada)"
+  "conciergeVoiceRequiresUpgrade": "Necessita de atualização de TTS da casa (não habilitada)",
+  "detailFallbackEmotionalHook": "Chegue, respire e deixe {location} recalibrar seu ritmo antes que o próximo momento se desenrole.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} é onde a Luxora transforma o planejamento em atmosfera. Combina a energia de {category} com um ritmo intencionalmente curado para que seu dia pareça composto, não lotado. Você sente a descoberta sem o estresse da incerteza. O resultado é um capítulo que se sente pessoal, cinematográfico e discretamente exclusivo.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "Melhor aproveitado em janelas de transição (de manhã cedo ou na hora dourada) quando as filas são menores e o clima é mais calmo. O meio do dia pode ser mais movimentado; se as multidões aumentarem, a Luxora pode redirecionar essa parada para uma alternativa próxima.",
+  "detailFallbackInsiderTips": "Reserve seu horário principal antes do meio-dia, quando possível, mantenha as transferências curtas agrupando paradas próximas e deixe 20 a 30 minutos de margem para que a experiência não pareça apressada. Pergunte à equipe sobre recomendações de horários fora do menu — os locais costumam saber qual é a janela mais tranquila.",
+  "detailVibeRomantic": "Romântico",
+  "detailVibeWellness": "Reinício de bem-estar",
+  "detailVibeHiddenLuxury": "Luxo oculto",
+  "detailVibeAestheticDining": "Jantar estético",
+  "detailVibeNature": "Rico em natureza",
+  "detailVibeCurated": "Curado",
+  "detailVibeInsider": "Sensação de insider",
+  "detailVibeEmotionFirst": "Emoção em primeiro lugar",
+  "detailDurationTypical": "75–120 min",
+  "savingsCenterEmptyTitle": "Ainda à procura de poupanças"
 }

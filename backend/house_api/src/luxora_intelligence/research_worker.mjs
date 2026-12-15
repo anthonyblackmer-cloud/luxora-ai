@@ -811,8 +811,24 @@ export async function runLuxoraIntelligenceCycle({
     /* overlay optional */
   }
 
+  // Photography inventory + limited Unsplash discovery (authorized API only).
+  let photographyPass = null;
+  try {
+    const { runPhotographyPass } = await import("./photography_intelligence.mjs");
+    photographyPass = await runPhotographyPass({
+      cityId,
+      discoveryLimit: 3,
+    });
+  } catch (e) {
+    photographyPass = {
+      ok: false,
+      reason: e instanceof Error ? e.message : String(e),
+    };
+  }
+
   cycle.geoResolution = geoResolution;
   cycle.overlayPublish = overlayPublish;
+  cycle.photographyPass = photographyPass;
   recordCycle(cycle);
 
   writeJson(statePath, {

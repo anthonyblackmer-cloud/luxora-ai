@@ -357,7 +357,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'このフィルターに対する確認済みの顧客向けオファーは現在ありません。Luxoraは公式プロモーションを引き続き調査しています。';
+      'ここに表示できる確認済みのオファーはまだありません。Luxoraは公式サイトや店舗のプロモーションを丹念に調べ、本物の割引を探しています。確認でき次第、セービングに表示します。';
+
+  @override
+  String get savingsCenterEmptyTitle => 'お得情報を引き続き探しています';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2297,6 +2300,51 @@ class AppLocalizationsJa extends AppLocalizations {
   String get detailInsiderTips => 'インサイダー ヒント';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return '$locationに到着し、息を吐いて、次の瞬間が展開する前にペースを再調整しましょう。';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$titleは、Luxoraが計画を雰囲気に変える場所です。$categoryのエネルギーと意図的にキュレーションされたリズムが融合し、あなたの日が混雑することなく構成されたものに感じられます。ストレスのない発見の感覚を得られ、結果として個人的で映画的、そして静かに特別な章が生まれます。';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      '人が少なく、雰囲気が穏やかな肩の時間帯（早朝またはゴールデンアワー）に楽しむのがベストです。昼間は混雑することがあるため、もし人が増えた場合、Luxoraはこのスポットを近くの代替地に変更できます。';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      '可能であれば正午前に主要なスロットを予約し、近くの停留所をまとめて短い移動にして、体験が急がないように20〜30分のバッファを残してください。スタッフにオフメニューのタイミングのおすすめを尋ねてみてください — 地元の人々は最も静かな時間帯をよく知っています。';
+
+  @override
+  String get detailVibeRomantic => 'ロマンチック';
+
+  @override
+  String get detailVibeWellness => 'ウェルネスリセット';
+
+  @override
+  String get detailVibeHiddenLuxury => '隠れた贅沢';
+
+  @override
+  String get detailVibeAestheticDining => '美的なダイニング';
+
+  @override
+  String get detailVibeNature => '自然重視';
+
+  @override
+  String get detailVibeCurated => 'キュレーションされた';
+
+  @override
+  String get detailVibeInsider => 'インサイダー感';
+
+  @override
+  String get detailVibeEmotionFirst => '感情優先';
+
+  @override
+  String get detailDurationTypical => '75〜120分';
+
+  @override
   String get detailReserve => '体験予約';
 
   @override
@@ -2431,7 +2479,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get photoBy => '写真提供者';
 
   @override
-  String get photoOn => 'の上';
+  String get photoOn => '／';
 
   @override
   String milesFromOrlando(String distance) {

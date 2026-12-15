@@ -371,7 +371,10 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'No hay ofertas verificadas para este filtro ahora. Luxora sigue investigando promociones oficiales.';
+      'Aún no hay ofertas verificadas para ti aquí. Luxora busca con dedicación en sitios oficiales y promociones de comercios descuentos reales — en cuanto algo se confirme, aparecerá en Ahorros.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Todavía buscando ahorros';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2377,6 +2380,51 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get detailInsiderTips => 'Consejos insider';
+
+  @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Llega, exhala y deja que $location recalibre tu ritmo antes de que se despliegue el próximo momento.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title es donde Luxora convierte la planificación en atmósfera. Combina la energía de $category con un ritmo intencionadamente curado para que tu día se sienta compuesto, no abarrotado. Obtienes la sensación de descubrimiento sin el estrés de la incertidumbre. El resultado es un capítulo que se siente personal, cinematográfico y discretamente exclusivo.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'Mejor disfrutado en ventanas intermedias (temprano en la mañana o durante la hora dorada) cuando las filas son más ligeras y el ambiente es más tranquilo. Al mediodía puede haber más gente; si las multitudes aumentan, Luxora puede cambiar esta parada por una alternativa cercana.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Reserva tu horario clave antes del mediodía cuando sea posible, mantén las transferencias cortas agrupando paradas cercanas y deja 20-30 minutos de margen para que la experiencia se sienta sin prisa. Pregunta al personal por recomendaciones de horarios fuera de menú; los locales suelen conocer la ventana más tranquila.';
+
+  @override
+  String get detailVibeRomantic => 'Romántico';
+
+  @override
+  String get detailVibeWellness => 'Reinicio de bienestar';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Lujo oculto';
+
+  @override
+  String get detailVibeAestheticDining => 'Comida estética';
+
+  @override
+  String get detailVibeNature => 'Con mucha naturaleza';
+
+  @override
+  String get detailVibeCurated => 'Curado';
+
+  @override
+  String get detailVibeInsider => 'Sensación de insider';
+
+  @override
+  String get detailVibeEmotionFirst => 'Primero la emoción';
+
+  @override
+  String get detailDurationTypical => '75–120 min';
 
   @override
   String get detailReserve => 'Reservar experiencia';

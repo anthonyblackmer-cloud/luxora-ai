@@ -373,7 +373,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Aucune offre vérifiée pour ce filtre pour le moment. Luxora continue de rechercher des promotions officielles.';
+      'Rien de vérifié pour vous ici pour le moment. Luxora cherche diligemment sur les sites officiels et les promotions des commerçants de vraies réductions — dès qu\'une offre est confirmée, elle apparaîtra dans Économies.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Toujours à la chasse aux économies';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2380,6 +2383,51 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get detailInsiderTips => 'Conseils d’initiés';
+
+  @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Arrivez, expirez et laissez $location recalibrer votre rythme avant que le prochain moment ne se déroule.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title est l\'endroit où Luxora transforme la planification en atmosphère. Il mélange l\'énergie $category avec un rythme intentionnellement élaboré pour que votre journée se sente composée, pas encombrée. Vous ressentez la découverte sans le stress des conjectures. Le résultat est un chapitre qui semble personnel, cinématographique et discrètement exclusif.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'À apprécier de préférence lors des fenêtres intermédiaires (tôt le matin ou à l\'heure dorée) lorsque les files d\'attente sont plus légères et l\'ambiance plus calme. Le milieu de la journée peut être plus chargé ; si la foule augmente, Luxora peut rediriger cet arrêt vers une alternative à proximité.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Réservez votre créneau clé avant midi lorsque c\'est possible, gardez les transferts courts en regroupant les arrêts à proximité, et laissez 20 à 30 minutes de marge pour que l\'expérience se sente sans hâte. Demandez au personnel des recommandations de timing hors menu — les habitants connaissent souvent la fenêtre la plus calme.';
+
+  @override
+  String get detailVibeRomantic => 'Romantique';
+
+  @override
+  String get detailVibeWellness => 'Rétablissement de bien-être';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Luxe caché';
+
+  @override
+  String get detailVibeAestheticDining => 'Dîner esthétique';
+
+  @override
+  String get detailVibeNature => 'Nature abondante';
+
+  @override
+  String get detailVibeCurated => 'Élaboré';
+
+  @override
+  String get detailVibeInsider => 'Ambiance insider';
+
+  @override
+  String get detailVibeEmotionFirst => 'Émotion d\'abord';
+
+  @override
+  String get detailDurationTypical => '75–120 min';
 
   @override
   String get detailReserve => 'Réserver l’expérience';

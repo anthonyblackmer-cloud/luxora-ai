@@ -84,6 +84,7 @@
     <button type="button" data-tab="growth">Knowledge growth</button>
     <button type="button" data-tab="lifecycle">Lifecycle reach</button>
     <button type="button" data-tab="savings">Savings Intelligence</button>
+    <button type="button" data-tab="photography">Photography</button>
     <button type="button" data-tab="merchants">Merchant Relations</button>
     <button type="button" data-tab="commercial">Commercial Intelligence</button>
     <button type="button" data-tab="briefing">Daily briefing</button>
@@ -102,6 +103,7 @@
   <section id="tab-growth" class="hidden"></section>
   <section id="tab-lifecycle" class="hidden"></section>
   <section id="tab-savings" class="hidden"></section>
+  <section id="tab-photography" class="hidden"></section>
   <section id="tab-merchants" class="hidden"></section>
   <section id="tab-commercial" class="hidden"></section>
   <section id="tab-briefing" class="hidden"></section>
@@ -127,7 +129,7 @@
       document.querySelectorAll(".tabs button").forEach((b) =>
         b.classList.toggle("active", b.dataset.tab === id),
       );
-      ["overview","destinations","knowledge","experiential","selfedu","effectiveness","growth","lifecycle","savings","merchants","commercial","briefing"]
+      ["overview","destinations","knowledge","experiential","selfedu","effectiveness","growth","lifecycle","savings","photography","merchants","commercial","briefing"]
         .forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== id));
     }
 
@@ -599,6 +601,86 @@
       });
     }
 
+    function renderPhotography(p) {
+      const t = p?.coverage?.totals || {};
+      const cities = p?.coverage?.byCity || [];
+      $("tab-photography").innerHTML = `
+        <div class="panel">
+          <h2>Photography Intelligence</h2>
+          <p class="muted">Unsplash API metadata only (hotlink + attribution). Merchant photos stay awaiting permission. No paid stock services. Public manifest: <code>/v1/photography/manifest</code></p>
+          <div class="row">${cards({
+            "Requiring photos": t.requiringPhotography,
+            "Authentic": t.authenticPhotographs,
+            "Generic stock": t.genericStockPlaceholders,
+            "Missing": t.missingPhotographs,
+            "Awaiting verify/permission": t.awaitingVerificationOrPermission,
+            "Coverage %": t.coveragePct,
+            "Manifest v": p?.manifestContentVersion,
+            "Unsplash key": p?.unsplashConfigured ? "yes" : "no",
+          })}</div>
+          <p>
+            <button type="button" class="action" id="photo-rebuild">Rebuild inventory</button>
+            <button type="button" class="action" id="photo-pass">Run discovery pass</button>
+          </p>
+          <h3>By destination</h3>
+          <table>
+            <thead><tr><th>City</th><th>Need</th><th>Authentic</th><th>Generic</th><th>Missing</th><th>Awaiting</th><th>Coverage %</th></tr></thead>
+            <tbody>
+              ${cities.map((c) =>
+                `<tr><td>${c.cityId}</td><td>${c.requiring}</td><td class="ok">${c.authentic}</td><td>${c.genericStock}</td><td class="pend">${c.missing}</td><td>${c.awaiting}</td><td>${c.coveragePct}</td></tr>`
+              ).join("") || "<tr><td colspan=7>—</td></tr>"}
+            </tbody>
+          </table>
+          <h3>Recently improved</h3>
+          <ul class="muted">${(p?.recentImprovements || []).slice(0, 20).map((r) =>
+            `<li>${r.title || r.entityKey} (${r.cityId || "—"}) ${r.from || "∅"} → ${r.to} · score ${r.score ?? "—"}</li>`
+          ).join("") || "<li>—</li>"}</ul>
+          <h3>Awaiting / gaps (founder actions)</h3>
+          <table>
+            <thead><tr><th>Entity</th><th>City</th><th>Status</th><th>Photo</th><th></th></tr></thead>
+            <tbody>
+              ${(p?.awaiting || []).slice(0, 60).map((a) =>
+                `<tr>
+                  <td>${a.title || a.key || a.entityId}</td>
+                  <td>${a.cityId || "—"}</td>
+                  <td>${a.status}</td>
+                  <td class="muted">${a.unsplashId || "—"}</td>
+                  <td>
+                    <button type="button" class="ghost photo-act" data-key="${a.key || (a.entityType + ':' + a.entityId)}" data-action="approve">Approve</button>
+                    <button type="button" class="ghost photo-act" data-key="${a.key || (a.entityType + ':' + a.entityId)}" data-action="reject">Reject</button>
+                    <button type="button" class="ghost photo-act" data-key="${a.key || (a.entityType + ':' + a.entityId)}" data-action="restore">Restore</button>
+                    <button type="button" class="ghost photo-act" data-key="${a.key || (a.entityType + ':' + a.entityId)}" data-action="request_merchant_photo">Ask merchant</button>
+                  </td>
+                </tr>`
+              ).join("") || "<tr><td colspan=5>—</td></tr>"}
+            </tbody>
+          </table>
+        </div>`;
+      $("photo-rebuild")?.addEventListener("click", async () => {
+        await api("/v1/intelligence/center/photography/rebuild", { method: "POST" });
+        renderPhotography(await api("/v1/intelligence/center/photography"));
+      });
+      $("photo-pass")?.addEventListener("click", async () => {
+        await api("/v1/intelligence/center/photography/pass", {
+          method: "POST",
+          body: JSON.stringify({ discoveryLimit: 4 }),
+        });
+        renderPhotography(await api("/v1/intelligence/center/photography"));
+      });
+      $("tab-photography").querySelectorAll(".photo-act").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          await api("/v1/intelligence/center/photography/action", {
+            method: "POST",
+            body: JSON.stringify({
+              entityKey: btn.getAttribute("data-key"),
+              action: btn.getAttribute("data-action"),
+            }),
+          });
+          renderPhotography(await api("/v1/intelligence/center/photography"));
+        });
+      });
+    }
+
     async function renderBriefing() {
       const b = await api("/v1/intelligence/center/briefing");
       $("tab-briefing").innerHTML = `
@@ -974,6 +1056,7 @@
       renderGrowth(bundle.knowledgeGrowth || await api("/v1/intelligence/center/growth"));
       renderLifecycle(bundle.lifecycleReach || await api("/v1/intelligence/center/lifecycle"));
       renderSavings(bundle.savingsIntelligence || await api("/v1/intelligence/center/savings"));
+      renderPhotography(bundle.photographyIntelligence || await api("/v1/intelligence/center/photography"));
       await renderMerchants();
       await renderCommercial();
       await renderBriefing();

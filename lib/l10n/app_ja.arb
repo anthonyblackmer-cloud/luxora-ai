@@ -1551,7 +1551,7 @@
   "paywallWhyTravelersUnlock": "旅行者がルクソラのロックを解除する理由",
   "photoBy": "写真提供者",
   "photoClose": "近い",
-  "photoOn": "の上",
+  "photoOn": "／",
   "photoViewDestination": "目的地を表示",
   "placeCatAdventure": "アドベンチャー",
   "placeCatBeach": "ビーチ",
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "プルしてライブ確認済みオファーを更新",
   "savingsCenterRefreshIssue": "更新の問題 — 最後に確認されたオファーを表示中",
-  "savingsCenterEmptyFilter": "このフィルターに対する確認済みの顧客向けオファーは現在ありません。Luxoraは公式プロモーションを引き続き調査しています。",
+  "savingsCenterEmptyFilter": "ここに表示できる確認済みのオファーはまだありません。Luxoraは公式サイトや店舗のプロモーションを丹念に調べ、本物の割引を探しています。確認でき次第、セービングに表示します。",
   "savingsCenterPotentialConfirmed": "潜在的な節約オファー: {count} · 顧客確認済み: {amount} (見積もりとは別)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "コンシェルジュの音声はAI生成です — 人間のエージェントではありません。",
   "conciergeVoiceGenderFeminine": "女性的",
   "conciergeVoiceGenderMasculine": "男性的",
-  "conciergeVoiceRequiresUpgrade": "ハウスTTSのアップグレードが必要です（有効ではありません）"
+  "conciergeVoiceRequiresUpgrade": "ハウスTTSのアップグレードが必要です（有効ではありません）",
+  "detailFallbackEmotionalHook": "{location}に到着し、息を吐いて、次の瞬間が展開する前にペースを再調整しましょう。",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title}は、Luxoraが計画を雰囲気に変える場所です。{category}のエネルギーと意図的にキュレーションされたリズムが融合し、あなたの日が混雑することなく構成されたものに感じられます。ストレスのない発見の感覚を得られ、結果として個人的で映画的、そして静かに特別な章が生まれます。",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "人が少なく、雰囲気が穏やかな肩の時間帯（早朝またはゴールデンアワー）に楽しむのがベストです。昼間は混雑することがあるため、もし人が増えた場合、Luxoraはこのスポットを近くの代替地に変更できます。",
+  "detailFallbackInsiderTips": "可能であれば正午前に主要なスロットを予約し、近くの停留所をまとめて短い移動にして、体験が急がないように20〜30分のバッファを残してください。スタッフにオフメニューのタイミングのおすすめを尋ねてみてください — 地元の人々は最も静かな時間帯をよく知っています。",
+  "detailVibeRomantic": "ロマンチック",
+  "detailVibeWellness": "ウェルネスリセット",
+  "detailVibeHiddenLuxury": "隠れた贅沢",
+  "detailVibeAestheticDining": "美的なダイニング",
+  "detailVibeNature": "自然重視",
+  "detailVibeCurated": "キュレーションされた",
+  "detailVibeInsider": "インサイダー感",
+  "detailVibeEmotionFirst": "感情優先",
+  "detailDurationTypical": "75〜120分",
+  "savingsCenterEmptyTitle": "お得情報を引き続き探しています"
 }

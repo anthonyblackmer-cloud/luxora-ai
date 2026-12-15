@@ -366,7 +366,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'इस फ़िल्टर के लिए अभी कोई सत्यापित ग्राहक-फेसिंग ऑफ़र नहीं हैं। Luxora आधिकारिक प्रचारों पर शोध करता रहता है।';
+      'यहाँ अभी आपके लिए कोई सत्यापित ऑफ़र नहीं है। Luxora आधिकारिक साइटों और व्यापारियों के प्रचारों में वास्तविक छूट ढूँढ रहा है — जैसे ही कुछ पुष्टि होगा, वह सेविंग्स में दिखेगा।';
+
+  @override
+  String get savingsCenterEmptyTitle => 'अभी बचत की तलाश जारी';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2362,6 +2365,51 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get detailInsiderTips => 'अंदरूनी सूत्र युक्तियाँ';
+
+  @override
+  String detailFallbackEmotionalHook(String location) {
+    return '$location में पहुँचें, सांस लें, और अगली घटना के खुलने से पहले अपनी गति को फिर से समायोजित करें।';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title वह जगह है जहाँ Luxora योजना बनाने को वातावरण में बदल देता है। यह $category ऊर्जा को एक जानबूझकर तैयार की गई लय के साथ मिलाता है ताकि आपका दिन व्यवस्थित महसूस हो, भीड़भाड़ वाला नहीं। आपको खोज का अनुभव मिलता है बिना अनुमान के तनाव के। परिणाम एक ऐसा अध्याय है जो व्यक्तिगत, सिनेमाई, और चुपचाप विशेष महसूस होता है।';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'सबसे अच्छा आनंद सुबह के समय या सुनहरे घंटे में लिया जाता है जब लाइनें हल्की होती हैं और मूड शांत होता है। मध्य दिन व्यस्त हो सकता है; यदि भीड़ बढ़ती है, तो Luxora इस स्टॉप को पास के विकल्प पर बदल सकता है।';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'जब संभव हो, दोपहर से पहले अपनी प्रमुख स्लॉट बुक करें, पास के स्टॉप को समूहित करके ट्रांसफर को छोटा रखें, और अनुभव को बिना जल्दी के महसूस कराने के लिए 20-30 मिनट का बफर छोड़ें। स्टाफ से ऑफ-मेन्यू समय की सिफारिशें पूछें - स्थानीय लोग अक्सर सबसे शांत समय के बारे में जानते हैं।';
+
+  @override
+  String get detailVibeRomantic => 'रोमांटिक';
+
+  @override
+  String get detailVibeWellness => 'स्वास्थ्य पुनर्स्थापना';
+
+  @override
+  String get detailVibeHiddenLuxury => 'छिपी हुई लक्जरी';
+
+  @override
+  String get detailVibeAestheticDining => 'सौंदर्यात्मक भोजन';
+
+  @override
+  String get detailVibeNature => 'प्रकृति-प्रधान';
+
+  @override
+  String get detailVibeCurated => 'क्यूरेटेड';
+
+  @override
+  String get detailVibeInsider => 'अंदरूनी अनुभव';
+
+  @override
+  String get detailVibeEmotionFirst => 'भावना-प्रथम';
+
+  @override
+  String get detailDurationTypical => '75–120 मिनट';
 
   @override
   String get detailReserve => 'अनुभव सुरक्षित रखें';

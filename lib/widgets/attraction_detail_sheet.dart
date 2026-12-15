@@ -65,7 +65,7 @@ class _AttractionDetailSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
-    final detail = AttractionDetailRepository.instance.forPlace(place);
+    final detail = AttractionDetailRepository.instance.forPlace(place, l);
     final nearby = detail.nearbyGemPlaceIds
         .map(PlacesRepository.instance.byId)
         .whereType<LuxPlace>()

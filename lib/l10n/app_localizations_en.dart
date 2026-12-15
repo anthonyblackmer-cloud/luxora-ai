@@ -367,7 +367,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.';
+      'Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Still hunting for savings';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2357,6 +2360,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get detailInsiderTips => 'Insider Tips';
+
+  @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Arrive, exhale, and let $location recalibrate your pace before the next moment unfolds.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title is where Luxora turns planning into atmosphere. It blends $category energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.';
+
+  @override
+  String get detailVibeRomantic => 'Romantic';
+
+  @override
+  String get detailVibeWellness => 'Wellness reset';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Hidden luxury';
+
+  @override
+  String get detailVibeAestheticDining => 'Aesthetic dining';
+
+  @override
+  String get detailVibeNature => 'Nature-heavy';
+
+  @override
+  String get detailVibeCurated => 'Curated';
+
+  @override
+  String get detailVibeInsider => 'Insider feel';
+
+  @override
+  String get detailVibeEmotionFirst => 'Emotion-first';
+
+  @override
+  String get detailDurationTypical => '75–120 min';
 
   @override
   String get detailReserve => 'Reserve Experience';

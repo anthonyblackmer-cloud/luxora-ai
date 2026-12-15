@@ -371,7 +371,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'В данный момент нет проверенных предложений для этого фильтра. Luxora продолжает исследовать официальные акции.';
+      'Пока здесь нет проверенных предложений для вас. Luxora тщательно ищет на официальных сайтах и в акциях продавцов настоящие скидки — как только что-то подтвердится, оно появится в разделе «Экономия».';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Всё ещё ищем выгоду';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2374,6 +2377,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get detailInsiderTips => 'Советы для инсайдеров';
+
+  @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Прибудьте, выдохните и позвольте $location перенастроить ваш ритм перед тем, как развернется следующий момент.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title — это место, где Luxora превращает планирование в атмосферу. Здесь сочетается энергия $category с намеренно подобранным ритмом, чтобы ваш день ощущался слаженно, а не переполненно. Вы получаете ощущение открытия без стресса от неопределенности. Результат — это глава, которая ощущается личной, кинематографичной и тихо эксклюзивной.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'Лучше всего наслаждаться в переходные часы (рано утром или в золотой час), когда очереди меньше, а настроение спокойнее. В полдень может быть многолюдно; если толпы увеличатся, Luxora может перенаправить эту остановку на ближайшую альтернативу.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Забронируйте ваше ключевое время до полудня, когда это возможно, сократите время пересадок, сгруппировав близлежащие остановки, и оставьте 20–30 минут запаса, чтобы опыт ощущался неторопливым. Попросите персонал порекомендовать время вне меню — местные жители часто знают самые тихие часы.';
+
+  @override
+  String get detailVibeRomantic => 'Романтический';
+
+  @override
+  String get detailVibeWellness => 'Восстановление благополучия';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Скрытая роскошь';
+
+  @override
+  String get detailVibeAestheticDining => 'Эстетическая еда';
+
+  @override
+  String get detailVibeNature => 'С природой';
+
+  @override
+  String get detailVibeCurated => 'Кураторский';
+
+  @override
+  String get detailVibeInsider => 'Чувство инсайдера';
+
+  @override
+  String get detailVibeEmotionFirst => 'Эмоции на первом месте';
+
+  @override
+  String get detailDurationTypical => '75–120 мин';
 
   @override
   String get detailReserve => 'Зарезервировать опыт';

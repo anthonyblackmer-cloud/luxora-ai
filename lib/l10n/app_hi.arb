@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "लाइव सत्यापित ऑफ़र को ताज़ा करने के लिए खींचें",
   "savingsCenterRefreshIssue": "ताज़ा करने में समस्या — अंतिम ज्ञात ऑफ़र दिखा रहा है",
-  "savingsCenterEmptyFilter": "इस फ़िल्टर के लिए अभी कोई सत्यापित ग्राहक-फेसिंग ऑफ़र नहीं हैं। Luxora आधिकारिक प्रचारों पर शोध करता रहता है।",
+  "savingsCenterEmptyFilter": "यहाँ अभी आपके लिए कोई सत्यापित ऑफ़र नहीं है। Luxora आधिकारिक साइटों और व्यापारियों के प्रचारों में वास्तविक छूट ढूँढ रहा है — जैसे ही कुछ पुष्टि होगा, वह सेविंग्स में दिखेगा।",
   "savingsCenterPotentialConfirmed": "संभावित बचत ऑफ़र: {count} · ग्राहक-सत्यापित: {amount} (अनुमानों से अलग)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "कॉनसीयज भाषण एआई-जनित है — मानव एजेंट नहीं।",
   "conciergeVoiceGenderFeminine": "महिला",
   "conciergeVoiceGenderMasculine": "पुरुष",
-  "conciergeVoiceRequiresUpgrade": "घर TTS अपग्रेड की आवश्यकता है (सक्षम नहीं है)"
+  "conciergeVoiceRequiresUpgrade": "घर TTS अपग्रेड की आवश्यकता है (सक्षम नहीं है)",
+  "detailFallbackEmotionalHook": "{location} में पहुँचें, सांस लें, और अगली घटना के खुलने से पहले अपनी गति को फिर से समायोजित करें।",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} वह जगह है जहाँ Luxora योजना बनाने को वातावरण में बदल देता है। यह {category} ऊर्जा को एक जानबूझकर तैयार की गई लय के साथ मिलाता है ताकि आपका दिन व्यवस्थित महसूस हो, भीड़भाड़ वाला नहीं। आपको खोज का अनुभव मिलता है बिना अनुमान के तनाव के। परिणाम एक ऐसा अध्याय है जो व्यक्तिगत, सिनेमाई, और चुपचाप विशेष महसूस होता है।",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "सबसे अच्छा आनंद सुबह के समय या सुनहरे घंटे में लिया जाता है जब लाइनें हल्की होती हैं और मूड शांत होता है। मध्य दिन व्यस्त हो सकता है; यदि भीड़ बढ़ती है, तो Luxora इस स्टॉप को पास के विकल्प पर बदल सकता है।",
+  "detailFallbackInsiderTips": "जब संभव हो, दोपहर से पहले अपनी प्रमुख स्लॉट बुक करें, पास के स्टॉप को समूहित करके ट्रांसफर को छोटा रखें, और अनुभव को बिना जल्दी के महसूस कराने के लिए 20-30 मिनट का बफर छोड़ें। स्टाफ से ऑफ-मेन्यू समय की सिफारिशें पूछें - स्थानीय लोग अक्सर सबसे शांत समय के बारे में जानते हैं।",
+  "detailVibeRomantic": "रोमांटिक",
+  "detailVibeWellness": "स्वास्थ्य पुनर्स्थापना",
+  "detailVibeHiddenLuxury": "छिपी हुई लक्जरी",
+  "detailVibeAestheticDining": "सौंदर्यात्मक भोजन",
+  "detailVibeNature": "प्रकृति-प्रधान",
+  "detailVibeCurated": "क्यूरेटेड",
+  "detailVibeInsider": "अंदरूनी अनुभव",
+  "detailVibeEmotionFirst": "भावना-प्रथम",
+  "detailDurationTypical": "75–120 मिनट",
+  "savingsCenterEmptyTitle": "अभी बचत की तलाश जारी"
 }

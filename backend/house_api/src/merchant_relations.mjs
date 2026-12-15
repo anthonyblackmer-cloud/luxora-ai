@@ -265,8 +265,9 @@ export function buildMerchantInquiryEmail(merchant, { fromAddress } = {}) {
     `4) The preferred booking / redemption link`,
     `5) Optional: an authorized coupon PDF, promotional code, or redemption barcode you permit Luxora to distribute to travelers (only if you authorize redistribution)`,
     `6) Optional: confirmation whether travelers may present a Luxora informational offer summary, or only your official materials`,
+    `7) Optional: authorized business photography (exterior/interior/hero) that Luxora may display in-app with your stated attribution rules — please confirm commercial display permission and any credit line`,
     ``,
-    `Inclusion in Luxora is free and does not require an advertising agreement or paid partnership. We do not invent offers, codes, or barcodes — we only share what you confirm and authorize.`,
+    `Inclusion in Luxora is free and does not require an advertising agreement or paid partnership. We do not invent offers, codes, barcodes, or reuse public photos without permission — we only share what you confirm and authorize.`,
     ``,
     `If you prefer not to be contacted, reply with STOP and we will suppress this address.`,
     ``,
@@ -514,6 +515,16 @@ export function prepareInquiryDrafts({ limit = 8 } = {}) {
         noCommercialCommitment: true,
         aiIdentified: true,
         telephoneNotUsed: true,
+        photographyRequestIncluded: true,
+        photographyRequiresWrittenPermission: true,
+      },
+      photographyRequest: {
+        schema: "luxora_merchant_photography_request_v1",
+        requestAuthorizedPhotography: true,
+        requiredRights: [
+          "commercial_display_in_luxora_app",
+          "attribution_if_required",
+        ],
       },
     };
     draftsDoc.drafts.push(draft);

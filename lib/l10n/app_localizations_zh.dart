@@ -354,7 +354,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get savingsCenterRefreshIssue => '刷新失败 — 显示上次已知优惠';
 
   @override
-  String get savingsCenterEmptyFilter => '此筛选暂无面向顾客的已验证优惠。Luxora 仍在研究官方促销。';
+  String get savingsCenterEmptyFilter =>
+      '这里暂时还没有为您验证通过的优惠。Luxora 正在认真检索官方网站与商家促销，寻找真实折扣——一经核实，就会出现在节省中。';
+
+  @override
+  String get savingsCenterEmptyTitle => '仍在寻找优惠';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2246,6 +2250,51 @@ class AppLocalizationsZh extends AppLocalizations {
   String get detailInsiderTips => '内行建议';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return '到达，呼吸，让 $location 在下一个时刻展开之前重新调整你的节奏。';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title 是 Luxora 将规划转化为氛围的地方。它将 $category 的能量与精心策划的节奏相结合，让你的一天感觉从容而不拥挤。你能感受到探索的乐趣，而无需猜测的压力。结果是一个感觉个人化、电影化且安静独特的篇章。';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      '在肩部时段（清晨或黄金时刻）享受最佳体验，此时排队较少，气氛更为宁静。中午可能会更忙；如果人群激增，Luxora 可以将此站点调整为附近的替代选项。';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      '尽可能在中午之前预定你的关键时段，通过聚集附近的站点来缩短转移时间，并留出 20-30 分钟的缓冲时间，以便体验感觉不匆忙。向工作人员询问非菜单的时间建议——当地人通常知道最安静的时段。';
+
+  @override
+  String get detailVibeRomantic => '浪漫';
+
+  @override
+  String get detailVibeWellness => '健康重置';
+
+  @override
+  String get detailVibeHiddenLuxury => '隐秘奢华';
+
+  @override
+  String get detailVibeAestheticDining => '美学餐饮';
+
+  @override
+  String get detailVibeNature => '自然丰富';
+
+  @override
+  String get detailVibeCurated => '精心策划';
+
+  @override
+  String get detailVibeInsider => '内部感觉';
+
+  @override
+  String get detailVibeEmotionFirst => '情感优先';
+
+  @override
+  String get detailDurationTypical => '75-120 分钟';
+
+  @override
   String get detailReserve => '预订体验';
 
   @override
@@ -2379,7 +2428,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get photoBy => '摄影：';
 
   @override
-  String get photoOn => '在';
+  String get photoOn => '来自';
 
   @override
   String milesFromOrlando(String distance) {
@@ -5224,7 +5273,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get savingsCenterRefreshIssue => '重新整理失敗 — 顯示上次已知優惠';
 
   @override
-  String get savingsCenterEmptyFilter => '此篩選暫無面向顧客的已驗證優惠。Luxora 仍在研究官方促銷。';
+  String get savingsCenterEmptyFilter =>
+      '這裡暫時還沒有為您驗證通過的優惠。Luxora 正在認真檢索官方網站與商家促銷，尋找真實折扣——一經核實，就會出現在節省中。';
+
+  @override
+  String get savingsCenterEmptyTitle => '仍在尋找優惠';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -7116,6 +7169,51 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get detailInsiderTips => '內行建議';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return '抵達，深呼吸，讓 $location 在下一個時刻展開之前重新調整你的步伐。';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title 是 Luxora 將計劃轉化為氛圍的地方。它將 $category 的能量與精心策劃的節奏融合，使你的一天感覺從容而非擁擠。你能感受到探索的樂趣，而不必承受猜測的壓力。結果是一個感覺個人化、電影化且低調獨特的篇章。';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      '最佳享受時間為肩部時段（清晨或黃金時刻），此時排隊人數較少，氛圍較為平靜。中午可能會更繁忙；如果人潮激增，Luxora 可以將此站點轉移到附近的替代選擇。';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      '在中午之前盡可能預訂你的關鍵時段，通過聚集附近的停靠點來縮短轉乘時間，並留出 20-30 分鐘的緩衝時間，以便體驗感覺不急促。向工作人員詢問非菜單的時間建議——當地人通常知道最安靜的時段。';
+
+  @override
+  String get detailVibeRomantic => '浪漫';
+
+  @override
+  String get detailVibeWellness => '健康重置';
+
+  @override
+  String get detailVibeHiddenLuxury => '隱藏的奢華';
+
+  @override
+  String get detailVibeAestheticDining => '美學餐飲';
+
+  @override
+  String get detailVibeNature => '自然為主';
+
+  @override
+  String get detailVibeCurated => '精心策劃';
+
+  @override
+  String get detailVibeInsider => '內部感受';
+
+  @override
+  String get detailVibeEmotionFirst => '情感優先';
+
+  @override
+  String get detailDurationTypical => '75–120 分鐘';
+
+  @override
   String get detailReserve => '預訂體驗';
 
   @override
@@ -7249,7 +7347,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get photoBy => '攝影：';
 
   @override
-  String get photoOn => '在';
+  String get photoOn => '來自';
 
   @override
   String milesFromOrlando(String distance) {

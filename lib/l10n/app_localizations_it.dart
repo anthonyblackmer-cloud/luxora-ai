@@ -371,7 +371,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Nessuna offerta verificata per questo filtro al momento. Luxora continua a ricercare promozioni ufficiali.';
+      'Qui non c\'è ancora nulla di verificato per te. Luxora cerca con impegno su siti ufficiali e promozioni dei negozi sconti reali — appena qualcosa è confermato, apparirà in Risparmi.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Ancora a caccia di risparmi';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2383,6 +2386,51 @@ class AppLocalizationsIt extends AppLocalizations {
   String get detailInsiderTips => 'Consigli utili';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Arriva, espira e lascia che $location ricalibri il tuo ritmo prima che il prossimo momento si sveli.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title è dove Luxora trasforma la pianificazione in atmosfera. Mescola l\'energia $category con un ritmo intenzionalmente curato affinché la tua giornata si senta composta, non affollata. Hai la sensazione di scoperta senza lo stress dell\'incertezza. Il risultato è un capitolo che si sente personale, cinematografico e silenziosamente esclusivo.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'Goduto al meglio nelle finestre di transizione (prima mattina o ora d\'oro) quando le code sono più leggere e l\'atmosfera è più calma. A mezzogiorno può essere più affollato; se le folle aumentano, Luxora può spostare questa tappa a un\'alternativa vicina.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Prenota il tuo slot principale prima di mezzogiorno quando possibile, mantieni i trasferimenti brevi raggruppando le fermate vicine e lascia 20-30 minuti di margine affinché l\'esperienza si senta senza fretta. Chiedi al personale raccomandazioni sui tempi fuori menu: i locali spesso conoscono la finestra più tranquilla.';
+
+  @override
+  String get detailVibeRomantic => 'Romantico';
+
+  @override
+  String get detailVibeWellness => 'Rinnovo del benessere';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Lusso nascosto';
+
+  @override
+  String get detailVibeAestheticDining => 'Ristorazione estetica';
+
+  @override
+  String get detailVibeNature => 'Ricco di natura';
+
+  @override
+  String get detailVibeCurated => 'Curato';
+
+  @override
+  String get detailVibeInsider => 'Sensazione da insider';
+
+  @override
+  String get detailVibeEmotionFirst => 'Emozione prima';
+
+  @override
+  String get detailDurationTypical => '75–120 min';
+
+  @override
   String get detailReserve => 'Prenota esperienza';
 
   @override
@@ -2522,7 +2570,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get photoBy => 'Foto di';
 
   @override
-  String get photoOn => 'SU';
+  String get photoOn => 'su';
 
   @override
   String milesFromOrlando(String distance) {

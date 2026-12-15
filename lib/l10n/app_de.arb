@@ -247,7 +247,7 @@
   },
   "conciergeTicketsFoundIntro": "Ich habe autorisierte Ticketangebote für Ihre Reise gefunden – tippen Sie auf „Tickets auf Agenda buchen“, um direkte Links zu erhalten:",
   "conciergeTicketsTimelineHint": "Jeder passende Stopp auf der Agenda verfügt jetzt über die Schaltfläche „Tickets buchen“ mit dem Reseller-Link.",
-  "conciergeTitle": "Portier",
+  "conciergeTitle": "Concierge",
   "conciergeTripFeel": "Reisegefühl: „{feel}“",
   "@conciergeTripFeel": {
     "placeholders": {
@@ -1048,7 +1048,7 @@
   "moreSectionApp": "APP",
   "moreSectionTravelTools": "REISEWERKZEUGE",
   "navAgenda": "Heute",
-  "navConcierge": "Portier",
+  "navConcierge": "Concierge",
   "navDiscover": "Entdecken",
   "navFeed": "Füttern",
   "navGems": "Geheimtipps",
@@ -1551,7 +1551,7 @@
   "paywallWhyTravelersUnlock": "Warum Reisende Luxora freischalten",
   "photoBy": "Foto von",
   "photoClose": "Schließen",
-  "photoOn": "An",
+  "photoOn": "auf",
   "photoViewDestination": "Ziel anzeigen",
   "placeCatAdventure": "Abenteuer",
   "placeCatBeach": "Strand",
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Ziehen zum Aktualisieren verifizierter Angebote",
   "savingsCenterRefreshIssue": "Aktualisierung fehlgeschlagen — letzte Angebote",
-  "savingsCenterEmptyFilter": "Keine verifizierten Angebote für diesen Filter. Luxora recherchiert weiter offizielle Aktionen.",
+  "savingsCenterEmptyFilter": "Hier ist noch nichts Verifiziertes für Sie. Luxora durchsucht fleißig offizielle Seiten und Händleraktionen nach echten Rabatten — sobald etwas geprüft ist, erscheint es unter Ersparnisse.",
   "savingsCenterPotentialConfirmed": "Gespeicherte Angebote: {count} · Von Ihnen bestätigt: {amount} (getrennt von Schätzungen)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "Die Concierge-Sprachausgabe wird KI-generiert — kein menschlicher Agent.",
   "conciergeVoiceGenderFeminine": "Weiblich",
   "conciergeVoiceGenderMasculine": "Männlich",
-  "conciergeVoiceRequiresUpgrade": "Benötigt Haus-TTS-Upgrade (nicht aktiviert)"
+  "conciergeVoiceRequiresUpgrade": "Benötigt Haus-TTS-Upgrade (nicht aktiviert)",
+  "detailFallbackEmotionalHook": "Kommen Sie an, atmen Sie aus und lassen Sie {location} Ihr Tempo neu kalibrieren, bevor der nächste Moment sich entfaltet.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} ist der Ort, an dem Luxora Planung in Atmosphäre verwandelt. Es verbindet {category} Energie mit einem absichtlich kuratierten Rhythmus, sodass Ihr Tag komponiert und nicht überfüllt wirkt. Sie erleben das Gefühl der Entdeckung ohne den Stress des Rätselratens. Das Ergebnis ist ein Kapitel, das persönlich, filmisch und leise exklusiv wirkt.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "Am besten in den Übergangszeiten (früher Morgen oder goldene Stunde) genießen, wenn die Warteschlangen kürzer und die Stimmung ruhiger sind. Zur Mittagszeit kann es geschäftiger werden; wenn die Menschenmengen zunehmen, kann Luxora diesen Halt auf eine nahegelegene Alternative umstellen.",
+  "detailFallbackInsiderTips": "Buchen Sie Ihren Hauptzeitraum nach Möglichkeit vor Mittag, halten Sie die Transfers kurz, indem Sie nahegelegene Haltestellen gruppieren, und lassen Sie 20–30 Minuten Puffer, damit die Erfahrung entspannt wirkt. Fragen Sie das Personal nach Empfehlungen für Zeiten außerhalb der Speisekarte – Einheimische kennen oft das ruhigste Zeitfenster.",
+  "detailVibeRomantic": "Romantisch",
+  "detailVibeWellness": "Wellness-Rücksetzung",
+  "detailVibeHiddenLuxury": "Versteckte Luxus",
+  "detailVibeAestheticDining": "Ästhetisches Essen",
+  "detailVibeNature": "Naturreich",
+  "detailVibeCurated": "Kuratiert",
+  "detailVibeInsider": "Insider-Gefühl",
+  "detailVibeEmotionFirst": "Emotion zuerst",
+  "detailDurationTypical": "75–120 Minuten",
+  "savingsCenterEmptyTitle": "Noch auf der Suche nach Ersparnissen"
 }

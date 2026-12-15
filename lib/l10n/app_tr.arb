@@ -1551,7 +1551,7 @@
   "paywallWhyTravelersUnlock": "Neden Gezginler Luxora'nın Kilidini Açıyor?",
   "photoBy": "Fotoğraf:",
   "photoClose": "Kapalı",
-  "photoOn": "Açık",
+  "photoOn": "—",
   "photoViewDestination": "Hedefi görüntüle",
   "placeCatAdventure": "Macera",
   "placeCatBeach": "Sahil",
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Canlı doğrulanmış teklifleri yenilemek için çekin",
   "savingsCenterRefreshIssue": "Yenileme sorunu — son bilinen teklifleri gösteriyor",
-  "savingsCenterEmptyFilter": "Bu filtre için şu anda doğrulanmış müşteri teklifleri yok. Luxora resmi promosyonları araştırmaya devam ediyor.",
+  "savingsCenterEmptyFilter": "Burada sizin için henüz doğrulanmış bir teklif yok. Luxora resmi siteleri ve satıcı kampanyalarını titizlikle tarayıp gerçek indirimler arıyor — bir şey onaylanır onaylanmaz Tasarruflar'da görünecek.",
   "savingsCenterPotentialConfirmed": "Potansiyel tasarruf edilen teklifler: {count} · Müşteri onaylı: {amount} (tahminlerden ayrı)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "Concierge konuşması AI tarafından üretilmiştir — insan temsilcisi değildir.",
   "conciergeVoiceGenderFeminine": "Dişil",
   "conciergeVoiceGenderMasculine": "Erkek",
-  "conciergeVoiceRequiresUpgrade": "Ev TTS yükseltmesi gerekiyor (etkin değil)"
+  "conciergeVoiceRequiresUpgrade": "Ev TTS yükseltmesi gerekiyor (etkin değil)",
+  "detailFallbackEmotionalHook": "Varış yapın, derin bir nefes alın ve {location} sizin için bir sonraki an açılmadan önce ritminizi yeniden ayarlasın.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title}, Luxora'nın planlamayı atmosfere dönüştürdüğü yerdir. {category} enerjisini kasıtlı bir şekilde düzenlenmiş bir ritimle harmanlayarak gününüzün kalabalık değil, uyumlu hissetmesini sağlar. Keşif hissini, tahmin etmenin stresinden uzak bir şekilde yaşarsınız. Sonuç, kişisel, sinematik ve sessizce özel bir bölüm olur.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "En iyi, kuşak pencerelerinde (erken sabah veya altın saat) daha az sıra olduğunda ve ruh halinin daha sakin olduğu zamanlarda keyif alınır. Öğle saatleri daha kalabalık olabilir; eğer kalabalık artarsa, Luxora bu durak için yakındaki bir alternatife yönlendirme yapabilir.",
+  "detailFallbackInsiderTips": "Mümkünse, ana zaman diliminizi öğleden önce ayırtın, yakın durakları bir araya getirerek transferleri kısa tutun ve deneyimin aceleci hissettirmemesi için 20-30 dakikalık bir tampon bırakın. Personelden menü dışı zamanlama önerileri isteyin - yerel halk genellikle en sakin zaman dilimlerini bilir.",
+  "detailVibeRomantic": "Romantik",
+  "detailVibeWellness": "Wellness yenilemesi",
+  "detailVibeHiddenLuxury": "Gizli lüks",
+  "detailVibeAestheticDining": "Estetik yemek",
+  "detailVibeNature": "Doğa ağırlıklı",
+  "detailVibeCurated": "Özenle seçilmiş",
+  "detailVibeInsider": "İçeriden his",
+  "detailVibeEmotionFirst": "Duygu öncelikli",
+  "detailDurationTypical": "75–120 dk",
+  "savingsCenterEmptyTitle": "Hâlâ tasarruf arıyoruz"
 }

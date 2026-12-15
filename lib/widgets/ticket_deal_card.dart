@@ -5,10 +5,12 @@ import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/models/sponsorship_extensions.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/services/ticket_deal_source_links.dart';
+import 'package:luxora_ai/services/unsplash_photo_registry.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
 import 'package:luxora_ai/widgets/lux_place_image.dart';
 import 'package:luxora_ai/widgets/partner_sponsor_badge.dart';
+import 'package:luxora_ai/widgets/unsplash_image.dart';
 // DateFormat already imported via intl
 
 class TicketDealCard extends StatefulWidget {
@@ -56,6 +58,9 @@ class _TicketDealCardState extends State<TicketDealCard>
         ? PlacesRepository.instance.byId(deal.placeId!)
         : null;
     final sourceUrl = TicketDealSourceLinks.resolve(deal);
+    final dealPhotoId = deal.unsplashPhotoId ??
+        UnsplashPhotoRegistry.instance.assignedUnsplashId('deal', deal.id);
+    final dealPhoto = UnsplashPhotoRegistry.instance.byId(dealPhotoId);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 14),
@@ -78,7 +83,14 @@ class _TicketDealCardState extends State<TicketDealCard>
                       if (place != null)
                         LuxPlaceImage(
                           place: place,
+                          overridePhotoId: dealPhotoId,
                           presentation: LuxImagePresentation.feedHero,
+                        )
+                      else if (dealPhoto != null)
+                        UnsplashImage(
+                          photo: dealPhoto,
+                          height: 140,
+                          fit: BoxFit.cover,
                         )
                       else
                         LuxPlaceImage.fallback(

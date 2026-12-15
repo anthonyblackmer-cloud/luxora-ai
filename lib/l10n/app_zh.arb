@@ -1551,7 +1551,7 @@
   "paywallWhyTravelersUnlock": "为什么旅行者解锁卢克索拉",
   "photoBy": "摄影：",
   "photoClose": "关闭",
-  "photoOn": "在",
+  "photoOn": "来自",
   "photoViewDestination": "查看目的地",
   "placeCatAdventure": "冒险",
   "placeCatBeach": "海滩",
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "下拉刷新已验证优惠",
   "savingsCenterRefreshIssue": "刷新失败 — 显示上次已知优惠",
-  "savingsCenterEmptyFilter": "此筛选暂无面向顾客的已验证优惠。Luxora 仍在研究官方促销。",
+  "savingsCenterEmptyFilter": "这里暂时还没有为您验证通过的优惠。Luxora 正在认真检索官方网站与商家促销，寻找真实折扣——一经核实，就会出现在节省中。",
   "savingsCenterPotentialConfirmed": "已保存优惠：{count} · 您确认节省：{amount}（与估算分开）",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "礼宾语音是 AI 生成的 — 不是人类代理。",
   "conciergeVoiceGenderFeminine": "女性",
   "conciergeVoiceGenderMasculine": "男性",
-  "conciergeVoiceRequiresUpgrade": "需要家庭 TTS 升级（未启用）"
+  "conciergeVoiceRequiresUpgrade": "需要家庭 TTS 升级（未启用）",
+  "detailFallbackEmotionalHook": "到达，呼吸，让 {location} 在下一个时刻展开之前重新调整你的节奏。",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} 是 Luxora 将规划转化为氛围的地方。它将 {category} 的能量与精心策划的节奏相结合，让你的一天感觉从容而不拥挤。你能感受到探索的乐趣，而无需猜测的压力。结果是一个感觉个人化、电影化且安静独特的篇章。",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "在肩部时段（清晨或黄金时刻）享受最佳体验，此时排队较少，气氛更为宁静。中午可能会更忙；如果人群激增，Luxora 可以将此站点调整为附近的替代选项。",
+  "detailFallbackInsiderTips": "尽可能在中午之前预定你的关键时段，通过聚集附近的站点来缩短转移时间，并留出 20-30 分钟的缓冲时间，以便体验感觉不匆忙。向工作人员询问非菜单的时间建议——当地人通常知道最安静的时段。",
+  "detailVibeRomantic": "浪漫",
+  "detailVibeWellness": "健康重置",
+  "detailVibeHiddenLuxury": "隐秘奢华",
+  "detailVibeAestheticDining": "美学餐饮",
+  "detailVibeNature": "自然丰富",
+  "detailVibeCurated": "精心策划",
+  "detailVibeInsider": "内部感觉",
+  "detailVibeEmotionFirst": "情感优先",
+  "detailDurationTypical": "75-120 分钟",
+  "savingsCenterEmptyTitle": "仍在寻找优惠"
 }

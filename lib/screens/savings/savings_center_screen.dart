@@ -308,10 +308,29 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
               const SizedBox(height: 8),
               if (deals.isEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 40),
-                  child: Text(
-                    context.l10n.savingsCenterEmptyFilter,
-                    style: TextStyle(color: LuxColors.stone300, height: 1.4),
+                  padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 8),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        context.l10n.savingsCenterEmptyTitle,
+                        style: const TextStyle(
+                          color: LuxColors.cream,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          height: 1.25,
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        context.l10n.savingsCenterEmptyFilter,
+                        style: TextStyle(
+                          color: LuxColors.stone300,
+                          fontSize: 14,
+                          height: 1.45,
+                        ),
+                      ),
+                    ],
                   ),
                 )
               else

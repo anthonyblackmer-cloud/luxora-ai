@@ -71,8 +71,11 @@ class LuxPlace {
   /// Which [CityPack] owns this place — null legacy rows default to orlando.
   final String? cityPackId;
 
-  UnsplashPhoto? get unsplashPhoto =>
-      UnsplashPhotoRegistry.instance.byId(unsplashPhotoId);
+  UnsplashPhoto? get unsplashPhoto {
+    final remoteId =
+        UnsplashPhotoRegistry.instance.assignedUnsplashId('place', id);
+    return UnsplashPhotoRegistry.instance.byId(remoteId ?? unsplashPhotoId);
+  }
 
   /// Supabase `places` row (see `supabase/migrations/002_places_geo.sql`).
   static LuxPlace? fromSupabaseRow(Map<String, dynamic> row) {

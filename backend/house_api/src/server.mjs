@@ -73,6 +73,12 @@ import {
   buildVerifiedKnowledgeHints,
   backupIntelligenceStore,
   recordConciergeReachEvent,
+  rebuildPhotographyInventory,
+  runPhotographyPass,
+  loadPhotoManifest,
+  photographyCenterPayload,
+  founderPhotoAction,
+  photographyRequestForMerchant,
 } from "./luxora_intelligence/index.mjs";
 import {
   buildSavingsIntelligenceReport,
@@ -755,6 +761,20 @@ const server = http.createServer(async (req, res) => {
   if (dealsFileMatch && req.method === "GET") {
     return handleTicketDealFile(req, res, dealsFileMatch[1]);
   }
+
+  // Public photo manifest — metadata only (hotlink + attribution), versioned.
+  if (
+    (pathname === "/v1/photography/manifest" ||
+      pathname === "/v1/photos/manifest.json") &&
+    req.method === "GET"
+  ) {
+    try {
+      rebuildPhotographyInventory();
+    } catch {
+      /* inventory best-effort */
+    }
+    return json(req, res, 200, loadPhotoManifest());
+  }
   if (
     pathname === "/v1/savings/wallet/config" &&
     req.method === "GET"
@@ -1249,6 +1269,102 @@ const server = http.createServer(async (req, res) => {
         error: e instanceof Error ? e.message : String(e),
       });
     }
+  }
+  if (pathname === "/v1/intelligence/center/photography" && req.method === "GET") {
+    try {
+      return json(req, res, 200, photographyCenterPayload());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/photography/rebuild" &&
+    req.method === "POST"
+  ) {
+    try {
+      return json(req, res, 200, {
+        ok: true,
+        coverage: rebuildPhotographyInventory(),
+      });
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/photography/pass" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const body = await readBody(req);
+        const result = await runPhotographyPass({
+          cityId: body.cityId || null,
+          discoveryLimit: Math.min(12, Number(body.discoveryLimit) || 4),
+        });
+        return json(req, res, 200, result);
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/photography/action" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const body = await readBody(req);
+        return json(
+          req,
+          res,
+          200,
+          founderPhotoAction({
+            entityKey: body.entityKey,
+            action: body.action,
+            unsplashId: body.unsplashId || null,
+          }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/photography/merchant-request" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const body = await readBody(req);
+        const payload = photographyRequestForMerchant({
+          merchantName: body.merchantName,
+          cityId: body.cityId,
+          entityKey: body.entityKey || null,
+        });
+        if (body.entityKey) {
+          founderPhotoAction({
+            entityKey: body.entityKey,
+            action: "request_merchant_photo",
+          });
+        }
+        return json(req, res, 200, { ok: true, request: payload });
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
   }
   if (
     pathname.startsWith("/v1/intelligence/center/savings/offer/") &&
@@ -2134,7 +2250,6 @@ const server = http.createServer(async (req, res) => {
       pathname === "/v1/concierge/tts/voices") &&
     req.method === "GET"
   ) {
-    if (!authorize(req, res)) return;
     return handleConciergeTtsCapabilities(req, res);
   }
 

@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Потяните, чтобы обновить актуальные проверенные предложения",
   "savingsCenterRefreshIssue": "Проблема с обновлением — показываются последние известные предложения",
-  "savingsCenterEmptyFilter": "В данный момент нет проверенных предложений для этого фильтра. Luxora продолжает исследовать официальные акции.",
+  "savingsCenterEmptyFilter": "Пока здесь нет проверенных предложений для вас. Luxora тщательно ищет на официальных сайтах и в акциях продавцов настоящие скидки — как только что-то подтвердится, оно появится в разделе «Экономия».",
   "savingsCenterPotentialConfirmed": "Потенциальные сэкономленные предложения: {count} · Подтверждено клиентами: {amount} (отдельно от оценок)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "Речь консьержа сгенерирована AI — не человеческий агент.",
   "conciergeVoiceGenderFeminine": "Женский",
   "conciergeVoiceGenderMasculine": "Мужской",
-  "conciergeVoiceRequiresUpgrade": "Требуется обновление TTS для дома (не включено)"
+  "conciergeVoiceRequiresUpgrade": "Требуется обновление TTS для дома (не включено)",
+  "detailFallbackEmotionalHook": "Прибудьте, выдохните и позвольте {location} перенастроить ваш ритм перед тем, как развернется следующий момент.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} — это место, где Luxora превращает планирование в атмосферу. Здесь сочетается энергия {category} с намеренно подобранным ритмом, чтобы ваш день ощущался слаженно, а не переполненно. Вы получаете ощущение открытия без стресса от неопределенности. Результат — это глава, которая ощущается личной, кинематографичной и тихо эксклюзивной.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "Лучше всего наслаждаться в переходные часы (рано утром или в золотой час), когда очереди меньше, а настроение спокойнее. В полдень может быть многолюдно; если толпы увеличатся, Luxora может перенаправить эту остановку на ближайшую альтернативу.",
+  "detailFallbackInsiderTips": "Забронируйте ваше ключевое время до полудня, когда это возможно, сократите время пересадок, сгруппировав близлежащие остановки, и оставьте 20–30 минут запаса, чтобы опыт ощущался неторопливым. Попросите персонал порекомендовать время вне меню — местные жители часто знают самые тихие часы.",
+  "detailVibeRomantic": "Романтический",
+  "detailVibeWellness": "Восстановление благополучия",
+  "detailVibeHiddenLuxury": "Скрытая роскошь",
+  "detailVibeAestheticDining": "Эстетическая еда",
+  "detailVibeNature": "С природой",
+  "detailVibeCurated": "Кураторский",
+  "detailVibeInsider": "Чувство инсайдера",
+  "detailVibeEmotionFirst": "Эмоции на первом месте",
+  "detailDurationTypical": "75–120 мин",
+  "savingsCenterEmptyTitle": "Всё ещё ищем выгоду"
 }

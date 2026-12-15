@@ -4,7 +4,7 @@
   "savingsCenterLiveUpdated": "即時優惠 · 更新於 {when} · {source}",
   "savingsCenterPullToRefresh": "下拉重新整理已驗證優惠",
   "savingsCenterRefreshIssue": "重新整理失敗 — 顯示上次已知優惠",
-  "savingsCenterEmptyFilter": "此篩選暫無面向顧客的已驗證優惠。Luxora 仍在研究官方促銷。",
+  "savingsCenterEmptyFilter": "這裡暫時還沒有為您驗證通過的優惠。Luxora 正在認真檢索官方網站與商家促銷，尋找真實折扣——一經核實，就會出現在節省中。",
   "savingsCenterPotentialConfirmed": "已儲存優惠：{count} · 您確認節省：{amount}（與估算分開）",
   "savingsCenterExpiringSoon": "即將到期",
   "savingsCenterExpiresSoon": "即將到期",
@@ -788,7 +788,7 @@
   "photoClose": "關閉",
   "photoViewDestination": "查看目的地",
   "photoBy": "攝影：",
-  "photoOn": "在",
+  "photoOn": "來自",
   "milesFromOrlando": "距奧蘭多 {distance}",
   "milesFromHub": "距{distance}的{hub}",
   "landingBadge": "LUXORA · 您的禮賓服務",
@@ -1547,5 +1547,36 @@
   "freemiumHeadlineFullItinerary": "解鎖完整假期計劃。",
   "freemiumLocalSecretsTitle": "當地秘密",
   "freemiumLocalSecretsSubtitle": "當地人私藏的時間、停車與觀景點。",
-  "onboardNeedChoiceHint": "請至少選擇一項後再繼續。"
+  "onboardNeedChoiceHint": "請至少選擇一項後再繼續。",
+  "detailFallbackEmotionalHook": "抵達，深呼吸，讓 {location} 在下一個時刻展開之前重新調整你的步伐。",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} 是 Luxora 將計劃轉化為氛圍的地方。它將 {category} 的能量與精心策劃的節奏融合，使你的一天感覺從容而非擁擠。你能感受到探索的樂趣，而不必承受猜測的壓力。結果是一個感覺個人化、電影化且低調獨特的篇章。",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "最佳享受時間為肩部時段（清晨或黃金時刻），此時排隊人數較少，氛圍較為平靜。中午可能會更繁忙；如果人潮激增，Luxora 可以將此站點轉移到附近的替代選擇。",
+  "detailFallbackInsiderTips": "在中午之前盡可能預訂你的關鍵時段，通過聚集附近的停靠點來縮短轉乘時間，並留出 20-30 分鐘的緩衝時間，以便體驗感覺不急促。向工作人員詢問非菜單的時間建議——當地人通常知道最安靜的時段。",
+  "detailVibeRomantic": "浪漫",
+  "detailVibeWellness": "健康重置",
+  "detailVibeHiddenLuxury": "隱藏的奢華",
+  "detailVibeAestheticDining": "美學餐飲",
+  "detailVibeNature": "自然為主",
+  "detailVibeCurated": "精心策劃",
+  "detailVibeInsider": "內部感受",
+  "detailVibeEmotionFirst": "情感優先",
+  "detailDurationTypical": "75–120 分鐘",
+  "savingsCenterEmptyTitle": "仍在尋找優惠"
 }

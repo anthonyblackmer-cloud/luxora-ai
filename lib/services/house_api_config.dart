@@ -49,6 +49,10 @@ abstract final class HouseApiConfig {
   static Uri intelligenceEvaluateUri() =>
       Uri.parse('$normalizedBase/v1/intelligence/evaluate');
 
+  /// Remote Unsplash metadata + entity photo assignments (versioned).
+  static Uri photographyManifestUri() =>
+      Uri.parse('$normalizedBase/v1/photography/manifest');
+
   static Map<String, String> headers({bool jsonBody = false}) {
     final h = <String, String>{};
     if (jsonBody) h['Content-Type'] = 'application/json';

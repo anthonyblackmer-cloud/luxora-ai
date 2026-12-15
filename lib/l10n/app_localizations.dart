@@ -788,8 +788,14 @@ abstract class AppLocalizations {
   /// No description provided for @savingsCenterEmptyFilter.
   ///
   /// In en, this message translates to:
-  /// **'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.'**
+  /// **'Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.'**
   String get savingsCenterEmptyFilter;
+
+  /// No description provided for @savingsCenterEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Still hunting for savings'**
+  String get savingsCenterEmptyTitle;
 
   /// No description provided for @savingsCenterPotentialConfirmed.
   ///
@@ -4202,6 +4208,84 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Insider Tips'**
   String get detailInsiderTips;
+
+  /// No description provided for @detailFallbackEmotionalHook.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrive, exhale, and let {location} recalibrate your pace before the next moment unfolds.'**
+  String detailFallbackEmotionalHook(String location);
+
+  /// No description provided for @detailFallbackWhySpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} is where Luxora turns planning into atmosphere. It blends {category} energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.'**
+  String detailFallbackWhySpecial(String title, String category);
+
+  /// No description provided for @detailFallbackBestTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.'**
+  String get detailFallbackBestTime;
+
+  /// No description provided for @detailFallbackInsiderTips.
+  ///
+  /// In en, this message translates to:
+  /// **'Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.'**
+  String get detailFallbackInsiderTips;
+
+  /// No description provided for @detailVibeRomantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic'**
+  String get detailVibeRomantic;
+
+  /// No description provided for @detailVibeWellness.
+  ///
+  /// In en, this message translates to:
+  /// **'Wellness reset'**
+  String get detailVibeWellness;
+
+  /// No description provided for @detailVibeHiddenLuxury.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden luxury'**
+  String get detailVibeHiddenLuxury;
+
+  /// No description provided for @detailVibeAestheticDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Aesthetic dining'**
+  String get detailVibeAestheticDining;
+
+  /// No description provided for @detailVibeNature.
+  ///
+  /// In en, this message translates to:
+  /// **'Nature-heavy'**
+  String get detailVibeNature;
+
+  /// No description provided for @detailVibeCurated.
+  ///
+  /// In en, this message translates to:
+  /// **'Curated'**
+  String get detailVibeCurated;
+
+  /// No description provided for @detailVibeInsider.
+  ///
+  /// In en, this message translates to:
+  /// **'Insider feel'**
+  String get detailVibeInsider;
+
+  /// No description provided for @detailVibeEmotionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Emotion-first'**
+  String get detailVibeEmotionFirst;
+
+  /// No description provided for @detailDurationTypical.
+  ///
+  /// In en, this message translates to:
+  /// **'75–120 min'**
+  String get detailDurationTypical;
 
   /// No description provided for @detailReserve.
   ///

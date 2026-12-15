@@ -42,6 +42,17 @@ export {
   runLuxoraIntelligenceCycle,
 } from "./research_worker.mjs";
 export {
+  rebuildPhotographyInventory,
+  runPhotographyPass,
+  coverageReport as photographyCoverageReport,
+  loadPhotoManifest,
+  publishPhotoManifest,
+  photographyCenterPayload,
+  founderPhotoAction,
+  photographyRequestForMerchant,
+  loadPhotographyRegistry,
+} from "./photography_intelligence.mjs";
+export {
   generateOptionAB,
   generateCatalogBaseline,
   markExperiencesUsedInItinerary,

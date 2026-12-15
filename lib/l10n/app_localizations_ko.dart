@@ -358,7 +358,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      '현재 이 필터에 대한 검증된 고객 대면 제공이 없습니다. Luxora는 공식 프로모션을 계속 조사하고 있습니다.';
+      '아직 여기에 표시할 검증된 혜택이 없습니다. Luxora는 공식 사이트와 판매자 프로모션을 꼼꼼히 살펴 실제 할인을 찾고 있으며, 확인되는 대로 세이빙에 표시됩니다.';
+
+  @override
+  String get savingsCenterEmptyTitle => '절약 정보를 계속 찾는 중';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2304,6 +2307,51 @@ class AppLocalizationsKo extends AppLocalizations {
   String get detailInsiderTips => '내부자 팁';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return '$location에 도착하여 숨을 내쉬고 다음 순간이 펼쳐지기 전에 당신의 속도를 재조정하세요.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title는 Luxora가 계획을 분위기로 바꾸는 곳입니다. $category 에너지를 의도적으로 큐레이션된 리듬과 혼합하여 당신의 하루가 혼잡하지 않고 구성된 느낌을 줍니다. 스트레스 없이 발견의 감각을 느낄 수 있습니다. 그 결과는 개인적이고 영화 같은, 조용히 독점적인 장이 됩니다.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      '라인이 덜 붐비고 분위기가 차분한 어깨 시즌(이른 아침 또는 황금 시간대)에 가장 잘 즐길 수 있습니다. 정오에는 더 바쁠 수 있으며, 인파가 급증하면 Luxora가 이 정류장을 근처의 대안으로 전환할 수 있습니다.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      '가능한 경우 정오 전에 주요 슬롯을 예약하고, 근처 정류장을 클러스터링하여 이동 시간을 짧게 유지하며, 경험이 서두르지 않도록 20-30분의 여유 시간을 두세요. 직원에게 메뉴에 없는 타이밍 추천을 요청하세요 - 현지인들은 가장 조용한 시간을 잘 알고 있습니다.';
+
+  @override
+  String get detailVibeRomantic => '로맨틱';
+
+  @override
+  String get detailVibeWellness => '웰니스 리셋';
+
+  @override
+  String get detailVibeHiddenLuxury => '숨겨진 럭셔리';
+
+  @override
+  String get detailVibeAestheticDining => '미적 다이닝';
+
+  @override
+  String get detailVibeNature => '자연 중심';
+
+  @override
+  String get detailVibeCurated => '큐레이션된';
+
+  @override
+  String get detailVibeInsider => '인사이더 느낌';
+
+  @override
+  String get detailVibeEmotionFirst => '감정 우선';
+
+  @override
+  String get detailDurationTypical => '75-120 분';
+
+  @override
   String get detailReserve => '체험 예약';
 
   @override
@@ -2440,7 +2488,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get photoBy => '사진 제공:';
 
   @override
-  String get photoOn => '~에';
+  String get photoOn => '·';
 
   @override
   String milesFromOrlando(String distance) {

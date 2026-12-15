@@ -519,7 +519,8 @@ export function packPayloadFor(destinationId) {
     cityName: d.city,
     stateId: stateId || "unspecified",
     description: desc,
-    heroImageUrl: d.imagery?.heroUrl || null,
+    // Prefer Unsplash id (mobile registry resolves metadata). heroUrl is optional CDN.
+    heroImageUrl: d.imagery?.unsplashId || d.imagery?.heroUrl || null,
     mapCenterLat: d.geo.hubLat,
     mapCenterLng: d.geo.hubLng,
     hubLabel: [d.city, d.region].filter(Boolean).join(", "),

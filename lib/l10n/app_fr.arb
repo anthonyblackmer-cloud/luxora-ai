@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Tirez pour actualiser les offres vérifiées",
   "savingsCenterRefreshIssue": "Échec d’actualisation — dernières offres affichées",
-  "savingsCenterEmptyFilter": "Aucune offre vérifiée pour ce filtre pour le moment. Luxora continue de rechercher des promotions officielles.",
+  "savingsCenterEmptyFilter": "Rien de vérifié pour vous ici pour le moment. Luxora cherche diligemment sur les sites officiels et les promotions des commerçants de vraies réductions — dès qu'une offre est confirmée, elle apparaîtra dans Économies.",
   "savingsCenterPotentialConfirmed": "Offres enregistrées : {count} · Confirmé par vous : {amount} (distinct des estimations)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "La parole du concierge est générée par l'IA — ce n'est pas un agent humain.",
   "conciergeVoiceGenderFeminine": "Féminin",
   "conciergeVoiceGenderMasculine": "Masculin",
-  "conciergeVoiceRequiresUpgrade": "Nécessite une mise à niveau TTS maison (non activée)"
+  "conciergeVoiceRequiresUpgrade": "Nécessite une mise à niveau TTS maison (non activée)",
+  "detailFallbackEmotionalHook": "Arrivez, expirez et laissez {location} recalibrer votre rythme avant que le prochain moment ne se déroule.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} est l'endroit où Luxora transforme la planification en atmosphère. Il mélange l'énergie {category} avec un rythme intentionnellement élaboré pour que votre journée se sente composée, pas encombrée. Vous ressentez la découverte sans le stress des conjectures. Le résultat est un chapitre qui semble personnel, cinématographique et discrètement exclusif.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "À apprécier de préférence lors des fenêtres intermédiaires (tôt le matin ou à l'heure dorée) lorsque les files d'attente sont plus légères et l'ambiance plus calme. Le milieu de la journée peut être plus chargé ; si la foule augmente, Luxora peut rediriger cet arrêt vers une alternative à proximité.",
+  "detailFallbackInsiderTips": "Réservez votre créneau clé avant midi lorsque c'est possible, gardez les transferts courts en regroupant les arrêts à proximité, et laissez 20 à 30 minutes de marge pour que l'expérience se sente sans hâte. Demandez au personnel des recommandations de timing hors menu — les habitants connaissent souvent la fenêtre la plus calme.",
+  "detailVibeRomantic": "Romantique",
+  "detailVibeWellness": "Rétablissement de bien-être",
+  "detailVibeHiddenLuxury": "Luxe caché",
+  "detailVibeAestheticDining": "Dîner esthétique",
+  "detailVibeNature": "Nature abondante",
+  "detailVibeCurated": "Élaboré",
+  "detailVibeInsider": "Ambiance insider",
+  "detailVibeEmotionFirst": "Émotion d'abord",
+  "detailDurationTypical": "75–120 min",
+  "savingsCenterEmptyTitle": "Toujours à la chasse aux économies"
 }

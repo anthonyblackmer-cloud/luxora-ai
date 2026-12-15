@@ -371,7 +371,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Bu filtre için şu anda doğrulanmış müşteri teklifleri yok. Luxora resmi promosyonları araştırmaya devam ediyor.';
+      'Burada sizin için henüz doğrulanmış bir teklif yok. Luxora resmi siteleri ve satıcı kampanyalarını titizlikle tarayıp gerçek indirimler arıyor — bir şey onaylanır onaylanmaz Tasarruflar\'da görünecek.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Hâlâ tasarruf arıyoruz';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -2372,6 +2375,51 @@ class AppLocalizationsTr extends AppLocalizations {
   String get detailInsiderTips => 'İçeriden İpuçları';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Varış yapın, derin bir nefes alın ve $location sizin için bir sonraki an açılmadan önce ritminizi yeniden ayarlasın.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title, Luxora\'nın planlamayı atmosfere dönüştürdüğü yerdir. $category enerjisini kasıtlı bir şekilde düzenlenmiş bir ritimle harmanlayarak gününüzün kalabalık değil, uyumlu hissetmesini sağlar. Keşif hissini, tahmin etmenin stresinden uzak bir şekilde yaşarsınız. Sonuç, kişisel, sinematik ve sessizce özel bir bölüm olur.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'En iyi, kuşak pencerelerinde (erken sabah veya altın saat) daha az sıra olduğunda ve ruh halinin daha sakin olduğu zamanlarda keyif alınır. Öğle saatleri daha kalabalık olabilir; eğer kalabalık artarsa, Luxora bu durak için yakındaki bir alternatife yönlendirme yapabilir.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Mümkünse, ana zaman diliminizi öğleden önce ayırtın, yakın durakları bir araya getirerek transferleri kısa tutun ve deneyimin aceleci hissettirmemesi için 20-30 dakikalık bir tampon bırakın. Personelden menü dışı zamanlama önerileri isteyin - yerel halk genellikle en sakin zaman dilimlerini bilir.';
+
+  @override
+  String get detailVibeRomantic => 'Romantik';
+
+  @override
+  String get detailVibeWellness => 'Wellness yenilemesi';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Gizli lüks';
+
+  @override
+  String get detailVibeAestheticDining => 'Estetik yemek';
+
+  @override
+  String get detailVibeNature => 'Doğa ağırlıklı';
+
+  @override
+  String get detailVibeCurated => 'Özenle seçilmiş';
+
+  @override
+  String get detailVibeInsider => 'İçeriden his';
+
+  @override
+  String get detailVibeEmotionFirst => 'Duygu öncelikli';
+
+  @override
+  String get detailDurationTypical => '75–120 dk';
+
+  @override
   String get detailReserve => 'Rezerv Deneyimi';
 
   @override
@@ -2509,7 +2557,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get photoBy => 'Fotoğraf:';
 
   @override
-  String get photoOn => 'Açık';
+  String get photoOn => '—';
 
   @override
   String milesFromOrlando(String distance) {

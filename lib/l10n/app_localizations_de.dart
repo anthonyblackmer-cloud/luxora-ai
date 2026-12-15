@@ -163,7 +163,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsStartOverSubtitle => 'Beginnen Sie eine völlig neue Reise';
 
   @override
-  String get navConcierge => 'Portier';
+  String get navConcierge => 'Concierge';
 
   @override
   String get navAgenda => 'Heute';
@@ -371,7 +371,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Keine verifizierten Angebote für diesen Filter. Luxora recherchiert weiter offizielle Aktionen.';
+      'Hier ist noch nichts Verifiziertes für Sie. Luxora durchsucht fleißig offizielle Seiten und Händleraktionen nach echten Rabatten — sobald etwas geprüft ist, erscheint es unter Ersparnisse.';
+
+  @override
+  String get savingsCenterEmptyTitle => 'Noch auf der Suche nach Ersparnissen';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
@@ -870,7 +873,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get conciergeBrand => 'LUXORA';
 
   @override
-  String get conciergeTitle => 'Portier';
+  String get conciergeTitle => 'Concierge';
 
   @override
   String conciergeTripFeel(String feel) {
@@ -2377,6 +2380,51 @@ class AppLocalizationsDe extends AppLocalizations {
   String get detailInsiderTips => 'Insider-Tipps';
 
   @override
+  String detailFallbackEmotionalHook(String location) {
+    return 'Kommen Sie an, atmen Sie aus und lassen Sie $location Ihr Tempo neu kalibrieren, bevor der nächste Moment sich entfaltet.';
+  }
+
+  @override
+  String detailFallbackWhySpecial(String title, String category) {
+    return '$title ist der Ort, an dem Luxora Planung in Atmosphäre verwandelt. Es verbindet $category Energie mit einem absichtlich kuratierten Rhythmus, sodass Ihr Tag komponiert und nicht überfüllt wirkt. Sie erleben das Gefühl der Entdeckung ohne den Stress des Rätselratens. Das Ergebnis ist ein Kapitel, das persönlich, filmisch und leise exklusiv wirkt.';
+  }
+
+  @override
+  String get detailFallbackBestTime =>
+      'Am besten in den Übergangszeiten (früher Morgen oder goldene Stunde) genießen, wenn die Warteschlangen kürzer und die Stimmung ruhiger sind. Zur Mittagszeit kann es geschäftiger werden; wenn die Menschenmengen zunehmen, kann Luxora diesen Halt auf eine nahegelegene Alternative umstellen.';
+
+  @override
+  String get detailFallbackInsiderTips =>
+      'Buchen Sie Ihren Hauptzeitraum nach Möglichkeit vor Mittag, halten Sie die Transfers kurz, indem Sie nahegelegene Haltestellen gruppieren, und lassen Sie 20–30 Minuten Puffer, damit die Erfahrung entspannt wirkt. Fragen Sie das Personal nach Empfehlungen für Zeiten außerhalb der Speisekarte – Einheimische kennen oft das ruhigste Zeitfenster.';
+
+  @override
+  String get detailVibeRomantic => 'Romantisch';
+
+  @override
+  String get detailVibeWellness => 'Wellness-Rücksetzung';
+
+  @override
+  String get detailVibeHiddenLuxury => 'Versteckte Luxus';
+
+  @override
+  String get detailVibeAestheticDining => 'Ästhetisches Essen';
+
+  @override
+  String get detailVibeNature => 'Naturreich';
+
+  @override
+  String get detailVibeCurated => 'Kuratiert';
+
+  @override
+  String get detailVibeInsider => 'Insider-Gefühl';
+
+  @override
+  String get detailVibeEmotionFirst => 'Emotion zuerst';
+
+  @override
+  String get detailDurationTypical => '75–120 Minuten';
+
+  @override
   String get detailReserve => 'Erlebnis reservieren';
 
   @override
@@ -2515,7 +2563,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get photoBy => 'Foto von';
 
   @override
-  String get photoOn => 'An';
+  String get photoOn => 'auf';
 
   @override
   String milesFromOrlando(String distance) {

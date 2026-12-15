@@ -155,7 +155,8 @@
   },
   "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
   "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
+  "savingsCenterEmptyFilter": "Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.",
+  "savingsCenterEmptyTitle": "Still hunting for savings",
   "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -1270,6 +1271,30 @@
   "detailWhySpecial": "Why It’s Special",
   "detailBestTime": "Best Time to Go",
   "detailInsiderTips": "Insider Tips",
+  "detailFallbackEmotionalHook": "Arrive, exhale, and let {location} recalibrate your pace before the next moment unfolds.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": { "type": "String" }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} is where Luxora turns planning into atmosphere. It blends {category} energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": { "type": "String" },
+      "category": { "type": "String" }
+    }
+  },
+  "detailFallbackBestTime": "Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.",
+  "detailFallbackInsiderTips": "Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.",
+  "detailVibeRomantic": "Romantic",
+  "detailVibeWellness": "Wellness reset",
+  "detailVibeHiddenLuxury": "Hidden luxury",
+  "detailVibeAestheticDining": "Aesthetic dining",
+  "detailVibeNature": "Nature-heavy",
+  "detailVibeCurated": "Curated",
+  "detailVibeInsider": "Insider feel",
+  "detailVibeEmotionFirst": "Emotion-first",
+  "detailDurationTypical": "75–120 min",
   "detailReserve": "Reserve Experience",
   "detailReserveSoon": "Reservation partners coming soon.",
   "detailNearbyGems": "Nearby Gems",

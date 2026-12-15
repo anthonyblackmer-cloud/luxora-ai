@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Desliza para actualizar ofertas verificadas",
   "savingsCenterRefreshIssue": "Error al actualizar — mostrando últimas ofertas",
-  "savingsCenterEmptyFilter": "No hay ofertas verificadas para este filtro ahora. Luxora sigue investigando promociones oficiales.",
+  "savingsCenterEmptyFilter": "Aún no hay ofertas verificadas para ti aquí. Luxora busca con dedicación en sitios oficiales y promociones de comercios descuentos reales — en cuanto algo se confirme, aparecerá en Ahorros.",
   "savingsCenterPotentialConfirmed": "Ofertas guardadas: {count} · Confirmado por ti: {amount} (aparte de estimaciones)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2785,5 +2785,36 @@
   "conciergeVoiceAiDisclosure": "El habla del conserje es generada por IA — no es un agente humano.",
   "conciergeVoiceGenderFeminine": "Femenino",
   "conciergeVoiceGenderMasculine": "Masculino",
-  "conciergeVoiceRequiresUpgrade": "Necesita actualización de TTS de la casa (no habilitada)"
+  "conciergeVoiceRequiresUpgrade": "Necesita actualización de TTS de la casa (no habilitada)",
+  "detailFallbackEmotionalHook": "Llega, exhala y deja que {location} recalibre tu ritmo antes de que se despliegue el próximo momento.",
+  "@detailFallbackEmotionalHook": {
+    "placeholders": {
+      "location": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackWhySpecial": "{title} es donde Luxora convierte la planificación en atmósfera. Combina la energía de {category} con un ritmo intencionadamente curado para que tu día se sienta compuesto, no abarrotado. Obtienes la sensación de descubrimiento sin el estrés de la incertidumbre. El resultado es un capítulo que se siente personal, cinematográfico y discretamente exclusivo.",
+  "@detailFallbackWhySpecial": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
+    }
+  },
+  "detailFallbackBestTime": "Mejor disfrutado en ventanas intermedias (temprano en la mañana o durante la hora dorada) cuando las filas son más ligeras y el ambiente es más tranquilo. Al mediodía puede haber más gente; si las multitudes aumentan, Luxora puede cambiar esta parada por una alternativa cercana.",
+  "detailFallbackInsiderTips": "Reserva tu horario clave antes del mediodía cuando sea posible, mantén las transferencias cortas agrupando paradas cercanas y deja 20-30 minutos de margen para que la experiencia se sienta sin prisa. Pregunta al personal por recomendaciones de horarios fuera de menú; los locales suelen conocer la ventana más tranquila.",
+  "detailVibeRomantic": "Romántico",
+  "detailVibeWellness": "Reinicio de bienestar",
+  "detailVibeHiddenLuxury": "Lujo oculto",
+  "detailVibeAestheticDining": "Comida estética",
+  "detailVibeNature": "Con mucha naturaleza",
+  "detailVibeCurated": "Curado",
+  "detailVibeInsider": "Sensación de insider",
+  "detailVibeEmotionFirst": "Primero la emoción",
+  "detailDurationTypical": "75–120 min",
+  "savingsCenterEmptyTitle": "Todavía buscando ahorros"
 }

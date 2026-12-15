@@ -1,4 +1,5 @@
 import 'package:luxora_ai/data/restaurant_menus.dart';
+import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/models/attraction_detail.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
@@ -11,7 +12,7 @@ class AttractionDetailRepository {
 
   final PlacesRepository _places = PlacesRepository.instance;
 
-  AttractionDetail forPlace(LuxPlace place) {
+  AttractionDetail forPlace(LuxPlace place, [AppLocalizations? l10n]) {
     final mapUrl = officialParkMaps[place.id];
     final menu = restaurantMenus[place.id] ?? const [];
     final seeded = _seeded[place.id];
@@ -32,42 +33,73 @@ class AttractionDetailRepository {
       cityId: cityId,
     );
 
+    final category = l10n != null
+        ? _localizedCategory(place, l10n).toLowerCase()
+        : place.categoryLabel.toLowerCase();
+    final emotionalHook = moment != null
+        ? moment.title
+        : (l10n?.detailFallbackEmotionalHook(place.location) ??
+            'Arrive, exhale, and let ${place.location} recalibrate your pace before the next moment unfolds.');
+    final whySpecial = l10n?.detailFallbackWhySpecial(place.title, category) ??
+        '${place.title} is where Luxora turns planning into atmosphere. It blends $category energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.';
+    final bestTimeToGo = l10n?.detailFallbackBestTime ??
+        'Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.';
+    final insiderTips = momentTip ??
+        (l10n?.detailFallbackInsiderTips ??
+            'Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.');
+
     return AttractionDetail(
       officialMapUrl: mapUrl,
       menu: menu,
       placeId: place.id,
       title: place.title,
-      emotionalHook: moment != null
-          ? moment.title
-          : 'Arrive, exhale, and let ${place.location} recalibrate your pace before the next moment unfolds.',
-      whySpecial:
-          '${place.title} is where Luxora turns planning into atmosphere. It blends ${place.categoryLabel.toLowerCase()} energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.',
-      bestTimeToGo:
-          'Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.',
-      insiderTips: momentTip ??
-          'Book your key slot before noon when possible, keep transfers short by clustering nearby stops, and leave 20–30 minutes of buffer so the experience feels unhurried. Ask staff for off-menu timing recommendations — locals often know the quietest window.',
+      emotionalHook: emotionalHook,
+      whySpecial: whySpecial,
+      bestTimeToGo: bestTimeToGo,
+      insiderTips: insiderTips,
       practicalDetails: AttractionPracticalDetails(
-        typicalDuration: '75–120 min',
+        typicalDuration: l10n?.detailDurationTypical ?? '75–120 min',
         costRange: '\$\$',
         bestFor: place.moodTags.take(3).toList(),
       ),
-      vibeMatch: _defaultVibesForPlace(place),
+      vibeMatch: _defaultVibesForPlace(place, l10n),
       nearbyGemPlaceIds: _nearbyRecommendations(place),
     );
   }
 
-  List<String> _defaultVibesForPlace(LuxPlace place) {
+  String _localizedCategory(LuxPlace place, AppLocalizations l) =>
+      switch (place.category) {
+        LuxPlaceCategory.beach => l.placeCatBeach,
+        LuxPlaceCategory.dining => l.placeCatDining,
+        LuxPlaceCategory.nature => l.placeCatNature,
+        LuxPlaceCategory.nightlife => l.placeCatNightlife,
+        LuxPlaceCategory.wellness => l.placeCatWellness,
+        LuxPlaceCategory.family => l.placeCatFamily,
+        LuxPlaceCategory.springs => l.placeCatSprings,
+        LuxPlaceCategory.romantic => l.placeCatRomantic,
+        LuxPlaceCategory.adventure => l.placeCatAdventure,
+        LuxPlaceCategory.hotel => l.placeCatHotel,
+      };
+
+  List<String> _defaultVibesForPlace(LuxPlace place, AppLocalizations? l) {
     final vibes = <String>[
-      if (place.moodTags.any((t) => t.contains('romantic'))) 'Romantic',
-      if (place.moodTags.any((t) => t.contains('wellness'))) 'Wellness reset',
+      if (place.moodTags.any((t) => t.contains('romantic')))
+        l?.detailVibeRomantic ?? 'Romantic',
+      if (place.moodTags.any((t) => t.contains('wellness')))
+        l?.detailVibeWellness ?? 'Wellness reset',
       if (place.moodTags.any((t) => t.contains('hidden') || t.contains('gem')))
-        'Hidden luxury',
-      if (place.moodTags.any((t) => t.contains('foodie'))) 'Aesthetic dining',
+        l?.detailVibeHiddenLuxury ?? 'Hidden luxury',
+      if (place.moodTags.any((t) => t.contains('foodie')))
+        l?.detailVibeAestheticDining ?? 'Aesthetic dining',
       if (place.moodTags.any((t) => t.contains('nature') || t.contains('springs')))
-        'Nature-heavy',
+        l?.detailVibeNature ?? 'Nature-heavy',
     ];
     if (vibes.isEmpty) {
-      vibes.addAll(const ['Curated', 'Insider feel', 'Emotion-first']);
+      vibes.addAll([
+        l?.detailVibeCurated ?? 'Curated',
+        l?.detailVibeInsider ?? 'Insider feel',
+        l?.detailVibeEmotionFirst ?? 'Emotion-first',
+      ]);
     }
     return vibes;
   }

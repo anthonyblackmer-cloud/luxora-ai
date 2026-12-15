@@ -36,6 +36,7 @@ import { buildLifecycleReachReport } from "./lifecycle_reach.mjs";
 import { buildCommercialIntelligenceReport } from "../commercial_intelligence.mjs";
 import { loadDiscoveredSources } from "./destination_source_discovery.mjs";
 import { getDestination } from "./destination_registry_store.mjs";
+import { photographyCenterPayload } from "./photography_intelligence.mjs";
 
 const ROOT = INTELLIGENCE_ROOT;
 
@@ -743,6 +744,16 @@ export function buildDailyBriefing() {
     experientialLearning: experientialSummary(),
     knowledgeGrowth: buildKnowledgeGrowthReport(),
     savingsIntelligence: buildSavingsIntelligenceReport(),
+    photographyIntelligence: (() => {
+      try {
+        return photographyCenterPayload();
+      } catch {
+        return {
+          schema: "luxora_photography_center_v1",
+          available: false,
+        };
+      }
+    })(),
     commercialIntelligence: (() => {
       try {
         return buildCommercialIntelligenceReport();
