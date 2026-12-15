@@ -8,7 +8,8 @@
 #   LUXORA_HOUSE_API_TOKEN — must match Rig One .local-luxora-server/runtime-env.json
 # Optional (legacy / cloud-trip backup — leave empty if unused):
 #   SUPABASE_URL, SUPABASE_ANON_KEY, SUPABASE_CONCIERGE_FUNCTION
-#   MAPBOX_ACCESS_TOKEN, GOOGLE_PLACES_API_KEY
+#   MAPBOX_ACCESS_TOKEN — required (pk.…); empty token ships broken Mapbox skins
+#   GOOGLE_PLACES_API_KEY — optional
 #   ALLOW_MISSING_LUXORA_KEYS=1 — write empty strings instead of failing
 
 set -euo pipefail
@@ -66,12 +67,22 @@ for k, v in payload.items():
 print("wrote:", out)
 
 # House Concierge is primary. Supabase is optional (cloud trip backup only).
-missing = [k for k in ("UNSPLASH_ACCESS_KEY", "LUXORA_HOUSE_API_BASE", "LUXORA_HOUSE_API_TOKEN") if not payload[k]]
+missing = [
+    k
+    for k in (
+        "UNSPLASH_ACCESS_KEY",
+        "LUXORA_HOUSE_API_BASE",
+        "LUXORA_HOUSE_API_TOKEN",
+        "MAPBOX_ACCESS_TOKEN",
+    )
+    if not payload[k]
+]
 if missing and not allow:
     print(
         f"\nMissing required env: {', '.join(missing)}.\n"
         "Codemagic → Environment variables → group `appstore_credentials`.\n"
         "Set LUXORA_HOUSE_API_BASE=https://luxora-api.disciplineaiapi.com and matching TOKEN.\n"
+        "Set MAPBOX_ACCESS_TOKEN to a public pk.… token (URL restrictions: allow all / blank for mobile).\n"
         "SUPABASE_* is optional when Concierge runs on the house API.\n"
         "Do NOT add bare `--dart-define=MAPBOX_ACCESS_TOKEN` in the UI — use this script + yaml.\n"
         "Temporary bypass: ALLOW_MISSING_LUXORA_KEYS=1",
