@@ -3,7 +3,7 @@
 **Date:** 2026-12-15  
 **Branch:** `release` (Codemagic consume branch)  
 **Version:** `1.0.53+2014`  
-**Commit:** *(filled after push)*
+**Commit:** `0569de3b5d887b75989c2be5def8d89e55d45e8f` on `origin/release`
 
 ## Executive summary
 
