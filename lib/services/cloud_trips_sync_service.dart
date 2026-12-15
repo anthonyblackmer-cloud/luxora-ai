@@ -97,6 +97,24 @@ class CloudTripsSyncService extends ChangeNotifier {
     }
   }
 
+  /// Deletes all cloud-backed trips for the signed-in user (account deletion).
+  Future<void> deleteAllRemoteTripsForCurrentUser() async {
+    if (!CloudTripsEntitlement.isBackendReady) return;
+    final user = Supabase.instance.client.auth.currentUser;
+    if (user == null) return;
+    try {
+      await Supabase.instance.client
+          .from('user_saved_trips')
+          .delete()
+          .eq('user_id', user.id);
+    } catch (e, st) {
+      if (kDebugMode) {
+        debugPrint('CloudTripsSyncService.deleteAll: $e\n$st');
+      }
+      rethrow;
+    }
+  }
+
   List<SavedTripSummary> _parseRemoteRows(List<dynamic> rows) {
     final out = <SavedTripSummary>[];
     for (final row in rows) {

@@ -84,7 +84,7 @@ class _AgendaDealsBanner extends StatelessWidget {
         glow: true,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () => context.push('/ticket-savings'),
+          onTap: () => context.push('/savings-center'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -171,7 +171,7 @@ class _InsightBanner extends StatelessWidget {
         glow: true,
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: () => context.push('/ticket-savings'),
+          onTap: () => context.push('/savings-center'),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

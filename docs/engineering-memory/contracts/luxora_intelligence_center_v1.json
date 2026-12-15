@@ -1,0 +1,61 @@
+{
+  "id": "luxora_intelligence_center_v1",
+  "title": "Luxora Intelligence Center (founder)",
+  "status": "active",
+  "authorized_at": "2026-12-14",
+  "surfaces": {
+    "house_ui": "GET /v1/intelligence/center (loopback or house token)",
+    "studio_gateway": "/studio/luxora (Discipline NextAuth founder-admin)",
+    "apis": [
+      "/v1/intelligence/center/overview",
+      "/v1/intelligence/center/bundle",
+      "/v1/intelligence/center/destination/:cityId",
+      "/v1/intelligence/center/knowledge",
+      "/v1/intelligence/center/briefing",
+      "/v1/intelligence/center/growth",
+      "/v1/intelligence/center/savings",
+      "/v1/intelligence/center/trip-savings-summary",
+      "/v1/intelligence/center/system-report",
+      "/v1/intelligence/center/experiential"
+    ]
+  },
+  "knowledge_growth": {
+    "distinctions": [
+      "originally_seeded_knowledge",
+      "independently_discovered_knowledge",
+      "previously_unknown_geographic_areas",
+      "self_generated_research_questions",
+      "resolved_knowledge_deficiencies",
+      "newly_identified_deficiencies",
+      "verified_improvements_to_concierge_recommendations"
+    ],
+    "periods": ["daily", "weekly", "monthly", "lifetime"],
+    "destination_permanently_complete": false,
+    "lifetime_research_limits": null
+  },
+  "reuses": [
+    "luxora_intelligence/knowledge_store.mjs",
+    "research_worker.mjs",
+    "destination_registry.mjs",
+    "comparative_eval.mjs",
+    "existing cycles.jsonl / experiences / deficiencies"
+  ],
+  "does_not_import": ["sentinel_trading_logic", "paper_scalp", "forex_desk"],
+  "honesty": [
+    "Do not report unverified capabilities as operational",
+    "Research volume is not success",
+    "Ignored recommendations are not rejected",
+    "Customer PII forbidden in destination intelligence",
+    "Experiential aggregates awaiting instrumentation until consented ingest exists"
+  ],
+  "verified_runtime_2026_12_15": {
+    "overview": true,
+    "destination_orlando": true,
+    "knowledge_search": true,
+    "briefing": true,
+    "system_report": true,
+    "center_html": true,
+    "cycles_lifetime": 56,
+    "recommendation_ready": 21
+  }
+}

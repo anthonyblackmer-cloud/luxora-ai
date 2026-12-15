@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
@@ -6,12 +8,18 @@ import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/map_basemap_skin.dart';
 import 'package:luxora_ai/models/map_mood_layer.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
+import 'package:luxora_ai/services/customer_location_service.dart';
 import 'package:luxora_ai/services/map_tile_config.dart';
 import 'package:luxora_ai/state/luxora_app_state.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
+import 'package:luxora_ai/util/lux_snack_bar.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Interactive map — selectable basemap skin + Luxora pins/routes.
+///
+/// Default framing is the **selected destination** ([hubCenter]). GPS is only
+/// used after an explicit “My location” tap (or [preferUserLocationNearby]),
+/// and destination changes always re-frame to the destination — never to GPS.
 class LuxFloridaMap extends StatefulWidget {
   const LuxFloridaMap({
     super.key,
@@ -27,6 +35,8 @@ class LuxFloridaMap extends StatefulWidget {
     this.clipBorderRadius = 16,
     this.onPlaceTap,
     this.onExpandTap,
+    this.showMyLocationControl = true,
+    this.preferUserLocationNearby = false,
   });
 
   final List<LuxPlace> places;
@@ -41,6 +51,10 @@ class LuxFloridaMap extends StatefulWidget {
   final double clipBorderRadius;
   final void Function(LuxPlace place)? onPlaceTap;
   final VoidCallback? onExpandTap;
+  /// Shows the my-location control (requests permission only on tap).
+  final bool showMyLocationControl;
+  /// When true (e.g. Savings “Nearby”), try once to frame on GPS if permitted.
+  final bool preferUserLocationNearby;
 
   @override
   State<LuxFloridaMap> createState() => _LuxFloridaMapState();
@@ -54,6 +68,11 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
   final MapController _controller = MapController();
   AnimationController? _routeAnim;
   bool _fitDone = false;
+  /// Explicit GPS framing only — cleared whenever the destination hub changes.
+  bool _frameOnUser = false;
+  LatLng? _userFix;
+  bool _locating = false;
+  bool _nearbyGpsAttempted = false;
 
   @override
   void initState() {
@@ -67,18 +86,35 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
         });
       _routeAnim!.forward();
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _fitToPlacesOnce());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _fitToPlacesOnce();
+      if (widget.preferUserLocationNearby) {
+        unawaited(_tryNearbyGpsOnce());
+      }
+    });
   }
 
   @override
   void didUpdateWidget(LuxFloridaMap oldWidget) {
     super.didUpdateWidget(oldWidget);
-    final placesChanged = oldWidget.places != widget.places ||
-        oldWidget.hubCenter != widget.hubCenter ||
-        oldWidget.showOrlandoHub != widget.showOrlandoHub;
-    if (placesChanged) {
+    final destinationChanged = oldWidget.hubCenter != widget.hubCenter;
+    if (destinationChanged) {
+      // Destination switch must never snap back to physical GPS.
+      _frameOnUser = false;
+      _nearbyGpsAttempted = false;
       _fitDone = false;
       WidgetsBinding.instance.addPostFrameCallback((_) => _fitToPlacesOnce());
+    } else {
+      final placesChanged = oldWidget.places != widget.places ||
+          oldWidget.showOrlandoHub != widget.showOrlandoHub;
+      if (placesChanged && !_frameOnUser) {
+        _fitDone = false;
+        WidgetsBinding.instance.addPostFrameCallback((_) => _fitToPlacesOnce());
+      }
+    }
+    if (oldWidget.preferUserLocationNearby != widget.preferUserLocationNearby &&
+        widget.preferUserLocationNearby) {
+      unawaited(_tryNearbyGpsOnce());
     }
     if (oldWidget.routePlaceIds != widget.routePlaceIds &&
         widget.cinematic &&
@@ -103,6 +139,11 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
     if (_fitDone) return;
     _fitDone = true;
 
+    if (_frameOnUser && _userFix != null) {
+      _controller.move(_userFix!, 13);
+      return;
+    }
+
     final hub = widget.hubCenter;
     final points = <LatLng>[
       if (widget.showOrlandoHub) hub,
@@ -123,6 +164,58 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
         maxZoom: MapTileConfig.maxZoom,
       ),
     );
+  }
+
+  Future<void> _tryNearbyGpsOnce() async {
+    if (_nearbyGpsAttempted || _frameOnUser) return;
+    _nearbyGpsAttempted = true;
+    final result = await CustomerLocationService.currentPosition(
+      requestIfDenied: false,
+    );
+    if (!mounted || !result.hasFix) return;
+    setState(() {
+      _userFix = result.position;
+      _frameOnUser = true;
+    });
+    _controller.move(result.position!, 13);
+  }
+
+  Future<void> _recenterOnUser({required bool announceFailures}) async {
+    if (_locating) return;
+    setState(() => _locating = true);
+    final result = await CustomerLocationService.currentPosition(
+      requestIfDenied: true,
+    );
+    if (!mounted) return;
+    setState(() => _locating = false);
+
+    if (result.hasFix) {
+      setState(() {
+        _userFix = result.position;
+        _frameOnUser = true;
+      });
+      _controller.move(result.position!, 13);
+      return;
+    }
+
+    if (!announceFailures) return;
+    final l = context.l10n;
+    final msg = switch (result.outcome) {
+      CustomerLocationOutcome.serviceDisabled => l.mapLocationServicesOff,
+      CustomerLocationOutcome.permissionDenied ||
+      CustomerLocationOutcome.permissionDeniedForever =>
+        l.mapLocationPermissionDenied,
+      _ => l.mapLocationUnavailable,
+    };
+    LuxSnackBar.show(context, message: msg);
+  }
+
+  void _recenterOnDestination() {
+    setState(() {
+      _frameOnUser = false;
+      _fitDone = false;
+    });
+    _fitToPlacesOnce();
   }
 
   List<LatLng> get _routePoints {
@@ -269,6 +362,29 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                     ),
                   MarkerLayer(
                     markers: [
+                      if (_userFix != null)
+                        Marker(
+                          point: _userFix!,
+                          width: 28,
+                          height: 28,
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF2563EB),
+                              shape: BoxShape.circle,
+                              border: Border.all(
+                                color: Colors.white,
+                                width: 3,
+                              ),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: const Color(0xFF2563EB)
+                                      .withValues(alpha: 0.45),
+                                  blurRadius: 10,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       if (widget.showOrlandoHub)
                         Marker(
                           point: widget.hubCenter,
@@ -364,34 +480,45 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                 ],
               ),
             ),
-            if (widget.onExpandTap != null)
-              Positioned(
-                top: 10,
-                right: 10,
-                child: Tooltip(
-                  message: context.l10n.mapExpandMap,
-                  child: Material(
-                    color: tokens.isLight
-                        ? tokens.bg.withValues(alpha: 0.92)
-                        : const Color(0xFF1C1917).withValues(alpha: 0.88),
-                    elevation: 2,
-                    shadowColor: Colors.black26,
-                    borderRadius: BorderRadius.circular(10),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(10),
-                      onTap: widget.onExpandTap,
-                      child: Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: Icon(
-                          Icons.fullscreen_rounded,
-                          size: 22,
-                          color: tokens.textPrimary,
-                        ),
+            Positioned(
+              top: 10,
+              right: 10,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  if (widget.onExpandTap != null)
+                    _MapChromeButton(
+                      tooltip: context.l10n.mapExpandMap,
+                      icon: Icons.fullscreen_rounded,
+                      tokens: tokens,
+                      onTap: widget.onExpandTap!,
+                    ),
+                  if (widget.showMyLocationControl) ...[
+                    if (widget.onExpandTap != null) const SizedBox(height: 8),
+                    _MapChromeButton(
+                      tooltip: context.l10n.mapMyLocation,
+                      icon: _locating
+                          ? Icons.hourglass_top_rounded
+                          : Icons.my_location_rounded,
+                      tokens: tokens,
+                      accent: _frameOnUser,
+                      onTap: () => unawaited(
+                        _recenterOnUser(announceFailures: true),
                       ),
                     ),
-                  ),
-                ),
+                    if (_frameOnUser) ...[
+                      const SizedBox(height: 8),
+                      _MapChromeButton(
+                        tooltip: context.l10n.mapShowDestination,
+                        icon: Icons.holiday_village_outlined,
+                        tokens: tokens,
+                        onTap: _recenterOnDestination,
+                      ),
+                    ],
+                  ],
+                ],
               ),
+            ),
           ],
         ),
       ),
@@ -406,6 +533,49 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
         MapMoodLayer.gems => const Color(0xFFC4B5A0),
         MapMoodLayer.all => tokens.accent,
       };
+}
+
+class _MapChromeButton extends StatelessWidget {
+  const _MapChromeButton({
+    required this.tooltip,
+    required this.icon,
+    required this.tokens,
+    required this.onTap,
+    this.accent = false,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final LuxThemeTokens tokens;
+  final VoidCallback onTap;
+  final bool accent;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: tokens.isLight
+            ? tokens.bg.withValues(alpha: 0.92)
+            : const Color(0xFF1C1917).withValues(alpha: 0.88),
+        elevation: 2,
+        shadowColor: Colors.black26,
+        borderRadius: BorderRadius.circular(10),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(10),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Icon(
+              icon,
+              size: 22,
+              color: accent ? tokens.accent : tokens.textPrimary,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
 class _PlaceMarker extends StatelessWidget {

@@ -331,6 +331,270 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moreCardWeatherSub => '预测日指导';
 
   @override
+  String get savingsCenterTitle => '优惠中心';
+
+  @override
+  String get savingsCenterBrowse => '浏览';
+
+  @override
+  String get savingsCenterMySavings => '我的优惠';
+
+  @override
+  String get savingsCenterEyebrow => '优惠中心';
+
+  @override
+  String savingsCenterLiveUpdated(String when, String source) {
+    return '实时优惠 · 更新于 $when · $source';
+  }
+
+  @override
+  String get savingsCenterPullToRefresh => '下拉刷新已验证优惠';
+
+  @override
+  String get savingsCenterRefreshIssue => '刷新失败 — 显示上次已知优惠';
+
+  @override
+  String get savingsCenterEmptyFilter => '此筛选暂无面向顾客的已验证优惠。Luxora 仍在研究官方促销。';
+
+  @override
+  String savingsCenterPotentialConfirmed(int count, String amount) {
+    return '已保存优惠：$count · 您确认节省：$amount（与估算分开）';
+  }
+
+  @override
+  String get savingsCenterExpiringSoon => '即将到期';
+
+  @override
+  String get savingsCenterExpiresSoon => '即将到期';
+
+  @override
+  String get savingsCenterSavedForTrips => '行程收藏';
+
+  @override
+  String get savingsCenterSaveHint => '从浏览或礼宾保存优惠，即可在此集中查看。';
+
+  @override
+  String get savingsCenterSummaryDownloaded => '已下载摘要';
+
+  @override
+  String get savingsCenterCouponDownloaded => '已下载优惠券';
+
+  @override
+  String get savingsCenterRedeemed => '已兑换';
+
+  @override
+  String savingsCenterConfirmedUsd(String amount) {
+    return '已确认 $amount';
+  }
+
+  @override
+  String get savingsFilterAll => '全部';
+
+  @override
+  String get savingsFilterNearby => '附近';
+
+  @override
+  String get savingsFilterAccommodation => '住宿';
+
+  @override
+  String get savingsFilterDining => '餐厅';
+
+  @override
+  String get savingsFilterAttractions => '景点';
+
+  @override
+  String get savingsFilterRecreation => '休闲娱乐';
+
+  @override
+  String get savingsFilterEntertainment => '演出娱乐';
+
+  @override
+  String get savingsFilterTransport => '交通';
+
+  @override
+  String get savingsFilterShopping => '购物';
+
+  @override
+  String get savingsFilterFamily => '亲子';
+
+  @override
+  String get savingsFilterFree => '免费';
+
+  @override
+  String get savingsFilterEligibility => '资格限制';
+
+  @override
+  String get savingsFilterNew => '最新';
+
+  @override
+  String get savingsFilterExpiring => '即将到期';
+
+  @override
+  String get savingsOfferSave => '保存优惠';
+
+  @override
+  String get savingsOfferSaved => '已保存';
+
+  @override
+  String get savingsOfferOpenBooking => '打开官方链接';
+
+  @override
+  String get savingsOfferDirections => '路线';
+
+  @override
+  String get savingsOfferAddItinerary => '加入行程';
+
+  @override
+  String get savingsOfferShare => '分享';
+
+  @override
+  String get savingsOfferDownloadCoupon => '下载优惠券';
+
+  @override
+  String get savingsOfferDownloadSummary => '下载摘要';
+
+  @override
+  String get savingsOfferMarkRedeemed => '标记已兑换';
+
+  @override
+  String get savingsOfferLinkedItinerary => '已关联到行程规划';
+
+  @override
+  String get savingsOfferSummarySaved => '已保存信息摘要（非商家优惠券）';
+
+  @override
+  String get savingsOfferCouponSaved => '已下载商家优惠券';
+
+  @override
+  String get savingsOfferMarkedRedeemed => '已标记兑换';
+
+  @override
+  String get savingsOfferConfirmSavingsTitle => '确认节省金额（可选）';
+
+  @override
+  String get savingsOfferConfirmSavingsHint => '您实际节省的美元金额';
+
+  @override
+  String get savingsOfferSkip => '跳过';
+
+  @override
+  String get savingsOfferSaveAction => '保存';
+
+  @override
+  String get savingsOfferPromoCopied => '优惠码已复制';
+
+  @override
+  String get savingsOfferCopyCode => '复制代码';
+
+  @override
+  String savingsOfferCodeLabel(String code) {
+    return '代码：$code';
+  }
+
+  @override
+  String savingsOfferEligibilityConfirm(String detail) {
+    return '资格：$detail — 领取前请确认';
+  }
+
+  @override
+  String savingsOfferEligibility(String detail) {
+    return '资格：$detail';
+  }
+
+  @override
+  String savingsOfferBlackouts(String detail) {
+    return '限制日期：$detail';
+  }
+
+  @override
+  String savingsOfferExpires(String when) {
+    return '有效期至 $when';
+  }
+
+  @override
+  String savingsOfferVerified(String when) {
+    return '验证于 $when';
+  }
+
+  @override
+  String get savingsOfferMerchantConfirmed => '商家已确认';
+
+  @override
+  String get savingsOfferPermanentAmenity => '长期福利（非促销折扣）';
+
+  @override
+  String get savingsOfferMerchantCouponAvailable => '提供商家授权优惠券材料';
+
+  @override
+  String get savingsOfferInformationalSummary => '信息摘要 — 非商家签发优惠券';
+
+  @override
+  String get mapMyLocation => '我的位置';
+
+  @override
+  String get mapShowDestination => '显示目的地';
+
+  @override
+  String get mapLocationServicesOff => '定位服务已关闭。目的地图仍可使用。';
+
+  @override
+  String get mapLocationPermissionDenied => '已拒绝定位权限。目的地图仍可使用。';
+
+  @override
+  String get mapLocationUnavailable => '无法获取位置。目的地图仍可使用。';
+
+  @override
+  String get settingsDeleteAccountTitle => '删除账户与本地数据';
+
+  @override
+  String get settingsDeleteAccountSubtitle => '删除本机行程、已存优惠与偏好。购买可稍后恢复。';
+
+  @override
+  String get settingsDeleteAccountConfirmTitle => '删除您的 Luxora 数据？';
+
+  @override
+  String get settingsDeleteAccountConfirmBody =>
+      '将永久清除本机行程数据、我的优惠与偏好。不会取消 App Store 或 Play 购买。若已登录，云账户删除需另行确认。';
+
+  @override
+  String get settingsDeleteAccountConfirmAction => '删除数据';
+
+  @override
+  String get settingsDeleteAccountDone => '本地数据已删除';
+
+  @override
+  String get settingsPrivacyPolicy => '隐私政策';
+
+  @override
+  String get settingsRestorePurchases => '恢复购买';
+
+  @override
+  String get settingsRestorePurchasesSubtitle => '重新应用此商店账户已购买的目的地解锁';
+
+  @override
+  String get settingsRestorePurchasesDone => '购买已恢复';
+
+  @override
+  String get settingsRestorePurchasesNone => '此商店账户没有可恢复的购买记录';
+
+  @override
+  String get settingsRestorePurchasesFailed => '无法恢复购买，请稍后重试。';
+
+  @override
+  String get cloudTripsDeleteAccount => '删除云账户';
+
+  @override
+  String get cloudTripsDeleteAccountConfirm =>
+      '删除 Luxora 云账户及同步行程？此操作不可撤销。商店购买独立，仍可恢复。';
+
+  @override
+  String get cloudTripsDeleteAccountDone => '云账户已删除';
+
+  @override
+  String get cloudTripsDeleteAccountPartial =>
+      '已删除同步行程并退出登录。完整身份删除需要 delete_own_account 数据库函数 — 若仍可登录请联系支持。';
+
+  @override
   String get moreCardProfileTitle => '行程简介';
 
   @override
@@ -4585,4 +4849,273 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardNeedChoiceHint => '请至少选择一项后再继续。';
+}
+
+/// The translations for Chinese, using the Han script (`zh_Hant`).
+class AppLocalizationsZhHant extends AppLocalizationsZh {
+  AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get savingsCenterTitle => '優惠中心';
+
+  @override
+  String get savingsCenterBrowse => '瀏覽';
+
+  @override
+  String get savingsCenterMySavings => '我的優惠';
+
+  @override
+  String get savingsCenterEyebrow => '優惠中心';
+
+  @override
+  String savingsCenterLiveUpdated(String when, String source) {
+    return '即時優惠 · 更新於 $when · $source';
+  }
+
+  @override
+  String get savingsCenterPullToRefresh => '下拉重新整理已驗證優惠';
+
+  @override
+  String get savingsCenterRefreshIssue => '重新整理失敗 — 顯示上次已知優惠';
+
+  @override
+  String get savingsCenterEmptyFilter => '此篩選暫無面向顧客的已驗證優惠。Luxora 仍在研究官方促銷。';
+
+  @override
+  String savingsCenterPotentialConfirmed(int count, String amount) {
+    return '已儲存優惠：$count · 您確認節省：$amount（與估算分開）';
+  }
+
+  @override
+  String get savingsCenterExpiringSoon => '即將到期';
+
+  @override
+  String get savingsCenterExpiresSoon => '即將到期';
+
+  @override
+  String get savingsCenterSavedForTrips => '行程收藏';
+
+  @override
+  String get savingsCenterSaveHint => '从瀏覽或礼宾儲存優惠，即可在此集中查看。';
+
+  @override
+  String get savingsCenterSummaryDownloaded => '已下載摘要';
+
+  @override
+  String get savingsCenterCouponDownloaded => '已下載優惠券';
+
+  @override
+  String get savingsCenterRedeemed => '已兌換';
+
+  @override
+  String savingsCenterConfirmedUsd(String amount) {
+    return '已確認 $amount';
+  }
+
+  @override
+  String get savingsFilterAll => '全部';
+
+  @override
+  String get savingsFilterNearby => '附近';
+
+  @override
+  String get savingsFilterAccommodation => '住宿';
+
+  @override
+  String get savingsFilterDining => '餐廳';
+
+  @override
+  String get savingsFilterAttractions => '景點';
+
+  @override
+  String get savingsFilterRecreation => '休閒娛樂';
+
+  @override
+  String get savingsFilterEntertainment => '演出娛樂';
+
+  @override
+  String get savingsFilterTransport => '交通';
+
+  @override
+  String get savingsFilterShopping => '購物';
+
+  @override
+  String get savingsFilterFamily => '親子';
+
+  @override
+  String get savingsFilterFree => '免費';
+
+  @override
+  String get savingsFilterEligibility => '資格限制';
+
+  @override
+  String get savingsFilterNew => '最新';
+
+  @override
+  String get savingsFilterExpiring => '即將到期';
+
+  @override
+  String get savingsOfferSave => '儲存優惠';
+
+  @override
+  String get savingsOfferSaved => '已儲存';
+
+  @override
+  String get savingsOfferOpenBooking => '開啟官方連結';
+
+  @override
+  String get savingsOfferDirections => '路線';
+
+  @override
+  String get savingsOfferAddItinerary => '加入行程';
+
+  @override
+  String get savingsOfferShare => '分享';
+
+  @override
+  String get savingsOfferDownloadCoupon => '下載優惠券';
+
+  @override
+  String get savingsOfferDownloadSummary => '下載摘要';
+
+  @override
+  String get savingsOfferMarkRedeemed => '标记已兌換';
+
+  @override
+  String get savingsOfferLinkedItinerary => '已關聯到行程規劃';
+
+  @override
+  String get savingsOfferSummarySaved => '已儲存信息摘要（非商家优惠券）';
+
+  @override
+  String get savingsOfferCouponSaved => '已下載商家優惠券';
+
+  @override
+  String get savingsOfferMarkedRedeemed => '已標記兌換';
+
+  @override
+  String get savingsOfferConfirmSavingsTitle => '確認節省金額（可選）';
+
+  @override
+  String get savingsOfferConfirmSavingsHint => '您實際節省的美元金額';
+
+  @override
+  String get savingsOfferSkip => '跳過';
+
+  @override
+  String get savingsOfferSaveAction => '儲存';
+
+  @override
+  String get savingsOfferPromoCopied => '優惠碼已複製';
+
+  @override
+  String get savingsOfferCopyCode => '複製代碼';
+
+  @override
+  String savingsOfferCodeLabel(String code) {
+    return '代碼：$code';
+  }
+
+  @override
+  String savingsOfferEligibilityConfirm(String detail) {
+    return '資格：$detail — 領取前請確認';
+  }
+
+  @override
+  String savingsOfferEligibility(String detail) {
+    return '資格：$detail';
+  }
+
+  @override
+  String savingsOfferBlackouts(String detail) {
+    return '限制日期：$detail';
+  }
+
+  @override
+  String savingsOfferExpires(String when) {
+    return '有效期至 $when';
+  }
+
+  @override
+  String savingsOfferVerified(String when) {
+    return '驗證於 $when';
+  }
+
+  @override
+  String get savingsOfferMerchantConfirmed => '商家已確認';
+
+  @override
+  String get savingsOfferPermanentAmenity => '長期福利（非促銷折扣）';
+
+  @override
+  String get savingsOfferMerchantCouponAvailable => '提供商家授權優惠券材料';
+
+  @override
+  String get savingsOfferInformationalSummary => '資訊摘要 — 非商家簽發優惠券';
+
+  @override
+  String get mapMyLocation => '我的位置';
+
+  @override
+  String get mapShowDestination => '顯示目的地';
+
+  @override
+  String get mapLocationServicesOff => '定位服務已關閉。目的地圖仍可使用。';
+
+  @override
+  String get mapLocationPermissionDenied => '已拒絕定位權限。目的地圖仍可使用。';
+
+  @override
+  String get mapLocationUnavailable => '無法取得位置。目的地圖仍可使用。';
+
+  @override
+  String get settingsDeleteAccountTitle => '刪除帳戶與本機資料';
+
+  @override
+  String get settingsDeleteAccountSubtitle => '刪除本機行程、已存優惠與偏好。購買可稍後還原。';
+
+  @override
+  String get settingsDeleteAccountConfirmTitle => '刪除您的 Luxora 資料？';
+
+  @override
+  String get settingsDeleteAccountConfirmBody =>
+      '将永久清除本机行程数据、我的優惠与偏好。不会取消 App Store 或 Play 购买。若已登录，云账户删除需另行确认。';
+
+  @override
+  String get settingsDeleteAccountConfirmAction => '刪除資料';
+
+  @override
+  String get settingsDeleteAccountDone => '本機資料已刪除';
+
+  @override
+  String get settingsPrivacyPolicy => '隱私權政策';
+
+  @override
+  String get settingsRestorePurchases => '還原購買';
+
+  @override
+  String get settingsRestorePurchasesSubtitle => '重新套用此商店帳戶已購買的目的地解鎖';
+
+  @override
+  String get settingsRestorePurchasesDone => '購買已還原';
+
+  @override
+  String get settingsRestorePurchasesNone => '此商店帳戶沒有可還原的購買紀錄';
+
+  @override
+  String get settingsRestorePurchasesFailed => '无法還原購買，请稍后重试。';
+
+  @override
+  String get cloudTripsDeleteAccount => '刪除雲端帳戶';
+
+  @override
+  String get cloudTripsDeleteAccountConfirm =>
+      '刪除 Luxora 雲端帳戶及同步行程？此操作無法復原。商店購買獨立，仍可還原。';
+
+  @override
+  String get cloudTripsDeleteAccountDone => '雲端帳戶已刪除';
+
+  @override
+  String get cloudTripsDeleteAccountPartial =>
+      '已刪除同步行程並登出。完整身分刪除需要 delete_own_account 資料庫函式 — 若仍可登入請聯絡支援。';
 }

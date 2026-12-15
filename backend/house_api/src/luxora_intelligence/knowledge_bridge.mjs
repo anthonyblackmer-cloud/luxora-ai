@@ -20,6 +20,7 @@ import {
   loadCatalogTitles,
 } from "./catalog_index.mjs";
 import { lookupVerifiedGeoAnchor } from "./verified_geo_anchors.mjs";
+import { resolveGeoAnchor } from "./geo_resolution.mjs";
 import { classifyCandidateStatus } from "./candidate_quality.mjs";
 
 const DEFAULT_UNSPLASH = "7zLvXcOcu74"; // Lake Eola card — neutral Orlando nature
@@ -52,7 +53,7 @@ function slugify(s) {
     .slice(0, 72);
 }
 
-function experienceCoords(exp, cityId = null) {
+export function experienceCoords(exp, cityId = null) {
   const lat =
     Number(exp.geo?.lat) ||
     Number(exp.profile?.geo?.lat) ||
@@ -79,15 +80,16 @@ function experienceCoords(exp, cityId = null) {
       catalogId: catalog.id || null,
     };
   }
-  const anchor = lookupVerifiedGeoAnchor(exp.name, {
-    cityId: cityId || exp.cityId || exp.city_id || null,
-  });
+  const city = cityId || exp.cityId || exp.city_id || null;
+  const anchor =
+    resolveGeoAnchor(exp.name, { cityId: city }) ||
+    lookupVerifiedGeoAnchor(exp.name, { cityId: city });
   if (anchor) {
     return {
       lat: anchor.lat,
       lng: anchor.lng,
       location: anchor.location,
-      coordSource: "verified_geo_anchor",
+      coordSource: anchor.coordSource || "verified_geo_anchor",
       provenance: anchor.provenance,
       sourceUrl: anchor.sourceUrl,
     };

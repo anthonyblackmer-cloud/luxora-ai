@@ -1,0 +1,86 @@
+{
+  "id": "luxora_savings_intelligence_v1",
+  "title": "Luxora Savings Intelligence",
+  "status": "active",
+  "authorized_at": "2026-12-14",
+  "extends": ["ticket_price_worker", "ticket_deals_store", "luxora_intelligence_center_v1"],
+  "does_not_create": ["parallel_savings_worker", "parallel_customer_nav", "paid_promo_apis"],
+  "report_schema": "luxora_savings_intelligence_report_v2",
+  "lanes": [
+    "lifetime_discoveries",
+    "verified_active",
+    "unverified_candidate",
+    "historical",
+    "expired",
+    "rejected"
+  ],
+  "surfaces": {
+    "ic_tab": "Savings Intelligence on /v1/intelligence/center",
+    "apis": [
+      "/v1/intelligence/center/savings",
+      "/v1/intelligence/center/savings/customer-facing",
+      "/v1/intelligence/center/savings/offer/:id",
+      "/v1/intelligence/center/trip-savings-summary",
+      "/v1/ticket-deals/deals_{city}.json"
+    ],
+    "customer": [
+      "Smart Ticket Savings",
+      "ConciergeTicketSync",
+      "trip savings summary",
+      "concierge savingsOpportunities",
+      "ConciergeOfferCard interactive cards (all Savings categories)",
+      "SavedOffersStore",
+      "privacy-safe knowledge_deficiencies → research priorities",
+      "itinerary tripSavingsSummary"
+    ],
+    "modules": [
+      "savings_intelligence.mjs",
+      "savings_merchant_discovery.mjs",
+      "savings_merchant_research_queue.mjs",
+      "savings_orlando_evaluation.mjs",
+      "ticket_price_worker.mjs"
+    ]
+  },
+  "honesty": [
+    "Never fabricate prices, promo codes, availability, or savings",
+    "Do not calculate savings against an unverified reference price",
+    "Distinguish lifetime / verified_active / unverified / historical / expired / rejected",
+    "Customer-facing verified $ excludes unverified, historical, expired, rejected, customerFacing:false",
+    "Research-only estimated price deltas are not customer claims",
+    "Never assume eligibility for restricted discounts",
+    "Preserve up-to on percentage offers",
+    "Permanent free amenities are customer value but not promotional discount stats",
+    "Offer volume is not customer value",
+    "No affiliate without founder authorization",
+    "No paid APIs without founder authorization",
+    "No arbitrary offer quotas to inflate dashboard stats"
+  ],
+  "offer_kinds": [
+    "verified_monetary_discount",
+    "verified_percentage_discount",
+    "verified_complimentary_benefit",
+    "verified_promotional_package",
+    "verified_selection_dependent",
+    "eligibility_restricted_offer",
+    "permanent_free_amenity",
+    "free_experience",
+    "official_standard_pricing",
+    "unverified_promotional_candidate"
+  ],
+  "scheduling": {
+    "comprehensive_interval_hours": 24,
+    "lightweight_interval_hours": 6,
+    "lightweight_scope": "maintenance + merchant-relations draft refresh; same store"
+  },
+  "merchant_relations": {
+    "handoff_from_online_research_gaps": true,
+    "autonomous_send": false,
+    "founder_approval_required": true
+  },
+  "geo_allocation": "deficiency-first fair rotation across research-eligible destinations; customer-demand boost from privacy-safe knowledge_deficiencies; deep discovery subset per cycle",
+  "merchant_probe_allocation": "resource-aware persistent merchant_research_queue replaces fixed maxMerchants; category-balanced within budget; leftovers retained",
+  "auto_enroll": "UI-supported destinations enroll into ticket deals store via ensureCityEnrolled",
+  "research_never_complete": true,
+  "continuation_record": "docs/engineering-memory/records/luxora-savings-intelligence-continuation-2026-12-15.md",
+  "merchant_direct_mr_class_record": "docs/engineering-memory/records/luxora-savings-merchant-direct-mr-class-2026-12-14.md"
+}

@@ -20,6 +20,7 @@ import 'package:luxora_ai/services/florida_keys_concierge_service.dart';
 import 'package:luxora_ai/services/miami_concierge_service.dart';
 import 'package:luxora_ai/services/tampa_bay_concierge_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
+import 'package:luxora_ai/services/review_prompt_service.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
 import 'package:luxora_ai/util/place_distance.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -250,6 +251,11 @@ class _SaveButton extends StatelessWidget {
         behavior: SnackBarBehavior.floating,
       ),
     );
+    if (nowSaved) {
+      // Engagement beat after a calm save — no interruption mid-toggle.
+      // ignore: unawaited_futures
+      ReviewPromptService.recordPlaceSaved();
+    }
   }
 
   @override

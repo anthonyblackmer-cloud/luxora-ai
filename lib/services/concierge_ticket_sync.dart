@@ -28,11 +28,26 @@ abstract final class ConciergeTicketSync {
     'deal',
     'deals',
     'discount',
+    'discounts',
     'discounted',
+    'coupon',
+    'coupons',
+    'promo',
+    'promos',
+    'special',
+    'specials',
     'cheaper',
+    'inexpensive',
     'best price',
     'lowest price',
     'save money',
+    'savings',
+    'free admission',
+    'free activities',
+    'mini golf',
+    'miniature golf',
+    'bed and breakfast',
+    'b&b',
     'link',
     'book',
     'booking',
@@ -43,9 +58,51 @@ abstract final class ConciergeTicketSync {
     'reseller',
   ];
 
+  /// Experience discussion that should trigger proactive savings lookup.
+  static const _proactiveExperienceKeywords = [
+    'restaurant',
+    'restaurants',
+    'dining',
+    'dinner',
+    'lunch',
+    'brunch',
+    'hotel',
+    'hotels',
+    'lodging',
+    'stay',
+    'b&b',
+    'bed and breakfast',
+    'attraction',
+    'attractions',
+    'museum',
+    'zoo',
+    'aquarium',
+    'activity',
+    'activities',
+    'things to do',
+    'mini golf',
+    'theme park',
+  ];
+
   static bool wantsTicketHelp(String message) {
     final lower = message.toLowerCase();
-    return _ticketKeywords.any(lower.contains);
+    return _ticketKeywords.any(lower.contains) ||
+        wantsProactiveSavings(lower);
+  }
+
+  static bool wantsProactiveSavings(String message) {
+    final lower = message.toLowerCase();
+    if (_proactiveExperienceKeywords.every((k) => !lower.contains(k))) {
+      return false;
+    }
+    // Avoid interrupting pure logistics questions.
+    if (RegExp(
+      r'\b(weather|traffic|how (do|does|to) get|what time|hours|directions)\b',
+      caseSensitive: false,
+    ).hasMatch(lower)) {
+      return false;
+    }
+    return true;
   }
 
   static List<TicketDeal> dealsFor({

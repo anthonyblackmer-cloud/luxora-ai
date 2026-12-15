@@ -116,6 +116,7 @@ abstract class AppLocalizations {
     Locale('ru'),
     Locale('tr'),
     Locale('zh'),
+    Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant'),
   ];
 
   /// No description provided for @appTitle.
@@ -733,7 +734,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreCardTicketsSub.
   ///
   /// In en, this message translates to:
-  /// **'Compare authorized partner savings'**
+  /// **'Verified offers, coupons, and My Savings'**
   String get moreCardTicketsSub;
 
   /// No description provided for @moreCardWeatherSub.
@@ -741,6 +742,492 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forecast-aware day guidance'**
   String get moreCardWeatherSub;
+
+  /// No description provided for @savingsCenterTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings Center'**
+  String get savingsCenterTitle;
+
+  /// No description provided for @savingsCenterBrowse.
+  ///
+  /// In en, this message translates to:
+  /// **'Browse'**
+  String get savingsCenterBrowse;
+
+  /// No description provided for @savingsCenterMySavings.
+  ///
+  /// In en, this message translates to:
+  /// **'My Savings'**
+  String get savingsCenterMySavings;
+
+  /// No description provided for @savingsCenterEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'SAVINGS CENTER'**
+  String get savingsCenterEyebrow;
+
+  /// No description provided for @savingsCenterLiveUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Live offers · updated {when} · {source}'**
+  String savingsCenterLiveUpdated(String when, String source);
+
+  /// No description provided for @savingsCenterPullToRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull to refresh live verified offers'**
+  String get savingsCenterPullToRefresh;
+
+  /// No description provided for @savingsCenterRefreshIssue.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh issue — showing last known offers'**
+  String get savingsCenterRefreshIssue;
+
+  /// No description provided for @savingsCenterEmptyFilter.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.'**
+  String get savingsCenterEmptyFilter;
+
+  /// No description provided for @savingsCenterPotentialConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)'**
+  String savingsCenterPotentialConfirmed(int count, String amount);
+
+  /// No description provided for @savingsCenterExpiringSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring soon'**
+  String get savingsCenterExpiringSoon;
+
+  /// No description provided for @savingsCenterExpiresSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires soon'**
+  String get savingsCenterExpiresSoon;
+
+  /// No description provided for @savingsCenterSavedForTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved for trips'**
+  String get savingsCenterSavedForTrips;
+
+  /// No description provided for @savingsCenterSaveHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Save offers from Browse or Concierge to collect them here.'**
+  String get savingsCenterSaveHint;
+
+  /// No description provided for @savingsCenterSummaryDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary downloaded'**
+  String get savingsCenterSummaryDownloaded;
+
+  /// No description provided for @savingsCenterCouponDownloaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon downloaded'**
+  String get savingsCenterCouponDownloaded;
+
+  /// No description provided for @savingsCenterRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeemed'**
+  String get savingsCenterRedeemed;
+
+  /// No description provided for @savingsCenterConfirmedUsd.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed {amount}'**
+  String savingsCenterConfirmedUsd(String amount);
+
+  /// No description provided for @savingsFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get savingsFilterAll;
+
+  /// No description provided for @savingsFilterNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get savingsFilterNearby;
+
+  /// No description provided for @savingsFilterAccommodation.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays / B&B'**
+  String get savingsFilterAccommodation;
+
+  /// No description provided for @savingsFilterDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Restaurants'**
+  String get savingsFilterDining;
+
+  /// No description provided for @savingsFilterAttractions.
+  ///
+  /// In en, this message translates to:
+  /// **'Attractions'**
+  String get savingsFilterAttractions;
+
+  /// No description provided for @savingsFilterRecreation.
+  ///
+  /// In en, this message translates to:
+  /// **'Mini golf / recreation'**
+  String get savingsFilterRecreation;
+
+  /// No description provided for @savingsFilterEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'Entertainment'**
+  String get savingsFilterEntertainment;
+
+  /// No description provided for @savingsFilterTransport.
+  ///
+  /// In en, this message translates to:
+  /// **'Transport'**
+  String get savingsFilterTransport;
+
+  /// No description provided for @savingsFilterShopping.
+  ///
+  /// In en, this message translates to:
+  /// **'Shopping'**
+  String get savingsFilterShopping;
+
+  /// No description provided for @savingsFilterFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get savingsFilterFamily;
+
+  /// No description provided for @savingsFilterFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get savingsFilterFree;
+
+  /// No description provided for @savingsFilterEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligibility'**
+  String get savingsFilterEligibility;
+
+  /// No description provided for @savingsFilterNew.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get savingsFilterNew;
+
+  /// No description provided for @savingsFilterExpiring.
+  ///
+  /// In en, this message translates to:
+  /// **'Expiring'**
+  String get savingsFilterExpiring;
+
+  /// No description provided for @savingsOfferSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Save offer'**
+  String get savingsOfferSave;
+
+  /// No description provided for @savingsOfferSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved'**
+  String get savingsOfferSaved;
+
+  /// No description provided for @savingsOfferOpenBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Open booking link'**
+  String get savingsOfferOpenBooking;
+
+  /// No description provided for @savingsOfferDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get savingsOfferDirections;
+
+  /// No description provided for @savingsOfferAddItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to itinerary'**
+  String get savingsOfferAddItinerary;
+
+  /// No description provided for @savingsOfferShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get savingsOfferShare;
+
+  /// No description provided for @savingsOfferDownloadCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'Download coupon'**
+  String get savingsOfferDownloadCoupon;
+
+  /// No description provided for @savingsOfferDownloadSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Download summary'**
+  String get savingsOfferDownloadSummary;
+
+  /// No description provided for @savingsOfferMarkRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark redeemed'**
+  String get savingsOfferMarkRedeemed;
+
+  /// No description provided for @savingsOfferLinkedItinerary.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer linked for itinerary planning'**
+  String get savingsOfferLinkedItinerary;
+
+  /// No description provided for @savingsOfferSummarySaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Informational summary saved (not a merchant coupon)'**
+  String get savingsOfferSummarySaved;
+
+  /// No description provided for @savingsOfferCouponSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant coupon downloaded'**
+  String get savingsOfferCouponSaved;
+
+  /// No description provided for @savingsOfferMarkedRedeemed.
+  ///
+  /// In en, this message translates to:
+  /// **'Marked redeemed'**
+  String get savingsOfferMarkedRedeemed;
+
+  /// No description provided for @savingsOfferConfirmSavingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm savings (optional)'**
+  String get savingsOfferConfirmSavingsTitle;
+
+  /// No description provided for @savingsOfferConfirmSavingsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'USD you actually saved'**
+  String get savingsOfferConfirmSavingsHint;
+
+  /// No description provided for @savingsOfferSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get savingsOfferSkip;
+
+  /// No description provided for @savingsOfferSaveAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get savingsOfferSaveAction;
+
+  /// No description provided for @savingsOfferPromoCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Promo code copied'**
+  String get savingsOfferPromoCopied;
+
+  /// No description provided for @savingsOfferCopyCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy code'**
+  String get savingsOfferCopyCode;
+
+  /// No description provided for @savingsOfferCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code: {code}'**
+  String savingsOfferCodeLabel(String code);
+
+  /// No description provided for @savingsOfferEligibilityConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligibility: {detail} — confirm before claiming'**
+  String savingsOfferEligibilityConfirm(String detail);
+
+  /// No description provided for @savingsOfferEligibility.
+  ///
+  /// In en, this message translates to:
+  /// **'Eligibility: {detail}'**
+  String savingsOfferEligibility(String detail);
+
+  /// No description provided for @savingsOfferBlackouts.
+  ///
+  /// In en, this message translates to:
+  /// **'Blackouts: {detail}'**
+  String savingsOfferBlackouts(String detail);
+
+  /// No description provided for @savingsOfferExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'Expires {when}'**
+  String savingsOfferExpires(String when);
+
+  /// No description provided for @savingsOfferVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified {when}'**
+  String savingsOfferVerified(String when);
+
+  /// No description provided for @savingsOfferMerchantConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant-confirmed'**
+  String get savingsOfferMerchantConfirmed;
+
+  /// No description provided for @savingsOfferPermanentAmenity.
+  ///
+  /// In en, this message translates to:
+  /// **'Permanent amenity (not a promotional discount)'**
+  String get savingsOfferPermanentAmenity;
+
+  /// No description provided for @savingsOfferMerchantCouponAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Merchant-authorized coupon materials available'**
+  String get savingsOfferMerchantCouponAvailable;
+
+  /// No description provided for @savingsOfferInformationalSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Informational offer summary available — not a merchant-issued coupon'**
+  String get savingsOfferInformationalSummary;
+
+  /// No description provided for @mapMyLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get mapMyLocation;
+
+  /// No description provided for @mapShowDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'Show destination'**
+  String get mapShowDestination;
+
+  /// No description provided for @mapLocationServicesOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are off. Destination map still works.'**
+  String get mapLocationServicesOff;
+
+  /// No description provided for @mapLocationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied. Destination map still works.'**
+  String get mapLocationPermissionDenied;
+
+  /// No description provided for @mapLocationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not get your location. Destination map still works.'**
+  String get mapLocationUnavailable;
+
+  /// No description provided for @settingsDeleteAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account & local data'**
+  String get settingsDeleteAccountTitle;
+
+  /// No description provided for @settingsDeleteAccountSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Removes trips, saved offers, and preferences from this device. Purchases can be restored later.'**
+  String get settingsDeleteAccountSubtitle;
+
+  /// No description provided for @settingsDeleteAccountConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your Luxora data?'**
+  String get settingsDeleteAccountConfirmTitle;
+
+  /// No description provided for @settingsDeleteAccountConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.'**
+  String get settingsDeleteAccountConfirmBody;
+
+  /// No description provided for @settingsDeleteAccountConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete data'**
+  String get settingsDeleteAccountConfirmAction;
+
+  /// No description provided for @settingsDeleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Local data deleted'**
+  String get settingsDeleteAccountDone;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get settingsRestorePurchases;
+
+  /// No description provided for @settingsRestorePurchasesSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Re-apply city unlocks you already bought on this store account'**
+  String get settingsRestorePurchasesSubtitle;
+
+  /// No description provided for @settingsRestorePurchasesDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Purchases restored'**
+  String get settingsRestorePurchasesDone;
+
+  /// No description provided for @settingsRestorePurchasesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No prior purchases found for this store account'**
+  String get settingsRestorePurchasesNone;
+
+  /// No description provided for @settingsRestorePurchasesFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore purchases. Try again later.'**
+  String get settingsRestorePurchasesFailed;
+
+  /// No description provided for @cloudTripsDeleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete cloud account'**
+  String get cloudTripsDeleteAccount;
+
+  /// No description provided for @cloudTripsDeleteAccountConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.'**
+  String get cloudTripsDeleteAccountConfirm;
+
+  /// No description provided for @cloudTripsDeleteAccountDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Cloud account deleted'**
+  String get cloudTripsDeleteAccountDone;
+
+  /// No description provided for @cloudTripsDeleteAccountPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.'**
+  String get cloudTripsDeleteAccountPartial;
 
   /// No description provided for @moreCardProfileTitle.
   ///
@@ -2238,7 +2725,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardThemeParksOccasionHint.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Orlando to reveal Disney & Universal theme-park occasions below.'**
+  /// **'Unlock Orlando to reveal Disney & Universal theme-park occasions (included with the Orlando city pack).'**
   String get onboardThemeParksOccasionHint;
 
   /// No description provided for @occasionGeneral.
@@ -4301,7 +4788,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardCityUnlockNote.
   ///
   /// In en, this message translates to:
-  /// **'Each destination has its own concierge unlock — one-time purchase per city. Orlando theme parks are one add-on pack (Disney & Universal together).'**
+  /// **'Each destination has its own concierge unlock — one-time purchase per city. Unlocking Orlando includes Disney World and Universal Orlando theme-park guidance.'**
   String get onboardCityUnlockNote;
 
   /// No description provided for @landingCityLabel.
@@ -4331,7 +4818,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallUnifiedPriceBody.
   ///
   /// In en, this message translates to:
-  /// **'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin & 30A, Las Vegas, and New York City — plus the Disney & Universal pack. One-time purchase each at the same price. No subscription.'**
+  /// **'Orlando, Miami, Florida Keys, Tampa Bay, St. Augustine, Naples, Destin & 30A, Las Vegas, and New York City. One-time purchase per destination at the same price. Orlando includes Disney & Universal guidance. No subscription.'**
   String get paywallUnifiedPriceBody;
 
   /// No description provided for @paywallSelectedPackToday.
@@ -4367,7 +4854,7 @@ abstract class AppLocalizations {
   /// No description provided for @cityPickerThemeParksSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Orlando add-on · Disney & Universal together'**
+  /// **'Included with Orlando · Disney & Universal'**
   String get cityPickerThemeParksSubtitle;
 
   /// No description provided for @onboardStep2Title.
@@ -6309,7 +6796,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallValueStory.
   ///
   /// In en, this message translates to:
-  /// **'Every city pack — including Disney & Universal for Orlando — unlocks for {price}. You\'re getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.'**
+  /// **'Every city pack unlocks for {price}. For Orlando, Disney & Universal guidance is included. You\'re getting the full concierge for {cityName}: itineraries, hidden gems, hotel intel, and unlimited AI guidance.'**
   String paywallValueStory(String cityName, String price);
 
   /// No description provided for @paywallRoiHook.
@@ -6811,19 +7298,19 @@ abstract class AppLocalizations {
   /// No description provided for @paywallOrlandoBaseIncludes.
   ///
   /// In en, this message translates to:
-  /// **'Orlando unlock includes dining, hidden gems, hotels, and non-park experiences. Add the theme park pack for Disney and Universal together.'**
+  /// **'Orlando unlock includes dining, hidden gems, hotels, and Disney & Universal theme-park guidance — no separate park pack required.'**
   String get paywallOrlandoBaseIncludes;
 
   /// No description provided for @paywallAddonThemeParksTitle.
   ///
   /// In en, this message translates to:
-  /// **'Disney & Universal Pack'**
+  /// **'Disney & Universal (included)'**
   String get paywallAddonThemeParksTitle;
 
   /// No description provided for @paywallAddonThemeParksSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Walt Disney World and Universal Orlando — all parks, deals, routes, and crowd intel in one unlock.'**
+  /// **'Walt Disney World and Universal Orlando guidance is included when you unlock Orlando. Legacy add-on purchases still restore if you bought them before.'**
   String get paywallAddonThemeParksSubtitle;
 
   /// No description provided for @paywallUnlockAddon.
@@ -6859,13 +7346,13 @@ abstract class AppLocalizations {
   /// No description provided for @orlandoThemeParksPromptTitle.
   ///
   /// In en, this message translates to:
-  /// **'Unlock Disney & Universal for Orlando?'**
+  /// **'Unlock Orlando for Disney & Universal?'**
   String get orlandoThemeParksPromptTitle;
 
   /// No description provided for @orlandoThemeParksPromptBody.
   ///
   /// In en, this message translates to:
-  /// **'Add the theme park pack for Walt Disney World and Universal Orlando — all parks, ticket deals, routes, and crowd intel in one unlock.'**
+  /// **'Unlock the Orlando city pack to access Walt Disney World and Universal Orlando guidance — parks, ticket deals, routes, and crowd intel are included.'**
   String get orlandoThemeParksPromptBody;
 
   /// No description provided for @orlandoThemeParksPromptUnlock.
@@ -8495,6 +8982,18 @@ class _AppLocalizationsDelegate
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when language+script codes are specified.
+  switch (locale.languageCode) {
+    case 'zh':
+      {
+        switch (locale.scriptCode) {
+          case 'Hant':
+            return AppLocalizationsZhHant();
+        }
+        break;
+      }
+  }
+
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'de':

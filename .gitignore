@@ -51,6 +51,17 @@ app.*.map.json
 # Luxora house API secrets (OPENAI_API_KEY etc.)
 /.local-luxora-server/
 
+# Local scratch / sibling audit worktrees — never ship
+.tmp_bitunix_paper_audit/
+**/key.properties
+**/*.jks
+**/*.keystore
+**/*oauth*token*
+**/credentials.json
+.env
+.env.*
+.tmp_test_out.txt
+
 # Node (house API)
 **/node_modules/
 

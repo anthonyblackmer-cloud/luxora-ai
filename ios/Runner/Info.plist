@@ -24,6 +24,7 @@
 		<string>ru</string>
 		<string>tr</string>
 		<string>zh-Hans</string>
+		<string>zh-Hant</string>
 	</array>
 	<key>CFBundleDisplayName</key>
 	<string>Luxora AI</string>
@@ -51,6 +52,10 @@
 	<string>Luxora uses the microphone so you can talk to your travel concierge.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>Luxora converts your speech to text for concierge conversations.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Luxora uses your location to center the map on you when you choose My location or Nearby. Destination maps work without location access.</string>
+	<key>NSLocationUsageDescription</key>
+	<string>Luxora uses your location to center the map on you when you choose My location or Nearby. Destination maps work without location access.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

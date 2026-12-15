@@ -5,6 +5,7 @@ import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/paywall/paywall_city_offer.dart';
 import 'package:luxora_ai/services/city_pack_entitlement_store.dart';
 import 'package:luxora_ai/services/iap_purchase_service.dart';
+import 'package:luxora_ai/services/orlando_addon_service.dart';
 import 'package:luxora_ai/services/paywall_service.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 
@@ -253,8 +254,8 @@ class _ThemeParksMenuRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final unlocked = CityPackEntitlementStore.instance
-        .hasStoredAddonUnlock(OrlandoAddonCatalog.themeParks);
+    // Theme parks are included with Orlando city unlock (legacy addon still OK).
+    final unlocked = OrlandoAddonService.canAccessThemeParks();
     final tokens = luxThemeTokensOf(context);
 
     return Row(

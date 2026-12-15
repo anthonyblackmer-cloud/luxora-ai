@@ -6,6 +6,10 @@ import 'package:luxora_ai/l10n/lux_theme_l10n.dart';
 import 'package:luxora_ai/l10n/map_basemap_skin_l10n.dart';
 import 'package:luxora_ai/models/map_basemap_skin.dart';
 import 'package:luxora_ai/services/map_tile_config.dart';
+import 'package:luxora_ai/services/cloud_trips_auth_service.dart';
+import 'package:luxora_ai/services/cloud_trips_entitlement.dart';
+import 'package:luxora_ai/services/iap_purchase_service.dart';
+import 'package:luxora_ai/services/my_savings_store.dart';
 import 'package:luxora_ai/settings/luxora_language_catalog.dart';
 import 'package:luxora_ai/state/luxora_app_state.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -13,9 +17,11 @@ import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/data/orlando/orlando_addon_catalog.dart';
 import 'package:luxora_ai/data/paywall_catalog.dart';
 import 'package:luxora_ai/services/paywall_service.dart';
+import 'package:luxora_ai/services/review_prompt_service.dart';
 import 'package:luxora_ai/widgets/concierge/concierge_voice_settings_sheet.dart';
 import 'package:luxora_ai/widgets/settings/luxora_language_picker_sheet.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LuxoraSettingsSheet extends StatelessWidget {
   const LuxoraSettingsSheet({super.key});
@@ -371,6 +377,166 @@ class LuxoraSettingsSheet extends StatelessWidget {
             ),
             palette.sectionDivider(),
             InkWell(
+              onTap: () async {
+                final outcome =
+                    await IapPurchaseService.instance.restorePurchases();
+                if (!context.mounted) return;
+                final msg = switch (outcome) {
+                  IapRestoreOutcome.restored => l.settingsRestorePurchasesDone,
+                  IapRestoreOutcome.noneFound => l.settingsRestorePurchasesNone,
+                  IapRestoreOutcome.storeUnavailable ||
+                  IapRestoreOutcome.failed =>
+                    l.settingsRestorePurchasesFailed,
+                };
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(msg)),
+                );
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.restore_rounded,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.settingsRestorePurchases,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l.settingsRestorePurchasesSubtitle,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            palette.sectionDivider(),
+            InkWell(
+              onTap: () async {
+                final uri = Uri.parse('https://luxora.ai/privacy');
+                if (await canLaunchUrl(uri)) {
+                  await launchUrl(uri, mode: LaunchMode.externalApplication);
+                }
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.privacy_tip_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        l.settingsPrivacyPolicy,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 16,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      Icons.open_in_new_rounded,
+                      size: 18,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            palette.sectionDivider(),
+            InkWell(
+              onTap: () async {
+                final ok = await showDialog<bool>(
+                  context: context,
+                  builder: (ctx) => AlertDialog(
+                    title: Text(l.settingsDeleteAccountConfirmTitle),
+                    content: Text(l.settingsDeleteAccountConfirmBody),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(ctx, false),
+                        child: Text(
+                          MaterialLocalizations.of(ctx).cancelButtonLabel,
+                        ),
+                      ),
+                      FilledButton(
+                        onPressed: () => Navigator.pop(ctx, true),
+                        child: Text(l.settingsDeleteAccountConfirmAction),
+                      ),
+                    ],
+                  ),
+                );
+                if (ok != true || !context.mounted) return;
+                if (CloudTripsEntitlement.isBackendReady &&
+                    CloudTripsAuthService.instance.isSignedIn) {
+                  await CloudTripsAuthService.instance.deleteAccountAndCloudData();
+                }
+                await MySavingsStore.instance.clearAll();
+                await appState.clearLocalCustomerData();
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text(l.settingsDeleteAccountDone)),
+                );
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.delete_forever_outlined,
+                      color: theme.colorScheme.error,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l.settingsDeleteAccountTitle,
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                              color: theme.colorScheme.error,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            l.settingsDeleteAccountSubtitle,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            palette.sectionDivider(),
+            InkWell(
               onTap: () {
                 Navigator.of(context).pop();
                 ConciergeVoiceSettingsSheet.show(context);
@@ -453,6 +619,52 @@ class LuxoraSettingsSheet extends StatelessWidget {
                             conciergeUnlocked
                                 ? l.settingsOpenConciergeSubtitle
                                 : l.settingsUnlockConciergeSubtitle,
+                            style: TextStyle(
+                              fontSize: 13,
+                              color: theme.colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            palette.sectionDivider(),
+            InkWell(
+              onTap: () {
+                // Permanent Rate & Review — no star gating / incentives.
+                ReviewPromptService.openRateAndReviewFromSettings();
+              },
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.rate_review_outlined,
+                      color: theme.colorScheme.primary,
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Rate & Review',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w600,
+                              fontSize: 16,
+                            ),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            'Share an honest App Store review when you have a moment.',
                             style: TextStyle(
                               fontSize: 13,
                               color: theme.colorScheme.onSurfaceVariant,

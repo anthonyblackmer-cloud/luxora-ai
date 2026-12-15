@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/models/ticket_deal_catalog.dart';
+import 'package:luxora_ai/services/customer_facing_offer.dart';
 import 'package:luxora_ai/services/supabase_config.dart';
 import 'package:luxora_ai/services/ticket_deals_remote_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -73,7 +74,6 @@ class TicketDealsRepository extends ChangeNotifier {
 
     try {
       for (final id in cities) {
-        if (!TicketDealsRemoteConfig.hasBundledCatalog(id)) continue;
         final remote = await _fetchRemoteBundle(id);
         if (remote != null) {
           _applyBundle(remote, source: 'remote');
@@ -188,10 +188,9 @@ class TicketDealsRepository extends ChangeNotifier {
       TicketDealsRemoteConfig.hasRemoteSource || SupabaseConfig.isConfigured;
 
   void _applyBundle(TicketDealCatalogBundle bundle, {required String source}) {
-    final now = DateTime.now();
-    final active = bundle.deals
-        .where((d) => d.expiresAt.isAfter(now))
-        .toList()
+    // Bundled / cache / remote all pass the same CF + soft-dedupe gate so
+    // Internal MR fixtures and estimated rows never enter the in-memory catalog.
+    final active = CustomerFacingOffer.filterCustomerFacing(bundle.deals)
       ..sort((a, b) => b.savingsUsd.compareTo(a.savingsUsd));
 
     _dealsByCity[bundle.cityId] = active;

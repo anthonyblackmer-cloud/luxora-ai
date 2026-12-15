@@ -20,15 +20,28 @@ abstract final class TicketDealsRemoteConfig {
     defaultValue: 'deals',
   );
 
-  static const _supportedCities = ['orlando', 'miami'];
+  /// House enrolls all UI destinations; bundled assets may only cover a subset.
+  static const _bundledAssetCities = ['orlando', 'miami'];
 
-  static List<String> get supportedCityIds => _supportedCities;
+  static const _houseCities = [
+    'orlando',
+    'miami',
+    'florida-keys',
+    'tampa-bay',
+    'st-augustine',
+    'naples',
+    'destin-30a',
+    'vegas',
+    'nyc',
+  ];
+
+  static List<String> get supportedCityIds => _houseCities;
 
   static String assetPathForCity(String cityId) =>
       'assets/deals/deals_$cityId.json';
 
   static bool hasBundledCatalog(String cityId) =>
-      _supportedCities.contains(cityId);
+      _bundledAssetCities.contains(cityId);
 
   /// Prefer explicit CDN define, else house API `/v1/ticket-deals`.
   static String? get effectiveCdnBase {

@@ -1,0 +1,153 @@
+{
+  "@@locale": "zh_Hant",
+  "savingsCenterEyebrow": "優惠中心",
+  "savingsCenterLiveUpdated": "即時優惠 · 更新於 {when} · {source}",
+  "savingsCenterPullToRefresh": "下拉重新整理已驗證優惠",
+  "savingsCenterRefreshIssue": "重新整理失敗 — 顯示上次已知優惠",
+  "savingsCenterEmptyFilter": "此篩選暫無面向顧客的已驗證優惠。Luxora 仍在研究官方促銷。",
+  "savingsCenterPotentialConfirmed": "已儲存優惠：{count} · 您確認節省：{amount}（與估算分開）",
+  "savingsCenterExpiringSoon": "即將到期",
+  "savingsCenterExpiresSoon": "即將到期",
+  "savingsCenterSavedForTrips": "行程收藏",
+  "savingsCenterSaveHint": "从瀏覽或礼宾儲存優惠，即可在此集中查看。",
+  "savingsCenterSummaryDownloaded": "已下載摘要",
+  "savingsCenterCouponDownloaded": "已下載優惠券",
+  "savingsCenterRedeemed": "已兌換",
+  "savingsCenterConfirmedUsd": "已確認 {amount}",
+  "savingsFilterAll": "全部",
+  "savingsFilterNearby": "附近",
+  "savingsFilterAccommodation": "住宿",
+  "savingsFilterDining": "餐廳",
+  "savingsFilterAttractions": "景點",
+  "savingsFilterRecreation": "休閒娛樂",
+  "savingsFilterEntertainment": "演出娛樂",
+  "savingsFilterTransport": "交通",
+  "savingsFilterShopping": "購物",
+  "savingsFilterFamily": "親子",
+  "savingsFilterFree": "免費",
+  "savingsFilterEligibility": "資格限制",
+  "savingsFilterNew": "最新",
+  "savingsFilterExpiring": "即將到期",
+  "savingsOfferSave": "儲存優惠",
+  "savingsOfferSaved": "已儲存",
+  "savingsOfferOpenBooking": "開啟官方連結",
+  "savingsOfferDirections": "路線",
+  "savingsOfferAddItinerary": "加入行程",
+  "savingsOfferShare": "分享",
+  "savingsOfferDownloadCoupon": "下載優惠券",
+  "savingsOfferDownloadSummary": "下載摘要",
+  "savingsOfferMarkRedeemed": "标记已兌換",
+  "savingsOfferLinkedItinerary": "已關聯到行程規劃",
+  "savingsOfferSummarySaved": "已儲存信息摘要（非商家优惠券）",
+  "savingsOfferCouponSaved": "已下載商家優惠券",
+  "savingsOfferMarkedRedeemed": "已標記兌換",
+  "savingsOfferConfirmSavingsTitle": "確認節省金額（可選）",
+  "savingsOfferConfirmSavingsHint": "您實際節省的美元金額",
+  "savingsOfferSkip": "跳過",
+  "savingsOfferSaveAction": "儲存",
+  "savingsOfferPromoCopied": "優惠碼已複製",
+  "savingsOfferCopyCode": "複製代碼",
+  "savingsOfferCodeLabel": "代碼：{code}",
+  "savingsOfferEligibilityConfirm": "資格：{detail} — 領取前請確認",
+  "savingsOfferEligibility": "資格：{detail}",
+  "savingsOfferBlackouts": "限制日期：{detail}",
+  "savingsOfferExpires": "有效期至 {when}",
+  "savingsOfferVerified": "驗證於 {when}",
+  "savingsOfferMerchantConfirmed": "商家已確認",
+  "savingsOfferPermanentAmenity": "長期福利（非促銷折扣）",
+  "savingsOfferMerchantCouponAvailable": "提供商家授權優惠券材料",
+  "savingsOfferInformationalSummary": "資訊摘要 — 非商家簽發優惠券",
+  "mapMyLocation": "我的位置",
+  "mapShowDestination": "顯示目的地",
+  "mapLocationServicesOff": "定位服務已關閉。目的地圖仍可使用。",
+  "mapLocationPermissionDenied": "已拒絕定位權限。目的地圖仍可使用。",
+  "mapLocationUnavailable": "無法取得位置。目的地圖仍可使用。",
+  "savingsCenterTitle": "優惠中心",
+  "savingsCenterBrowse": "瀏覽",
+  "savingsCenterMySavings": "我的優惠",
+  "settingsDeleteAccountTitle": "刪除帳戶與本機資料",
+  "settingsDeleteAccountSubtitle": "刪除本機行程、已存優惠與偏好。購買可稍後還原。",
+  "settingsDeleteAccountConfirmTitle": "刪除您的 Luxora 資料？",
+  "settingsDeleteAccountConfirmBody": "将永久清除本机行程数据、我的優惠与偏好。不会取消 App Store 或 Play 购买。若已登录，云账户删除需另行确认。",
+  "settingsDeleteAccountConfirmAction": "刪除資料",
+  "settingsDeleteAccountDone": "本機資料已刪除",
+  "settingsPrivacyPolicy": "隱私權政策",
+  "settingsRestorePurchases": "還原購買",
+  "settingsRestorePurchasesSubtitle": "重新套用此商店帳戶已購買的目的地解鎖",
+  "settingsRestorePurchasesDone": "購買已還原",
+  "settingsRestorePurchasesNone": "此商店帳戶沒有可還原的購買紀錄",
+  "settingsRestorePurchasesFailed": "无法還原購買，请稍后重试。",
+  "cloudTripsDeleteAccount": "刪除雲端帳戶",
+  "cloudTripsDeleteAccountConfirm": "刪除 Luxora 雲端帳戶及同步行程？此操作無法復原。商店購買獨立，仍可還原。",
+  "cloudTripsDeleteAccountDone": "雲端帳戶已刪除",
+  "cloudTripsDeleteAccountPartial": "已刪除同步行程並登出。完整身分刪除需要 delete_own_account 資料庫函式 — 若仍可登入請聯絡支援。",
+  "@savingsCenterLiveUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsCenterPotentialConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsCenterConfirmedUsd": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferEligibilityConfirm": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferEligibility": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferBlackouts": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferExpires": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "@savingsOfferVerified": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  }
+}

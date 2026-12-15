@@ -343,6 +343,12 @@ class _TicketSavingsScreenState extends State<TicketSavingsScreen> {
         TicketDealCategory.waterParks => l.ticketFilterWaterParks,
         TicketDealCategory.familyActivities => l.ticketFilterFamily,
         TicketDealCategory.entertainment => l.ticketFilterEntertainment,
+        TicketDealCategory.accommodation => 'Stays',
+        TicketDealCategory.shopping => 'Shopping',
+        TicketDealCategory.transport => 'Transport',
+        TicketDealCategory.freeAdmission => 'Free',
+        TicketDealCategory.recreation => 'Recreation',
+        TicketDealCategory.museumsCulture => 'Museums',
       };
 
   String _sortLabel(AppLocalizations l, TicketDealSort s) => switch (s) {

@@ -2,6 +2,10 @@
  * Geographic research freedom — destination as complete travel region.
  * Classes: primary_destination | nearby_experience | regional_excursion | extended_day_trip
  * Never recommend distant experiences as nearby.
+ *
+ * DESTINATION_REGIONS is a bootstrap checklist for gap detection — not a closed catalog.
+ * Destinations are never permanently complete; emergent areas discovered from research
+ * are merged into effective coverage and become new investigation priorities.
  */
 
 export const GEO_CLASSES = Object.freeze([
@@ -239,31 +243,141 @@ export function assertNotDistantAsNearby(geoClass, claimedAsNearby) {
   return { ok: true };
 }
 
-export function regionCoverageGaps(cityId, experiences = []) {
-  const region = DESTINATION_REGIONS[cityId];
-  if (!region) return { cityId, gaps: ["region_map_missing"] };
-  const text = experiences
+function experienceGeoText(experiences = []) {
+  return experiences
     .map((e) =>
       [
         e.name,
         e.practical?.area,
         e.geo?.area,
         e.geo?.neighborhood,
+        e.trailFrom,
         ...(e.geo?.tags || []),
+        ...(e.bestFor || []),
       ]
         .filter(Boolean)
         .join(" "),
     )
     .join(" | ")
     .toLowerCase();
+}
+
+function nameToken(n) {
+  return String(n || "")
+    .toLowerCase()
+    .split(/[\/,(]/)[0]
+    .trim();
+}
+
+/** Flatten bootstrap region checklist names for a city. */
+export function seededRegionNames(cityId) {
+  const region = DESTINATION_REGIONS[cityId];
+  if (!region) return [];
+  return [
+    ...(region.primaryNeighborhoods || []),
+    ...(region.nearbyCommunities || []),
+    ...(region.regionalExcursions || []),
+    ...(region.extendedDayTrips || []),
+    ...(region.naturalAttractions || []),
+  ];
+}
+
+/**
+ * Merge bootstrap DESTINATION_REGIONS with autonomously learned area names.
+ * Learned names expand gap detection — they never freeze research as complete.
+ */
+export function effectiveRegionMap(cityId, learned = null) {
+  const base = DESTINATION_REGIONS[cityId]
+    ? { ...DESTINATION_REGIONS[cityId] }
+    : {
+        cityId,
+        hubLabel: cityId,
+        primaryNeighborhoods: [],
+        nearbyCommunities: [],
+        regionalExcursions: [],
+        extendedDayTrips: [],
+        naturalAttractions: [],
+      };
+  const emerg = learned?.emergentAreas || learned?.areas || [];
+  if (!emerg.length) return base;
+  const nearby = new Set(base.nearbyCommunities || []);
+  for (const a of emerg) {
+    const label = typeof a === "string" ? a : a?.name;
+    if (label) nearby.add(label);
+  }
+  return {
+    ...base,
+    nearbyCommunities: [...nearby],
+    learnedEmergentN: emerg.length,
+    bootstrapOnly: false,
+  };
+}
+
+/**
+ * Independently discovered geographic areas — mentioned in knowledge but absent
+ * from the original DESTINATION_REGIONS bootstrap checklist.
+ */
+export function discoverEmergentGeographicAreas(cityId, experiences = []) {
+  const seeded = new Set(seededRegionNames(cityId).map(nameToken).filter(Boolean));
+  const found = new Map();
+  for (const e of experiences) {
+    if (e.rejected) continue;
+    const candidates = [
+      e.geo?.neighborhood,
+      e.geo?.area,
+      e.practical?.area,
+      ...(e.geo?.tags || []),
+    ].filter(Boolean);
+    for (const raw of candidates) {
+      const token = nameToken(raw);
+      if (!token || token.length < 4) continue;
+      if (seeded.has(token)) continue;
+      // Skip pure city id / hub noise
+      if (token === String(cityId).toLowerCase()) continue;
+      if (token === "orlando" || token === "miami" || token === "downtown") continue;
+      const key = token;
+      if (!found.has(key)) {
+        found.set(key, {
+          name: String(raw).trim(),
+          mentionCount: 0,
+          sampleExperiences: [],
+          origin: "independently_discovered_geography",
+        });
+      }
+      const row = found.get(key);
+      row.mentionCount += 1;
+      if (row.sampleExperiences.length < 3 && e.name) {
+        row.sampleExperiences.push(e.name);
+      }
+    }
+  }
+  return [...found.values()].sort((a, b) => b.mentionCount - a.mentionCount);
+}
+
+export function regionCoverageGaps(cityId, experiences = [], learned = null) {
+  const region = effectiveRegionMap(cityId, learned);
+  if (!DESTINATION_REGIONS[cityId] && !(learned?.emergentAreas || []).length) {
+    return {
+      cityId,
+      gaps: [{ dimension: "region_map_missing", missing: [cityId], missingN: 1 }],
+      emergentAreas: [],
+      neverComplete: true,
+      bootstrapChecklistOnly: true,
+    };
+  }
+  const text = experienceGeoText(experiences);
   const gaps = [];
   const checkList = (label, items) => {
-    const missing = items.filter((n) => !text.includes(String(n).toLowerCase().split(/[\/,]/)[0].trim()));
+    const missing = (items || []).filter(
+      (n) => !text.includes(nameToken(n)),
+    );
     if (missing.length) {
       gaps.push({
         dimension: label,
         missing: missing.slice(0, 8),
         missingN: missing.length,
+        coveredN: (items || []).length - missing.length,
+        totalN: (items || []).length,
       });
     }
   };
@@ -271,16 +385,21 @@ export function regionCoverageGaps(cityId, experiences = []) {
   checkList("nearbyCommunities", region.nearbyCommunities || []);
   checkList("regionalExcursions", region.regionalExcursions || []);
   checkList("naturalAttractions", region.naturalAttractions || []);
+  const emergentAreas = discoverEmergentGeographicAreas(cityId, experiences);
   return {
     cityId,
     hubLabel: region.hubLabel,
     gaps,
+    emergentAreas: emergentAreas.slice(0, 24),
     coveredHint: experiences.length,
+    neverComplete: true,
+    bootstrapChecklistOnly: true,
+    note: "Bootstrap region lists seed gap detection; emergent areas prove research is not limited to predetermined places.",
   };
 }
 
-export function geographicResearchPriorities(cityId, experiences = []) {
-  const cov = regionCoverageGaps(cityId, experiences);
+export function geographicResearchPriorities(cityId, experiences = [], learned = null) {
+  const cov = regionCoverageGaps(cityId, experiences, learned);
   const questions = [];
   for (const g of cov.gaps || []) {
     if (g.dimension === "nearbyCommunities" && g.missing?.[0]) {
@@ -289,6 +408,7 @@ export function geographicResearchPriorities(cityId, experiences = []) {
         category: "geographic_coverage",
         priority: 1,
         geoFocus: g.missing[0],
+        generationKind: "self_generated",
       });
     }
     if (g.dimension === "naturalAttractions" && g.missing?.[0]) {
@@ -297,6 +417,7 @@ export function geographicResearchPriorities(cityId, experiences = []) {
         category: "natural_attractions",
         priority: 1,
         geoFocus: g.missing[0],
+        generationKind: "self_generated",
       });
     }
     if (g.dimension === "regionalExcursions" && g.missing?.[0]) {
@@ -305,8 +426,47 @@ export function geographicResearchPriorities(cityId, experiences = []) {
         category: "regional_excursion",
         priority: 2,
         geoFocus: g.missing[0],
+        generationKind: "self_generated",
+      });
+    }
+    if (g.dimension === "primaryNeighborhoods" && g.missing?.[0]) {
+      questions.push({
+        question: `Which under-documented attractions or dining in ${g.missing[0]} should enter the ${cityId} knowledge base?`,
+        category: "geographic_coverage",
+        priority: 1,
+        geoFocus: g.missing[0],
+        generationKind: "self_generated",
       });
     }
   }
+
+  // Open-ended surrounding discovery — not tied to checklist names
+  questions.push({
+    question: `Which surrounding communities near ${cityId} are travelers asking about that are not yet in our geographic map?`,
+    category: "geographic_freedom",
+    priority: 1,
+    generationKind: "self_generated",
+    origin: "open_surrounding_discovery",
+  });
+  questions.push({
+    question: `What emerging visitor interests or seasonal experiences around ${cityId} are gaining attention but absent from our verified set?`,
+    category: "emerging_interests",
+    priority: 2,
+    generationKind: "self_generated",
+    origin: "emerging_visitor_interests",
+  });
+
+  // Investigate independently discovered geography for depth
+  for (const area of (cov.emergentAreas || []).slice(0, 4)) {
+    questions.push({
+      question: `We independently surfaced "${area.name}" in ${cityId} knowledge — what verified experiences belong there, and should it join our regional map?`,
+      category: "emergent_geography",
+      priority: 1,
+      geoFocus: area.name,
+      generationKind: "self_generated",
+      origin: "previously_unknown_geographic_area",
+    });
+  }
+
   return { coverage: cov, questions };
 }

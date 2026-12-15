@@ -6,8 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/router/app_router.dart';
 import 'package:luxora_ai/services/app_bootstrap.dart';
-import 'package:luxora_ai/state/luxora_app_state.dart';
-import 'package:luxora_ai/util/web_viewport_guard.dart';
+import 'package:luxora_ai/services/review_prompt_service.dart';
+import 'package:luxora_ai/settings/luxora_language_catalog.dart';
+import 'package:luxora_ai/state/luxora_app_state.dart';import 'package:luxora_ai/util/web_viewport_guard.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
@@ -21,6 +22,7 @@ Future<void> main() async {
 
   runApp(LuxoraApp(appState: appState));
   unawaited(AppBootstrap.loadDeferredServices());
+  unawaited(ReviewPromptService.recordAppOpen());
 }
 
 class LuxoraApp extends StatefulWidget {
@@ -48,7 +50,7 @@ class _LuxoraAppState extends State<LuxoraApp> {
             theme: state.theme,
             themeAnimationDuration: const Duration(milliseconds: 450),
             themeAnimationCurve: Curves.easeInOutCubic,
-            locale: Locale(state.locale),
+            locale: LuxoraLanguageCatalog.materialLocale(state.locale),
             localizationsDelegates: const [
               AppLocalizations.delegate,
               GlobalMaterialLocalizations.delegate,

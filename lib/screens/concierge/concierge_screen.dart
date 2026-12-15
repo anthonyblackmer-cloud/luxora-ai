@@ -25,6 +25,7 @@ import 'package:luxora_ai/services/concierge_trip_save_sync.dart';
 import 'package:luxora_ai/services/concierge_voice_service.dart';
 import 'package:luxora_ai/services/freemium_limits.dart';
 import 'package:luxora_ai/services/freemium_service.dart';
+import 'package:luxora_ai/services/review_prompt_service.dart';
 import 'package:luxora_ai/services/saved_trips_store.dart';
 import 'package:luxora_ai/services/trip_profile_store.dart';
 import 'package:luxora_ai/services/trip_profile_storage.dart';
@@ -33,12 +34,20 @@ import 'package:luxora_ai/util/concierge_agenda_chat_format.dart';
 import 'package:luxora_ai/util/lux_snack_bar.dart';
 import 'package:luxora_ai/util/concierge_ai_user_message.dart';
 import 'package:luxora_ai/util/traveler_name.dart';
+import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
+import 'package:luxora_ai/widgets/concierge/concierge_offer_card.dart';
 import 'package:luxora_ai/widgets/concierge/concierge_voice_settings_sheet.dart';
 import 'package:luxora_ai/widgets/trip_name_fields.dart';
 import 'package:luxora_ai/widgets/luxora_moment_chips.dart';
 import 'package:luxora_ai/widgets/freemium/freemium_concierge_banner.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
+
+typedef ConciergeBubble = ({
+  bool user,
+  String text,
+  List<TicketDeal>? offers,
+});
 
 class ConciergeScreen extends StatefulWidget {
   const ConciergeScreen({super.key});
@@ -48,7 +57,7 @@ class ConciergeScreen extends StatefulWidget {
 }
 
 class _ConciergeScreenState extends State<ConciergeScreen> {
-  final _messages = <({bool user, String text})>[];
+  final _messages = <ConciergeBubble>[];
   final _apiHistory = <ConciergeChatMessage>[];
   final _controller = TextEditingController();
   final _scrollController = ScrollController();
@@ -206,7 +215,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         if (!_isResearching) return;
         setState(() {
           _luxoraSpeaking = true;
-          _messages.add((user: false, text: phrase));
+          _messages.add((user: false, text: phrase, offers: null));
           _researchStatusLabel =
               ConciergeVoiceAcknowledgments.statusLooking(languageCode);
         });
@@ -246,7 +255,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     session.advance(ConciergeResearchStage.researching);
 
     setState(() {
-      _messages.add((user: true, text: trimmed));
+      _messages.add((user: true, text: trimmed, offers: null));
       _controller.clear();
     });
     _scrollToEnd();
@@ -265,6 +274,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         _messages.add((
           user: false,
           text: ConciergeVoiceAcknowledgments.gotItPhrase(locale),
+          offers: null,
         ));
       });
       _scrollToEnd();
@@ -303,14 +313,15 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       _profile = profile;
       _tripFeel = profile?.tripFeel;
       _stylePrefs = prefs;
-      _messages.add((user: false, text: welcome));
+      _messages.add((user: false, text: welcome, offers: null));
       if (recall != null) {
-        _messages.add((user: false, text: recall));
+        _messages.add((user: false, text: recall, offers: null));
       }
       if (!ConciergeAiService.isConfigured) {
         _messages.add((
           user: false,
           text: l.conciergeLocalTryPlanning,
+          offers: null,
         ));
       }
     });
@@ -582,7 +593,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _activeResearch?.advance(ConciergeResearchStage.researching);
 
     setState(() {
-      _messages.add((user: true, text: trimmed));
+      _messages.add((user: true, text: trimmed, offers: null));
       _controller.clear();
       _isThinking = true;
       _isResearching = researchLikely;
@@ -645,7 +656,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         _isThinking = false;
         _isResearching = false;
         _researchStatusLabel = null;
-        _messages.add((user: false, text: local.reply));
+        _messages.add((user: false, text: local.reply, offers: null));
         final sync = local.sync;
         if (sync != null) {
           _profile = sync.profile;
@@ -679,10 +690,12 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       );
       // Research / chat runs concurrently with acknowledgment + optional follow-up.
       _activeResearch?.advance(ConciergeResearchStage.researching);
-      final reply = await ConciergeAiService.chat(
+      final aiResult = await ConciergeAiService.chatDetailed(
         messages: List<ConciergeChatMessage>.from(_apiHistory),
         context: contextPayload,
       );
+      final reply = aiResult.reply;
+      final runtimeOffers = aiResult.offers;
       if (requestId != _requestGeneration) return;
       _apiHistory.add(ConciergeChatMessage(role: 'assistant', content: reply));
       if (!mounted) return;
@@ -757,8 +770,12 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
             isItineraryEdit ? trimmed : planningMessage;
       }
       if (!mounted) return;
-      var ticketDeals = sync?.attachedDeals ?? const [];
-      if (ticketDeals.isEmpty && ConciergeTicketSync.wantsTicketHelp(trimmed)) {
+      var ticketDeals = sync?.attachedDeals ?? const <TicketDeal>[];
+      // Prefer house runtime savings cards (no app rebuild required for new offers).
+      if (runtimeOffers.isNotEmpty) {
+        ticketDeals = runtimeOffers;
+      } else if (ticketDeals.isEmpty &&
+          ConciergeTicketSync.wantsTicketHelp(trimmed)) {
         final cityId = (_profile?.cityId.isNotEmpty ?? false)
             ? _profile!.cityId
             : 'orlando';
@@ -818,11 +835,26 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       }
       _activeResearch?.advance(ConciergeResearchStage.complete);
       _activeResearch = null;
+      // Engagement after a completed concierge turn (and itinerary sync when present).
+      // ignore: unawaited_futures
+      ReviewPromptService.recordConciergeInteraction();
+      if (sync != null) {
+        // ignore: unawaited_futures
+        ReviewPromptService.recordItineraryCreated();
+      }
       setState(() {
         _isThinking = false;
         _isResearching = false;
         _researchStatusLabel = null;
-        _messages.add((user: false, text: finalDisplay));
+        _messages.add((
+          user: false,
+          text: finalDisplay,
+          offers: ticketDeals.isNotEmpty &&
+                  (runtimeOffers.isNotEmpty ||
+                      ConciergeTicketSync.wantsTicketHelp(trimmed))
+              ? ticketDeals
+              : null,
+        ));
         if (sync != null) {
           _profile = sync.profile;
           _tripFeel = sync.profile.tripFeel;
@@ -833,8 +865,10 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           );
           final showDealsInChat = wantsAgendaDetail ||
               ConciergeTicketSync.wantsTicketHelp(trimmed);
-          if (showDealsInChat && agendaDealsChat.isNotEmpty) {
-            _messages.add((user: false, text: agendaDealsChat));
+          if (showDealsInChat &&
+              agendaDealsChat.isNotEmpty &&
+              runtimeOffers.isEmpty) {
+            _messages.add((user: false, text: agendaDealsChat, offers: null));
           }
           WidgetsBinding.instance.addPostFrameCallback((_) async {
             if (!mounted) return;
@@ -861,13 +895,15 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           });
         }
         if (saveResult != null) {
-          _messages.add((user: false, text: saveResult.chatMessage));
+          _messages.add((user: false, text: saveResult.chatMessage, offers: null));
         }
         if (savedTripsSummary != null) {
-          _messages.add((user: false, text: savedTripsSummary));
+          _messages.add((user: false, text: savedTripsSummary, offers: null));
         }
+        // Text summary only when cards were not attached on the main bubble.
         if (ticketDeals.isNotEmpty &&
-            ConciergeTicketSync.wantsTicketHelp(trimmed)) {
+            ConciergeTicketSync.wantsTicketHelp(trimmed) &&
+            runtimeOffers.isEmpty) {
           _messages.add((
             user: false,
             text: ConciergeTicketSync.chatSummary(
@@ -875,6 +911,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
               ticketDeals,
               profile: _profile,
             ),
+            offers: ticketDeals,
           ));
         }
       });
@@ -897,7 +934,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         _isResearching = false;
         _researchStatusLabel = null;
         _apiHistory.removeLast();
-        _messages.add((user: false, text: msg.chatText));
+        _messages.add((user: false, text: msg.chatText, offers: null));
       });
       if (fromVoice) {
         unawaited(_speakLuxora(msg.voiceText, requestId: requestId));
@@ -914,7 +951,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         _isResearching = false;
         _researchStatusLabel = null;
         _apiHistory.removeLast();
-        _messages.add((user: false, text: msg.chatText));
+        _messages.add((user: false, text: msg.chatText, offers: null));
       });
       if (fromVoice) {
         unawaited(_speakLuxora(msg.voiceText, requestId: requestId));
@@ -946,7 +983,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     setState(() {
       _messages
         ..clear()
-        ..add((user: false, text: l.conciergeFreshThread));
+        ..add((user: false, text: l.conciergeFreshThread, offers: null));
       _apiHistory.clear();
     });
     _scrollToEnd();
@@ -1545,8 +1582,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   Widget _buildMessageBubble(
     BuildContext context,
     LuxThemeTokens t,
-    ({bool user, String text}) message,
+    ConciergeBubble message,
   ) {
+    final offers = message.offers ?? const <TicketDeal>[];
     return Align(
       alignment: message.user ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -1556,7 +1594,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
           vertical: 10,
         ),
         constraints: BoxConstraints(
-          maxWidth: MediaQuery.sizeOf(context).width * 0.78,
+          maxWidth: MediaQuery.sizeOf(context).width * 0.86,
         ),
         decoration: BoxDecoration(
           color: message.user
@@ -1564,13 +1602,34 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
               : t.panelFill,
           borderRadius: BorderRadius.circular(16),
         ),
-        child: Text(
-          message.text,
-          style: TextStyle(
-            fontSize: 14,
-            height: 1.4,
-            color: message.user ? t.textPrimary : t.textMuted,
-          ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              message.text,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.4,
+                color: message.user ? t.textPrimary : t.textMuted,
+              ),
+            ),
+            if (!message.user && offers.isNotEmpty)
+              ...offers.take(4).map(
+                    (deal) => ConciergeOfferCard(
+                      deal: deal,
+                      onAddToItinerary: (d) async {
+                        final cityId = (_profile?.cityId.isNotEmpty ?? false)
+                            ? _profile!.cityId
+                            : 'orlando';
+                        await ConciergeTicketSync.enrichActivePlanWithDeals(
+                          userMessage: d.title,
+                          cityId: cityId,
+                          profile: _profile,
+                        );
+                      },
+                    ),
+                  ),
+          ],
         ),
       ),
     );

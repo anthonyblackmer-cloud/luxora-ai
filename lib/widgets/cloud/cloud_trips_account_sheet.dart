@@ -183,6 +183,51 @@ class _CloudTripsAccountSheetState extends State<CloudTripsAccountSheet> {
                 },
           child: Text(l.cloudTripsSignOut),
         ),
+        TextButton(
+          onPressed: _busy
+              ? null
+              : () async {
+                  final ok = await showDialog<bool>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      title: Text(l.cloudTripsDeleteAccount),
+                      content: Text(l.cloudTripsDeleteAccountConfirm),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(ctx, false),
+                          child: Text(
+                            MaterialLocalizations.of(ctx).cancelButtonLabel,
+                          ),
+                        ),
+                        FilledButton(
+                          onPressed: () => Navigator.pop(ctx, true),
+                          child: Text(l.cloudTripsDeleteAccount),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (ok != true || !mounted) return;
+                  setState(() => _busy = true);
+                  final result =
+                      await CloudTripsAuthService.instance.deleteAccountAndCloudData();
+                  if (!mounted) return;
+                  setState(() {
+                    _busy = false;
+                    _codeSent = false;
+                    _message = switch (result) {
+                      CloudAccountDeletionResult.deleted =>
+                        l.cloudTripsDeleteAccountDone,
+                      CloudAccountDeletionResult.tripsPurgedAuthRpcMissing =>
+                        l.cloudTripsDeleteAccountPartial,
+                      CloudAccountDeletionResult.notSignedIn => null,
+                    };
+                  });
+                },
+          child: Text(
+            l.cloudTripsDeleteAccount,
+            style: TextStyle(color: Theme.of(context).colorScheme.error),
+          ),
+        ),
       ],
     );
   }

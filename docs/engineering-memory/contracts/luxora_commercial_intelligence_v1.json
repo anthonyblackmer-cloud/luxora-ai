@@ -1,0 +1,92 @@
+{
+  "id": "luxora_commercial_intelligence_v1",
+  "title": "Luxora Commercial Intelligence",
+  "status": "active_stage_1",
+  "authorized_at": "2026-12-15",
+  "extends": [
+    "luxora_intelligence_center_v1",
+    "luxora_merchant_relations_v1",
+    "multi_brand_google_workspace_email_v1"
+  ],
+  "does_not_create": [
+    "parallel_crm_saas",
+    "parallel_email_stack",
+    "live_payments_without_founder_ok"
+  ],
+  "objective": "B2B commercial revenue beyond consumer app subscriptions within founder-authorized boundaries",
+  "authority_stages": {
+    "1": "autonomous_research_and_draft_preparation",
+    "2": "founder_approved_communications_and_demonstrations",
+    "3": "founder_approved_proposals_agreements_and_payment_requests",
+    "4": "bounded_autonomous_commercial_operations",
+    "active": 1,
+    "auto_activate_later_stages": false
+  },
+  "mailbox": {
+    "designated": "sales@luxoratravelapp.com",
+    "seat": "support@disciplineaiapp.com",
+    "separate_from": "offers@luxoratravelapp.com",
+    "sendGate": "LUXORA_COMMERCIAL_EMAIL_SEND_AUTHORIZED after mailbox verification + Stage 2",
+    "credentialPath": ".local-luxora-server/intelligence/commercial/gmail_oauth.json"
+  },
+  "crm_stages": [
+    "prospect_discovered",
+    "business_research",
+    "qualified_opportunity",
+    "outreach_pending_approval",
+    "outreach_sent",
+    "interested",
+    "demonstration",
+    "proposal_draft",
+    "proposal_pending_founder",
+    "negotiation",
+    "agreement_pending_founder",
+    "payment_pending",
+    "payment_verified",
+    "onboarding",
+    "active_account",
+    "renewal",
+    "closed_lost",
+    "suppressed"
+  ],
+  "surfaces": {
+    "ic_tab": "Commercial Intelligence on /v1/intelligence/center",
+    "apis": [
+      "/v1/intelligence/center/commercial",
+      "/v1/intelligence/center/commercial/catalog",
+      "/v1/intelligence/center/commercial/discover",
+      "/v1/intelligence/center/commercial/prepare-drafts",
+      "/v1/intelligence/center/commercial/prospect/:id/research",
+      "/v1/intelligence/center/commercial/demo",
+      "/v1/intelligence/center/commercial/proposal",
+      "/v1/intelligence/center/commercial/invoice",
+      "/v1/intelligence/center/commercial/draft/:id/approve",
+      "/v1/intelligence/center/commercial/draft/:id/reject",
+      "/v1/intelligence/center/commercial/draft/:id/send",
+      "/v1/intelligence/center/commercial/seed-fixtures",
+      "/v1/intelligence/center/commercial/learning"
+    ],
+    "modules": [
+      "commercial_intelligence_store.mjs",
+      "commercial_intelligence.mjs"
+    ],
+    "founder_runbook": "docs/engineering-memory/records/luxora-commercial-sales-mailbox-founder-runbook-2026-12-15.md"
+  },
+  "safeguards": [
+    "AI identity disclosed on commercial communications",
+    "Unfinished capabilities never represented as commercially available",
+    "All outreach/proposals/agreements require founder approval initially",
+    "No raw payment card storage",
+    "No live payments without founder authorization",
+    "No unsolicited bulk; respect opt-outs",
+    "No deceptive / manipulative / high-pressure sales",
+    "sales@ isolated from offers@ merchant verification",
+    "No telephone integration without founder OK",
+    "No additional paid SaaS / Codemagic / store submits without founder OK"
+  ],
+  "revenue_honesty": {
+    "prospective_is_not_contracted": true,
+    "contracted_is_not_collected": true,
+    "collected_requires_verified_payment": true
+  }
+}

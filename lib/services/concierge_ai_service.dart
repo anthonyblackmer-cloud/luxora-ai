@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:luxora_ai/models/concierge/concierge_trip_context.dart';
+import 'package:luxora_ai/models/ticket_deal.dart';
+import 'package:luxora_ai/models/ticket_deal_catalog.dart';
 import 'package:luxora_ai/services/house_api_config.dart';
 import 'package:luxora_ai/services/supabase_config.dart';
 
@@ -12,6 +14,21 @@ enum ConciergeAiFailureKind {
   unauthorized,
   network,
   unknown,
+}
+
+/// Structured house concierge response — reply text + runtime savings cards.
+class ConciergeAiResult {
+  const ConciergeAiResult({
+    required this.reply,
+    this.offers = const [],
+    this.proactiveSavings = false,
+    this.verifiedPlacesN = 0,
+  });
+
+  final String reply;
+  final List<TicketDeal> offers;
+  final bool proactiveSavings;
+  final int verifiedPlacesN;
 }
 
 /// Concierge chat — prefers house API, falls back to legacy Supabase Edge.
@@ -48,6 +65,14 @@ abstract final class ConciergeAiService {
   }
 
   static Future<String> chat({
+    required List<ConciergeChatMessage> messages,
+    required ConciergeTripContext context,
+  }) async {
+    final result = await chatDetailed(messages: messages, context: context);
+    return result.reply;
+  }
+
+  static Future<ConciergeAiResult> chatDetailed({
     required List<ConciergeChatMessage> messages,
     required ConciergeTripContext context,
   }) async {
@@ -100,7 +125,37 @@ abstract final class ConciergeAiService {
         message: 'Empty reply from concierge service',
       );
     }
-    return reply.trim();
+
+    final intelligence = body['intelligence'];
+    final savings = intelligence is Map
+        ? intelligence['savings']
+        : null;
+    final opportunities = savings is Map
+        ? savings['opportunities']
+        : null;
+    final intent = savings is Map ? savings['intent'] : null;
+    final offers = <TicketDeal>[];
+    if (opportunities is List) {
+      for (final item in opportunities) {
+        if (item is! Map) continue;
+        try {
+          offers.add(
+            TicketDealJson.fromMap(Map<String, dynamic>.from(item)),
+          );
+        } catch (_) {
+          /* skip malformed runtime offer */
+        }
+      }
+    }
+
+    return ConciergeAiResult(
+      reply: reply.trim(),
+      offers: offers,
+      proactiveSavings: intent is Map && intent['proactiveSavings'] == true,
+      verifiedPlacesN: intelligence is Map
+          ? (intelligence['verifiedPlacesN'] as int? ?? 0)
+          : 0,
+    );
   }
 }
 

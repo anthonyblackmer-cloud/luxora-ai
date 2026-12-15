@@ -347,6 +347,54 @@ export const VERIFIED_GEO_ANCHORS = Object.freeze({
     provenance: "Friends of the High Line",
     sourceUrl: "https://www.thehighline.org/",
   },
+  "the high line": {
+    lat: 40.748,
+    lng: -74.0048,
+    location: "Manhattan, NY",
+    cityIds: ["nyc"],
+    provenance: "Friends of the High Line",
+    sourceUrl: "https://www.thehighline.org/",
+  },
+  "alys beach": {
+    lat: 30.295,
+    lng: -86.031,
+    location: "Alys Beach, FL",
+    cityIds: ["destin-30a"],
+    provenance: "Alys Beach community / South Walton public location",
+    sourceUrl: "https://www.alysbeach.com/",
+  },
+  "key largo": {
+    lat: 25.0865,
+    lng: -80.4473,
+    location: "Key Largo, FL",
+    cityIds: ["florida-keys"],
+    provenance: "Municipal / Wikipedia Key Largo",
+    sourceUrl: "https://en.wikipedia.org/wiki/Key_Largo",
+  },
+  "seaside": {
+    lat: 30.3207,
+    lng: -86.138,
+    location: "Seaside, FL",
+    cityIds: ["destin-30a"],
+    provenance: "Seaside, Florida community / public location",
+    sourceUrl: "https://www.seasidefl.com/",
+  },
+  "mount dora": {
+    lat: 28.8025,
+    lng: -81.6445,
+    location: "Mount Dora, FL",
+    cityIds: ["orlando"],
+    provenance: "City of Mount Dora / Wikipedia",
+    sourceUrl: "https://en.wikipedia.org/wiki/Mount_Dora,_Florida",
+  },
+  "cocoa beach pier": {
+    lat: 28.368,
+    lng: -80.601,
+    location: "Cocoa Beach, FL",
+    cityIds: ["orlando"],
+    provenance: "Cocoa Beach Pier public venue",
+    sourceUrl: "https://www.cocoabeachpier.com/",
+  },
   "statue of liberty": {
     lat: 40.6892,
     lng: -74.0445,
@@ -358,14 +406,29 @@ export const VERIFIED_GEO_ANCHORS = Object.freeze({
 });
 
 export function lookupVerifiedGeoAnchor(name, { cityId = null } = {}) {
-  const key = String(name || "")
+  const raw = String(name || "")
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
-  const hit = VERIFIED_GEO_ANCHORS[key] || null;
-  if (!hit) return null;
-  if (cityId && Array.isArray(hit.cityIds) && hit.cityIds.length) {
-    if (!hit.cityIds.includes(cityId)) return null;
+  const stripped = raw.replace(/^(the|a|an)\s+/, "").trim();
+  const candidates = [raw, stripped].filter(Boolean);
+  for (const key of candidates) {
+    const hit = VERIFIED_GEO_ANCHORS[key] || null;
+    if (!hit) continue;
+    if (cityId && Array.isArray(hit.cityIds) && hit.cityIds.length) {
+      if (!hit.cityIds.includes(cityId)) continue;
+    }
+    return hit;
   }
-  return hit;
+  // Soft containment for "The High Line Park" style names
+  let best = null;
+  for (const [anchorKey, hit] of Object.entries(VERIFIED_GEO_ANCHORS)) {
+    if (cityId && hit.cityIds?.length && !hit.cityIds.includes(cityId)) continue;
+    if (stripped.includes(anchorKey) || anchorKey.includes(stripped)) {
+      if (!best || anchorKey.length > best.key.length) {
+        best = { key: anchorKey, hit };
+      }
+    }
+  }
+  return best?.hit || null;
 }

@@ -37,12 +37,9 @@ class LuxoraAppState extends ChangeNotifier {
   ThemeData get theme => buildLuxTheme(_themePreset);
 
   static String _initialLocaleFromDevice() {
-    final lang =
-        WidgetsBinding.instance.platformDispatcher.locale.languageCode;
-    if (LuxoraLanguageCatalog.supportedCodes.contains(lang)) {
-      return lang;
-    }
-    return 'en';
+    return LuxoraLanguageCatalog.codeFromDeviceLocale(
+      WidgetsBinding.instance.platformDispatcher.locale,
+    );
   }
 
   static LuxoraAppState of(BuildContext context, {bool listen = true}) {
@@ -118,5 +115,29 @@ class LuxoraAppState extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_mapBasemapSkinKey, skin.name);
+  }
+
+  /// Clears Luxora-owned local preferences on this device (App Store / Play
+  /// account-deletion affordance). Does not revoke store purchases.
+  Future<void> clearLocalCustomerData() async {
+    final prefs = await SharedPreferences.getInstance();
+    final keys = prefs.getKeys().where((k) {
+      final lower = k.toLowerCase();
+      return lower.startsWith('luxora') ||
+          lower.startsWith('my_savings') ||
+          lower.startsWith('saved_offers') ||
+          lower.startsWith('ticket_') ||
+          lower.startsWith('concierge_') ||
+          lower.startsWith('itinerary_') ||
+          lower.contains('trip') ||
+          lower.contains('entitlement') ||
+          lower.contains('paywall');
+    }).toList();
+    for (final k in keys) {
+      await prefs.remove(k);
+    }
+    _locale = 'en';
+    _themePreset = LuxThemePreset.goldenEmber;
+    notifyListeners();
   }
 }

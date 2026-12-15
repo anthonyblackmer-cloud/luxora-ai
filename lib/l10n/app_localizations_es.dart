@@ -345,6 +345,286 @@ class AppLocalizationsEs extends AppLocalizations {
   String get moreCardWeatherSub => 'Guía diaria basada en el pronóstico';
 
   @override
+  String get savingsCenterTitle => 'Centro de ahorros';
+
+  @override
+  String get savingsCenterBrowse => 'Explorar';
+
+  @override
+  String get savingsCenterMySavings => 'Mis ahorros';
+
+  @override
+  String get savingsCenterEyebrow => 'CENTRO DE AHORROS';
+
+  @override
+  String savingsCenterLiveUpdated(String when, String source) {
+    return 'Ofertas en vivo · actualizado $when · $source';
+  }
+
+  @override
+  String get savingsCenterPullToRefresh =>
+      'Desliza para actualizar ofertas verificadas';
+
+  @override
+  String get savingsCenterRefreshIssue =>
+      'Error al actualizar — mostrando últimas ofertas';
+
+  @override
+  String get savingsCenterEmptyFilter =>
+      'No hay ofertas verificadas para este filtro ahora. Luxora sigue investigando promociones oficiales.';
+
+  @override
+  String savingsCenterPotentialConfirmed(int count, String amount) {
+    return 'Ofertas guardadas: $count · Confirmado por ti: $amount (aparte de estimaciones)';
+  }
+
+  @override
+  String get savingsCenterExpiringSoon => 'Caducan pronto';
+
+  @override
+  String get savingsCenterExpiresSoon => 'Caduca pronto';
+
+  @override
+  String get savingsCenterSavedForTrips => 'Guardado para viajes';
+
+  @override
+  String get savingsCenterSaveHint =>
+      'Guarda ofertas desde Explorar o el Concierge para verlas aquí.';
+
+  @override
+  String get savingsCenterSummaryDownloaded => 'Resumen descargado';
+
+  @override
+  String get savingsCenterCouponDownloaded => 'Cupón descargado';
+
+  @override
+  String get savingsCenterRedeemed => 'Canjeado';
+
+  @override
+  String savingsCenterConfirmedUsd(String amount) {
+    return 'Confirmado $amount';
+  }
+
+  @override
+  String get savingsFilterAll => 'Todas';
+
+  @override
+  String get savingsFilterNearby => 'Cerca';
+
+  @override
+  String get savingsFilterAccommodation => 'Alojamiento';
+
+  @override
+  String get savingsFilterDining => 'Restaurantes';
+
+  @override
+  String get savingsFilterAttractions => 'Atracciones';
+
+  @override
+  String get savingsFilterRecreation => 'Recreación';
+
+  @override
+  String get savingsFilterEntertainment => 'Entretenimiento';
+
+  @override
+  String get savingsFilterTransport => 'Transporte';
+
+  @override
+  String get savingsFilterShopping => 'Compras';
+
+  @override
+  String get savingsFilterFamily => 'Familia';
+
+  @override
+  String get savingsFilterFree => 'Gratis';
+
+  @override
+  String get savingsFilterEligibility => 'Elegibilidad';
+
+  @override
+  String get savingsFilterNew => 'Nuevas';
+
+  @override
+  String get savingsFilterExpiring => 'Por caducar';
+
+  @override
+  String get savingsOfferSave => 'Guardar oferta';
+
+  @override
+  String get savingsOfferSaved => 'Guardada';
+
+  @override
+  String get savingsOfferOpenBooking => 'Abrir enlace oficial';
+
+  @override
+  String get savingsOfferDirections => 'Cómo llegar';
+
+  @override
+  String get savingsOfferAddItinerary => 'Añadir al itinerario';
+
+  @override
+  String get savingsOfferShare => 'Compartir';
+
+  @override
+  String get savingsOfferDownloadCoupon => 'Descargar cupón';
+
+  @override
+  String get savingsOfferDownloadSummary => 'Descargar resumen';
+
+  @override
+  String get savingsOfferMarkRedeemed => 'Marcar canjeada';
+
+  @override
+  String get savingsOfferLinkedItinerary => 'Oferta vinculada al itinerario';
+
+  @override
+  String get savingsOfferSummarySaved =>
+      'Resumen informativo guardado (no es un cupón del comercio)';
+
+  @override
+  String get savingsOfferCouponSaved => 'Cupón del comercio descargado';
+
+  @override
+  String get savingsOfferMarkedRedeemed => 'Marcada como canjeada';
+
+  @override
+  String get savingsOfferConfirmSavingsTitle => 'Confirmar ahorro (opcional)';
+
+  @override
+  String get savingsOfferConfirmSavingsHint => 'USD que ahorraste realmente';
+
+  @override
+  String get savingsOfferSkip => 'Omitir';
+
+  @override
+  String get savingsOfferSaveAction => 'Guardar';
+
+  @override
+  String get savingsOfferPromoCopied => 'Código copiado';
+
+  @override
+  String get savingsOfferCopyCode => 'Copiar código';
+
+  @override
+  String savingsOfferCodeLabel(String code) {
+    return 'Código: $code';
+  }
+
+  @override
+  String savingsOfferEligibilityConfirm(String detail) {
+    return 'Elegibilidad: $detail — confírmala antes de reclamar';
+  }
+
+  @override
+  String savingsOfferEligibility(String detail) {
+    return 'Elegibilidad: $detail';
+  }
+
+  @override
+  String savingsOfferBlackouts(String detail) {
+    return 'Restricciones: $detail';
+  }
+
+  @override
+  String savingsOfferExpires(String when) {
+    return 'Caduca $when';
+  }
+
+  @override
+  String savingsOfferVerified(String when) {
+    return 'Verificada $when';
+  }
+
+  @override
+  String get savingsOfferMerchantConfirmed => 'Confirmada por el comercio';
+
+  @override
+  String get savingsOfferPermanentAmenity =>
+      'Amenidad permanente (no es un descuento promocional)';
+
+  @override
+  String get savingsOfferMerchantCouponAvailable =>
+      'Materiales de cupón autorizados por el comercio';
+
+  @override
+  String get savingsOfferInformationalSummary =>
+      'Resumen informativo — no es un cupón emitido por el comercio';
+
+  @override
+  String get mapMyLocation => 'Mi ubicación';
+
+  @override
+  String get mapShowDestination => 'Mostrar destino';
+
+  @override
+  String get mapLocationServicesOff =>
+      'Los servicios de ubicación están desactivados. El mapa del destino sigue funcionando.';
+
+  @override
+  String get mapLocationPermissionDenied =>
+      'Permiso de ubicación denegado. El mapa del destino sigue funcionando.';
+
+  @override
+  String get mapLocationUnavailable =>
+      'No se pudo obtener tu ubicación. El mapa del destino sigue funcionando.';
+
+  @override
+  String get settingsDeleteAccountTitle => 'Eliminar cuenta y datos locales';
+
+  @override
+  String get settingsDeleteAccountSubtitle =>
+      'Elimina viajes, ofertas guardadas y preferencias de este dispositivo. Las compras se pueden restaurar después.';
+
+  @override
+  String get settingsDeleteAccountConfirmTitle =>
+      '¿Eliminar tus datos de Luxora?';
+
+  @override
+  String get settingsDeleteAccountConfirmBody =>
+      'Esto borra permanentemente datos de viaje locales, Mis ahorros y preferencias en este dispositivo. No cancela compras de App Store o Play. La eliminación de la cuenta en la nube, si has iniciado sesión, se solicita por separado.';
+
+  @override
+  String get settingsDeleteAccountConfirmAction => 'Eliminar datos';
+
+  @override
+  String get settingsDeleteAccountDone => 'Datos locales eliminados';
+
+  @override
+  String get settingsPrivacyPolicy => 'Política de privacidad';
+
+  @override
+  String get settingsRestorePurchases => 'Restaurar compras';
+
+  @override
+  String get settingsRestorePurchasesSubtitle =>
+      'Vuelve a aplicar destinos desbloqueados en esta cuenta de la tienda';
+
+  @override
+  String get settingsRestorePurchasesDone => 'Compras restauradas';
+
+  @override
+  String get settingsRestorePurchasesNone =>
+      'No hay compras previas para esta cuenta de la tienda';
+
+  @override
+  String get settingsRestorePurchasesFailed =>
+      'No se pudieron restaurar las compras. Inténtalo más tarde.';
+
+  @override
+  String get cloudTripsDeleteAccount => 'Eliminar cuenta en la nube';
+
+  @override
+  String get cloudTripsDeleteAccountConfirm =>
+      '¿Eliminar tu cuenta en la nube de Luxora y los viajes sincronizados? No se puede deshacer. Las compras de la tienda son independientes y se pueden restaurar.';
+
+  @override
+  String get cloudTripsDeleteAccountDone => 'Cuenta en la nube eliminada';
+
+  @override
+  String get cloudTripsDeleteAccountPartial =>
+      'Viajes sincronizados eliminados y sesión cerrada. La eliminación completa de autenticación requiere la función delete_own_account — contacta soporte si tu inicio de sesión sigue activo.';
+
+  @override
   String get moreCardProfileTitle => 'Perfil de viaje';
 
   @override

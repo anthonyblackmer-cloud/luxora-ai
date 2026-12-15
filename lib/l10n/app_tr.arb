@@ -2622,6 +2622,155 @@
   "paywallPeaceOfMindBody": "Başka bir abonelik almıyorsunuz. İnişten önce planlanan ve oradayken desteklenen daha akıllı bir tatil alıyorsunuz.",
   "paywallSocialProofHeading": "İnmeden önce bile değdi",
   "paywallRestorePreviewDisabled": "Önizleme modunda geri yükleme devre dışı — tam derlemede test edin.",
-  "onboardNeedChoiceHint": "Devam etmek için en az bir seçim yapmalısınız."
+  "onboardNeedChoiceHint": "Devam etmek için en az bir seçim yapmalısınız.",
+  "savingsCenterTitle": "Savings Center",
+  "savingsCenterBrowse": "Browse",
+  "savingsCenterMySavings": "My Savings",
+  "settingsDeleteAccountTitle": "Delete account & local data",
+  "settingsDeleteAccountSubtitle": "Removes trips, saved offers, and preferences from this device. Purchases can be restored later.",
+  "settingsDeleteAccountConfirmTitle": "Delete your Luxora data?",
+  "settingsDeleteAccountConfirmBody": "This permanently clears local trip data, My Savings, and preferences on this device. It does not cancel App Store or Play purchases. Cloud account deletion, if signed in, is requested separately.",
+  "settingsDeleteAccountConfirmAction": "Delete data",
+  "settingsDeleteAccountDone": "Local data deleted",
+  "settingsPrivacyPolicy": "Privacy policy",
+  "settingsRestorePurchases": "Restore purchases",
+  "settingsRestorePurchasesSubtitle": "Re-apply city unlocks you already bought on this store account",
+  "settingsRestorePurchasesDone": "Purchases restored",
+  "settingsRestorePurchasesNone": "No prior purchases found for this store account",
+  "settingsRestorePurchasesFailed": "Could not restore purchases. Try again later.",
+  "cloudTripsDeleteAccount": "Delete cloud account",
+  "cloudTripsDeleteAccountConfirm": "Delete your Luxora cloud account and synced trips? This cannot be undone. Store purchases are separate and can still be restored.",
+  "cloudTripsDeleteAccountDone": "Cloud account deleted",
+  "cloudTripsDeleteAccountPartial": "Synced trips removed and signed out. Full auth deletion needs the delete_own_account database function — contact support if your login still works.",
+  "savingsCenterEyebrow": "SAVINGS CENTER",
+  "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
+  "@savingsCenterLiveUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
+  "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
+  "savingsCenterEmptyFilter": "No verified customer-facing offers for this filter right now. Luxora keeps researching official promotions.",
+  "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
+  "@savingsCenterPotentialConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsCenterExpiringSoon": "Expiring soon",
+  "savingsCenterExpiresSoon": "Expires soon",
+  "savingsCenterSavedForTrips": "Saved for trips",
+  "savingsCenterSaveHint": "Save offers from Browse or Concierge to collect them here.",
+  "savingsCenterSummaryDownloaded": "Summary downloaded",
+  "savingsCenterCouponDownloaded": "Coupon downloaded",
+  "savingsCenterRedeemed": "Redeemed",
+  "savingsCenterConfirmedUsd": "Confirmed {amount}",
+  "@savingsCenterConfirmedUsd": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsFilterAll": "All",
+  "savingsFilterNearby": "Nearby",
+  "savingsFilterAccommodation": "Stays / B&B",
+  "savingsFilterDining": "Restaurants",
+  "savingsFilterAttractions": "Attractions",
+  "savingsFilterRecreation": "Mini golf / recreation",
+  "savingsFilterEntertainment": "Entertainment",
+  "savingsFilterTransport": "Transport",
+  "savingsFilterShopping": "Shopping",
+  "savingsFilterFamily": "Family",
+  "savingsFilterFree": "Free",
+  "savingsFilterEligibility": "Eligibility",
+  "savingsFilterNew": "New",
+  "savingsFilterExpiring": "Expiring",
+  "savingsOfferSave": "Save offer",
+  "savingsOfferSaved": "Saved",
+  "savingsOfferOpenBooking": "Open booking link",
+  "savingsOfferDirections": "Directions",
+  "savingsOfferAddItinerary": "Add to itinerary",
+  "savingsOfferShare": "Share",
+  "savingsOfferDownloadCoupon": "Download coupon",
+  "savingsOfferDownloadSummary": "Download summary",
+  "savingsOfferMarkRedeemed": "Mark redeemed",
+  "savingsOfferLinkedItinerary": "Offer linked for itinerary planning",
+  "savingsOfferSummarySaved": "Informational summary saved (not a merchant coupon)",
+  "savingsOfferCouponSaved": "Merchant coupon downloaded",
+  "savingsOfferMarkedRedeemed": "Marked redeemed",
+  "savingsOfferConfirmSavingsTitle": "Confirm savings (optional)",
+  "savingsOfferConfirmSavingsHint": "USD you actually saved",
+  "savingsOfferSkip": "Skip",
+  "savingsOfferSaveAction": "Save",
+  "savingsOfferPromoCopied": "Promo code copied",
+  "savingsOfferCopyCode": "Copy code",
+  "savingsOfferCodeLabel": "Code: {code}",
+  "@savingsOfferCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
+  "@savingsOfferEligibilityConfirm": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferEligibility": "Eligibility: {detail}",
+  "@savingsOfferEligibility": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferBlackouts": "Blackouts: {detail}",
+  "@savingsOfferBlackouts": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferExpires": "Expires {when}",
+  "@savingsOfferExpires": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferVerified": "Verified {when}",
+  "@savingsOfferVerified": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferMerchantConfirmed": "Merchant-confirmed",
+  "savingsOfferPermanentAmenity": "Permanent amenity (not a promotional discount)",
+  "savingsOfferMerchantCouponAvailable": "Merchant-authorized coupon materials available",
+  "savingsOfferInformationalSummary": "Informational offer summary available — not a merchant-issued coupon",
+  "mapMyLocation": "My location",
+  "mapShowDestination": "Show destination",
+  "mapLocationServicesOff": "Location services are off. Destination map still works.",
+  "mapLocationPermissionDenied": "Location permission denied. Destination map still works.",
+  "mapLocationUnavailable": "Could not get your location. Destination map still works."
 }
-

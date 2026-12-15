@@ -24,7 +24,84 @@ const DEALS_ROOT = path.join(LOCAL, "ticket-deals");
 const HISTORY_ROOT = path.join(DEALS_ROOT, "history");
 const BUNDLED_ROOT = path.join(REPO, "assets", "deals");
 
-export const SUPPORTED_CITIES = ["orlando", "miami"];
+/** Base cities always supported; UI destinations auto-enroll when seed/live exists. */
+const BASE_SUPPORTED_CITIES = ["orlando", "miami"];
+
+function discoverDealCities() {
+  const ids = new Set(BASE_SUPPORTED_CITIES);
+  try {
+    const {
+      UI_SUPPORTED_DESTINATIONS,
+    } = requireCompatibleRegistry();
+    for (const d of UI_SUPPORTED_DESTINATIONS || []) {
+      if (d?.cityId) ids.add(d.cityId);
+    }
+  } catch {
+    /* registry optional at cold import */
+  }
+  // Include any on-disk live or bundled catalogs
+  for (const root of [DEALS_ROOT, BUNDLED_ROOT]) {
+    try {
+      if (!existsSync(root)) continue;
+      for (const f of readdirSync(root)) {
+        const m = /^deals_([a-z0-9-]+)\.json$/i.exec(f);
+        if (m) ids.add(m[1]);
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  return [...ids];
+}
+
+function requireCompatibleRegistry() {
+  // ESM sync import via createRequire pattern avoided — dynamic read of registry file
+  // is done lazily in getter; for module load use static UI list mirror.
+  return {
+    UI_SUPPORTED_DESTINATIONS: [
+      { cityId: "orlando" },
+      { cityId: "miami" },
+      { cityId: "florida-keys" },
+      { cityId: "tampa-bay" },
+      { cityId: "st-augustine" },
+      { cityId: "naples" },
+      { cityId: "destin-30a" },
+      { cityId: "vegas" },
+      { cityId: "nyc" },
+    ],
+  };
+}
+
+/** Mutable list refreshed when dealsDir() / publish runs. */
+export let SUPPORTED_CITIES = discoverDealCities();
+
+export function refreshSupportedCities() {
+  SUPPORTED_CITIES = discoverDealCities();
+  return SUPPORTED_CITIES;
+}
+
+export function ensureCityEnrolled(cityId) {
+  refreshSupportedCities();
+  if (!SUPPORTED_CITIES.includes(cityId)) {
+    SUPPORTED_CITIES = [...SUPPORTED_CITIES, cityId];
+  }
+  // Seed empty live bundle if missing so publish/worker can proceed
+  const p = livePath(cityId);
+  if (!existsSync(p) && !existsSync(path.join(BUNDLED_ROOT, `deals_${cityId}.json`))) {
+    const seed = {
+      version: 1,
+      cityId,
+      updatedAt: new Date().toISOString(),
+      deals: [],
+      savingsIntelligence: {
+        enrolledAtUtc: new Date().toISOString(),
+        note: "Auto-enrolled for Savings Intelligence — offers populate via ticket_price_worker",
+      },
+    };
+    writeFileSync(p, `${JSON.stringify(seed, null, 2)}\n`, "utf8");
+  }
+  return cityId;
+}
 
 export function dealsDir() {
   mkdirSync(DEALS_ROOT, { recursive: true });
@@ -92,17 +169,51 @@ export function readLiveBundle(cityId) {
  * Atomically publish a city bundle and keep an audit copy.
  * Does not invent deals — caller must supply the validated payload.
  */
+/** Collapse duplicate customer offers (hard id + soft merchant/benefit fingerprint). */
+function dedupeDeals(deals = []) {
+  const byId = new Map();
+  const byFp = new Map();
+  const out = [];
+  for (const raw of deals) {
+    if (!raw || typeof raw !== "object") continue;
+    const id = String(raw.id || "");
+    if (id && byId.has(id)) continue;
+    const fp = [
+      String(raw.merchant || raw.sourceName || "")
+        .toLowerCase()
+        .trim(),
+      String(raw.title || "")
+        .toLowerCase()
+        .trim(),
+      raw.percentOff ?? "",
+      raw.offerKind || "",
+      String(raw.eligibility || "")
+        .toLowerCase()
+        .trim(),
+      String(raw.cityId || ""),
+    ].join("|");
+    // Soft-dedupe all rows — not only typed kinds — so public feed matches Concierge.
+    if (byFp.has(fp)) continue;
+    if (id) byId.set(id, true);
+    byFp.set(fp, true);
+    out.push(raw);
+  }
+  return out;
+}
+
 export function publishBundle(bundle, { source = "worker" } = {}) {
   if (!bundle || !bundle.cityId || !Array.isArray(bundle.deals)) {
     throw new Error("invalid_bundle");
   }
   const cityId = String(bundle.cityId);
+  ensureCityEnrolled(cityId);
   if (!SUPPORTED_CITIES.includes(cityId)) {
     throw new Error(`unsupported_city:${cityId}`);
   }
 
   const stamped = {
     ...bundle,
+    deals: dedupeDeals(bundle.deals),
     version: bundle.version ?? 1,
     updatedAt: bundle.updatedAt || new Date().toISOString(),
     publishedBy: source,
@@ -144,6 +255,7 @@ export function trimHistory(cityId, keep = 60) {
 }
 
 export function statusSnapshot() {
+  refreshSupportedCities();
   const meta = readMeta();
   const cities = {};
   for (const cityId of SUPPORTED_CITIES) {

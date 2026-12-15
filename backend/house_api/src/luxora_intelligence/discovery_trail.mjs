@@ -5,8 +5,8 @@
 import { isChromeCandidate, looksLikePlaceName } from "./candidate_quality.mjs";
 import { isInExistingCatalog } from "./catalog_index.mjs";
 
-const MAX_RELATED_PER_ANCHOR = 4;
-const MAX_TRAIL_PER_CYCLE = 12;
+const MAX_RELATED_PER_ANCHOR = 6;
+const MAX_TRAIL_PER_CYCLE = 18;
 
 /** Extract related place-like phrases near an anchor mention in HTML. */
 export function extractRelatedMentions(html, anchorName, limit = MAX_RELATED_PER_ANCHOR) {
@@ -46,6 +46,7 @@ export function buildTrailCandidates(anchors, { cityId } = {}) {
         name,
         category: "discovery_candidate",
         source: "discovery_trail",
+        discoveryOrigin: "discovery_trail",
         trailFrom: a.name,
         cityId,
         status: "discovered",

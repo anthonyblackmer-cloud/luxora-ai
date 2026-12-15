@@ -20,6 +20,7 @@ export {
   loadPlacesOverlay,
   rollbackPlacesOverlay,
   buildVerifiedKnowledgeHints,
+  experienceCoords,
 } from "./knowledge_bridge.mjs";
 export {
   createLuxoraIntelligenceWorker,
@@ -69,3 +70,26 @@ export {
   EXPERIENCE_CATEGORIES,
 } from "./experience_profile.mjs";
 export { generateAutonomousQuestions } from "./research_questions.mjs";
+export {
+  buildIntelligenceOverview,
+  buildDestinationIntelligence,
+  searchKnowledgeLibrary,
+  buildDailyBriefing,
+  buildSystemReport,
+  buildIntelligenceCenterBundle,
+  buildKnowledgeGrowthReport,
+} from "./intelligence_center.mjs";
+export {
+  recordConciergeReachEvent,
+  classifyDiscoveryOrigin,
+} from "./knowledge_store.mjs";
+export {
+  discoverEmergentGeographicAreas,
+  seededRegionNames,
+} from "./geographic_taxonomy.mjs";
+export {
+  resolveMissingGeoForEligibleCities,
+  resolveAndPersistExperienceGeo,
+  resolveGeoAnchor,
+} from "./geo_resolution.mjs";
+export { buildLifecycleReachReport } from "./lifecycle_reach.mjs";

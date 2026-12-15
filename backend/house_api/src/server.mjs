@@ -24,10 +24,19 @@ import {
   readLiveBundle,
   statusSnapshot,
   SUPPORTED_CITIES,
+  refreshSupportedCities,
 } from "./ticket_deals_store.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 import {
   buildDashboardPayload,
+  buildIntelligenceOverview,
+  buildDestinationIntelligence,
+  searchKnowledgeLibrary,
+  buildDailyBriefing,
+  buildSystemReport,
+  buildIntelligenceCenterBundle,
+  buildKnowledgeGrowthReport,
+  buildLifecycleReachReport,
   createLuxoraIntelligenceWorker,
   ensureEnrollmentOnDisk,
   runLuxoraIntelligenceCycle,
@@ -49,7 +58,69 @@ import {
   rollbackPlacesOverlay,
   buildVerifiedKnowledgeHints,
   backupIntelligenceStore,
+  recordConciergeReachEvent,
 } from "./luxora_intelligence/index.mjs";
+import {
+  buildSavingsIntelligenceReport,
+  buildTripSavingsSummary,
+  savingsHintsForConcierge,
+  buildConciergeSavingsPayload,
+  detectSavingsIntent,
+  getOfferDrillDown,
+  recordSavingsConsumption,
+  listNormalizedOffers,
+  isCustomerFacingOffer,
+  normalizeOfferFields,
+} from "./savings_intelligence.mjs";
+import {
+  walletPassConfig,
+  findOfferInCity,
+  buildAppleWalletPassPayload,
+  buildGoogleWalletOfferPayload,
+  recordWalletTelemetry,
+  walletFounderSetupInstructions,
+  ensureWalletConfigExample,
+} from "./savings_wallet_pass.mjs";
+import {
+  recordSavingsCustomerEvent,
+  buildSavingsCustomerTelemetryReport,
+} from "./savings_customer_telemetry.mjs";
+import {
+  merchantResearchQueueSnapshot,
+} from "./savings_merchant_research_queue.mjs";
+import {
+  buildMerchantRelationsReport,
+  prepareInquiryDrafts,
+  sendApprovedDraft,
+  processInboundMailboxCycle,
+  runInternalMerchantEmailE2E,
+  approveDraft,
+  rejectDraft,
+  markDraftSent,
+  ingestMerchantReply,
+  publishMerchantConfirmedOffers,
+  discoverMerchantsForRelations,
+} from "./merchant_relations.mjs";
+import {
+  politeFetchText,
+  politeRobotsAllows,
+} from "./ticket_price_worker.mjs";
+import {
+  buildCommercialIntelligenceReport,
+  discoverCommercialProspects,
+  researchProspect,
+  prepareCommercialOutreachDrafts,
+  approveCommercialDraft,
+  rejectCommercialDraft,
+  sendCommercialDraft,
+  prepareCommercialDemo,
+  prepareCommercialProposal,
+  prepareCommercialInvoice,
+  seedCommercialResearchFixtures,
+  loadProductCatalog,
+  commercialFounderSetupInstructions,
+  recordCommercialLearning,
+} from "./commercial_intelligence.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -228,10 +299,21 @@ async function handleConcierge(req, res) {
     return json(req, res, 400, { error: "messages and context required" });
   }
 
-  // Enrich context with verified Intelligence knowledge (no fabricated venues).
+  // Enrich context with verified Intelligence + live Savings (no fabricated venues/offers).
   let enriched = { ...context };
+  let savingsPayload = null;
   try {
     const cityId = String(context.cityId || "orlando");
+    const latestUserMsg = [...messages]
+      .reverse()
+      .find((m) => m?.role === "user" || !m?.role);
+    const userQuery = String(latestUserMsg?.content ?? "");
+    const itemTitles = Array.isArray(context.itineraryTitles)
+      ? context.itineraryTitles
+      : Array.isArray(context.agendaTitles)
+        ? context.agendaTitles
+        : [];
+
     const hints = buildVerifiedKnowledgeHints(cityId, { limit: 12 });
     if (hints.length) {
       enriched = {
@@ -245,6 +327,43 @@ async function handleConcierge(req, res) {
           source: h.source,
         })),
       };
+      try {
+        recordConciergeReachEvent({
+          kind: "concierge_chat_hints",
+          cityId,
+          hintsN: hints.length,
+          intelHintsN: hints.filter((h) => h.source === "intelligence_verified")
+            .length,
+          outsideCatalogN: hints.filter((h) => h.outsideCatalog).length,
+          sampleTitles: hints.slice(0, 6).map((h) => h.title),
+        });
+      } catch {
+        /* reach metering optional */
+      }
+    }
+    try {
+      const intent = detectSavingsIntent(userQuery);
+      const limit = intent.isSavingsQuery ? 14 : 10;
+      savingsPayload = buildConciergeSavingsPayload(cityId, {
+        limit,
+        query: userQuery,
+        tags: context.moods || context.stylePrefs || [],
+        itemTitles,
+        party: {
+          adults: context.adults,
+          kids: context.kids,
+        },
+        estimatedItineraryCostUsd: context.budgetUsd ?? null,
+      });
+      enriched = {
+        ...enriched,
+        savingsOpportunities: savingsPayload.opportunities,
+        tripSavingsSummary: savingsPayload.tripSavingsSummary,
+        savingsHonestyNote: savingsPayload.honesty?.note || null,
+        savingsIntent: savingsPayload.intent,
+      };
+    } catch {
+      /* savings optional */
     }
   } catch {
     /* knowledge store optional — curated context still works */
@@ -268,7 +387,15 @@ async function handleConcierge(req, res) {
     if (!reply) {
       return json(req, res, 502, { error: "Empty model response" });
     }
-    return json(req, res, 200, { reply, source: "house" });
+    // Structured savings for clients that understand it; older apps ignore and still get natural reply.
+    return json(req, res, 200, {
+      reply,
+      source: "house",
+      intelligence: {
+        verifiedPlacesN: (enriched.verifiedIntelligencePlaces || []).length,
+        savings: savingsPayload,
+      },
+    });
   } catch (e) {
     const message = e instanceof Error ? e.message : "Unknown error";
     return json(req, res, 500, { error: message });
@@ -375,6 +502,16 @@ function handlePlaces(req, res) {
   for (const p of intelPlaces) {
     if (p?.external_id && !byId.has(p.external_id)) byId.set(p.external_id, p);
   }
+  try {
+    recordConciergeReachEvent({
+      kind: "places_overlay_served",
+      placeCount: byId.size,
+      intelPlaceCount: intelPlaces.length,
+      sampleIntelTitles: intelPlaces.slice(0, 6).map((p) => p.title || p.name),
+    });
+  } catch {
+    /* reach metering optional */
+  }
   return json(req, res, 200, {
     places: [...byId.values()],
     source: seedSource
@@ -398,9 +535,16 @@ const luxoraIntelligenceWorker = createLuxoraIntelligenceWorker({
 
 function handleHealth(req, res) {
   const deals = statusSnapshot();
+  let merchantQueue = null;
+  try {
+    merchantQueue = merchantResearchQueueSnapshot();
+  } catch {
+    merchantQueue = null;
+  }
   json(req, res, 200, {
     ok: true,
     service: "luxora-house-api",
+    pid: process.pid,
     openaiConfigured: Boolean(String(process.env.OPENAI_API_KEY || "").trim()),
     tokenRequired: Boolean(REQUIRE_TOKEN || TOKEN),
     publicHostname: String(process.env.LUXORA_PUBLIC_HOSTNAME || "").trim() || null,
@@ -416,6 +560,21 @@ function handleHealth(req, res) {
       lastCycleAtUtc: luxoraIntelligenceWorker.state?.lastCycleAtUtc || null,
       primaryValidationCityId: "orlando",
     },
+    merchantResearchQueue: merchantQueue
+      ? {
+          total: merchantQueue.total,
+          byStatus: merchantQueue.byStatus,
+          pendingTop: (merchantQueue.topPending || []).slice(0, 5),
+          latestBudget: merchantQueue.latestBudget?.budget ?? null,
+        }
+      : null,
+    merchantRelations: {
+      inboundPollScheduled: true,
+      sendAuthorized:
+        String(process.env.LUXORA_MERCHANT_EMAIL_SEND_AUTHORIZED || "")
+          .toLowerCase()
+          .trim() === "true",
+    },
     ts: new Date().toISOString(),
   });
 }
@@ -426,6 +585,7 @@ function handleHealth(req, res) {
  * Default CDN base for house: https://luxora-api.disciplineaiapi.com/v1/ticket-deals
  */
 function handleTicketDealFile(req, res, cityId) {
+  refreshSupportedCities();
   if (!SUPPORTED_CITIES.includes(cityId)) {
     return json(req, res, 404, { error: "unknown_city", cityId });
   }
@@ -433,13 +593,56 @@ function handleTicketDealFile(req, res, cityId) {
   if (!bundle) {
     return json(req, res, 404, { error: "catalog_unavailable", cityId });
   }
-  // Filter expired absolute offers so clients never treat them as current.
+  // Active customer-facing verified savings only — include % / amenity / eligibility
+  // offers without requiring a priced admission pair. Never surface historical/rejected.
   const now = Date.now();
-  const deals = (bundle.deals || []).filter((d) => {
+  const seenIds = new Set();
+  const seenFp = new Set();
+  const deals = [];
+  for (const raw of bundle.deals || []) {
+    const d = normalizeOfferFields(raw, cityId);
+    if (!isCustomerFacingOffer(d)) continue;
     const exp = Date.parse(d.expiresAt || "");
-    if (!Number.isFinite(exp)) return true;
-    return exp > now;
-  });
+    if (Number.isFinite(exp) && exp <= now) continue;
+    const id = String(d.id || "");
+    if (id && seenIds.has(id)) continue;
+    const fp = [
+      String(d.merchant || d.sourceName || "")
+        .toLowerCase()
+        .trim(),
+      String(d.title || "")
+        .toLowerCase()
+        .trim(),
+      String(d.eligibility || "")
+        .toLowerCase()
+        .trim(),
+      String(d.offerKind || ""),
+      String(d.percentOff ?? ""),
+      cityId,
+    ].join("|");
+    if (seenFp.has(fp)) continue;
+    if (id) seenIds.add(id);
+    seenFp.add(fp);
+    deals.push({
+      ...d,
+      // Flutter catalog fields
+      officialPriceUsd: d.originalPriceUsd ?? d.officialPriceUsd ?? 0,
+      discountPriceUsd: d.discountedPriceUsd ?? d.discountPriceUsd ?? 0,
+      sourceName: d.supportingSource || d.sourceName || d.merchant || "Official source",
+      sourceUrl: d.redemptionUrl || d.sourceUrl || null,
+      category: d.savingsCategory || d.category || "attractions",
+      savingsCategory: d.savingsCategory || null,
+      percentOff: d.percentOff ?? null,
+      promoCode: d.promoCode || null,
+      couponAssetUrl: d.couponAssetUrl || null,
+      couponKind: d.couponKind || null,
+      merchantAuthorizedCoupon: d.merchantAuthorizedCoupon === true,
+      barcodePayload: d.barcodePayload || null,
+      blackoutDates: d.blackoutDates || null,
+      lastVerifiedAtUtc: d.lastVerifiedAtUtc || null,
+      customerFacing: true,
+    });
+  }
   return json(req, res, 200, { ...bundle, deals });
 }
 
@@ -467,6 +670,79 @@ const server = http.createServer(async (req, res) => {
   );
   if (dealsFileMatch && req.method === "GET") {
     return handleTicketDealFile(req, res, dealsFileMatch[1]);
+  }
+  if (
+    pathname === "/v1/savings/wallet/config" &&
+    req.method === "GET"
+  ) {
+    ensureWalletConfigExample();
+    return json(req, res, 200, {
+      ...walletPassConfig(),
+      founderSetup: walletFounderSetupInstructions(),
+    });
+  }
+  if (
+    pathname.match(/^\/v1\/savings\/wallet\/apple\/[^/]+\/[^/]+$/) &&
+    req.method === "GET"
+  ) {
+    const parts = pathname.split("/");
+    const cityId = decodeURIComponent(parts[5] || "");
+    const offerId = decodeURIComponent(parts[6] || "");
+    const offer = findOfferInCity(cityId, offerId);
+    if (!offer) return json(req, res, 404, { error: "offer_not_found" });
+    const payload = buildAppleWalletPassPayload(offer, { cityId });
+    recordWalletTelemetry({
+      kind: "apple_pass_request",
+      cityId,
+      offerId,
+      readyToSign: payload.readyToSign,
+    });
+    if (!payload.readyToSign) {
+      return json(req, res, 503, {
+        error: "apple_pass_signing_not_configured",
+        payload,
+        note: "Founder must configure Pass Type ID + certs; informational payload returned for client display",
+      });
+    }
+    return json(req, res, 200, payload);
+  }
+  if (
+    pathname.match(/^\/v1\/savings\/wallet\/google\/[^/]+\/[^/]+$/) &&
+    req.method === "GET"
+  ) {
+    const parts = pathname.split("/");
+    const cityId = decodeURIComponent(parts[5] || "");
+    const offerId = decodeURIComponent(parts[6] || "");
+    const offer = findOfferInCity(cityId, offerId);
+    if (!offer) return json(req, res, 404, { error: "offer_not_found" });
+    const payload = buildGoogleWalletOfferPayload(offer, { cityId });
+    recordWalletTelemetry({
+      kind: "google_pass_request",
+      cityId,
+      offerId,
+      readyToIssue: payload.readyToIssue,
+    });
+    if (!payload.readyToIssue) {
+      return json(req, res, 503, {
+        error: "google_wallet_issuer_not_configured",
+        payload,
+        note: "Founder authorization required before Google Wallet issuer enablement (possible expense)",
+      });
+    }
+    return json(req, res, 200, payload);
+  }
+  if (pathname === "/v1/savings/telemetry" && req.method === "POST") {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(req, res, 200, recordSavingsCustomerEvent(body));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
   }
   if (pathname === "/v1/ticket-deals/status" && req.method === "GET") {
     return json(req, res, 200, statusSnapshot());
@@ -518,6 +794,766 @@ const server = http.createServer(async (req, res) => {
       });
     }
   }
+
+  // —— Luxora Intelligence Center (founder) ——
+  const intelCenter =
+    pathname === "/v1/intelligence/center" ||
+    pathname.startsWith("/v1/intelligence/center/");
+  if (intelCenter) {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1";
+    // Founder-facing: loopback OR house token (never anonymous on public ingress).
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+  }
+  if (pathname === "/v1/intelligence/center" && req.method === "GET") {
+    const htmlPath = path.join(
+      __dirname,
+      "luxora_intelligence",
+      "intelligence_center.html",
+    );
+    if (!existsSync(htmlPath)) {
+      return json(req, res, 404, { error: "intelligence_center_missing" });
+    }
+    const html = readFileSync(htmlPath, "utf8");
+    res.writeHead(200, {
+      ...corsHeaders(req),
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "no-store",
+    });
+    res.end(html);
+    return;
+  }
+  if (pathname === "/v1/intelligence/center/overview" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildIntelligenceOverview());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/bundle" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildIntelligenceCenterBundle());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/destination/") &&
+    req.method === "GET"
+  ) {
+    const cityId = decodeURIComponent(
+      pathname.slice("/v1/intelligence/center/destination/".length),
+    );
+    try {
+      return json(req, res, 200, buildDestinationIntelligence(cityId));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/knowledge" && req.method === "GET") {
+    try {
+      const u = new URL(req.url || "/", "http://127.0.0.1");
+      return json(
+        req,
+        res,
+        200,
+        searchKnowledgeLibrary({
+          q: u.searchParams.get("q") || "",
+          status: u.searchParams.get("status") || "",
+          cityId: u.searchParams.get("cityId") || "",
+          limit: Number(u.searchParams.get("limit") || 80),
+        }),
+      );
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/briefing" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildDailyBriefing());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/growth" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildKnowledgeGrowthReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/savings/customer-telemetry" &&
+    req.method === "GET"
+  ) {
+    try {
+      return json(req, res, 200, buildSavingsCustomerTelemetryReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/savings" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildSavingsIntelligenceReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/savings/offer/") &&
+    req.method === "GET"
+  ) {
+    try {
+      const offerId = decodeURIComponent(
+        pathname.replace("/v1/intelligence/center/savings/offer/", ""),
+      );
+      const detail = getOfferDrillDown(offerId);
+      if (!detail) return json(req, res, 404, { error: "offer_not_found" });
+      return json(req, res, 200, detail);
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/savings/customer-facing" &&
+    req.method === "GET"
+  ) {
+    try {
+      const cityId = url.searchParams.get("cityId") || null;
+      const offers = listNormalizedOffers({
+        cityId,
+        includeExpired: false,
+        includeHistorical: false,
+        customerFacingOnly: true,
+      });
+      recordSavingsConsumption({
+        channel: "deals",
+        cityId,
+        matchedN: offers.length,
+        redemptionLinkPresent: offers.some((o) => Boolean(o.redemptionUrl)),
+      });
+      return json(req, res, 200, {
+        schema: "luxora_savings_customer_facing_v1",
+        atUtc: new Date().toISOString(),
+        cityId,
+        offers: offers.map((o) => ({
+          id: o.id,
+          title: o.title,
+          merchant: o.merchant,
+          savingsCategory: o.savingsCategory,
+          offerKind: o.offerKind || null,
+          percentOff: o.percentOff ?? null,
+          benefitSummary: o.offerDescription || o.complimentaryBenefit || null,
+          monetarySavingsClaimable: o.monetarySavingsClaimable === true,
+          originalPriceUsd: o.originalPriceUsd,
+          discountedPriceUsd: o.discountedPriceUsd,
+          verifiedSavingsUsd: o.verifiedSavingsUsd,
+          redemptionUrl: o.redemptionUrl,
+          lastVerifiedAtUtc: o.lastVerifiedAtUtc,
+          customerFacing: isCustomerFacingOffer(o),
+          eligibility: o.eligibility || null,
+        })),
+      });
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/center/lifecycle" && req.method === "GET") {
+    try {
+      return json(req, res, 200, buildLifecycleReachReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations" &&
+    req.method === "GET"
+  ) {
+    try {
+      return json(req, res, 200, buildMerchantRelationsReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial" &&
+    req.method === "GET"
+  ) {
+    try {
+      return json(req, res, 200, buildCommercialIntelligenceReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/catalog" &&
+    req.method === "GET"
+  ) {
+    try {
+      return json(req, res, 200, {
+        catalog: loadProductCatalog(),
+        setup: commercialFounderSetupInstructions(),
+      });
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/seed-fixtures" &&
+    req.method === "POST"
+  ) {
+    try {
+      return json(req, res, 200, seedCommercialResearchFixtures());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/discover" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        const result = await discoverCommercialProspects({
+          cityId: body.cityId || "orlando",
+          fetchText: politeFetchText,
+          robotsAllows: politeRobotsAllows,
+          maxHubs: Number(body.maxHubs) || 4,
+        });
+        return json(req, res, 200, result);
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/prepare-drafts" &&
+    req.method === "POST"
+  ) {
+    try {
+      return json(req, res, 200, prepareCommercialOutreachDrafts({ limit: 8 }));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/commercial/prospect/") &&
+    pathname.endsWith("/research") &&
+    req.method === "POST"
+  ) {
+    try {
+      const prospectId = decodeURIComponent(
+        pathname
+          .replace("/v1/intelligence/center/commercial/prospect/", "")
+          .replace(/\/research$/, ""),
+      );
+      return json(req, res, 200, researchProspect(prospectId));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/demo" &&
+    req.method === "POST"
+  ) {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(req, res, 200, prepareCommercialDemo(body));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/proposal" &&
+    req.method === "POST"
+  ) {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(req, res, 200, prepareCommercialProposal(body));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/invoice" &&
+    req.method === "POST"
+  ) {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(req, res, 200, prepareCommercialInvoice(body));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/commercial/draft/") &&
+    pathname.endsWith("/approve") &&
+    req.method === "POST"
+  ) {
+    try {
+      const draftId = decodeURIComponent(
+        pathname
+          .replace("/v1/intelligence/center/commercial/draft/", "")
+          .replace(/\/approve$/, ""),
+      );
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(
+        req,
+        res,
+        200,
+        approveCommercialDraft(draftId, { founderNote: body.founderNote || null }),
+      );
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/commercial/draft/") &&
+    pathname.endsWith("/reject") &&
+    req.method === "POST"
+  ) {
+    try {
+      const draftId = decodeURIComponent(
+        pathname
+          .replace("/v1/intelligence/center/commercial/draft/", "")
+          .replace(/\/reject$/, ""),
+      );
+      return json(req, res, 200, rejectCommercialDraft(draftId));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/commercial/draft/") &&
+    pathname.endsWith("/send") &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const draftId = decodeURIComponent(
+          pathname
+            .replace("/v1/intelligence/center/commercial/draft/", "")
+            .replace(/\/send$/, ""),
+        );
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        const result = await sendCommercialDraft(draftId, {
+          dryRun: body.dryRun !== false,
+        });
+        return json(req, res, 200, result);
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/commercial/learning" &&
+    req.method === "POST"
+  ) {
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw.trim() ? JSON.parse(raw) : {};
+      return json(req, res, 200, recordCommercialLearning(body));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations/prepare-drafts" &&
+    req.method === "POST"
+  ) {
+    try {
+      return json(req, res, 200, prepareInquiryDrafts({ limit: 8 }));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations/discover" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        const result = await discoverMerchantsForRelations({
+          cityId: body.cityId || "orlando",
+          fetchText: politeFetchText,
+          robotsAllows: politeRobotsAllows,
+          userAgent:
+            "LuxoraMerchantRelations/1.0 (+https://luxoratravelapp.com; research; respectful)",
+          maxHubs: Number(body.maxHubs) || 3,
+          // Soft schedule hint only — discoveries beyond budget remain for later cycles.
+          maxMerchants: Number(body.maxMerchants) || 48,
+        });
+        return json(req, res, 200, result);
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/merchant-relations/draft/") &&
+    pathname.endsWith("/approve") &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const draftId = decodeURIComponent(
+          pathname
+            .replace("/v1/intelligence/center/merchant-relations/draft/", "")
+            .replace(/\/approve$/, ""),
+        );
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          await approveDraft(draftId, {
+            sendNow: Boolean(body.sendNow),
+            founderNote: body.founderNote || null,
+            dryRun: Boolean(body.dryRun),
+          }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/merchant-relations/draft/") &&
+    pathname.endsWith("/reject") &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const draftId = decodeURIComponent(
+          pathname
+            .replace("/v1/intelligence/center/merchant-relations/draft/", "")
+            .replace(/\/reject$/, ""),
+        );
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          rejectDraft(draftId, { reason: body.reason || "founder_rejected" }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/merchant-relations/draft/") &&
+    pathname.endsWith("/mark-sent") &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const draftId = decodeURIComponent(
+          pathname
+            .replace("/v1/intelligence/center/merchant-relations/draft/", "")
+            .replace(/\/mark-sent$/, ""),
+        );
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          markDraftSent(draftId, { messageId: body.messageId || null }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname.startsWith("/v1/intelligence/center/merchant-relations/draft/") &&
+    pathname.endsWith("/send") &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const draftId = decodeURIComponent(
+          pathname
+            .replace("/v1/intelligence/center/merchant-relations/draft/", "")
+            .replace(/\/send$/, ""),
+        );
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          await sendApprovedDraft(draftId, {
+            dryRun: Boolean(body.dryRun),
+          }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations/poll-inbox" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          await processInboundMailboxCycle({
+            dryRun: Boolean(body.dryRun),
+            autoPublish: body.autoPublish !== false,
+          }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations/internal-e2e" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        return json(req, res, 200, await runInternalMerchantEmailE2E({}));
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/merchant-relations/inbox" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        const ingested = ingestMerchantReply({
+          from: body.from,
+          to: body.to,
+          subject: body.subject,
+          body: body.body,
+          receivedAt: body.receivedAt,
+        });
+        let published = null;
+        if (body.publish && body.cityId && ingested.claims?.length) {
+          published = publishMerchantConfirmedOffers({
+            cityId: body.cityId,
+            merchantName: body.merchantName || body.from,
+            merchantEmail: body.from,
+            claims: ingested.claims,
+            redemptionUrl: ingested.redemptionUrl,
+            expiresAt: ingested.expiry,
+            inboxId: ingested.entry?.id,
+          });
+        }
+        return json(req, res, 200, { ...ingested, published });
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/trip-savings-summary" &&
+    req.method === "POST"
+  ) {
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        return json(
+          req,
+          res,
+          200,
+          buildTripSavingsSummary({
+            cityId: body.cityId || "orlando",
+            itemTitles: body.itemTitles || [],
+            tags: body.tags || [],
+            estimatedItineraryCostUsd: body.estimatedItineraryCostUsd ?? null,
+            party: body.party || {},
+          }),
+        );
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+  if (
+    pathname === "/v1/intelligence/center/system-report" &&
+    req.method === "POST"
+  ) {
+    try {
+      return json(req, res, 200, buildSystemReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (
+    pathname === "/v1/intelligence/center/experiential" &&
+    req.method === "POST"
+  ) {
+    // Anonymized aggregate ingest only — no PII. Loopback/token already gated above.
+    (async () => {
+      try {
+        const chunks = [];
+        for await (const c of req) chunks.push(c);
+        const raw = Buffer.concat(chunks).toString("utf8");
+        const body = raw.trim() ? JSON.parse(raw) : {};
+        if (body.pii || body.userId || body.email || body.name) {
+          return json(req, res, 400, {
+            error: "pii_forbidden",
+            note: "Do not send personal identifiers into destination intelligence.",
+          });
+        }
+        const { appendExperientialEvent } = await import(
+          "./luxora_intelligence/experiential_ingest.mjs"
+        );
+        return json(req, res, 200, appendExperientialEvent(body));
+      } catch (e) {
+        return json(req, res, 500, {
+          error: e instanceof Error ? e.message : String(e),
+        });
+      }
+    })();
+    return;
+  }
+
   if (pathname === "/v1/intelligence" && req.method === "GET") {
     const htmlPath = path.join(
       __dirname,
@@ -603,9 +1639,39 @@ const server = http.createServer(async (req, res) => {
           upsertExperience,
         );
       }
+      let tripSavings = null;
+      try {
+        const titles = [];
+        for (const opt of [bundle.optionA, bundle.optionB]) {
+          for (const day of opt?.days || []) {
+            for (const item of day.items || []) {
+              if (item?.title) titles.push(item.title);
+            }
+          }
+        }
+        tripSavings = buildTripSavingsSummary({
+          cityId,
+          itemTitles: titles,
+          tags: profile?.priorities || [],
+        });
+        recordSavingsConsumption({
+          channel: "itinerary",
+          cityId,
+          matchedN:
+            tripSavings?.applicableVerifiedOrEstimatedOffers?.length || 0,
+          potentialUsd: tripSavings?.potentialSavingsUsd || 0,
+          redemptionLinkPresent: (
+            tripSavings?.offersRequiringCustomerAction || []
+          ).some((o) => Boolean(o.redemptionUrl)),
+        });
+      } catch {
+        tripSavings = null;
+      }
       return json(req, res, 200, {
         ...bundle,
         validation,
+        tripSavingsSummary: tripSavings,
+        savingsHints: savingsHintsForConcierge(cityId, { limit: 8 }),
         // Founder 2026-12-14 — DayFlow/Agenda production cutover authorized.
         // On-device DayFlow uses Places overlay (intel-*) in the unified pool;
         // this Option A/B endpoint remains the house prototype + founder review path.
@@ -744,10 +1810,41 @@ const server = http.createServer(async (req, res) => {
   json(req, res, 404, { error: "Not found", path: pathname });
 });
 
+let mrInboundTimer = null;
+let shuttingDown = false;
+
+function gracefulShutdown(signal) {
+  if (shuttingDown) return;
+  shuttingDown = true;
+  console.log(`[luxora-house-api] ${signal} — graceful shutdown`);
+  try {
+    if (mrInboundTimer) clearInterval(mrInboundTimer);
+  } catch {
+    /* ignore */
+  }
+  try {
+    luxoraIntelligenceWorker?.stop?.();
+  } catch {
+    /* optional */
+  }
+  server.close(() => {
+    console.log("[luxora-house-api] HTTP server closed");
+    process.exit(0);
+  });
+  // Protect customer-facing availability: force-exit only after drain window.
+  setTimeout(() => {
+    console.warn("[luxora-house-api] shutdown timeout — exiting");
+    process.exit(0);
+  }, 8_000).unref?.();
+}
+
+process.on("SIGTERM", () => gracefulShutdown("SIGTERM"));
+process.on("SIGINT", () => gracefulShutdown("SIGINT"));
+
 server.listen(PORT, "127.0.0.1", () => {
   // Bind loopback only — public reach is via Cloudflare tunnel, not LAN expose.
   console.log(
-    `[luxora-house-api] listening on http://127.0.0.1:${PORT} (openai=${Boolean(
+    `[luxora-house-api] listening on http://127.0.0.1:${PORT} pid=${process.pid} (openai=${Boolean(
       String(process.env.OPENAI_API_KEY || "").trim(),
     )} tokenRequired=${Boolean(REQUIRE_TOKEN || TOKEN)})`,
   );
@@ -761,6 +1858,34 @@ server.listen(PORT, "127.0.0.1", () => {
   } else {
     console.log("[luxora-house-api] ticket price worker disabled by env");
   }
+  // Merchant Relations inbound — prompt poll (15m), independent of 24h research cycle.
+  // Read-only until Gmail OAuth credentials exist; send stays separately gated.
+  const mrInboundMs = 15 * 60 * 1000;
+  let mrInboundRunning = false;
+  const kickMrInbound = async (reason) => {
+    if (mrInboundRunning || shuttingDown) return;
+    mrInboundRunning = true;
+    try {
+      const summary = await processInboundMailboxCycle({
+        dryRun: false,
+        autoPublish: true,
+      });
+      console.log(
+        `[merchant-relations:inbound] ${reason} processed=${summary.processedN} dryRun=${summary.dryRun}`,
+      );
+    } catch (e) {
+      console.warn(
+        "[merchant-relations:inbound] failed:",
+        e instanceof Error ? e.message : e,
+      );
+    } finally {
+      mrInboundRunning = false;
+    }
+  };
+  setTimeout(() => kickMrInbound("startup"), 20_000);
+  mrInboundTimer = setInterval(() => kickMrInbound("schedule"), mrInboundMs);
+  if (typeof mrInboundTimer.unref === "function") mrInboundTimer.unref();
+  console.log("[merchant-relations] inbound poll every 15m (send still founder-gated)");
   // Luxora Autonomous Travel Intelligence — isolated store; fair destination schedule.
   try {
     const enrollment = ensureEnrollmentOnDisk();

@@ -852,6 +852,7 @@ export async function corroborateHtmlCandidate(title, sourceMeta, fetchText) {
     name: title,
     category: "discovery_candidate",
     source: "discovery",
+    discoveryOrigin: "html_allowlist_discovery",
     status: "awaiting_corroboration",
     confidence: "awaiting_corroboration",
     outsideExistingCatalog: !isInExistingCatalog(title),

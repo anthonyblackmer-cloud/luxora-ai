@@ -5,6 +5,7 @@
 import { geographicResearchPriorities } from "./geographic_taxonomy.mjs";
 import { EXPERIENCE_CATEGORIES } from "./experience_profile.mjs";
 import { seedResearchQuestions } from "./allowlisted_sources.mjs";
+import { loadLearnedRegions } from "./knowledge_store.mjs";
 
 const CATEGORY_COVERAGE_TARGETS = [
   "restaurant",
@@ -87,6 +88,7 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     priority: cityId === "orlando" ? 1 : 3,
     status: "open",
     origin: "standing_local_favorites",
+    generationKind: "self_generated",
   });
 
   questions.push({
@@ -95,6 +97,7 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     priority: 2,
     status: "open",
     origin: "geographic_freedom",
+    generationKind: "self_generated",
   });
 
   questions.push({
@@ -103,6 +106,7 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     priority: 3,
     status: "open",
     origin: "freshness",
+    generationKind: "self_generated",
   });
 
   questions.push({
@@ -111,20 +115,34 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     priority: 2,
     status: "open",
     origin: "negative_destination_intelligence",
+    generationKind: "self_generated",
   });
 
-  const geo = geographicResearchPriorities(cityId, experiences);
-  for (const q of geo.questions.slice(0, 4)) {
-    questions.push({ ...q, status: "open", origin: "geographic_coverage" });
+  // Tag earlier deficiency-driven questions as self-generated
+  for (const q of questions) {
+    if (!q.generationKind) q.generationKind = "self_generated";
   }
 
-  // Blend a seed template occasionally for diversity
+  const learned = loadLearnedRegions(cityId);
+  const geo = geographicResearchPriorities(cityId, experiences, learned);
+  // No hard cap that freezes geographic curiosity — keep a generous self-generated set
+  for (const q of geo.questions.slice(0, 12)) {
+    questions.push({
+      ...q,
+      status: "open",
+      origin: q.origin || "geographic_coverage",
+      generationKind: q.generationKind || "self_generated",
+    });
+  }
+
+  // Blend a seed template occasionally for diversity (explicitly marked as seed)
   const seeds = seedResearchQuestions(cityId, cityName);
   if (seeds[0]) {
     questions.push({
       ...seeds[0],
       status: "open",
       origin: "seed_template_diversity",
+      generationKind: "seed_template",
     });
   }
 
@@ -139,6 +157,7 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
       ...q,
       cityId,
       atUtc: new Date().toISOString(),
+      generationKind: q.generationKind || "self_generated",
     });
   }
 

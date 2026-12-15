@@ -62,9 +62,9 @@ workflows:
 
         BUNDLE_ID: com.luxora.luxoraAi
 
-        APP_BUILD_NAME: "1.0.52"
+        APP_BUILD_NAME: "1.0.53"
 
-        APP_BUILD_NUMBER: "2013"
+        APP_BUILD_NUMBER: "2014"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -167,15 +167,18 @@ workflows:
 
       groups:
 
+        # google_play: Play signing / submit secrets
+        # appstore_credentials: shared MAPBOX + Unsplash + LUXORA_HOUSE_API_TOKEN (same as iOS)
         - google_play
+        - appstore_credentials
 
       vars:
 
         PACKAGE_NAME: com.luxora.luxora_ai
 
-        APP_BUILD_NAME: "1.0.52"
+        APP_BUILD_NAME: "1.0.53"
 
-        APP_BUILD_NUMBER: "2013"
+        APP_BUILD_NUMBER: "2014"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -185,13 +188,21 @@ workflows:
 
       - name: Install dependencies
 
-        script: flutter pub get
+        script: |
+
+          set -euo pipefail
+
+          flutter pub get
 
 
 
       - name: Localization
 
-        script: flutter gen-l10n
+        script: |
+
+          set -euo pipefail
+
+          flutter gen-l10n
 
 
 
@@ -207,16 +218,12 @@ workflows:
 
           set -euo pipefail
 
-          flutter clean
-
+          # Do NOT flutter clean here — it deletes build/dart_defines.json from the prior step.
           DEFS_JSON="${CM_BUILD_DIR:-$PWD}/build/dart_defines.json"
-
+          test -f "$DEFS_JSON"
           flutter build appbundle --release \
-
             --build-name="$APP_BUILD_NAME" \
-
             --build-number="$APP_BUILD_NUMBER" \
-
             --dart-define-from-file="$DEFS_JSON"
 
 

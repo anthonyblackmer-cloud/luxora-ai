@@ -2622,6 +2622,155 @@
   "paywallPeaceOfMindBody": "您不是在购买又一个订阅。您是在购买更聪明的假期 — 落地前已规划，旅途中持续支持。",
   "paywallSocialProofHeading": "落地前就值得",
   "paywallRestorePreviewDisabled": "预览模式下无法恢复购买 — 请使用完整版本测试恢复功能。",
-  "onboardNeedChoiceHint": "请至少选择一项后再继续。"
+  "onboardNeedChoiceHint": "请至少选择一项后再继续。",
+  "savingsCenterTitle": "优惠中心",
+  "savingsCenterBrowse": "浏览",
+  "savingsCenterMySavings": "我的优惠",
+  "settingsDeleteAccountTitle": "删除账户与本地数据",
+  "settingsDeleteAccountSubtitle": "删除本机行程、已存优惠与偏好。购买可稍后恢复。",
+  "settingsDeleteAccountConfirmTitle": "删除您的 Luxora 数据？",
+  "settingsDeleteAccountConfirmBody": "将永久清除本机行程数据、我的优惠与偏好。不会取消 App Store 或 Play 购买。若已登录，云账户删除需另行确认。",
+  "settingsDeleteAccountConfirmAction": "删除数据",
+  "settingsDeleteAccountDone": "本地数据已删除",
+  "settingsPrivacyPolicy": "隐私政策",
+  "settingsRestorePurchases": "恢复购买",
+  "settingsRestorePurchasesSubtitle": "重新应用此商店账户已购买的目的地解锁",
+  "settingsRestorePurchasesDone": "购买已恢复",
+  "settingsRestorePurchasesNone": "此商店账户没有可恢复的购买记录",
+  "settingsRestorePurchasesFailed": "无法恢复购买，请稍后重试。",
+  "cloudTripsDeleteAccount": "删除云账户",
+  "cloudTripsDeleteAccountConfirm": "删除 Luxora 云账户及同步行程？此操作不可撤销。商店购买独立，仍可恢复。",
+  "cloudTripsDeleteAccountDone": "云账户已删除",
+  "cloudTripsDeleteAccountPartial": "已删除同步行程并退出登录。完整身份删除需要 delete_own_account 数据库函数 — 若仍可登录请联系支持。",
+  "savingsCenterEyebrow": "优惠中心",
+  "savingsCenterLiveUpdated": "实时优惠 · 更新于 {when} · {source}",
+  "@savingsCenterLiveUpdated": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsCenterPullToRefresh": "下拉刷新已验证优惠",
+  "savingsCenterRefreshIssue": "刷新失败 — 显示上次已知优惠",
+  "savingsCenterEmptyFilter": "此筛选暂无面向顾客的已验证优惠。Luxora 仍在研究官方促销。",
+  "savingsCenterPotentialConfirmed": "已保存优惠：{count} · 您确认节省：{amount}（与估算分开）",
+  "@savingsCenterPotentialConfirmed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsCenterExpiringSoon": "即将到期",
+  "savingsCenterExpiresSoon": "即将到期",
+  "savingsCenterSavedForTrips": "行程收藏",
+  "savingsCenterSaveHint": "从浏览或礼宾保存优惠，即可在此集中查看。",
+  "savingsCenterSummaryDownloaded": "已下载摘要",
+  "savingsCenterCouponDownloaded": "已下载优惠券",
+  "savingsCenterRedeemed": "已兑换",
+  "savingsCenterConfirmedUsd": "已确认 {amount}",
+  "@savingsCenterConfirmedUsd": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsFilterAll": "全部",
+  "savingsFilterNearby": "附近",
+  "savingsFilterAccommodation": "住宿",
+  "savingsFilterDining": "餐厅",
+  "savingsFilterAttractions": "景点",
+  "savingsFilterRecreation": "休闲娱乐",
+  "savingsFilterEntertainment": "演出娱乐",
+  "savingsFilterTransport": "交通",
+  "savingsFilterShopping": "购物",
+  "savingsFilterFamily": "亲子",
+  "savingsFilterFree": "免费",
+  "savingsFilterEligibility": "资格限制",
+  "savingsFilterNew": "最新",
+  "savingsFilterExpiring": "即将到期",
+  "savingsOfferSave": "保存优惠",
+  "savingsOfferSaved": "已保存",
+  "savingsOfferOpenBooking": "打开官方链接",
+  "savingsOfferDirections": "路线",
+  "savingsOfferAddItinerary": "加入行程",
+  "savingsOfferShare": "分享",
+  "savingsOfferDownloadCoupon": "下载优惠券",
+  "savingsOfferDownloadSummary": "下载摘要",
+  "savingsOfferMarkRedeemed": "标记已兑换",
+  "savingsOfferLinkedItinerary": "已关联到行程规划",
+  "savingsOfferSummarySaved": "已保存信息摘要（非商家优惠券）",
+  "savingsOfferCouponSaved": "已下载商家优惠券",
+  "savingsOfferMarkedRedeemed": "已标记兑换",
+  "savingsOfferConfirmSavingsTitle": "确认节省金额（可选）",
+  "savingsOfferConfirmSavingsHint": "您实际节省的美元金额",
+  "savingsOfferSkip": "跳过",
+  "savingsOfferSaveAction": "保存",
+  "savingsOfferPromoCopied": "优惠码已复制",
+  "savingsOfferCopyCode": "复制代码",
+  "savingsOfferCodeLabel": "代码：{code}",
+  "@savingsOfferCodeLabel": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferEligibilityConfirm": "资格：{detail} — 领取前请确认",
+  "@savingsOfferEligibilityConfirm": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferEligibility": "资格：{detail}",
+  "@savingsOfferEligibility": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferBlackouts": "限制日期：{detail}",
+  "@savingsOfferBlackouts": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferExpires": "有效期至 {when}",
+  "@savingsOfferExpires": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferVerified": "验证于 {when}",
+  "@savingsOfferVerified": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "savingsOfferMerchantConfirmed": "商家已确认",
+  "savingsOfferPermanentAmenity": "长期福利（非促销折扣）",
+  "savingsOfferMerchantCouponAvailable": "提供商家授权优惠券材料",
+  "savingsOfferInformationalSummary": "信息摘要 — 非商家签发优惠券",
+  "mapMyLocation": "我的位置",
+  "mapShowDestination": "显示目的地",
+  "mapLocationServicesOff": "定位服务已关闭。目的地图仍可使用。",
+  "mapLocationPermissionDenied": "已拒绝定位权限。目的地图仍可使用。",
+  "mapLocationUnavailable": "无法获取位置。目的地图仍可使用。"
 }
-

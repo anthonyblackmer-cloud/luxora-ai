@@ -16,6 +16,7 @@ import 'package:luxora_ai/screens/restaurants/restaurants_screen.dart';
 import 'package:luxora_ai/screens/story/why_luxora_screen.dart';
 import 'package:luxora_ai/screens/hotels/hotel_matchmaker_screen.dart';
 import 'package:luxora_ai/screens/hotels/hotels_screen.dart';
+import 'package:luxora_ai/screens/savings/savings_center_screen.dart';
 import 'package:luxora_ai/screens/ticket_savings/ticket_savings_screen.dart';
 import 'package:luxora_ai/screens/trips/trip_story_screen.dart';
 import 'package:luxora_ai/screens/trips/trips_screen.dart';
@@ -91,6 +92,17 @@ GoRouter createAppRouter() {
       GoRoute(
         parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/ticket-savings',
+        builder: (context, state) => _luxPage(const SavingsCenterScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/savings-center',
+        builder: (context, state) => _luxPage(const SavingsCenterScreen()),
+      ),
+      // Legacy Smart Ticket Savings UI retained for diagnostics.
+      GoRoute(
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/ticket-savings-legacy',
         builder: (context, state) => _luxPage(const TicketSavingsScreen()),
       ),
       GoRoute(

@@ -1,0 +1,73 @@
+{
+  "id": "luxora_merchant_relations_v1",
+  "title": "Luxora Merchant Relations (Savings Intelligence)",
+  "status": "active",
+  "authorized_at": "2026-12-15",
+  "updated_at": "2026-12-14",
+  "extends": ["luxora_savings_intelligence_v1", "multi_brand_google_workspace_email_v1"],
+  "channel": "email_only",
+  "telephoneAuthorized": false,
+  "outboundRequiresFounderApproval": true,
+  "autonomousSendAuthorized": false,
+  "mailbox": {
+    "designated": "offers@luxoratravelapp.com",
+    "requested_legacy": "offers@luxoraai.com",
+    "seat": "support@disciplineaiapp.com",
+    "rationale": "Workspace multi-brand inventory uses luxoratravelapp.com; offers@ is a $0 alias on the existing seat. luxoraai.com is not a secondary domain.",
+    "credentialsInRepo": false,
+    "credentialPath": ".local-luxora-server/intelligence/merchant_relations/gmail_oauth.json",
+    "dnsLiveObserved": {
+      "mx": "smtp.google.com",
+      "spf": "v=spf1 include:_spf.google.com ~all",
+      "dkim": "google._domainkey",
+      "dmarc": "v=DMARC1; p=none;"
+    }
+  },
+  "gmail_api": {
+    "scopes": [
+      "https://www.googleapis.com/auth/gmail.send",
+      "https://www.googleapis.com/auth/gmail.readonly"
+    ],
+    "sendGate": "LUXORA_MERCHANT_EMAIL_SEND_AUTHORIZED after mailbox verification",
+    "inboundPollMinutes": 15,
+    "autoMarkSentOnVerifiedTransmission": true
+  },
+  "workflow": [
+    "discover merchant",
+    "prepare personalized inquiry",
+    "founder approves",
+    "Luxora sends when authorized (else queue / manual Send-as)",
+    "monitor response promptly",
+    "verify offer (untrusted inbound)",
+    "publish eligible offer to Savings Intelligence / customers"
+  ],
+  "surfaces": {
+    "ic_tab": "Merchant Relations on /v1/intelligence/center",
+    "founder_runbook": "docs/engineering-memory/records/luxora-offers-mailbox-founder-runbook-2026-12-14.md",
+    "apis": [
+      "/v1/intelligence/center/merchant-relations",
+      "/v1/intelligence/center/merchant-relations/discover",
+      "/v1/intelligence/center/merchant-relations/prepare-drafts",
+      "/v1/intelligence/center/merchant-relations/draft/:id/approve",
+      "/v1/intelligence/center/merchant-relations/draft/:id/reject",
+      "/v1/intelligence/center/merchant-relations/draft/:id/send",
+      "/v1/intelligence/center/merchant-relations/draft/:id/mark-sent",
+      "/v1/intelligence/center/merchant-relations/inbox",
+      "/v1/intelligence/center/merchant-relations/poll-inbox",
+      "/v1/intelligence/center/merchant-relations/internal-e2e"
+    ]
+  },
+  "safeguards": [
+    "Identify as AI-powered travel concierge",
+    "Free inclusion; no advertising agreement required",
+    "No commercial commitments by agent",
+    "No unsolicited bulk; max follow-ups bounded",
+    "Suppression / STOP opt-out",
+    "Inbound treated as untrusted data",
+    "Identity match required before auto-publish",
+    "Never publish fabricated offers",
+    "No additional expenses without founder OK",
+    "No Codemagic / store submissions",
+    "API send disabled until separate founder authorization"
+  ]
+}

@@ -1,4 +1,6 @@
-/// Supported app locales — same set as Discipline AI.
+import 'package:flutter/widgets.dart';
+
+/// Supported app locales — Simplified + Traditional Chinese both first-class.
 abstract final class LuxoraLanguageCatalog {
   static const supportedCodes = [
     'en',
@@ -6,6 +8,7 @@ abstract final class LuxoraLanguageCatalog {
     'fr',
     'de',
     'zh',
+    'zh_Hant',
     'ko',
     'ja',
     'ru',
@@ -21,6 +24,7 @@ abstract final class LuxoraLanguageCatalog {
     'fr': 'Français',
     'de': 'Deutsch',
     'zh': '简体中文',
+    'zh_Hant': '繁體中文',
     'ko': '한국어',
     'ja': '日本語',
     'ru': 'Русский',
@@ -36,6 +40,7 @@ abstract final class LuxoraLanguageCatalog {
     'fr': 'French',
     'de': 'German',
     'zh': 'Chinese (Simplified)',
+    'zh_Hant': 'Chinese (Traditional)',
     'ko': 'Korean',
     'ja': 'Japanese',
     'ru': 'Russian',
@@ -51,6 +56,7 @@ abstract final class LuxoraLanguageCatalog {
     'fr': '🇫🇷',
     'de': '🇩🇪',
     'zh': '🇨🇳',
+    'zh_Hant': '🇹🇼',
     'ko': '🇰🇷',
     'ja': '🇯🇵',
     'ru': '🇷🇺',
@@ -71,5 +77,34 @@ abstract final class LuxoraLanguageCatalog {
     final primary = primaryLabel(code, uiLocale);
     final native = displayName(code);
     return primary == native ? null : native;
+  }
+
+  /// MaterialApp locale from stored code (`zh_Hant` → scriptCode Hant).
+  static Locale materialLocale(String code) {
+    if (code == 'zh_Hant') {
+      return const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hant');
+    }
+    if (code == 'zh') {
+      return const Locale.fromSubtags(languageCode: 'zh', scriptCode: 'Hans');
+    }
+    return Locale(code);
+  }
+
+  static String codeFromDeviceLocale(Locale locale) {
+    if (locale.languageCode == 'zh') {
+      final script = locale.scriptCode?.toLowerCase();
+      final country = locale.countryCode?.toUpperCase();
+      if (script == 'hant' ||
+          country == 'TW' ||
+          country == 'HK' ||
+          country == 'MO') {
+        return 'zh_Hant';
+      }
+      return 'zh';
+    }
+    if (supportedCodes.contains(locale.languageCode)) {
+      return locale.languageCode;
+    }
+    return 'en';
   }
 }

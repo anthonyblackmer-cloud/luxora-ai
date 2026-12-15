@@ -9,6 +9,7 @@ import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
 import 'package:luxora_ai/widgets/lux_place_image.dart';
 import 'package:luxora_ai/widgets/partner_sponsor_badge.dart';
+// DateFormat already imported via intl
 
 class TicketDealCard extends StatefulWidget {
   const TicketDealCard({
@@ -234,6 +235,40 @@ class _TicketDealCardState extends State<TicketDealCard>
                         color: LuxColors.stone500,
                       ),
                     ),
+                    if (deal.benefitSummary != null &&
+                        deal.benefitSummary!.trim().isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      _ConciergeRow(
+                        icon: Icons.verified_outlined,
+                        text: deal.verifiedBenefitLabel,
+                      ),
+                    ],
+                    if (deal.eligibility != null &&
+                        deal.eligibility!.trim().isNotEmpty)
+                      _ConciergeRow(
+                        icon: Icons.badge_outlined,
+                        text: deal.requiresEligibilityConfirm
+                            ? 'Eligibility: ${deal.eligibility} — confirm before claiming'
+                            : 'Eligibility: ${deal.eligibility}',
+                      ),
+                    if (deal.restrictionsNote != null &&
+                        deal.restrictionsNote!.trim().isNotEmpty)
+                      _ConciergeRow(
+                        icon: Icons.info_outline,
+                        text: deal.restrictionsNote!,
+                      ),
+                    if (deal.lastVerifiedAt != null)
+                      _ConciergeRow(
+                        icon: Icons.update,
+                        text:
+                            'Verified ${DateFormat.yMMMd(locale.toLanguageTag()).format(deal.lastVerifiedAt!)}',
+                      ),
+                    if (deal.location != null &&
+                        deal.location!.trim().isNotEmpty)
+                      _ConciergeRow(
+                        icon: Icons.place_outlined,
+                        text: deal.location!,
+                      ),
                     if (deal.conciergeBestDay != null) ...[
                       const SizedBox(height: 10),
                       _ConciergeRow(

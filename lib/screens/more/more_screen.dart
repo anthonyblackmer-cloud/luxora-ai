@@ -134,10 +134,10 @@ class MoreScreen extends StatelessWidget {
                   LuxoraMoreGridTile(
                     animationIndex: 4,
                     compact: compactTiles,
-                    icon: Icons.confirmation_number_rounded,
-                    title: l.ticketSavingsTitle,
+                    icon: Icons.savings_rounded,
+                    title: l.navTicketSavings,
                     subtitle: l.moreCardTicketsSub,
-                    onTap: () => context.push('/ticket-savings'),
+                    onTap: () => context.push('/savings-center'),
                   ),
                   LuxoraMoreGridTile(
                     animationIndex: 5,

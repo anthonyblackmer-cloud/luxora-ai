@@ -34,6 +34,10 @@ import {
   writeJson,
   cityDir,
   INTELLIGENCE_ROOT,
+  loadLearnedRegions,
+  saveLearnedRegions,
+  recordKnowledgeGrowthSnapshot,
+  listDeficiencyHistory,
 } from "./knowledge_store.mjs";
 // writeJson used for autonomous question batches
 import {
@@ -59,7 +63,11 @@ import {
   buildTrailCandidates,
   dedupeExperienceName,
 } from "./discovery_trail.mjs";
-import { regionCoverageGaps, DESTINATION_REGIONS } from "./geographic_taxonomy.mjs";
+import {
+  regionCoverageGaps,
+  DESTINATION_REGIONS,
+  discoverEmergentGeographicAreas,
+} from "./geographic_taxonomy.mjs";
 import { emptyExperienceProfile } from "./experience_profile.mjs";
 
 const DEFAULT_INTERVAL_MS = 45 * 60 * 1000;
@@ -312,8 +320,8 @@ async function researchCityOnce(cityId) {
   const trailAnchors = [];
   const existingNames = listExperiences(cityId).map((e) => e.name);
 
-  // Discovery pass — Orlando gets more sources; others still include a sentiment-capable source when present.
-  const fetchLimit = cityId === PRIMARY_VALIDATION_CITY_ID ? 5 : 3;
+  // Discovery pass — primary city still weighted; all eligible cities get meaningful fetch depth (not city-locked to seeds).
+  const fetchLimit = cityId === PRIMARY_VALIDATION_CITY_ID ? 6 : 5;
   const orderedSources = [
     ...sources.filter((s) =>
       /local_publication|community_discussion|restaurant_publication/.test(
@@ -402,7 +410,7 @@ async function researchCityOnce(cityId) {
         !e.operationalFactsVerified &&
         e.status !== "rejected",
     )
-    .slice(0, cityId === PRIMARY_VALIDATION_CITY_ID ? 6 : 3);
+    .slice(0, cityId === PRIMARY_VALIDATION_CITY_ID ? 8 : 6);
   for (const cand of pending) {
     const wikiTitle = String(cand.name || "")
       .replace(/\s+/g, "_")
@@ -494,7 +502,11 @@ async function researchCityOnce(cityId) {
   const experiences = listExperiences(cityId);
   const counts = statusCounts(cityId);
   const coverage = coverageForCity(cityId);
-  const geoGaps = regionCoverageGaps(cityId, experiences);
+  const emergentAreas = discoverEmergentGeographicAreas(cityId, experiences);
+  const learned = saveLearnedRegions(cityId, {
+    emergentAreas: emergentAreas.slice(0, 40),
+  });
+  const geoGaps = regionCoverageGaps(cityId, experiences, learned);
   const qgen = generateAutonomousQuestions(
     cityId,
     cityName(cityId),
@@ -505,29 +517,107 @@ async function researchCityOnce(cityId) {
     category: "general",
     priority: 5,
     status: "open",
+    generationKind: "self_generated",
   };
   pushResearchQuestion(cityId, nextQuestion);
 
   // Persist top open questions for founder visibility
   writeJson(path.join(cityDir(cityId), "research_queue", "autonomous_batch.json"), {
     atUtc: new Date().toISOString(),
-    questions: qgen.questions.slice(0, 12),
+    questions: qgen.questions.slice(0, 20),
     geographicCoverage: qgen.geographicCoverage,
+    selfGeneratedN: qgen.questions.filter((q) => q.generationKind === "self_generated")
+      .length,
+    seedTemplateN: qgen.questions.filter((q) => q.generationKind === "seed_template")
+      .length,
   });
 
+  const defHistory = listDeficiencyHistory(cityId, 40);
+  const prevSubjects = new Set(
+    defHistory.slice(0, -1).map((d) => d.subject).filter(Boolean),
+  );
   const topGap = geoGaps.gaps?.[0];
+  const deficiencySubject = topGap
+    ? `geographic_gap_${topGap.dimension}`
+    : counts.itinerary_ready < 5
+      ? "insufficient_itinerary_ready_expertise"
+      : "continuous_maintenance";
+  const newlyIdentifiedDeficiency =
+    !prevSubjects.has(deficiencySubject) ||
+    (topGap &&
+      !(defHistory.slice(-3).some((d) =>
+        String(d.detail || "").includes((topGap.missing || [])[0] || "__none__"),
+      )));
+  // Resolved: prior geographic gap subjects no longer present in current gap dimensions
+  const currentGapSubjects = new Set(
+    (geoGaps.gaps || []).map((g) => `geographic_gap_${g.dimension}`),
+  );
+  const resolvedDeficiencies = [...prevSubjects].filter(
+    (s) =>
+      String(s).startsWith("geographic_gap_") && !currentGapSubjects.has(s),
+  );
+
   pushDeficiency(cityId, {
-    subject: topGap
-      ? `geographic_gap_${topGap.dimension}`
-      : counts.itinerary_ready < 5
-        ? "insufficient_itinerary_ready_expertise"
-        : "continuous_maintenance",
+    subject: deficiencySubject,
     detail: topGap
       ? `Missing coverage: ${(topGap.missing || []).slice(0, 4).join(", ")}`
       : counts.itinerary_ready < 5
         ? `Only ${counts.itinerary_ready} itinerary-ready experiences — continue corroboration`
-        : "Maintain hours freshness, sentiment, and category balance",
+        : "Maintain hours freshness, sentiment, category balance, and emergent geography — destination never complete",
     severity: topGap || counts.itinerary_ready < 5 ? "high" : "medium",
+    newlyIdentified: newlyIdentifiedDeficiency === true,
+    resolvedSincePrior: resolvedDeficiencies,
+  });
+
+  let overlayReach = { placeCount: 0, intelPlaceCount: 0 };
+  try {
+    const { loadPlacesOverlay } = await import("./knowledge_bridge.mjs");
+    const ov = loadPlacesOverlay();
+    const places = ov?.places || [];
+    overlayReach = {
+      placeCount: places.length,
+      intelPlaceCount: places.filter((p) =>
+        String(p.id || "").startsWith("intel-"),
+      ).length,
+    };
+  } catch {
+    /* overlay optional mid-cycle */
+  }
+
+  const originCounts = coverage.originCounts || {
+    originallySeeded: 0,
+    independentlyDiscovered: 0,
+    unknownOrigin: 0,
+  };
+  const readyOutside = experiences.filter(
+    (e) => e.itineraryReady && e.outsideExistingCatalog,
+  );
+  const selfQuestions = qgen.questions.filter(
+    (q) => q.generationKind === "self_generated",
+  );
+
+  recordKnowledgeGrowthSnapshot({
+    cityId,
+    originallySeededKnowledgeN: originCounts.originallySeeded,
+    independentlyDiscoveredKnowledgeN: originCounts.independentlyDiscovered,
+    previouslyUnknownGeographicAreasN: emergentAreas.length,
+    previouslyUnknownGeographicAreas: emergentAreas.slice(0, 12).map((a) => a.name),
+    selfGeneratedResearchQuestionsN: selfQuestions.length,
+    selfGeneratedResearchQuestions: selfQuestions.slice(0, 8).map((q) => q.question),
+    resolvedKnowledgeDeficiencies: resolvedDeficiencies,
+    newlyIdentifiedDeficiencies: newlyIdentifiedDeficiency
+      ? [deficiencySubject]
+      : [],
+    verifiedConciergeImprovements: {
+      itineraryReadyN: counts.itinerary_ready,
+      outsideCatalogReadyN: readyOutside.length,
+      overlayIntelPlacesN: overlayReach.intelPlaceCount,
+      overlayPlacesN: overlayReach.placeCount,
+      usedInItineraryLaneN: coverage.laneCounts?.used_in_itinerary || 0,
+      note: "Verified ready + overlay intel-* rows are customer-reachable; chat hints inject on /v1/concierge/chat",
+    },
+    researchNeverComplete: true,
+    lifetimeLimitsImposed: false,
   });
 
   const meta = loadCityMeta(cityId) || { cityId };
@@ -542,6 +632,7 @@ async function researchCityOnce(cityId) {
     discoveredExperiencesN: counts.discovered + counts.awaiting_corroboration,
     verifiedOperationalFactsN: counts.verified + counts.itinerary_ready,
     statusLaneCounts: counts,
+    originCounts,
     catalogIndexSize: catalog.size,
     lastDiscoveryCount: discoveries.length,
     lastCorroboratedCount: corroborated.length,
@@ -549,7 +640,11 @@ async function researchCityOnce(cityId) {
     lastTrailCount: trailIds.length,
     chromePurgedN: purge.purged,
     geographicCoverageGaps: geoGaps.gaps?.length || 0,
+    emergentGeographicAreasN: emergentAreas.length,
+    surroundingCommunities: emergentAreas.slice(0, 12).map((a) => a.name),
     researchNeverComplete: true,
+    lifetimeResearchLimit: null,
+    destinationPermanentlyComplete: false,
   });
 
   return {
@@ -560,15 +655,22 @@ async function researchCityOnce(cityId) {
     rejectedIds: rejected,
     trailIds,
     statusLaneCounts: counts,
+    originCounts,
     sourceResults,
     sourceDiversity: sourceDiversityReport(sourceResults),
     nextQuestion: nextQuestion.question,
     autonomousQuestionsN: qgen.questions.length,
+    selfGeneratedQuestionsN: selfQuestions.length,
     geographicCoverage: geoGaps,
-    outsideCatalogReadyN: experiences.filter(
-      (e) => e.itineraryReady && e.outsideExistingCatalog,
-    ).length,
+    emergentGeographicAreasN: emergentAreas.length,
+    outsideCatalogReadyN: readyOutside.length,
+    conciergeReach: overlayReach,
+    resolvedDeficiencies,
+    newlyIdentifiedDeficiencies: newlyIdentifiedDeficiency
+      ? [deficiencySubject]
+      : [],
     sentimentProbe: sentimentHits,
+    researchNeverComplete: true,
     mandate: "luxora_autonomous_destination_research_mandate_v1",
   };
 }
@@ -614,15 +716,39 @@ export async function runLuxoraIntelligenceCycle({
     liveMoney: false,
     additionalSpending: false,
   };
-  recordCycle(cycle);
+  // Geographic resolution before overlay publish — verified discoveries need coords.
+  let geoResolution = null;
+  try {
+    const { resolveMissingGeoForEligibleCities } = await import(
+      "./geo_resolution.mjs"
+    );
+    geoResolution = await resolveMissingGeoForEligibleCities({
+      cityIds: [cityId],
+      limitPerCity: 30,
+    });
+  } catch (e) {
+    geoResolution = {
+      ok: false,
+      reason: e instanceof Error ? e.message : String(e),
+    };
+  }
 
-  // Refresh Places overlay so verified discoveries reach the app without a release.
+  // Refresh Places overlay so verified+geo discoveries reach the app without a release.
+  let overlayPublish = null;
   try {
     const { persistPlacesOverlay } = await import("./knowledge_bridge.mjs");
-    persistPlacesOverlay();
+    const pub = persistPlacesOverlay();
+    overlayPublish = {
+      placeCount: pub.overlay?.placeCount ?? 0,
+      atUtc: pub.overlay?.atUtc || null,
+    };
   } catch {
     /* overlay optional */
   }
+
+  cycle.geoResolution = geoResolution;
+  cycle.overlayPublish = overlayPublish;
+  recordCycle(cycle);
 
   writeJson(statePath, {
     schema: "luxora_intelligence_worker_state_v1",

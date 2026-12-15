@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Luxora Intelligence Center</title>
+  <style>
+    :root {
+      --bg: #0c1218; --card: #151d27; --line: #2a3644; --text: #e9eef4;
+      --muted: #8b9aab; --accent: #3dd6c6; --warn: #e8b84a; --bad: #e07a7a;
+      --ocean: #5b8cff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(900px 480px at 90% -10%, rgba(61,214,198,0.08), transparent),
+        var(--bg); color: var(--text); padding: 1.1rem 1.25rem 2.5rem;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 0.25rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.05rem; margin: 0 0 0.65rem; }
+    h3 { font-size: 0.92rem; margin: 0.85rem 0 0.4rem; color: var(--muted); font-weight: 650; }
+    .sub { color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem; max-width: 52rem; line-height: 1.45; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+    .tabs button {
+      background: #1a2430; color: var(--text); border: 1px solid var(--line);
+      border-radius: 999px; padding: 0.42rem 0.9rem; cursor: pointer; font-size: 0.86rem;
+    }
+    .tabs button.active { border-color: var(--accent); color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-bottom: 0.9rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 10px; padding: 0.75rem 0.9rem; min-width: 118px;
+    }
+    .card .label { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .card .value { font-size: 1.2rem; font-weight: 700; margin-top: 0.2rem; }
+    .panel {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: 12px; padding: 0.95rem 1rem; margin-bottom: 0.85rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 0.5rem 0.4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    .ok { color: var(--accent); } .pend { color: var(--warn); } .bad { color: var(--bad); }
+    .muted { color: var(--muted); font-size: 0.84rem; line-height: 1.45; }
+    input, select {
+      background: #101820; color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 0.45rem 0.65rem; margin-right: 0.4rem;
+    }
+    button.action {
+      background: linear-gradient(135deg, #2a9f94, #3dd6c6); color: #06201c;
+      border: 0; border-radius: 8px; padding: 0.5rem 0.95rem; font-weight: 700; cursor: pointer;
+    }
+    button.ghost {
+      background: #243040; color: var(--text); border: 1px solid var(--line);
+      border-radius: 8px; padding: 0.45rem 0.85rem; cursor: pointer; margin-right: 0.35rem;
+    }
+    .hidden { display: none; }
+    pre.report {
+      white-space: pre-wrap; background: #0a1016; border: 1px solid var(--line);
+      border-radius: 10px; padding: 1rem; max-height: 28rem; overflow: auto;
+      font-size: 0.8rem; line-height: 1.45;
+    }
+    .pill {
+      display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px;
+      border: 1px solid var(--line); font-size: 0.72rem; color: var(--muted); margin-left: 0.35rem;
+    }
+    a.city { color: var(--ocean); cursor: pointer; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <h1>Luxora Intelligence Center</h1>
+  <div class="sub">
+    Founder visibility into autonomous destination research, knowledge lifecycle, experiential learning,
+    and concierge effectiveness — isolated from Discipline trading. Loopback or house token required.
+    Research volume is not success.
+  </div>
+  <div class="tabs" id="tabs">
+    <button type="button" data-tab="overview" class="active">Overview</button>
+    <button type="button" data-tab="destinations">Destinations</button>
+    <button type="button" data-tab="knowledge">Knowledge library</button>
+    <button type="button" data-tab="experiential">Experiential</button>
+    <button type="button" data-tab="selfedu">Self-education</button>
+    <button type="button" data-tab="effectiveness">Effectiveness</button>
+    <button type="button" data-tab="growth">Knowledge growth</button>
+    <button type="button" data-tab="lifecycle">Lifecycle reach</button>
+    <button type="button" data-tab="savings">Savings Intelligence</button>
+    <button type="button" data-tab="merchants">Merchant Relations</button>
+    <button type="button" data-tab="commercial">Commercial Intelligence</button>
+    <button type="button" data-tab="briefing">Daily briefing</button>
+  </div>
+  <div style="margin-bottom:0.85rem">
+    <button type="button" class="ghost" id="refresh">Refresh</button>
+    <button type="button" class="action" id="sysReport">Generate System Report</button>
+  </div>
+
+  <section id="tab-overview"></section>
+  <section id="tab-destinations" class="hidden"></section>
+  <section id="tab-knowledge" class="hidden"></section>
+  <section id="tab-experiential" class="hidden"></section>
+  <section id="tab-selfedu" class="hidden"></section>
+  <section id="tab-effectiveness" class="hidden"></section>
+  <section id="tab-growth" class="hidden"></section>
+  <section id="tab-lifecycle" class="hidden"></section>
+  <section id="tab-savings" class="hidden"></section>
+  <section id="tab-merchants" class="hidden"></section>
+  <section id="tab-commercial" class="hidden"></section>
+  <section id="tab-briefing" class="hidden"></section>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    let bundle = null;
+    let reportMd = "";
+
+    async function api(path, opts) {
+      const res = await fetch(path, opts);
+      if (!res.ok) throw new Error(path + " → " + res.status);
+      return res.json();
+    }
+
+    function cards(obj) {
+      return Object.entries(obj).map(([label, value]) =>
+        `<div class="card"><div class="label">${label}</div><div class="value">${value ?? "—"}</div></div>`
+      ).join("");
+    }
+
+    function showTab(id) {
+      document.querySelectorAll(".tabs button").forEach((b) =>
+        b.classList.toggle("active", b.dataset.tab === id),
+      );
+      ["overview","destinations","knowledge","experiential","selfedu","effectiveness","growth","lifecycle","savings","merchants","commercial","briefing"]
+        .forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== id));
+    }
+
+    document.querySelectorAll(".tabs button").forEach((b) =>
+      b.addEventListener("click", () => showTab(b.dataset.tab)),
+    );
+
+    function renderOverview(o) {
+      const L = o.lifetime || {};
+      const D = o.daily || {};
+      $("tab-overview").innerHTML = `
+        <div class="row">${cards({
+          "Cycles (life)": L.researchCyclesCompleted,
+          "Sources": L.researchSourcesInvestigated,
+          "Destinations": L.destinationsEnrolled,
+          "Pending map": L.destinationsPendingMap,
+          "Cities researched": L.citiesTownsNeighborhoodsResearched,
+          "New / awaiting": L.newDiscoveries,
+          "Verified / ready": L.verifiedDiscoveries,
+          "Rejected": L.rejectedOrUnreliable,
+          "Rec. ready": L.recommendationReadyLocations,
+          "Priorities": L.activeResearchPriorities,
+          "Cycles today": D.researchCyclesCompleted,
+        })}</div>
+        <div class="panel">
+          <h2>Expenses</h2>
+          <p class="muted">${o.expenses?.researchAndApiExpenses?.note || "—"}</p>
+          <p class="muted">Paid APIs: ${o.expenses?.paidApis ? "yes" : "no"} · Mode: ${o.expenses?.fetchMode || "—"}</p>
+        </div>
+        <div class="panel">
+          <h2>Active research priorities</h2>
+          <ul class="muted">${(o.activePriorities || []).map((p) =>
+            `<li><strong>${p.cityName}</strong> — ${p.priority || "—"}</li>`).join("") || "<li>None recorded</li>"}</ul>
+        </div>
+        <div class="panel">
+          <h2>Lessons / deficiencies</h2>
+          <ul class="muted">${(o.lessonsLearned || []).slice(0, 20).map((l) =>
+            `<li>[${l.kind}] ${l.cityId}: ${l.text}</li>`).join("") || "<li>—</li>"}</ul>
+        </div>
+        <p class="muted">Not success measures: ${(o.notSuccessMeasures || []).join(", ")}</p>
+      `;
+    }
+
+    function renderDestinations(list) {
+      $("tab-destinations").innerHTML = `
+        <div class="panel">
+          <p class="muted">Click a destination for depth, gaps, and facet coverage. New UI-supported cities auto-enroll via registry.</p>
+          <table>
+            <thead><tr>
+              <th>Destination</th><th>Status</th><th>Ready</th><th>Awaiting</th><th>Rejected</th>
+              <th>Outside catalog</th><th>Last research</th><th>Gap</th>
+            </tr></thead>
+            <tbody>
+              ${(list || []).map((d) => `
+                <tr>
+                  <td><a class="city" data-city="${d.cityId}">${d.cityName}</a></td>
+                  <td>${d.status}${d.researchEligible ? "" : ' <span class="pill">not eligible</span>'}</td>
+                  <td class="ok">${d.laneCounts?.itinerary_ready ?? 0}</td>
+                  <td class="pend">${d.laneCounts?.awaiting_corroboration ?? 0}</td>
+                  <td class="bad">${d.laneCounts?.rejected ?? 0}</td>
+                  <td>${d.outsideCatalogN ?? 0}</td>
+                  <td>${d.lastResearchAtUtc ? d.lastResearchAtUtc.slice(0, 16) : "—"}</td>
+                  <td>${d.outstandingDeficiency || "—"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+          <div id="destDetail" class="muted" style="margin-top:0.85rem"></div>
+        </div>`;
+      $("tab-destinations").querySelectorAll("a.city").forEach((a) => {
+        a.addEventListener("click", async () => {
+          const detail = await api("/v1/intelligence/center/destination/" + a.dataset.city);
+          const f = detail.facets || {};
+          $("destDetail").innerHTML = `
+            <h2>${detail.destination?.cityName || a.dataset.city}</h2>
+            <p>Freshness: ${detail.researchDepth?.knowledgeFreshness || "—"} · Ready: ${detail.researchDepth?.recommendationReadiness ?? "—"}</p>
+            <p>Facets — restaurants ${f.restaurants}, attractions ${f.attractions}, stays ${f.accommodations},
+               hidden gems ${f.hiddenGems}, local ready ${f.localExperiences}, seasonal ${f.seasonalEvents},
+               transit ${f.transportation}. Tickets: ${f.ticketPricing?.note || "—"}</p>
+            <p>Category gaps: ${(detail.categoryGaps || []).join(", ") || "none listed"}</p>
+            <p>Origins: ${JSON.stringify(detail.knowledgeOrigins || {})}</p>
+            <p>Emergent geo (not in bootstrap map): ${(detail.geographicCoverage?.emergentAreas || []).slice(0, 8).map((a) => a.name).join(", ") || "—"}</p>
+            <p>Never complete: ${detail.geographicCoverage?.neverComplete ? "yes" : "—"} · lifetime limit: ${detail.geographicCoverage?.lifetimeResearchLimit ?? "none"}</p>
+            <p>Weakness: ${detail.weaknessesAndGaps?.detail || detail.weaknessesAndGaps?.outstandingDeficiency || "—"}</p>
+            <p>Next: ${detail.weaknessesAndGaps?.nextPriority || "—"}</p>`;
+        });
+      });
+    }
+
+    async function renderKnowledge() {
+      const q = ($("knowQ")?.value || "").trim();
+      const status = $("knowStatus")?.value || "";
+      const cityId = $("knowCity")?.value || "";
+      const data = await api(
+        `/v1/intelligence/center/knowledge?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}&cityId=${encodeURIComponent(cityId)}&limit=100`,
+      );
+      const cities = [...new Set((bundle?.destinations || []).map((d) => d.cityId))];
+      $("tab-knowledge").innerHTML = `
+        <div class="panel">
+          <input id="knowQ" placeholder="Search knowledge…" value="${q.replace(/"/g, "&quot;")}" />
+          <select id="knowStatus">
+            <option value="">All statuses</option>
+            ${["discovered","awaiting_corroboration","verified","itinerary_ready","rejected"].map((s) =>
+              `<option value="${s}" ${s===status?"selected":""}>${s}</option>`).join("")}
+          </select>
+          <select id="knowCity">
+            <option value="">All cities</option>
+            ${cities.map((c) => `<option value="${c}" ${c===cityId?"selected":""}>${c}</option>`).join("")}
+          </select>
+          <button type="button" class="ghost" id="knowGo">Search</button>
+          <p class="muted">${data.lifecycleNote || ""} · Matched ${data.totalMatched}</p>
+          <table>
+            <thead><tr><th>Name</th><th>City</th><th>Status</th><th>Confidence</th><th>Effect</th><th>Learned</th></tr></thead>
+            <tbody>
+              ${(data.entries || []).map((e) => `
+                <tr>
+                  <td>${e.name}<div class="muted">${e.whySpecial || ""}</div></td>
+                  <td>${e.cityId}</td>
+                  <td>${e.status} <span class="pill">${e.discoveredVsVerified}</span></td>
+                  <td>${e.confidence || "—"}</td>
+                  <td>${e.recommendationEffect}</td>
+                  <td>${(e.learnedAtUtc || "").slice(0, 10) || "—"}</td>
+                </tr>`).join("")}
+            </tbody>
+          </table>
+        </div>`;
+      $("knowGo").onclick = () => renderKnowledge();
+    }
+
+    function renderExperiential(ex) {
+      $("tab-experiential").innerHTML = `
+        <div class="panel">
+          <h2>Experiential learning <span class="pill">${ex.availability}</span></h2>
+          <p class="muted">${ex.note}</p>
+          <p class="muted">Events on house ledger: ${ex.eventCount || 0}</p>
+          <ul class="muted">${Object.entries(ex.byType || {}).map(([k,v]) => `<li>${k}: ${v}</li>`).join("") || "<li>No aggregate events yet</li>"}</ul>
+          <p class="muted">Privacy: PII forbidden · ignored ≠ rejected · individual prefs stay on-device.</p>
+        </div>`;
+    }
+
+    function renderSelfEdu(se) {
+      $("tab-selfedu").innerHTML = `
+        <div class="panel">
+          <h2>Autonomous self-education lifecycle</h2>
+          <p class="muted">${se.objective}</p>
+          ${(se.stages || []).map((s) => `
+            <div class="panel" style="background:#101820">
+              <strong>${s.cityName}</strong>
+              <p class="muted">Weakness: ${s.weaknessIdentified?.detail || s.weaknessIdentified?.subject || "—"}</p>
+              <p class="muted">Question: ${s.researchQuestion?.question || "—"}</p>
+              <p class="muted">Last research: ${s.lastResearchAtUtc || "—"}</p>
+              <p class="muted">Next priority: ${s.nextPriority || "—"}</p>
+              <p class="muted">Lanes: ${JSON.stringify(s.knowledgeRetainedOrRejected?.laneCounts || {})}</p>
+            </div>`).join("")}
+        </div>`;
+    }
+
+    function renderEffectiveness(ef) {
+      $("tab-effectiveness").innerHTML = `
+        <div class="panel">
+          <h2>Intelligence effectiveness <span class="pill">${ef.availability}</span></h2>
+          <p class="muted">${ef.fairComparison?.claim || ef.note || "—"}</p>
+          <div class="row">${cards({
+            "Intel wins": ef.fairComparison?.intelligenceWins,
+            "Baseline wins": ef.fairComparison?.baselineWins,
+            "Ties": ef.fairComparison?.ties,
+            "Scenarios": ef.fairComparison?.scenarioCount,
+            "Used in itineraries": ef.usedInItineraryLane,
+          })}</div>
+          <p class="muted">Dimensions tracked: ${(ef.dimensionsTracked || []).join(", ")}</p>
+          <p class="muted">${ef.dimensionsNote || ""}</p>
+          <p class="muted">Do not equate research volume with demonstrated improvement.</p>
+        </div>`;
+    }
+
+    function renderGrowth(g) {
+      const d = g?.distinctions || {};
+      const p = g?.growthByPeriod || {};
+      const reach = d.verifiedImprovementsToConciergeRecommendations || {};
+      $("tab-growth").innerHTML = `
+        <div class="panel">
+          <h2>Knowledge growth</h2>
+          <p class="muted">Region checklists bootstrap gaps only — destinations never permanently complete. No lifetime research caps.</p>
+          <div class="row">${cards({
+            "Originally seeded": d.originallySeededKnowledge?.count,
+            "Independently discovered": d.independentlyDiscoveredKnowledge?.count,
+            "Unknown origin": d.unknownOriginKnowledge?.count,
+            "Unknown geo areas": (d.previouslyUnknownGeographicAreas || []).length,
+            "Self-generated Qs": (d.selfGeneratedResearchQuestions || []).length,
+            "Resolved gaps": (d.resolvedKnowledgeDeficiencies || []).length,
+            "New gaps": (d.newlyIdentifiedDeficiencies || []).length,
+            "Overlay intel": reach.overlayIntelPlacesN,
+            "Ready outside catalog": reach.itineraryReadyOutsideCatalogN,
+          })}</div>
+          <h3>Periods</h3>
+          <table>
+            <thead><tr><th>Period</th><th>Seeded</th><th>Independent</th><th>Touches</th><th>Chat hints</th><th>Places serves</th></tr></thead>
+            <tbody>
+              ${["daily","weekly","monthly","lifetime"].map((k) => {
+                const row = p[k] || {};
+                return `<tr>
+                  <td>${k}</td>
+                  <td>${row.originallySeededKnowledgeN ?? "—"}</td>
+                  <td>${row.independentlyDiscoveredKnowledgeN ?? "—"}</td>
+                  <td>${row.knowledgeTouchesInPeriod ?? "—"}</td>
+                  <td>${row.conciergeHintInjections ?? "—"}</td>
+                  <td>${row.placesOverlayServes ?? "—"}</td>
+                </tr>`;
+              }).join("")}
+            </tbody>
+          </table>
+          <h3>Previously unknown geographic areas</h3>
+          <ul class="muted">${(d.previouslyUnknownGeographicAreas || []).slice(0, 20).map((a) =>
+            `<li>${a.cityId}: ${a.name}${a.mentionCount ? ` (${a.mentionCount})` : ""}</li>`).join("") || "<li>None measured yet — will fill as geo tags appear on experiences</li>"}</ul>
+          <h3>Self-generated research questions</h3>
+          <ul class="muted">${(d.selfGeneratedResearchQuestions || []).slice(-12).map((q) =>
+            `<li>${q.cityId}: ${q.question}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Concierge reach</h3>
+          <p class="muted">Proof: <span class="ok">${reach.reachProof || "—"}</span> · ${reach.note || ""}</p>
+          <ul class="muted">${(reach.sampleReadyOutsideCatalog || []).map((s) =>
+            `<li>${s.name} (${s.cityId})</li>`).join("") || "<li>No outside-catalog ready samples yet</li>"}</ul>
+        </div>`;
+    }
+
+    function renderLifecycle(life) {
+      const s = life?.stages || {};
+      $("tab-lifecycle").innerHTML = `
+        <div class="panel">
+          <h2>Knowledge lifecycle reach</h2>
+          <p class="muted">Acquired → verified → published (overlay) → consumed → demonstrated. Chat hints do not substitute for map overlay.</p>
+          <div class="row">${cards({
+            "Acquired": s.knowledgeAcquired?.count,
+            "Verified": s.knowledgeVerified?.count,
+            "Outside catalog": s.knowledgeVerified?.outsideCatalog,
+            "With coords": s.knowledgeVerified?.withCoordinates,
+            "Missing coords": s.knowledgeVerified?.missingCoordinates,
+            "Published intel": s.knowledgePublished?.overlayIntelPlacesN,
+            "Places serves": s.knowledgeConsumed?.placesOverlayServedN,
+            "Chat hint events": s.knowledgeConsumed?.conciergeChatHintEventsN,
+            "Used in itinerary": s.knowledgeDemonstrated?.outsideCatalogUsedInItineraryN,
+          })}</div>
+          <h3>Published sample (outside catalog)</h3>
+          <ul class="muted">${(s.knowledgePublished?.samplePublished || []).map((p) =>
+            `<li>${p.cityId}: ${p.name} (${p.coordSource}) @ ${p.lat?.toFixed?.(4)},${p.lng?.toFixed?.(4)}</li>`
+          ).join("") || "<li>—</li>"}</ul>
+          <p class="muted">Consumed: ${s.knowledgeConsumed?.availability || "—"} · Demonstrated: ${s.knowledgeDemonstrated?.availability || "—"}</p>
+        </div>`;
+    }
+
+    function renderSavings(s) {
+      const lanes = s?.lanes || {};
+      const periods = s?.periods || {};
+      const integ = s?.integrity || {};
+      const thr = s?.verificationThroughput || {};
+      const cons = s?.customerFacingConsumption || {};
+      $("tab-savings").innerHTML = `
+        <div class="panel">
+          <h2>Savings Intelligence</h2>
+          <p class="muted">Extends ticket deals worker — no fabricated prices/codes. Volume ≠ customer value. Eligibility never assumed. Customer-facing $ excludes unverified/historical/expired.</p>
+          <div class="row">${cards({
+            "Lifetime discoveries": lanes.lifetime_discoveries ?? periods.lifetime?.discoveriesN,
+            "Verified promos": lanes.verified_active,
+            "Gate pricing only": lanes.official_standard_pricing,
+            "Unverified": lanes.unverified_candidate ?? lanes.awaiting_verification,
+            "Historical": lanes.historical,
+            "CF offers": s?.verifiedCustomerFacingOfferN,
+            "CF verified $": s?.verifiedCustomerFacingSavingsUsd ?? s?.potentialCustomerSavingsIdentifiedUsd,
+            "Non-monetary verified": s?.verifiedNonMonetaryOfferN,
+            "Research-only Δ$": integ.researchOnlyEstimatedPriceDeltaUsd ?? "—",
+          })}</div>
+          <h3>Offer kinds</h3>
+          <ul class="muted">${Object.entries(s?.byOfferKind || {}).map(([k,v]) =>
+            `<li>${k}: ${v}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Research education</h3>
+          <p class="muted">${(s?.researchEducation?.lessons || []).join(" · ") || "—"}</p>
+          <ul class="muted">${(s?.researchEducation?.methodYield || []).slice(0,6).map((m) =>
+            `<li>${m.method}: yield ${m.verifiedYield}% (${m.verified}/${m.trials})</li>`).join("") || "<li>—</li>"}</ul>
+          <p class="muted">${integ.note || ""} Prior inflated potential (research Δ): $${integ.inflatedPotentialPreviouslyReportedUsd ?? "—"} — not a customer claim.</p>
+          <h3>Periods</h3>
+          <p class="muted">Today ${periods.today?.offersTouched ?? "—"} · Week ${periods.week?.offersTouched ?? "—"} · Month ${periods.month?.offersTouched ?? "—"} · Customer-facing N ${periods.lifetime?.customerFacingN ?? "—"}</p>
+          <h3>Verification throughput / maintenance</h3>
+          <p class="muted">Revisited ${thr.offersRevisited ?? 0} · Terms flagged ${thr.termsChanged ?? 0} · Expirations ${thr.expirationsDetected ?? 0} · Last maintenance ${thr.lastMaintenanceAt || "—"}</p>
+          <h3>Customer-facing consumption</h3>
+          <p class="muted">Concierge ${cons.conciergeHits ?? 0} · Deals ${cons.dealsListingHits ?? 0} · Itinerary ${cons.itineraryHits ?? 0} · Trip summary ${cons.tripSummaryHits ?? 0} · Redemption links seen ${cons.redemptionLinkPresentN ?? 0} · ${cons.note || cons.availability || ""}</p>
+          <h3>By destination</h3>
+          <table>
+            <thead><tr><th>City</th><th>Lifetime</th><th>Verified</th><th>Unverified</th><th>Historical</th><th>CF $</th></tr></thead>
+            <tbody>
+              ${Object.entries(s?.byDestination || {}).map(([k,v]) =>
+                `<tr><td>${k}</td><td>${v.lifetimeDiscoveries ?? v.total ?? "—"}</td><td class="ok">${v.verifiedActive}</td><td class="pend">${v.unverifiedCandidates ?? v.awaiting ?? "—"}</td><td>${v.historical ?? 0}</td><td>$${v.verifiedCustomerFacingSavingsUsd ?? 0}</td></tr>`
+              ).join("") || "<tr><td colspan=6>No deals published yet</td></tr>"}
+            </tbody>
+          </table>
+          <h3>Offer drill-down</h3>
+          <table>
+            <thead><tr><th>Title</th><th>City</th><th>Lane</th><th>CF</th><th>$</th><th>Source</th><th></th></tr></thead>
+            <tbody>
+              ${(s?.offerDrillDown || []).slice(0, 80).map((o) =>
+                `<tr><td>${o.title || o.id}</td><td>${o.cityId}</td><td>${o.lane}</td><td>${o.customerFacing ? "yes" : "no"}</td><td>${o.verifiedSavingsUsd ?? "—"}</td><td class="muted">${o.supportingSource || "—"}</td><td><button type="button" data-offer="${o.id}" class="offer-drill">Detail</button></td></tr>`
+              ).join("") || "<tr><td colspan=7>No offers</td></tr>"}
+            </tbody>
+          </table>
+          <div id="savings-offer-detail" class="muted"></div>
+          <h3>Newly discovered merchants / sources</h3>
+          <p class="muted">${(s?.newlyDiscoveredMerchantsAndSources || []).slice(0, 30).join(" · ") || "—"}</p>
+          <h3>By category</h3>
+          <ul class="muted">${Object.entries(s?.byCategory || {}).map(([k,v]) =>
+            `<li>${k}: ${v}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Coverage deficiencies / research priorities</h3>
+          <ul class="muted">${(s?.researchCoverageAndDeficiencies || []).map((g) =>
+            `<li><strong>${g.cityId}</strong> [${g.priority}] verified=${g.verifiedActive ?? "—"} offers=${g.offerCount} priority gaps=${(g.missingPriorityCategories||g.missingCategories||[]).slice(0,5).join(", ")} — ${g.researchQuestion}</li>`
+          ).join("") || "<li>—</li>"}</ul>
+          <h3>Worker health</h3>
+          <p class="muted">Last run: ${s?.workerHealth?.lastWorkerRunAt || "—"} · OK: ${s?.workerHealth?.lastWorkerOk ?? "—"} · Costs: house compute only (no paid APIs)</p>
+          <p class="muted">Customer-confirmed savings: ${s?.customerConfirmedSavingsUsd?.note || "—"}</p>
+        </div>`;
+      $("tab-savings").querySelectorAll(".offer-drill").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.getAttribute("data-offer");
+          const detail = await api("/v1/intelligence/center/savings/offer/" + encodeURIComponent(id));
+          const el = $("savings-offer-detail");
+          if (!el) return;
+          el.innerHTML = `<pre style="white-space:pre-wrap;font-size:12px;max-height:320px;overflow:auto">${JSON.stringify(detail, null, 2)}</pre>`;
+        });
+      });
+    }
+
+    async function renderBriefing() {
+      const b = await api("/v1/intelligence/center/briefing");
+      $("tab-briefing").innerHTML = `
+        <div class="panel">
+          <h2>Daily briefing · ${b.day}</h2>
+          <h3>What Luxora learned today</h3>
+          <p class="muted">Cycles ${b.whatLearnedToday?.cycles ?? 0} · Cities ${(b.whatLearnedToday?.cities || []).join(", ") || "—"}</p>
+          <ul class="muted">${(b.whatLearnedToday?.highlights || []).map((h) =>
+            `<li>${h.name} (${h.cityId}) — ${h.status}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Most valuable discoveries</h3>
+          <ul class="muted">${(b.mostValuableDiscoveries || []).map((h) =>
+            `<li>${h.name} — ${h.why || ""}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Previously unknown / outside catalog</h3>
+          <ul class="muted">${(b.previouslyUnknown || []).map((h) =>
+            `<li>${h.name} (${h.cityId})</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Corrected / rejected</h3>
+          <ul class="muted">${(b.incorrectOrOutdatedCorrected || []).map((h) =>
+            `<li>${h.name}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Deficiencies</h3>
+          <ul class="muted">${(b.knowledgeDeficiencies || []).map((h) =>
+            `<li>${h.cityId}: ${h.text}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Research underway</h3>
+          <p class="muted">Last cycle city: ${b.researchUnderway?.lastCycle?.cityId || "—"}</p>
+          <h3>Performance evidence</h3>
+          <p class="muted">${b.conciergePerformanceEvidence?.fairComparison?.claim || b.conciergePerformanceEvidence?.note || "—"}</p>
+          <h3>Costs</h3>
+          <p class="muted">${b.researchCosts?.researchAndApiExpenses?.note || "—"}</p>
+          <h3>Commercial Intelligence</h3>
+          <p class="muted">Stage ${b.commercialIntelligence?.authority?.activeStage ?? 1} · Prospects ${b.commercialIntelligence?.pipeline?.prospects ?? 0} · Pending outreach ${b.commercialIntelligence?.pipeline?.pendingOutreachApprovals ?? 0} · Prospective $${b.commercialIntelligence?.revenue?.prospectivePipelineUsd ?? 0} · Contracted $${b.commercialIntelligence?.revenue?.contractedValueUsd ?? 0} · Collected $${b.commercialIntelligence?.revenue?.collectedRevenueUsd ?? 0} (prospective ≠ contracted ≠ collected)</p>
+          <div id="reportBox"></div>
+        </div>`;
+    }
+
+    async function renderMerchants() {
+      const m = await api("/v1/intelligence/center/merchant-relations");
+      const c = m?.counters || {};
+      const mailbox = m?.mailbox || {};
+      $("tab-merchants").innerHTML = `
+        <div class="panel">
+          <h2>Merchant Relations</h2>
+          <p class="muted">Email-first verification · free inclusion · no advertising agreement · no telephone · all outbound requires founder approval · autonomous send OFF</p>
+          <div class="row">${cards({
+            "Merchants discovered": c.merchantsDiscovered,
+            "Pending approvals": c.pendingEmailApprovals,
+            "Emails sent": c.emailsSent,
+            "Responses": c.responsesReceived,
+            "Offers confirmed": c.offersConfirmed,
+            "Response rate %": c.merchantResponseRatePct,
+            "Follow-ups due": c.followUpsDue,
+            "Opt-outs": c.optOuts,
+          })}</div>
+          <p class="muted">Customer savings generated: ${c.customerSavingsGeneratedUsd ?? "—"} · ${c.customerSavingsNote || ""}</p>
+          <h3>Mailbox</h3>
+          <p class="muted">Designated: <code>${mailbox.designatedAddress || mailbox.recommendedAddress || "offers@luxoratravelapp.com"}</code> · Status: ${mailbox.status || "—"}</p>
+          <p class="muted">Gmail API: creds ${m?.gmail?.credentialsPresent ? "present" : "missing"} · send authorized ${m?.gmail?.sendAuthorized ? "YES" : "NO (gated)"} · inbound ready ${m?.gmail?.readyForInboundPoll ? "yes" : "no"}</p>
+          <p class="muted">DNS observed: MX ${mailbox.dnsLiveObserved?.mx || "—"} · SPF live · DKIM live · DMARC ${mailbox.dnsLiveObserved?.dmarc || "—"}</p>
+          <ul class="muted">${(mailbox.founderActionsRequired || []).map((a) =>
+            `<li><strong>${a.priority}</strong> — ${a.action}</li>`).join("") || "<li>—</li>"}</ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.75rem 0">
+            <button type="button" class="action" id="mrDiscover">Discover merchants (Orlando)</button>
+            <button type="button" class="ghost" id="mrDrafts">Prepare inquiry drafts</button>
+            <button type="button" class="ghost" id="mrPollInbox">Poll inbox now</button>
+            <button type="button" class="ghost" id="mrE2E">Internal email E2E</button>
+          </div>
+          <h3>Pending email approvals</h3>
+          <table>
+            <thead><tr><th>Merchant</th><th>To</th><th>Subject</th><th></th></tr></thead>
+            <tbody>
+              ${(m?.pendingApprovals || []).map((d) =>
+                `<tr>
+                  <td>${d.merchantName || d.merchantId}</td>
+                  <td class="muted">${d.to}</td>
+                  <td>${d.subject || ""}</td>
+                  <td>
+                    <button type="button" class="ghost mr-approve" data-id="${d.id}">Approve</button>
+                    <button type="button" class="ghost mr-reject" data-id="${d.id}">Reject</button>
+                  </td>
+                </tr>`
+              ).join("") || "<tr><td colspan=4>No pending drafts</td></tr>"}
+            </tbody>
+          </table>
+          <h3>Approved — API send gated; manual Send-as + Mark sent until authorized</h3>
+          <ul class="muted">${(m?.approvedAwaitingSend || []).map((d) =>
+            `<li>${d.to} — ${d.subject}
+              <button type="button" class="ghost mr-send" data-id="${d.id}">Send (API / dry-run)</button>
+              <button type="button" class="ghost mr-sent" data-id="${d.id}">Mark sent</button>
+              <details><summary>Preview</summary><pre style="white-space:pre-wrap;font-size:12px">${(d.body || "").replace(/</g,"&lt;")}</pre></details>
+            </li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Ingest merchant reply (untrusted)</h3>
+          <p class="muted">Paste inbound email. STOP → opt-out. Optional publish extracts typed offers only — never fabricates.</p>
+          <textarea id="mrInboxBody" rows="5" style="width:100%;font-size:12px" placeholder="Reply body..."></textarea>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.4rem">
+            <input id="mrInboxFrom" placeholder="from@merchant.com" style="min-width:12rem"/>
+            <input id="mrInboxCity" placeholder="cityId e.g. orlando" style="min-width:8rem"/>
+            <label class="muted"><input type="checkbox" id="mrInboxPublish"/> publish claims if found</label>
+            <button type="button" class="action" id="mrInboxSubmit">Ingest reply</button>
+          </div>
+          <h3>Recent responses</h3>
+          <ul class="muted">${(m?.recentInbox || []).map((i) =>
+            `<li>${i.from} — ${(i.subject || "").slice(0,80)}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Opt-outs / suppression</h3>
+          <ul class="muted">${(m?.optOuts || []).map((o) =>
+            `<li>${o.email} (${o.reason})</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Effectiveness</h3>
+          <p class="muted">Drafts ${m?.effectiveness?.draftsPrepared ?? 0} · Autonomous send authorized: ${m?.effectiveness?.autonomousSendAuthorized} · Telephone: ${m?.effectiveness?.telephoneIntegration}</p>
+        </div>`;
+
+      $("mrDiscover").onclick = async () => {
+        try {
+          await api("/v1/intelligence/center/merchant-relations/discover", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cityId: "orlando", maxMerchants: 8 }),
+          });
+          await renderMerchants();
+        } catch (e) { alert(e.message); }
+      };
+      $("mrDrafts").onclick = async () => {
+        try {
+          await api("/v1/intelligence/center/merchant-relations/prepare-drafts", { method: "POST" });
+          await renderMerchants();
+        } catch (e) { alert(e.message); }
+      };
+      $("mrPollInbox").onclick = async () => {
+        try {
+          const r = await api("/v1/intelligence/center/merchant-relations/poll-inbox", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({}),
+          });
+          alert(`Inbox poll: processed=${r.processedN} dryRun=${r.dryRun}`);
+          await renderMerchants();
+        } catch (e) { alert(e.message); }
+      };
+      $("mrE2E").onclick = async () => {
+        try {
+          const r = await api("/v1/intelligence/center/merchant-relations/internal-e2e", { method: "POST" });
+          alert(`Internal E2E passed=${r.allCriticalPassed} · sendStillGated=${r.sendStillGated}`);
+          await renderMerchants();
+        } catch (e) { alert(e.message); }
+      };
+      $("tab-merchants").querySelectorAll(".mr-approve").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/merchant-relations/draft/${encodeURIComponent(btn.dataset.id)}/approve`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ sendNow: false }),
+            });
+            await renderMerchants();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-merchants").querySelectorAll(".mr-reject").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/merchant-relations/draft/${encodeURIComponent(btn.dataset.id)}/reject`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+            await renderMerchants();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-merchants").querySelectorAll(".mr-send").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            const r = await api(`/v1/intelligence/center/merchant-relations/draft/${encodeURIComponent(btn.dataset.id)}/send`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ dryRun: !(m?.gmail?.sendAuthorized) }),
+            });
+            alert(r.ok ? (r.dryRun ? "Dry-run OK (send still gated)" : "Sent via Gmail API") : (r.error || "send failed"));
+            await renderMerchants();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-merchants").querySelectorAll(".mr-sent").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/merchant-relations/draft/${encodeURIComponent(btn.dataset.id)}/mark-sent`, { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+            await renderMerchants();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("mrInboxSubmit").onclick = async () => {
+        try {
+          await api("/v1/intelligence/center/merchant-relations/inbox", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              from: $("mrInboxFrom").value,
+              body: $("mrInboxBody").value,
+              cityId: $("mrInboxCity").value || "orlando",
+              publish: $("mrInboxPublish").checked,
+              subject: "Merchant reply",
+            }),
+          });
+          await renderMerchants();
+        } catch (e) { alert(e.message); }
+      };
+    }
+
+    async function renderCommercial() {
+      const c = await api("/v1/intelligence/center/commercial");
+      const rev = c?.revenue || {};
+      const pipe = c?.pipeline || {};
+      const auth = c?.authority || {};
+      const mailbox = c?.mailbox || {};
+      const ready = c?.readiness || {};
+      $("tab-commercial").innerHTML = `
+        <div class="panel">
+          <h2>Commercial Intelligence</h2>
+          <p class="muted">B2B revenue beyond consumer subscriptions · Stage ${auth.activeStage || 1} active (research + drafts) · Stages 2–4 require explicit founder activation · sales@ separate from offers@ · no live payments · AI identity disclosed · no high-pressure tactics</p>
+          <div class="row">${cards({
+            "Prospects": pipe.prospects,
+            "Qualified opps": pipe.qualifiedOpportunities,
+            "Pending outreach": pipe.pendingOutreachApprovals,
+            "Pending proposals": pipe.pendingProposalApprovals,
+            "Demos prepared": pipe.demosPrepared,
+            "Active accounts": c?.accounts?.active,
+            "Prospective $": rev.prospectivePipelineUsd,
+            "Contracted $": rev.contractedValueUsd,
+            "Collected $": rev.collectedRevenueUsd,
+            "MRR $": rev.mrrUsd,
+          })}</div>
+          <p class="muted">Revenue honesty: prospective ≠ contracted ≠ collected. Collected requires verified payment. Current collected zero unless verified.</p>
+          <h3>Authority</h3>
+          <p class="muted">Active stage: <strong>${auth.activeStage || 1}</strong> · Payments live: ${auth.paymentsLive ? "YES" : "NO"} · Activated: ${(auth.stagesActivated || [1]).join(", ")}</p>
+          <h3>Mailbox (sales@)</h3>
+          <p class="muted">Designated: <code>${mailbox.designatedAddress || "sales@luxoratravelapp.com"}</code> · Status: ${mailbox.status || "—"}</p>
+          <p class="muted">OAuth creds: ${mailbox.credentialsPresent ? "present" : "missing"} · send authorized: ${mailbox.sendAuthorized ? "YES" : "NO (gated)"} · separate from offers@: ${mailbox.separateFromOffersMailbox !== false}</p>
+          <ul class="muted">${(mailbox.founderActionsRequired || []).map((a) =>
+            `<li><strong>${a.priority}</strong> — ${a.action}</li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Product catalog</h3>
+          <p class="muted">Saleable (founder-approved): ${c?.catalog?.saleableN ?? 0} / ${c?.catalog?.productN ?? 0} · unfinished capabilities are not represented as available</p>
+          <table>
+            <thead><tr><th>Product</th><th>For sale</th><th>Note</th></tr></thead>
+            <tbody>
+              ${(c?.catalog?.products || []).map((p) =>
+                `<tr><td>${p.name}</td><td>${p.founderApprovedForSale && p.commerciallyAvailable ? "yes" : "no"}</td><td class="muted">${p.unfinishedNote || "—"}</td></tr>`
+              ).join("") || "<tr><td colspan=3>—</td></tr>"}
+            </tbody>
+          </table>
+          <h3>Activation blockers</h3>
+          <ul class="muted">${(ready.commercialActivationBlockedReasons || []).map((r) =>
+            `<li>${r}</li>`).join("") || "<li>None listed</li>"}</ul>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin:0.75rem 0">
+            <button type="button" class="action" id="ciSeed">Seed research fixtures</button>
+            <button type="button" class="ghost" id="ciDiscover">Discover prospects (Orlando)</button>
+            <button type="button" class="ghost" id="ciDrafts">Prepare outreach drafts</button>
+          </div>
+          <h3>Pending outreach approvals</h3>
+          <table>
+            <thead><tr><th>Prospect</th><th>To</th><th>Subject</th><th></th></tr></thead>
+            <tbody>
+              ${(c?.pendingFounderApprovals?.outreach || []).map((d) =>
+                `<tr>
+                  <td>${d.prospect || ""}</td>
+                  <td class="muted">${d.to || ""}</td>
+                  <td>${d.subject || ""}</td>
+                  <td>
+                    <button type="button" class="ghost ci-approve" data-id="${d.id}">Approve</button>
+                    <button type="button" class="ghost ci-reject" data-id="${d.id}">Reject</button>
+                    <button type="button" class="ghost ci-send" data-id="${d.id}">Send dry-run</button>
+                  </td>
+                </tr>`
+              ).join("") || "<tr><td colspan=4>No pending commercial drafts</td></tr>"}
+            </tbody>
+          </table>
+          <h3>Recent prospects</h3>
+          <ul class="muted">${(c?.recentProspects || []).map((p) =>
+            `<li>${p.name} · ${p.cityId || "—"} · ${p.industry || "—"} · ${p.crmStage || "—"}
+              ${p.id ? `<button type="button" class="ghost ci-research" data-id="${p.id}">Research</button>
+              <button type="button" class="ghost ci-demo" data-id="${p.id}">Prepare demo</button>` : ""}
+            </li>`).join("") || "<li>—</li>"}</ul>
+          <h3>Commercial learning</h3>
+          <p class="muted">Ethics: no deceptive / high-pressure / manipulative sales. Lessons: ${(c?.learning?.lessons || []).length}</p>
+          <p class="muted">Expenses: ${c?.operationalExpenses?.note || "—"}</p>
+        </div>`;
+
+      $("ciSeed").onclick = async () => {
+        try {
+          const r = await api("/v1/intelligence/center/commercial/seed-fixtures", { method: "POST" });
+          alert(`Seeded ${r.seeded} fixtures (total ${r.total})`);
+          await renderCommercial();
+        } catch (e) { alert(e.message); }
+      };
+      $("ciDiscover").onclick = async () => {
+        try {
+          const r = await api("/v1/intelligence/center/commercial/discover", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ cityId: "orlando", maxHubs: 3 }),
+          });
+          alert(`Discovered ${r.discovered?.length || 0} · total ${r.total}`);
+          await renderCommercial();
+        } catch (e) { alert(e.message); }
+      };
+      $("ciDrafts").onclick = async () => {
+        try {
+          const r = await api("/v1/intelligence/center/commercial/prepare-drafts", { method: "POST" });
+          alert(`Drafts created ${r.created?.length || 0} · pending ${r.pending}`);
+          await renderCommercial();
+        } catch (e) { alert(e.message); }
+      };
+      $("tab-commercial").querySelectorAll(".ci-approve").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/commercial/draft/${encodeURIComponent(btn.dataset.id)}/approve`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}",
+            });
+            await renderCommercial();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-commercial").querySelectorAll(".ci-reject").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/commercial/draft/${encodeURIComponent(btn.dataset.id)}/reject`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: "{}",
+            });
+            await renderCommercial();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-commercial").querySelectorAll(".ci-send").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            const r = await api(`/v1/intelligence/center/commercial/draft/${encodeURIComponent(btn.dataset.id)}/send`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ dryRun: true }),
+            });
+            alert(r.note || (r.ok ? "Dry-run OK" : r.error || "send blocked"));
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-commercial").querySelectorAll(".ci-research").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            await api(`/v1/intelligence/center/commercial/prospect/${encodeURIComponent(btn.dataset.id)}/research`, {
+              method: "POST",
+            });
+            await renderCommercial();
+          } catch (e) { alert(e.message); }
+        };
+      });
+      $("tab-commercial").querySelectorAll(".ci-demo").forEach((btn) => {
+        btn.onclick = async () => {
+          try {
+            const r = await api("/v1/intelligence/center/commercial/demo", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ prospectId: btn.dataset.id }),
+            });
+            alert(`Demo ${r.id}: ${r.disclaimer}`);
+            await renderCommercial();
+          } catch (e) { alert(e.message); }
+        };
+      });
+    }
+
+    async function loadAll() {
+      bundle = await api("/v1/intelligence/center/bundle");
+      renderOverview(bundle.overview);
+      renderDestinations(bundle.destinations);
+      await renderKnowledge();
+      renderExperiential(bundle.experiential);
+      renderSelfEdu(bundle.selfEducation);
+      renderEffectiveness(bundle.effectiveness);
+      renderGrowth(bundle.knowledgeGrowth || await api("/v1/intelligence/center/growth"));
+      renderLifecycle(bundle.lifecycleReach || await api("/v1/intelligence/center/lifecycle"));
+      renderSavings(bundle.savingsIntelligence || await api("/v1/intelligence/center/savings"));
+      await renderMerchants();
+      await renderCommercial();
+      await renderBriefing();
+    }
+
+    $("refresh").onclick = () => loadAll().catch((e) => alert(e.message));
+    $("sysReport").onclick = async () => {
+      try {
+        const out = await api("/v1/intelligence/center/system-report", { method: "POST" });
+        reportMd = out.markdown || "";
+        const box = $("reportBox") || $("tab-briefing");
+        const host = $("reportBox") || document.createElement("div");
+        if (!$("reportBox")) $("tab-briefing").appendChild(host);
+        host.id = "reportBox";
+        host.innerHTML = `
+          <h3>System report</h3>
+          <p class="muted">Saved under intelligence/briefings/ · copy below for GPT/Claude review</p>
+          <button type="button" class="ghost" id="copyReport">Copy markdown</button>
+          <pre class="report">${reportMd.replace(/</g, "&lt;")}</pre>`;
+        $("copyReport").onclick = async () => {
+          await navigator.clipboard.writeText(reportMd);
+          alert("Copied system report markdown");
+        };
+        showTab("briefing");
+      } catch (e) {
+        alert(e.message);
+      }
+    };
+
+    loadAll().catch((e) => {
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        `<p class="bad">Failed to load IC: ${e.message}. Use loopback or house API token.</p>`,
+      );
+    });
+  </script>
+</body>
+</html>

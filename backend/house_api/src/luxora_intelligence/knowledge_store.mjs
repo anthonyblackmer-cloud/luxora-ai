@@ -193,6 +193,18 @@ export function coverageForCity(cityId) {
   const curatedSeed = experiences.filter(
     (e) => e.source === "curated_seed",
   ).length;
+  const originCounts = {
+    originallySeeded: 0,
+    independentlyDiscovered: 0,
+    unknownOrigin: 0,
+  };
+  for (const e of experiences) {
+    const kind = classifyDiscoveryOrigin(e);
+    if (kind === "originally_seeded") originCounts.originallySeeded += 1;
+    else if (kind === "independently_discovered")
+      originCounts.independentlyDiscovered += 1;
+    else originCounts.unknownOrigin += 1;
+  }
   return {
     cityId,
     total: experiences.length,
@@ -205,8 +217,154 @@ export function coverageForCity(cityId) {
     discoveredN: discovered,
     curatedSeedN: curatedSeed,
     outsideCatalogN: experiences.filter((e) => e.outsideExistingCatalog).length,
+    originCounts,
     note: "Record count ≠ expertise. Prefer corroborated, profile-suitable recommendations.",
   };
+}
+
+/** Classify experience provenance for growth reporting. */
+export function classifyDiscoveryOrigin(e) {
+  const origin = String(e.discoveryOrigin || "").toLowerCase();
+  const source = String(e.source || "").toLowerCase();
+  if (
+    source === "curated_seed" ||
+    origin === "independent_investigation_seed" ||
+    origin === "investigation_seed" ||
+    origin === "seed_bootstrap"
+  ) {
+    return "originally_seeded";
+  }
+  if (
+    source === "discovery" ||
+    source === "discovery_trail" ||
+    source === "discovery_corroborated" ||
+    origin.includes("html") ||
+    origin.includes("trail") ||
+    origin.includes("organic") ||
+    origin === "html_allowlist_discovery" ||
+    origin === "discovery_trail"
+  ) {
+    // Investigation seeds also use discovery_corroborated — prefer origin field
+    if (origin === "independent_investigation_seed") return "originally_seeded";
+    return "independently_discovered";
+  }
+  if (e.outsideExistingCatalog === true) return "independently_discovered";
+  return "unknown_origin";
+}
+
+export function loadLearnedRegions(cityId) {
+  return readJson(path.join(cityDir(cityId), "learned_regions.json"), {
+    schema: "luxora_learned_regions_v1",
+    cityId,
+    emergentAreas: [],
+    updatedAtUtc: null,
+  });
+}
+
+export function saveLearnedRegions(cityId, payload) {
+  const row = {
+    schema: "luxora_learned_regions_v1",
+    cityId,
+    emergentAreas: payload.emergentAreas || [],
+    updatedAtUtc: new Date().toISOString(),
+    note: "Autonomously surfaced geography — expands research; never marks destination complete",
+  };
+  writeJson(path.join(cityDir(cityId), "learned_regions.json"), row);
+  return row;
+}
+
+export function recordKnowledgeGrowthSnapshot(snapshot) {
+  const row = {
+    schema: "luxora_knowledge_growth_snapshot_v1",
+    atUtc: new Date().toISOString(),
+    ...snapshot,
+  };
+  appendJsonl(path.join(ROOT, "growth", "snapshots.jsonl"), row);
+  writeJson(path.join(ROOT, "growth", "latest.json"), row);
+  return row;
+}
+
+export function listKnowledgeGrowthSnapshots(limit = 400) {
+  const fp = path.join(ROOT, "growth", "snapshots.jsonl");
+  if (!fs.existsSync(fp)) return [];
+  return fs
+    .readFileSync(fp, "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-limit)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}
+
+export function recordConciergeReachEvent(event) {
+  const row = {
+    schema: "luxora_concierge_reach_v1",
+    atUtc: new Date().toISOString(),
+    ...event,
+  };
+  appendJsonl(path.join(ROOT, "concierge_reach", "events.jsonl"), row);
+  writeJson(path.join(ROOT, "concierge_reach", "latest.json"), row);
+  return row;
+}
+
+export function listConciergeReachEvents(limit = 200) {
+  const fp = path.join(ROOT, "concierge_reach", "events.jsonl");
+  if (!fs.existsSync(fp)) return [];
+  return fs
+    .readFileSync(fp, "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-limit)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}
+
+export function listDeficiencyHistory(cityId, limit = 80) {
+  const fp = path.join(cityDir(cityId), "deficiencies", "queue.jsonl");
+  if (!fs.existsSync(fp)) return [];
+  return fs
+    .readFileSync(fp, "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-limit)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+}
+
+export function listResearchQuestionHistory(cityId, limit = 80) {
+  const fp = path.join(cityDir(cityId), "research_queue", "questions.jsonl");
+  if (!fs.existsSync(fp)) return [];
+  return fs
+    .readFileSync(fp, "utf8")
+    .split(/\r?\n/)
+    .filter(Boolean)
+    .slice(-limit)
+    .map((l) => {
+      try {
+        return JSON.parse(l);
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
 }
 
 export function buildDashboardPayload() {

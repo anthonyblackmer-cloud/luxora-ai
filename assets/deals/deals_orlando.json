@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "orlando",
-  "updatedAt": "2026-12-14T17:55:24.983Z",
+  "updatedAt": "2026-12-15T04:57:14.671698Z",
   "deals": [
     {
       "id": "deal-disney-magic-kingdom-1d",
@@ -11,12 +11,12 @@
       "discountPriceUsd": 159,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 13,
-      "expiresAt": "2026-12-27T17:55:24.982Z",
+      "expiresAt": "2026-12-29T04:57:14.666471Z",
       "placeId": "place-magic-kingdom",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 98,
-      "milesFromOrlando": 18,
+      "milesFromOrlando": 18.0,
       "itineraryTags": [
         "disney",
         "magic-kingdom",
@@ -27,10 +27,12 @@
       "bundleOpportunity": "3-day Walt Disney World base ticket",
       "confidence": "estimated",
       "sourceUrl": "https://www.undercovertourist.com/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-disney-3day-pass",
@@ -40,12 +42,12 @@
       "discountPriceUsd": 399,
       "sourceName": "ParkSavers",
       "expiresInDays": 20,
-      "expiresAt": "2027-01-03T17:55:24.983Z",
+      "expiresAt": "2027-01-05T04:57:14.668558Z",
       "placeId": "place-epcot",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 95,
-      "milesFromOrlando": 18,
+      "milesFromOrlando": 18.0,
       "itineraryTags": [
         "disney",
         "epcot",
@@ -57,10 +59,12 @@
       "bundleOpportunity": "Park Hopper add-on vs single days",
       "confidence": "estimated",
       "sourceUrl": "https://www.parksavers.com/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-universal-2park",
@@ -70,12 +74,12 @@
       "discountPriceUsd": 299,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 9,
-      "expiresAt": "2026-12-23T17:55:24.983Z",
+      "expiresAt": "2026-12-25T04:57:14.668558Z",
       "placeId": "place-universal-studios",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 92,
-      "milesFromOrlando": 12,
+      "milesFromOrlando": 12.0,
       "itineraryTags": [
         "universal",
         "islands-of-adventure"
@@ -84,10 +88,12 @@
       "conciergeCrowd": "Busy weekends — Express worth it",
       "confidence": "estimated",
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-universal-express",
@@ -97,22 +103,24 @@
       "discountPriceUsd": 109,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 6,
-      "expiresAt": "2026-12-20T17:55:24.983Z",
+      "expiresAt": "2026-12-22T04:57:14.669078Z",
       "placeId": "place-islands-of-adventure",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 88,
-      "milesFromOrlando": 12,
+      "milesFromOrlando": 12.0,
       "itineraryTags": [
         "universal"
       ],
       "conciergeCrowd": "High demand on peak season days",
       "confidence": "limited",
       "sourceUrl": "https://www.undercovertourist.com/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-seaworld-fun-card",
@@ -122,23 +130,25 @@
       "discountPriceUsd": 119,
       "sourceName": "SeaWorld Authorized Partner",
       "expiresInDays": 29,
-      "expiresAt": "2027-01-12T17:55:24.983Z",
+      "expiresAt": "2027-01-14T04:57:14.669078Z",
       "placeId": "place-seaworld-orlando",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 85,
-      "milesFromOrlando": 14,
+      "milesFromOrlando": 14.0,
       "itineraryTags": [
         "seaworld"
       ],
       "conciergeBestDay": "Weekday mornings",
       "conciergeResidentNote": "Florida resident offers may stack seasonally",
-      "confidence": "historical",
+      "confidence": "estimated",
       "sourceUrl": "https://seaworld.com/orlando/",
-      "verification": {
-        "status": "source_blocked_or_unavailable",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-seaworld-aquatica-combo",
@@ -148,24 +158,26 @@
       "discountPriceUsd": 164,
       "sourceName": "ParkSavers",
       "expiresInDays": 17,
-      "expiresAt": "2026-12-31T17:55:24.983Z",
+      "expiresAt": "2027-01-02T04:57:14.669078Z",
       "placeId": "place-aquatica-orlando",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 80,
-      "milesFromOrlando": 14,
+      "milesFromOrlando": 14.0,
       "itineraryTags": [
         "seaworld",
         "aquatica",
         "water-park"
       ],
       "bundleOpportunity": "Two-park combo vs separate gates",
-      "confidence": "historical",
+      "confidence": "estimated",
       "sourceUrl": "https://www.parksavers.com/",
-      "verification": {
-        "status": "source_blocked_or_unavailable",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-legoland-florida",
@@ -175,22 +187,24 @@
       "discountPriceUsd": 104,
       "sourceName": "LEGOLAND Authorized Reseller",
       "expiresInDays": 11,
-      "expiresAt": "2026-12-25T17:55:24.983Z",
+      "expiresAt": "2026-12-27T04:57:14.669078Z",
       "placeId": "place-legoland-florida",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 78,
-      "milesFromOrlando": 35,
+      "milesFromOrlando": 35.0,
       "itineraryTags": [
         "legoland"
       ],
       "conciergeBestDay": "Wed–Fri for younger kids",
       "confidence": "estimated",
       "sourceUrl": "https://www.legoland.com/florida/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-volcano-bay",
@@ -200,12 +214,12 @@
       "discountPriceUsd": 74,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 8,
-      "expiresAt": "2026-12-22T17:55:24.983Z",
+      "expiresAt": "2026-12-24T04:57:14.669078Z",
       "placeId": "place-volcano-bay",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 82,
-      "milesFromOrlando": 12,
+      "milesFromOrlando": 12.0,
       "itineraryTags": [
         "universal",
         "volcano-bay",
@@ -214,10 +228,12 @@
       "conciergeCrowd": "Cabanas sell out on summer weekends",
       "confidence": "estimated",
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-icon-park-combo",
@@ -227,12 +243,12 @@
       "discountPriceUsd": 32,
       "sourceName": "ICON Park Direct",
       "expiresInDays": 44,
-      "expiresAt": "2027-01-27T17:55:24.983Z",
+      "expiresAt": "2027-01-29T04:57:14.669078Z",
       "placeId": "place-icon-park",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 70,
-      "milesFromOrlando": 8,
+      "milesFromOrlando": 8.0,
       "itineraryTags": [
         "icon-park",
         "i-drive"
@@ -240,10 +256,12 @@
       "conciergeBestDay": "Sunset slot for the wheel",
       "confidence": "estimated",
       "sourceUrl": "https://www.iconparkorlando.com/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-typhoon-lagoon",
@@ -253,22 +271,24 @@
       "discountPriceUsd": 69,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 19,
-      "expiresAt": "2027-01-02T17:55:24.983Z",
+      "expiresAt": "2027-01-04T04:57:14.669078Z",
       "placeId": "place-typhoon-lagoon",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 75,
-      "milesFromOrlando": 18,
+      "milesFromOrlando": 18.0,
       "itineraryTags": [
         "disney",
         "water-park"
       ],
       "confidence": "estimated",
       "sourceUrl": "https://www.undercovertourist.com/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-medieval-times",
@@ -278,12 +298,12 @@
       "discountPriceUsd": 58,
       "sourceName": "Medieval Times",
       "expiresInDays": 24,
-      "expiresAt": "2027-01-07T17:55:24.983Z",
+      "expiresAt": "2027-01-09T04:57:14.669078Z",
       "unsplashPhotoId": "JZYQ_P94T-Q",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 68,
-      "milesFromOrlando": 10,
+      "milesFromOrlando": 10.0,
       "itineraryTags": [
         "dinner-show",
         "entertainment"
@@ -291,10 +311,12 @@
       "conciergeBestDay": "Early seating for kids",
       "confidence": "limited",
       "sourceUrl": "https://www.medievaltimes.com/orlando",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-outta-control",
@@ -304,21 +326,23 @@
       "discountPriceUsd": 28,
       "sourceName": "Groupon",
       "expiresInDays": 19,
-      "expiresAt": "2027-01-02T17:55:24.983Z",
+      "expiresAt": "2027-01-04T04:57:14.669078Z",
       "familyFriendly": true,
       "luxury": false,
       "popularityScore": 62,
-      "milesFromOrlando": 11,
+      "milesFromOrlando": 11.0,
       "itineraryTags": [
         "entertainment",
         "dinner-show"
       ],
       "confidence": "limited",
       "sourceUrl": "https://www.groupon.com/local/orlando",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-epic-universe-preview",
@@ -328,12 +352,12 @@
       "discountPriceUsd": 219,
       "sourceName": "Undercover Tourist",
       "expiresInDays": 4,
-      "expiresAt": "2026-12-18T17:55:24.983Z",
+      "expiresAt": "2026-12-20T04:57:14.669078Z",
       "placeId": "place-epic-universe",
       "familyFriendly": true,
       "luxury": true,
       "popularityScore": 99,
-      "milesFromOrlando": 12,
+      "milesFromOrlando": 12.0,
       "itineraryTags": [
         "universal",
         "epic-universe"
@@ -341,10 +365,12 @@
       "conciergeCrowd": "Launch windows — book early",
       "confidence": "limited",
       "sourceUrl": "https://www.undercovertourist.com/universal-orlando-resort/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     },
     {
       "id": "deal-discovery-cove",
@@ -354,12 +380,12 @@
       "discountPriceUsd": 219,
       "sourceName": "SeaWorld Authorized Partner",
       "expiresInDays": 27,
-      "expiresAt": "2027-01-10T17:55:24.983Z",
+      "expiresAt": "2027-01-12T04:57:14.669078Z",
       "placeId": "place-discovery-cove",
       "familyFriendly": true,
       "luxury": true,
       "popularityScore": 86,
-      "milesFromOrlando": 14,
+      "milesFromOrlando": 14.0,
       "itineraryTags": [
         "seaworld",
         "discovery-cove"
@@ -367,95 +393,12 @@
       "conciergeBestDay": "Reserve 60+ days ahead",
       "confidence": "estimated",
       "sourceUrl": "https://seaworld.com/orlando/",
-      "verification": {
-        "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-14T17:55:24.983Z"
-      }
+      "requiresEligibilityConfirm": false,
+      "percentOffIsUpTo": false,
+      "monetarySavingsClaimable": true,
+      "isPermanentAmenity": false,
+      "merchantConfirmed": false,
+      "merchantAuthorizedCoupon": false
     }
-  ],
-  "intelligence": {
-    "reason": "startup",
-    "startedAt": "2026-12-14T17:55:12.426Z",
-    "finishedAt": "2026-12-14T17:55:24.983Z",
-    "probes": [
-      {
-        "dealId": "deal-disney-magic-kingdom-1d",
-        "autonomous": false,
-        "mode": "manual_or_affiliate_api",
-        "ok": false,
-        "blocked": false,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://disneyworld.disney.go.com/admission/",
-        "detail": "Disney admission is JS/session gated; reseller ToS typically forbid scraping."
-      },
-      {
-        "dealId": "deal-disney-3day-pass",
-        "autonomous": false,
-        "mode": "manual_or_affiliate_api",
-        "ok": false,
-        "blocked": false,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://disneyworld.disney.go.com/admission/",
-        "detail": "Same Disney gate; multi-day matrix is date-dependent."
-      },
-      {
-        "dealId": "deal-universal-2park",
-        "autonomous": false,
-        "mode": "manual_or_affiliate_api",
-        "ok": false,
-        "blocked": false,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://www.universalorlando.com/web-store/en/us/uor/tickets",
-        "detail": "Universal ticket store is bot-protected."
-      },
-      {
-        "dealId": "deal-universal-express",
-        "autonomous": false,
-        "mode": "manual_or_affiliate_api",
-        "ok": false,
-        "blocked": false,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://www.universalorlando.com/web-store/en/us/uor/express-passes",
-        "detail": "Express pricing varies by park/date; store gated."
-      },
-      {
-        "dealId": "deal-seaworld-fun-card",
-        "autonomous": true,
-        "mode": "polite_html_probe",
-        "ok": false,
-        "blocked": true,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://seaworld.com/orlando/tickets/",
-        "detail": "anti_bot_challenge"
-      },
-      {
-        "dealId": "deal-seaworld-aquatica-combo",
-        "autonomous": true,
-        "mode": "polite_html_probe",
-        "ok": false,
-        "blocked": true,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://seaworld.com/orlando/tickets/",
-        "detail": "anti_bot_challenge"
-      },
-      {
-        "dealId": "deal-kennedy-space-center",
-        "autonomous": true,
-        "mode": "polite_html_probe",
-        "ok": false,
-        "blocked": true,
-        "officialPriceUsd": null,
-        "discountPriceUsd": null,
-        "sourceUrl": "https://www.kennedyspacecenter.com/tickets-packages/tickets",
-        "detail": "http_404"
-      }
-    ]
-  },
-  "publishedBy": "ticket_price_worker"
+  ]
 }

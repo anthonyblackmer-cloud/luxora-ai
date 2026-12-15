@@ -125,8 +125,93 @@ abstract final class TicketSavingsService {
     if (blob.contains('south beach') || blob.contains('ocean drive')) {
       tags.add('south-beach');
     }
+    // Savings Intelligence — broader activity matching (no eligibility assumed)
+    if (blob.contains('mini golf') || blob.contains('miniature golf')) {
+      tags.add('recreation');
+    }
+    if (blob.contains('bowling') || blob.contains('escape room')) {
+      tags.add('recreation');
+    }
+    if (blob.contains('bed and breakfast') ||
+        blob.contains('b&b') ||
+        blob.contains('boutique hotel') ||
+        blob.contains('resort')) {
+      tags.add('accommodation');
+    }
+    if (blob.contains('happy hour') ||
+        blob.contains('dinner') ||
+        blob.contains('brunch') ||
+        blob.contains('restaurant')) {
+      tags.add('dining');
+    }
+    if (blob.contains('kayak') ||
+        blob.contains('fishing') ||
+        blob.contains('boat tour')) {
+      tags.add('outdoor_tours');
+    }
+    if (blob.contains('museum') || blob.contains('aquarium') || blob.contains('zoo')) {
+      tags.add('museums_culture');
+    }
+    if (blob.contains('free admission') || blob.contains('free entry')) {
+      tags.add('free_admission');
+    }
 
     return tags;
+  }
+
+  /// Itinerary-level savings summary — potential ≠ confirmed; no double-count.
+  static TripSavingsSummary tripSavingsSummary({
+    TripPlan? plan,
+    TripProfile? profile,
+    int? estimatedItineraryCostUsd,
+  }) {
+    final titles = plan == null
+        ? const <String>[]
+        : [
+            for (final day in plan.days)
+              for (final item in day.items) item.title,
+          ];
+    final tags = detectItineraryTags(plan: plan, itemTitles: titles);
+    final matches = dealsMatchingItinerary(tags);
+    // Also include tag-overlapping savingsCategory-style itineraryTags
+    final expanded = <TicketDeal>{
+      ...matches,
+      ...TicketDealsResolver.catalogForActive().where((d) {
+        final hay = d.itineraryTags.map((t) => t.toLowerCase()).toSet();
+        return tags.any(hay.contains) ||
+            tags.any((t) => d.title.toLowerCase().contains(t.replaceAll('_', ' ')));
+      }),
+    }.toList()
+      ..sort((a, b) => b.savingsUsd.compareTo(a.savingsUsd));
+
+    final seen = <String>{};
+    final applicable = <TicketDeal>[];
+    var potential = 0;
+    for (final d in expanded) {
+      if (!seen.add(d.id)) continue;
+      // Customer-facing trip savings: verified confidence + real discount only.
+      // Historical / estimated / limited are research hints — not counted.
+      if (d.confidence == DealConfidence.historical) continue;
+      if (!d.hasDiscount) continue;
+      final countable = d.confidence == DealConfidence.verified ||
+          d.confidence == DealConfidence.high;
+      applicable.add(d);
+      if (countable) potential += d.savingsUsd;
+    }
+    final estimated = estimatedItineraryCostUsd;
+    final revised =
+        estimated == null ? null : (estimated - potential).clamp(0, 1 << 30);
+    return TripSavingsSummary(
+      estimatedItineraryCostUsd: estimated,
+      potentialSavingsUsd: potential,
+      revisedEstimatedItineraryCostUsd: revised,
+      applicableDeals: applicable.take(24).toList(),
+      offersRequiringAction: [
+        for (final d in applicable)
+          if (d.sourceUrl != null && d.sourceUrl!.isNotEmpty) d,
+      ],
+      potentialNotActual: true,
+    );
   }
 
   static List<TicketDeal> dealsMatchingItinerary(Set<String> tags) {
