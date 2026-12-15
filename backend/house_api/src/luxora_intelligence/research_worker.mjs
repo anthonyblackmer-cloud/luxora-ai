@@ -10,11 +10,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import {
-  sourcesForDestination,
+  DESTINATION_SOURCE_ALLOWLIST,
   SOURCE_POLICY,
   seedDeficiencies,
   seedResearchQuestions,
 } from "./allowlisted_sources.mjs";
+import {
+  discoverDestinationSources,
+  researchSourcesForDestination,
+} from "./destination_source_discovery.mjs";
 import {
   PRIMARY_VALIDATION_CITY_ID,
   researchEligibleCityIds,
@@ -309,11 +313,41 @@ async function researchCityOnce(cityId) {
   const catalog = loadCatalogTitles();
   const purge = purgeChromeExperiences(cityId);
   const destMeta = destinationById(cityId) || {};
-  const sources = sourcesForDestination(cityId, {
+  const discoveryMeta = {
+    destinationId: cityId,
     city: destMeta.city || cityName(cityId),
     region: destMeta.region,
     country: destMeta.country,
-  });
+  };
+  // Autonomous primary-source discovery (wiki as starter only).
+  let sourceDiscovery = null;
+  try {
+    // Refresh when empty or still encyclopedia-only (no auto-use primaries).
+    const { loadDiscoveredSources } = await import(
+      "./destination_source_discovery.mjs"
+    );
+    const priorDisc = loadDiscoveredSources(cityId);
+    const needsForce =
+      !priorDisc ||
+      !(priorDisc.autoUseCount > 0) ||
+      (priorDisc.sources || []).every((s) =>
+        /encyclopedia|travel_guide/.test(String(s.kind || "")),
+      );
+    sourceDiscovery = await discoverDestinationSources(discoveryMeta, {
+      force: needsForce,
+    });
+  } catch (e) {
+    sourceDiscovery = {
+      ok: false,
+      reason: e instanceof Error ? e.message : String(e),
+    };
+  }
+  const curated = DESTINATION_SOURCE_ALLOWLIST[cityId] || [];
+  const sources = researchSourcesForDestination(
+    cityId,
+    discoveryMeta,
+    curated,
+  );
   const discoveries = [];
   const rejected = [];
   const corroborated = [];
@@ -507,8 +541,23 @@ async function researchCityOnce(cityId) {
   const counts = statusCounts(cityId);
   const coverage = coverageForCity(cityId);
   const emergentAreas = discoverEmergentGeographicAreas(cityId, experiences);
+  const priorLearned = loadLearnedRegions(cityId);
+  const mergedEmergent = [
+    ...new Map(
+      [
+        ...(priorLearned.emergentAreas || []),
+        ...emergentAreas,
+      ]
+        .map((a) => {
+          const name = typeof a === "string" ? a : a?.name;
+          if (!name) return null;
+          return [String(name).toLowerCase(), typeof a === "string" ? { name: a } : a];
+        })
+        .filter(Boolean),
+    ).values(),
+  ].slice(0, 40);
   const learned = saveLearnedRegions(cityId, {
-    emergentAreas: emergentAreas.slice(0, 40),
+    emergentAreas: mergedEmergent,
   });
   const geoGaps = regionCoverageGaps(cityId, experiences, learned);
   const qgen = generateAutonomousQuestions(
@@ -674,6 +723,18 @@ async function researchCityOnce(cityId) {
       ? [deficiencySubject]
       : [],
     sentimentProbe: sentimentHits,
+    sourceDiscovery: sourceDiscovery
+      ? {
+          atUtc: sourceDiscovery.atUtc || null,
+          skipped: sourceDiscovery.skipped === true,
+          autoUseCount: sourceDiscovery.autoUseCount ?? null,
+          proposalCount: sourceDiscovery.proposalCount ?? null,
+          geographicLabelsN:
+            sourceDiscovery.geographicBootstrap?.labelsN ?? null,
+          seedOkN: (sourceDiscovery.seedResults || []).filter((s) => s.ok)
+            .length,
+        }
+      : null,
     researchNeverComplete: true,
     mandate: "luxora_autonomous_destination_research_mandate_v1",
   };

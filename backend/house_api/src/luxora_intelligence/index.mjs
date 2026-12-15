@@ -15,6 +15,11 @@ export {
   loadRegistryDoc,
 } from "./destination_registry_store.mjs";
 export {
+  discoverDestinationSources,
+  loadDiscoveredSources,
+  researchSourcesForDestination,
+} from "./destination_source_discovery.mjs";
+export {
   ensureEnrollmentOnDisk,
   buildDashboardPayload,
   INTELLIGENCE_ROOT,

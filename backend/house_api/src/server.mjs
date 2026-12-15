@@ -39,6 +39,7 @@ import {
   republishDestination,
   suspendDestination,
 } from "./luxora_intelligence/destination_registry_store.mjs";
+import { discoverDestinationSources } from "./luxora_intelligence/destination_source_discovery.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 import {
   buildDashboardPayload,
@@ -831,13 +832,36 @@ const server = http.createServer(async (req, res) => {
     return json(req, res, 200, statusSnapshot());
   }
 
-  // —— Remote destination registry (public manifest / pack for mobile) ——
+  // —— Remote destination registry ——
+  // production manifest/packs: public (customer CDN-shaped).
+  // preview + non-production packs: house Bearer/apikey required when token
+  // configured. Channel query param alone is NOT access control.
+  function destPreviewAuth(req) {
+    if (TOKEN) return authOk(req);
+    // Dev-only fallback when no house token is configured.
+    const ra = String(req.socket?.remoteAddress || "");
+    return (
+      ra === "127.0.0.1" ||
+      ra === "::1" ||
+      ra === "::ffff:127.0.0.1"
+    );
+  }
+
   if (pathname === "/v1/destinations/manifest" && req.method === "GET") {
     try {
       const u = new URL(req.url || "/", "http://localhost");
-      const channel = u.searchParams.get("channel") || "production";
+      const channelRaw = (u.searchParams.get("channel") || "production")
+        .trim()
+        .toLowerCase();
+      const channel = channelRaw === "preview" ? "preview" : "production";
+      if (channel === "preview" && !destPreviewAuth(req)) {
+        return json(req, res, 401, {
+          error: "preview_manifest_requires_auth",
+          hint: "Preview destinations require Authorization: Bearer <LUXORA_HOUSE_API_TOKEN>.",
+        });
+      }
       const manifest = manifestForChannel(channel);
-      const etag = `"dest-v${manifest.contentVersion}-${manifest.destinations.length}"`;
+      const etag = `"dest-v${manifest.contentVersion}-${manifest.destinations.length}-${channel}"`;
       if (req.headers["if-none-match"] === etag) {
         res.writeHead(304, { ...corsHeaders(req), ETag: etag });
         res.end();
@@ -845,7 +869,10 @@ const server = http.createServer(async (req, res) => {
       }
       return json(req, res, 200, manifest, {
         ETag: etag,
-        "Cache-Control": "public, max-age=60",
+        "Cache-Control":
+          channel === "production"
+            ? "public, max-age=60"
+            : "private, no-store",
       });
     } catch (e) {
       return json(req, res, 500, {
@@ -858,23 +885,20 @@ const server = http.createServer(async (req, res) => {
     if (packMatch && req.method === "GET") {
       const pack = packPayloadFor(decodeURIComponent(packMatch[1]));
       if (!pack) return json(req, res, 404, { error: "not_found" });
-      // Packs for unpublished destinations stay admin-only.
       const d = getDestination(pack.cityId);
       const status = d?.publicationStatus;
-      if (
-        status !== "published_production" &&
-        status !== "published_preview"
-      ) {
-        const ra = String(req.socket?.remoteAddress || "");
-        const loopback =
-          ra === "127.0.0.1" ||
-          ra === "::1" ||
-          ra === "::ffff:127.0.0.1";
-        if (!loopback && !authOk(req)) {
+      // Only production-published packs are anonymously readable.
+      if (status !== "published_production") {
+        if (!destPreviewAuth(req)) {
           return json(req, res, 404, { error: "not_found" });
         }
       }
-      return json(req, res, 200, pack);
+      return json(req, res, 200, pack, {
+        "Cache-Control":
+          status === "published_production"
+            ? "public, max-age=60"
+            : "private, no-store",
+      });
     }
   }
 
@@ -922,7 +946,29 @@ const server = http.createServer(async (req, res) => {
         ensureEnrollmentOnDisk();
         ensureCityEnrolled(record.destinationId);
         refreshSupportedCities();
-        return json(req, res, 201, { ok: true, destination: record });
+        let sourceDiscovery = null;
+        try {
+          sourceDiscovery = await discoverDestinationSources(record, {
+            force: true,
+          });
+        } catch (e) {
+          sourceDiscovery = {
+            ok: false,
+            reason: e instanceof Error ? e.message : String(e),
+          };
+        }
+        return json(req, res, 201, {
+          ok: true,
+          destination: record,
+          sourceDiscovery: sourceDiscovery
+            ? {
+                autoUseCount: sourceDiscovery.autoUseCount,
+                proposalCount: sourceDiscovery.proposalCount,
+                geographicLabelsN:
+                  sourceDiscovery.geographicBootstrap?.labelsN,
+              }
+            : null,
+        });
       } catch (e) {
         const msg = e instanceof Error ? e.message : String(e);
         const code = e?.code || msg;

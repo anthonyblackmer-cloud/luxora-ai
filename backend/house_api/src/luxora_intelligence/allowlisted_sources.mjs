@@ -64,7 +64,7 @@ export function genericSourcesForDestination({
   return out;
 }
 
-/** Resolve allowlisted + generic sources for any enrolled destination. */
+/** Curated allowlist or encyclopedia starters (discovery module merges further). */
 export function sourcesForDestination(cityId, meta = {}) {
   const curated = DESTINATION_SOURCE_ALLOWLIST[cityId] || [];
   if (curated.length) return curated;

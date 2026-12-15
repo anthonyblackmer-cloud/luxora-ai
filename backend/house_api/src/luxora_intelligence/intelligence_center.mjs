@@ -26,6 +26,7 @@ import {
 } from "./destination_registry.mjs";
 import { EXPERIENCE_CATEGORIES } from "./experience_profile.mjs";
 import {
+  DESTINATION_REGIONS,
   discoverEmergentGeographicAreas,
   regionCoverageGaps,
 } from "./geographic_taxonomy.mjs";
@@ -33,6 +34,8 @@ import { loadPlacesOverlay } from "./knowledge_bridge.mjs";
 import { buildSavingsIntelligenceReport } from "../savings_intelligence.mjs";
 import { buildLifecycleReachReport } from "./lifecycle_reach.mjs";
 import { buildCommercialIntelligenceReport } from "../commercial_intelligence.mjs";
+import { loadDiscoveredSources } from "./destination_source_discovery.mjs";
+import { getDestination } from "./destination_registry_store.mjs";
 
 const ROOT = INTELLIGENCE_ROOT;
 
@@ -485,10 +488,19 @@ export function buildDestinationIntelligence(cityId) {
   const categoryGaps = categoriesExpected.filter((c) => !present.has(c));
   const meta = loadCityMeta(dest.cityId) || {};
 
+  const discovered = loadDiscoveredSources(dest.cityId);
+  const registryDest = getDestination(dest.cityId);
   return {
     schema: "luxora_destination_intelligence_detail_v1",
     atUtc: new Date().toISOString(),
     destination: dest,
+    publication: registryDest
+      ? {
+          accessTier: registryDest.accessTier,
+          publicationStatus: registryDest.publicationStatus,
+          researchEnabled: registryDest.researchEnabled,
+        }
+      : null,
     researchDepth: {
       totalRecords: dest.totalRecords,
       laneCounts: dest.laneCounts,
@@ -496,6 +508,42 @@ export function buildDestinationIntelligence(cityId) {
       knowledgeFreshness: dest.sourceFreshnessNote || meta.sourceFreshnessNote || null,
       recommendationReadiness: dest.laneCounts?.itinerary_ready || 0,
     },
+    discoveredSources: discovered
+      ? {
+          atUtc: discovered.atUtc,
+          autoUseCount: discovered.autoUseCount,
+          proposalCount: discovered.proposalCount,
+          primary: (discovered.sources || [])
+            .filter((s) => s.autoUseAllowed)
+            .slice(0, 12)
+            .map((s) => ({
+              name: s.name,
+              url: s.url,
+              kind: s.kind,
+              authorityScore: s.authorityScore,
+              relevanceScore: s.relevanceScore,
+              use: s.use,
+            })),
+          proposed: (discovered.sources || [])
+            .filter((s) => !s.autoUseAllowed)
+            .slice(0, 8)
+            .map((s) => ({
+              name: s.name,
+              url: s.url,
+              kind: s.kind,
+              authorityScore: s.authorityScore,
+            })),
+          geographicBootstrap: discovered.geographicBootstrap || null,
+          note: discovered.note,
+        }
+      : {
+          atUtc: null,
+          autoUseCount: 0,
+          proposalCount: 0,
+          primary: [],
+          proposed: [],
+          note: "Source discovery not yet run for this destination",
+        },
     geographicCoverage: (() => {
       const exps = experiences;
       const learned = loadLearnedRegions(dest.cityId);
@@ -504,9 +552,10 @@ export function buildDestinationIntelligence(cityId) {
         gaps: dest.geographicCoverageGaps,
         gapDetail: dest.outstandingDeficiencyDetail,
         gapDimensions: gaps.gaps || [],
-        emergentAreas: gaps.emergentAreas || [],
+        emergentAreas: gaps.emergentAreas || learned.emergentAreas || [],
         neverComplete: true,
-        bootstrapChecklistOnly: true,
+        bootstrapChecklistOnly: !DESTINATION_REGIONS[dest.cityId],
+        regionMapBootstrapped: (learned.emergentAreas || []).length > 0,
         lifetimeResearchLimit: null,
         destinationPermanentlyComplete: false,
       };

@@ -335,13 +335,22 @@
           const f = detail.facets || {};
           $("destDetail").innerHTML = `
             <h2>${detail.destination?.cityName || a.dataset.city}</h2>
-            <p>Publication: <strong>${admin?.publicationStatus || "—"}</strong> · Tier: <strong>${admin?.accessTier || "—"}</strong>
-               · Research: <strong>${admin?.researchEnabled ? "on" : "off"}</strong>
+            <p>Publication: <strong>${admin?.publicationStatus || detail.publication?.publicationStatus || "—"}</strong> · Tier: <strong>${admin?.accessTier || detail.publication?.accessTier || "—"}</strong>
+               · Research: <strong>${admin?.researchEnabled || detail.publication?.researchEnabled ? "on" : "off"}</strong>
                · contentVersion ${admin?.contentVersion ?? "—"}</p>
             <p>IAP iOS: ${admin?.iap?.iosProductId || "—"} · Android: ${admin?.iap?.androidProductId || "—"}</p>
             <p>Hub: ${admin?.geo?.hubLat}, ${admin?.geo?.hubLng} · ${admin?.timezone || ""} · ${admin?.currency || ""}</p>
             <p>Deficiencies: ${(admin?.readiness?.deficiencies || []).join("; ") || "none listed"}</p>
-            <p>Freshness: ${detail.researchDepth?.knowledgeFreshness || "—"} · Ready: ${detail.researchDepth?.recommendationReadiness ?? "—"}</p>
+            <p>Freshness: ${detail.researchDepth?.knowledgeFreshness || "—"} · Ready: ${detail.researchDepth?.recommendationReadiness ?? "—"}
+               · Records: ${detail.researchDepth?.totalRecords ?? 0}
+               · Awaiting: ${detail.researchDepth?.laneCounts?.awaiting_corroboration ?? 0}
+               · Rejected: ${detail.researchDepth?.laneCounts?.rejected ?? 0}</p>
+            <h3>Discovered primary sources</h3>
+            <p class="muted">${detail.discoveredSources?.note || ""} · auto-use ${detail.discoveredSources?.autoUseCount ?? 0} · proposed ${detail.discoveredSources?.proposalCount ?? 0} · geo labels ${detail.discoveredSources?.geographicBootstrap?.labelsN ?? 0}</p>
+            <ul class="muted">${(detail.discoveredSources?.primary || []).slice(0, 10).map((s) =>
+              `<li><strong>${s.kind}</strong> <a href="${s.url}" target="_blank" rel="noopener">${s.name}</a> (auth ${s.authorityScore}, rel ${s.relevanceScore})</li>`).join("") || "<li>None auto-registered yet</li>"}</ul>
+            <p>Proposed (queued): ${(detail.discoveredSources?.proposed || []).slice(0, 6).map((s) => s.name).join(", ") || "—"}</p>
+            <p>Geo readiness: map bootstrapped=${detail.geographicCoverage?.regionMapBootstrapped ? "yes" : "no"} · emergent=${(detail.geographicCoverage?.emergentAreas || []).length} · gaps=${(detail.geographicCoverage?.gapDimensions || []).map((g) => g.dimension).join(", ") || "none"}</p>
             <p>Facets — restaurants ${f.restaurants}, attractions ${f.attractions}, stays ${f.accommodations},
                hidden gems ${f.hiddenGems}, local ready ${f.localExperiences}, seasonal ${f.seasonalEvents},
                transit ${f.transportation}. Tickets: ${f.ticketPricing?.note || "—"}</p>
