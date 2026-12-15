@@ -1,57 +1,178 @@
 {
   "de": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "es": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "fr": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "hi": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "it": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "ja": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "ko": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "pt": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "ru": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "tr": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "zh": [
     "ticketConfidenceEstimated",
-    "ticketConfidenceHistorical"
+    "ticketConfidenceHistorical",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade"
   ],
 
   "zh_Hant": [
@@ -492,6 +613,17 @@
     "conciergeVoiceShowAllLanguages",
     "conciergeVoiceOpenSettings",
     "conciergeVoiceNoDeviceVoices",
+    "conciergeVoiceNaturalSection",
+    "conciergeVoiceNaturalHint",
+    "conciergeVoiceAiDisclosure",
+    "conciergeVoiceGenderFeminine",
+    "conciergeVoiceGenderMasculine",
+    "conciergeVoiceNova",
+    "conciergeVoiceMarin",
+    "conciergeVoiceCoral",
+    "conciergeVoiceCedar",
+    "conciergeVoiceAsh",
+    "conciergeVoiceRequiresUpgrade",
     "conciergeVoicePresetSection",
     "conciergeVoiceRegionRecommended",
     "conciergeVoiceRegionEnglish",

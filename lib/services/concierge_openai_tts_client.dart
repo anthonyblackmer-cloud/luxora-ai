@@ -12,6 +12,30 @@ class ConciergeOpenAiTtsClient {
 
   static bool get isAvailable => HouseApiConfig.isConfigured;
 
+  /// House-advertised voice availability (marin/cedar gated by founder env).
+  Future<List<Map<String, dynamic>>?> fetchCapabilities() async {
+    if (!isAvailable) return null;
+    try {
+      final uri = Uri.parse(
+        '${HouseApiConfig.normalizedBase}/v1/concierge/tts/capabilities',
+      );
+      final response = await _client
+          .get(uri, headers: HouseApiConfig.headers())
+          .timeout(const Duration(seconds: 12));
+      if (response.statusCode < 200 || response.statusCode >= 300) return null;
+      final decoded = jsonDecode(response.body);
+      if (decoded is! Map) return null;
+      final voices = decoded['voices'];
+      if (voices is! List) return null;
+      return [
+        for (final v in voices)
+          if (v is Map) Map<String, dynamic>.from(v),
+      ];
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Returns MP3 bytes, or null on failure / not configured.
   Future<Uint8List?> synthesize({
     required String text,

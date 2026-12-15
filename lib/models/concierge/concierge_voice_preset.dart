@@ -167,6 +167,7 @@ abstract final class ConciergeVoicePresets {
         'ja' => 'ja-JP',
         'ko' => 'ko-KR',
         'zh' => 'zh-CN',
+        'zh_Hant' => 'zh-TW',
         'hi' => 'hi-IN',
         'tr' => 'tr-TR',
         _ => 'en-US',

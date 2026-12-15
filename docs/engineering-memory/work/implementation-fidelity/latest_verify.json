@@ -1,0 +1,69 @@
+{
+  "schema": "luxora_implementation_fidelity_verify_v1",
+  "atUtc": "2026-12-14T17:31:11.367Z",
+  "allPassed": true,
+  "checks": [
+    {
+      "id": "contract",
+      "ok": true
+    },
+    {
+      "id": "register",
+      "ok": true
+    },
+    {
+      "id": "outstanding",
+      "ok": true
+    },
+    {
+      "id": "objectives",
+      "ok": true,
+      "detail": "all_ok"
+    },
+    {
+      "id": "outstanding_luxora_continuous_destination_research",
+      "ok": true
+    },
+    {
+      "id": "embedded_self_test",
+      "ok": true
+    }
+  ],
+  "objectiveEvals": [
+    {
+      "id": "luxora_continuous_destination_research",
+      "status": "IMPLEMENTED",
+      "ok": true,
+      "findings": []
+    },
+    {
+      "id": "luxora_unified_knowledge_integration",
+      "status": "IMPLEMENTED",
+      "ok": true,
+      "findings": []
+    },
+    {
+      "id": "luxora_fair_eval_integrity",
+      "status": "VERIFIED",
+      "ok": true,
+      "findings": []
+    }
+  ],
+  "selfTest": {
+    "allOk": true,
+    "results": [
+      {
+        "id": "rejects_complete_without_evidence",
+        "ok": true
+      },
+      {
+        "id": "allows_honest_reopened",
+        "ok": true
+      },
+      {
+        "id": "rejects_documented_complete_claim",
+        "ok": true
+      }
+    ]
+  }
+}

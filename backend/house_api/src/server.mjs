@@ -148,10 +148,10 @@ const PORT = Number(process.env.PORT || 8091);
 const MODEL = process.env.OPENAI_MODEL || "gpt-4o-mini";
 const TTS_MODEL = process.env.OPENAI_TTS_MODEL || "tts-1";
 const TTS_DEFAULT_VOICE = process.env.OPENAI_TTS_VOICE || "nova";
-const TTS_VOICES = new Set([
+/** Voices supported on classic `tts-1` / `tts-1-hd` Speech API. */
+const TTS1_VOICES = new Set([
   "alloy",
   "ash",
-  "ballad",
   "coral",
   "echo",
   "fable",
@@ -159,8 +159,21 @@ const TTS_VOICES = new Set([
   "nova",
   "sage",
   "shimmer",
-  "verse",
 ]);
+/** Extra voices require gpt-4o-mini-tts (or Realtime) — not silent default. */
+const TTS_PREMIUM_VOICES = new Set(["marin", "cedar", "ballad", "verse"]);
+const TTS_VOICES = new Set([...TTS1_VOICES, ...TTS_PREMIUM_VOICES]);
+/**
+ * When true, marin/cedar requests use gpt-4o-mini-tts (higher cost) while
+ * default traffic stays on OPENAI_TTS_MODEL. Founder must set explicitly —
+ * never auto-enable. Realtime migration is separate and not activated here.
+ */
+const TTS_ALLOW_PREMIUM_VOICES =
+  String(process.env.OPENAI_TTS_ALLOW_PREMIUM_VOICES || "")
+    .toLowerCase()
+    .match(/^(1|true|yes)$/) != null;
+const TTS_PREMIUM_MODEL =
+  process.env.OPENAI_TTS_PREMIUM_MODEL || "gpt-4o-mini-tts";
 const TOKEN = String(process.env.LUXORA_HOUSE_API_TOKEN || "").trim();
 const REQUIRE_TOKEN =
   String(process.env.LUXORA_REQUIRE_TOKEN || "").toLowerCase() === "true" ||
@@ -402,9 +415,47 @@ async function handleConcierge(req, res) {
   }
 }
 
+function ttsCapabilitiesPayload() {
+  const baseIsPremium =
+    TTS_MODEL.startsWith("gpt-4o-mini-tts") ||
+    TTS_MODEL.includes("realtime");
+  const voices = [...TTS_VOICES].sort().map((id) => {
+    const premium = TTS_PREMIUM_VOICES.has(id);
+    const available =
+      !premium || baseIsPremium || TTS_ALLOW_PREMIUM_VOICES;
+    return {
+      id,
+      available,
+      requiresPremiumSpeechModel: premium && !baseIsPremium,
+      gender:
+        id === "ash" || id === "onyx" || id === "echo" || id === "cedar"
+          ? "masculine"
+          : "feminine",
+    };
+  });
+  return {
+    defaultVoice: TTS_DEFAULT_VOICE,
+    speechModel: TTS_MODEL,
+    premiumSpeechModel: TTS_PREMIUM_MODEL,
+    allowPremiumVoices: TTS_ALLOW_PREMIUM_VOICES || baseIsPremium,
+    /** Realtime migration is NOT active — requires founder OK (cost + API change). */
+    realtimeMigrationEnabled: false,
+    recommendedRealtimeModel: "gpt-realtime-2.1-mini",
+    speechApiShutdownDate: "2027-01-06",
+    voices,
+    note:
+      "API key stays on the house server. Client never receives OpenAI credentials.",
+  };
+}
+
+function handleConciergeTtsCapabilities(req, res) {
+  return json(req, res, 200, ttsCapabilitiesPayload());
+}
+
 /**
  * OpenAI neural TTS for Concierge — returns audio/mpeg bytes.
  * Body: { text, voice?, speed? }  voice ∈ OpenAI TTS ids; speed 0.75–1.25.
+ * Does not switch the whole fleet to Realtime or gpt-4o-mini-tts unless env allows.
  */
 async function handleConciergeTts(req, res) {
   const apiKey = String(process.env.OPENAI_API_KEY || "").trim();
@@ -435,6 +486,24 @@ async function handleConciergeTts(req, res) {
   let voice = String(body.voice || TTS_DEFAULT_VOICE).trim().toLowerCase();
   if (!TTS_VOICES.has(voice)) voice = TTS_DEFAULT_VOICE;
 
+  const needsPremium = TTS_PREMIUM_VOICES.has(voice);
+  const baseIsPremium =
+    TTS_MODEL.startsWith("gpt-4o-mini-tts") ||
+    TTS_MODEL.includes("realtime");
+  let model = TTS_MODEL;
+  if (needsPremium && !baseIsPremium) {
+    if (!TTS_ALLOW_PREMIUM_VOICES) {
+      return json(req, res, 409, {
+        error: "voice_requires_premium_tts",
+        voice,
+        hint:
+          "Set OPENAI_TTS_ALLOW_PREMIUM_VOICES=1 to use gpt-4o-mini-tts for marin/cedar (higher cost), or pick nova/coral/ash.",
+        fallbackVoice: TTS_DEFAULT_VOICE,
+      });
+    }
+    model = TTS_PREMIUM_MODEL;
+  }
+
   let speed = Number(body.speed);
   if (!Number.isFinite(speed)) speed = 1;
   speed = Math.min(1.25, Math.max(0.75, speed));
@@ -442,7 +511,7 @@ async function handleConciergeTts(req, res) {
   try {
     const openai = new OpenAI({ apiKey });
     const speech = await openai.audio.speech.create({
-      model: TTS_MODEL,
+      model,
       voice,
       input: text,
       response_format: "mp3",
@@ -454,7 +523,7 @@ async function handleConciergeTts(req, res) {
       "Content-Type": "audio/mpeg",
       "Content-Length": buf.length,
       "Cache-Control": "no-store",
-      "X-Luxora-Tts-Model": TTS_MODEL,
+      "X-Luxora-Tts-Model": model,
       "X-Luxora-Tts-Voice": voice,
       "X-Luxora-Tts-Source": "openai",
     });
@@ -1797,6 +1866,15 @@ const server = http.createServer(async (req, res) => {
     req.method === "POST"
   ) {
     return handleConcierge(req, res);
+  }
+
+  if (
+    (pathname === "/v1/concierge/tts/capabilities" ||
+      pathname === "/v1/concierge/tts/voices") &&
+    req.method === "GET"
+  ) {
+    if (!authorize(req, res)) return;
+    return handleConciergeTtsCapabilities(req, res);
   }
 
   if (pathname === "/v1/concierge/tts" && req.method === "POST") {

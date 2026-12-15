@@ -67,6 +67,7 @@ flutter:
     - assets/city_packs/city_pack_naples.json
     - assets/city_packs/city_pack_st-augustine.json
     - assets/deals/
+    - assets/voice_previews/
   fonts:
     - family: Cormorant Garamond
       fonts:

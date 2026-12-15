@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
+import 'package:luxora_ai/models/concierge/openai_concierge_voice.dart';
 import 'package:luxora_ai/services/house_api_config.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -7,6 +8,7 @@ const _presetKey = 'luxora_concierge_voice_preset_v1';
 const _rateKey = 'luxora_concierge_voice_rate_v1';
 const _deviceVoiceKey = 'luxora_concierge_device_voice_v1';
 const _engineKey = 'luxora_concierge_voice_engine_v1';
+const _openaiVoiceKey = 'luxora_concierge_openai_voice_v1';
 
 enum ConciergeVoiceEngine {
   /// OpenAI neural TTS via Luxora house API (preferred when configured).
@@ -26,12 +28,19 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
   String? _deviceVoiceKeyValue;
   double _speechRate = 0.43;
   ConciergeVoiceEngine _engine = ConciergeVoiceEngine.openai;
+  OpenAiConciergeVoiceId _openaiVoiceId = OpenAiConciergeVoice.defaultId;
   bool _loaded = false;
 
   String get presetId => _presetId;
   String? get deviceVoiceKey => _deviceVoiceKeyValue;
   double get speechRate => _speechRate;
   ConciergeVoiceEngine get engine => _engine;
+  OpenAiConciergeVoiceId get openaiVoiceId => _openaiVoiceId;
+  OpenAiConciergeVoice get openaiVoice =>
+      OpenAiConciergeVoice.byId(_openaiVoiceId);
+
+  /// OpenAI wire name for house TTS (independent of locale persona presets).
+  String get openaiVoiceApiName => openaiVoice.apiName;
 
   ConciergeVoicePreset get preset => ConciergeVoicePresets.byId(_presetId);
   bool get usesCustomDeviceVoice =>
@@ -47,6 +56,9 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
     _presetId = prefs.getString(_presetKey) ?? ConciergeVoicePresets.defaultId;
     _deviceVoiceKeyValue = prefs.getString(_deviceVoiceKey);
     _speechRate = prefs.getDouble(_rateKey) ?? 0.43;
+    _openaiVoiceId =
+        OpenAiConciergeVoice.tryParseId(prefs.getString(_openaiVoiceKey)) ??
+            OpenAiConciergeVoice.defaultId;
     final engineRaw = prefs.getString(_engineKey);
     if (engineRaw == 'device') {
       _engine = ConciergeVoiceEngine.device;
@@ -95,6 +107,20 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
     notifyListeners();
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString(_presetKey, id);
+    await prefs.remove(_deviceVoiceKey);
+  }
+
+  /// Persists OpenAI neural voice only — never clears chat or itinerary state.
+  Future<void> setOpenAiVoice(OpenAiConciergeVoiceId id) async {
+    await load();
+    if (_openaiVoiceId == id) return;
+    _openaiVoiceId = id;
+    _engine = ConciergeVoiceEngine.openai;
+    _deviceVoiceKeyValue = null;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_openaiVoiceKey, id.name);
+    await prefs.setString(_engineKey, 'openai');
     await prefs.remove(_deviceVoiceKey);
   }
 

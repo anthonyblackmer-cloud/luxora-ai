@@ -552,9 +552,6 @@ class ConciergeVoiceService {
     String? presetId,
     VoidCallback? onComplete,
   }) async {
-    final preset = presetId == null
-        ? _settings.preset
-        : ConciergeVoicePresets.byId(presetId);
     // Map device speechRate (0.32–0.62) toward OpenAI speed (0.75–1.25).
     final speed =
         (0.75 + ((_settings.speechRate - 0.32) / 0.30) * 0.50).clamp(0.75, 1.25);
@@ -564,9 +561,12 @@ class ConciergeVoiceService {
 
     // Pipeline: synthesize chunk N+1 while chunk N plays so speech starts
     // after the first short sentence (~1–3s) instead of the full reply (~10–15s).
+    // Customer-selected OpenAI voice (nova default) — not locale persona mapping.
+    // [presetId] reserved for device-TTS path; OpenAI uses persisted voice id.
+    final openAiVoice = _settings.openaiVoiceApiName;
     Future<Uint8List?> nextBytes = _openaiTts.synthesize(
       text: chunks.first,
-      voice: preset.openaiVoice,
+      voice: openAiVoice,
       speed: speed,
     );
 
@@ -585,7 +585,7 @@ class ConciergeVoiceService {
         if (i + 1 < chunks.length) {
           nextBytes = _openaiTts.synthesize(
             text: chunks[i + 1],
-            voice: preset.openaiVoice,
+            voice: openAiVoice,
             speed: speed,
           );
         }
@@ -645,6 +645,33 @@ class ConciergeVoiceService {
     required String languageCode,
   }) =>
       previewSample(sample: sample, languageCode: languageCode);
+
+  /// Plays bundled prerecorded OpenAI voice sample — no house/OpenAI charge.
+  Future<bool> previewOpenAiVoiceAsset(String assetPath) async {
+    if (kIsWeb || assetPath.trim().isEmpty) return false;
+    await initialize();
+    await _endSttSession();
+    await stopSpeaking();
+    await _configureIosAudioForSpeaking();
+    final generation = ++_speakGeneration;
+    _speaking = true;
+    _speakCompleter = Completer<void>();
+    final sub = _audio.onPlayerComplete.listen((_) {
+      if (generation != _speakGeneration) return;
+      _finishSpeakWait();
+    });
+    try {
+      await _audio.play(AssetSource(assetPath.replaceFirst('assets/', '')));
+      if (generation != _speakGeneration) return false;
+      await _waitForSpeechEnd('preview', generation);
+      return generation == _speakGeneration;
+    } catch (_) {
+      return false;
+    } finally {
+      await sub.cancel();
+      if (generation == _speakGeneration) _speaking = false;
+    }
+  }
 
   /// Plays [sample] with a specific device voice or persona without saving it.
   Future<bool> previewSample({

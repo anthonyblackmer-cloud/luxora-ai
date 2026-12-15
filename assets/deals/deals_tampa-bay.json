@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "tampa-bay",
-  "updatedAt": "2026-12-15T04:40:41.189Z",
+  "updatedAt": "2026-12-15T05:15:59.425Z",
   "deals": [
     {
       "id": "deal-tampa-florida-aquarium",
@@ -31,7 +31,7 @@
         "termsFingerprint": "462d27331cb636b74cba",
         "nextMaintenanceDueAt": "2026-12-18T04:40:02.396Z"
       },
-      "expiresAt": "2026-12-29T04:39:51.409Z",
+      "expiresAt": "2026-12-29T05:15:56.386Z",
       "cityId": "tampa-bay",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -78,13 +78,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-15T04:39:51.409Z",
+        "checkedAt": "2026-12-15T05:15:56.386Z",
         "lastMaintainedAt": "2026-12-15T04:40:02.397Z",
         "termsFingerprint": "b21b1a958d51b9b65270",
         "nextMaintenanceDueAt": "2026-12-18T04:40:02.396Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-29T04:39:51.409Z",
+      "expiresAt": "2026-12-29T05:15:56.386Z",
       "cityId": "tampa-bay",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -102,7 +102,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://zootampa.org/tickets/",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-15T04:39:51.409Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:15:56.386Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -124,7 +124,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T04:39:51.409Z",
+        "checkedAt": "2026-12-15T05:15:56.386Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
         "lastMaintainedAt": "2026-12-15T04:40:02.398Z",
         "lastContentCheckedAt": "2026-12-15T04:40:02.398Z",
@@ -145,7 +145,7 @@
       "customerFacing": false,
       "merchant": "visittampabay_deals",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T04:39:51.409Z",
+      "expiresAt": "2026-12-29T05:15:56.386Z",
       "location": "tampa-bay",
       "offerDescription": "TELS, THINGS TO DO TAMPA DEALS &amp; SPECIAL OFFERS For even more savings, be sure to view the onlin",
       "originalPriceUsd": 0,
@@ -160,7 +160,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.visittampabay.com/tampa-deals/",
       "supportingSource": "visittampabay_deals",
-      "lastVerifiedAtUtc": "2026-12-15T04:39:51.409Z",
+      "lastVerifiedAtUtc": "2026-12-15T05:15:56.386Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "isPromotionalDiscount": false,
@@ -186,7 +186,7 @@
       "confidence": "verified",
       "verification": {
         "status": "verified_active",
-        "checkedAt": "2026-12-15T04:39:51.409Z",
+        "checkedAt": "2026-12-15T05:15:56.386Z",
         "offerKind": "verified_percentage_discount",
         "evidenceSnippet": "ks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — incl",
         "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented | QA repair: restore typed verified confidence",
@@ -208,11 +208,11 @@
       "popularityScore": 55,
       "milesFromOrlando": 0,
       "fabricated": false,
-      "customerFacing": true,
+      "customerFacing": false,
       "eligibility": null,
       "offerDescription": "ks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — incl",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T04:39:51.409Z",
+      "expiresAt": "2026-12-29T05:15:56.386Z",
       "cityId": "tampa-bay",
       "_claimIndex": 0,
       "location": "tampa-bay",
@@ -226,9 +226,9 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
       "supportingSource": "deal-tampa-florida-aquarium",
-      "lastVerifiedAtUtc": "2026-12-15T04:39:51.409Z",
-      "availabilityStatus": "estimated_not_live_verified",
-      "verificationStatus": "estimated_not_live_verified",
+      "lastVerifiedAtUtc": "2026-12-15T05:15:56.386Z",
+      "availabilityStatus": "verified_active",
+      "verificationStatus": "verified_active",
       "percentOffIsUpTo": true,
       "isPromotionalDiscount": true,
       "isPermanentAmenity": false,
@@ -258,7 +258,7 @@
       "confidence": "verified",
       "verification": {
         "status": "verified_active",
-        "checkedAt": "2026-12-15T04:39:51.409Z",
+        "checkedAt": "2026-12-15T05:15:56.386Z",
         "offerKind": "eligibility_restricted_offer",
         "evidenceSnippet": "tive or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Members",
         "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented | QA repair: restore typed verified confidence",
@@ -279,13 +279,13 @@
       "popularityScore": 55,
       "milesFromOrlando": 0,
       "fabricated": false,
-      "customerFacing": true,
+      "customerFacing": false,
       "eligibility": "military",
       "requiresEligibilityConfirm": true,
       "benefitSummary": "10% off",
       "offerDescription": "tive or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Members",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T04:39:51.409Z",
+      "expiresAt": "2026-12-29T05:15:56.386Z",
       "cityId": "tampa-bay",
       "_claimIndex": 1,
       "location": "tampa-bay",
@@ -299,9 +299,9 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
       "supportingSource": "deal-tampa-florida-aquarium",
-      "lastVerifiedAtUtc": "2026-12-15T04:39:51.409Z",
-      "availabilityStatus": "estimated_not_live_verified",
-      "verificationStatus": "estimated_not_live_verified",
+      "lastVerifiedAtUtc": "2026-12-15T05:15:56.386Z",
+      "availabilityStatus": "verified_active",
+      "verificationStatus": "verified_active",
       "sourceTitleRaw": "10% off — tive or retired military ID at the ticket window to receive 10% off yo"
     }
   ],
@@ -309,15 +309,15 @@
     "schema": "luxora_savings_bundle_meta_v2",
     "activeCustomerOfferN": 2,
     "promoCandidatesN": 0,
-    "merchantCandidatesN": 1,
+    "merchantCandidatesN": 0,
     "merchantsNamedN": 0,
-    "deepDiscoveryThisCycle": true,
+    "deepDiscoveryThisCycle": false,
     "researchNeverComplete": true
   },
   "intelligence": {
     "reason": "startup",
-    "startedAt": "2026-12-15T04:37:46.634Z",
-    "finishedAt": "2026-12-15T04:40:16.333Z",
+    "startedAt": "2026-12-15T05:14:07.072Z",
+    "finishedAt": "2026-12-15T05:15:59.425Z",
     "probes": [
       {
         "dealId": "deal-tampa-florida-aquarium",
@@ -329,7 +329,7 @@
         "discountPriceUsd": null,
         "promoClaims": [
           {
-            "offerKind": "verified_percentage_discount",
+            "offerKind": "eligibility_restricted_offer",
             "verificationStatus": "verified_active",
             "confidence": "verified",
             "percentOff": 55,
@@ -343,9 +343,9 @@
             "offerDescription": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "evidenceSnippet": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "sourceTitleRaw": "up to 55% off — ents, and members-only perks for a full year. Join Now Save With CityP",
-            "savingsCategory": "museums_culture",
-            "eligibility": null,
-            "requiresEligibilityConfirm": false,
+            "savingsCategory": "eligibility_discounts",
+            "eligibility": "Members",
+            "requiresEligibilityConfirm": true,
             "cityId": "tampa-bay",
             "sourceId": "deal-tampa-florida-aquarium",
             "sourceUrl": "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
@@ -381,12 +381,12 @@
         ],
         "promoDeals": [
           {
-            "id": "promo-ver-dGFtcGEtYmF5fHZlcmlmaWVkX3Bl",
+            "id": "promo-ver-dGFtcGEtYmF5fGVsaWdpYmlsaXR5",
             "title": "up to 55% off",
             "sourceTitleRaw": "up to 55% off — ents, and members-only perks for a full year. Join Now Save With CityP",
             "category": "attractions",
-            "savingsCategory": "museums_culture",
-            "offerKind": "verified_percentage_discount",
+            "savingsCategory": "eligibility_discounts",
+            "offerKind": "eligibility_restricted_offer",
             "merchant": "Florida Aquarium — Admission",
             "officialPriceUsd": 0,
             "discountPriceUsd": 0,
@@ -403,14 +403,14 @@
             "confidence": "verified",
             "verification": {
               "status": "verified_active",
-              "checkedAt": "2026-12-15T04:37:59.495Z",
-              "offerKind": "verified_percentage_discount",
+              "checkedAt": "2026-12-15T05:14:20.005Z",
+              "offerKind": "eligibility_restricted_offer",
               "evidenceSnippet": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
               "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented"
             },
             "itineraryTags": [
-              "museums_culture",
-              "verified_percentage_discount",
+              "eligibility_discounts",
+              "eligibility_restricted_offer",
               "verified_promo",
               "up_to_percent"
             ],
@@ -419,12 +419,12 @@
             "milesFromOrlando": 0,
             "fabricated": false,
             "customerFacing": true,
-            "eligibility": null,
-            "requiresEligibilityConfirm": false,
+            "eligibility": "Members",
+            "requiresEligibilityConfirm": true,
             "benefitSummary": "up to 55% off",
             "offerDescription": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "expiresInDays": 14,
-            "expiresAt": "2026-12-29T04:37:59.495Z",
+            "expiresAt": "2026-12-29T05:14:20.005Z",
             "cityId": "tampa-bay",
             "_claimIndex": 0
           },
@@ -451,7 +451,7 @@
             "confidence": "verified",
             "verification": {
               "status": "verified_active",
-              "checkedAt": "2026-12-15T04:37:59.496Z",
+              "checkedAt": "2026-12-15T05:14:20.005Z",
               "offerKind": "eligibility_restricted_offer",
               "evidenceSnippet": "s Show your valid active or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Memberships The Florida Aquarium is part of the AZA Reciproc",
               "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented"
@@ -471,7 +471,7 @@
             "benefitSummary": "10% off",
             "offerDescription": "s Show your valid active or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Memberships The Florida Aquarium is part of the AZA Reciproc",
             "expiresInDays": 14,
-            "expiresAt": "2026-12-29T04:37:59.496Z",
+            "expiresAt": "2026-12-29T05:14:20.005Z",
             "cityId": "tampa-bay",
             "_claimIndex": 1
           }
@@ -494,7 +494,7 @@
         "discountPriceUsd": null,
         "promoClaims": [
           {
-            "offerKind": "verified_percentage_discount",
+            "offerKind": "eligibility_restricted_offer",
             "verificationStatus": "verified_active",
             "confidence": "verified",
             "percentOff": 55,
@@ -508,9 +508,9 @@
             "offerDescription": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "evidenceSnippet": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "sourceTitleRaw": "up to 55% off — ents, and members-only perks for a full year. Join Now Save With CityP",
-            "savingsCategory": "museums_culture",
-            "eligibility": null,
-            "requiresEligibilityConfirm": false,
+            "savingsCategory": "eligibility_discounts",
+            "eligibility": "Members",
+            "requiresEligibilityConfirm": true,
             "cityId": "tampa-bay",
             "sourceId": "deal-tampa-florida-aquarium",
             "sourceUrl": "https://www.flaquarium.org/visit/tickets-pricing/tickets/",
@@ -546,12 +546,12 @@
         ],
         "promoDeals": [
           {
-            "id": "promo-ver-dGFtcGEtYmF5fHZlcmlmaWVkX3Bl",
+            "id": "promo-ver-dGFtcGEtYmF5fGVsaWdpYmlsaXR5",
             "title": "up to 55% off",
             "sourceTitleRaw": "up to 55% off — ents, and members-only perks for a full year. Join Now Save With CityP",
             "category": "attractions",
-            "savingsCategory": "museums_culture",
-            "offerKind": "verified_percentage_discount",
+            "savingsCategory": "eligibility_discounts",
+            "offerKind": "eligibility_restricted_offer",
             "merchant": "The Florida Aquarium — Admission",
             "officialPriceUsd": 0,
             "discountPriceUsd": 0,
@@ -568,14 +568,14 @@
             "confidence": "verified",
             "verification": {
               "status": "verified_active",
-              "checkedAt": "2026-12-15T04:38:17.448Z",
-              "offerKind": "verified_percentage_discount",
+              "checkedAt": "2026-12-15T05:14:37.993Z",
+              "offerKind": "eligibility_restricted_offer",
               "evidenceSnippet": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
               "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented"
             },
             "itineraryTags": [
-              "museums_culture",
-              "verified_percentage_discount",
+              "eligibility_discounts",
+              "eligibility_restricted_offer",
               "verified_promo",
               "up_to_percent"
             ],
@@ -584,12 +584,12 @@
             "milesFromOrlando": 0,
             "fabricated": false,
             "customerFacing": true,
-            "eligibility": null,
-            "requiresEligibilityConfirm": false,
+            "eligibility": "Members",
+            "requiresEligibilityConfirm": true,
             "benefitSummary": "up to 55% off",
             "offerDescription": "ents, and members-only perks for a full year. Join Now Save With CityPASS ® Get up to 55% off admission to The Florida Aquarium, plus 4 more top Tampa Bay attractions — including Busch Gardens®. One easy purchase, mobile",
             "expiresInDays": 14,
-            "expiresAt": "2026-12-29T04:38:17.448Z",
+            "expiresAt": "2026-12-29T05:14:37.993Z",
             "cityId": "tampa-bay",
             "_claimIndex": 0
           },
@@ -616,7 +616,7 @@
             "confidence": "verified",
             "verification": {
               "status": "verified_active",
-              "checkedAt": "2026-12-15T04:38:17.448Z",
+              "checkedAt": "2026-12-15T05:14:37.993Z",
               "offerKind": "eligibility_restricted_offer",
               "evidenceSnippet": "s Show your valid active or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Memberships The Florida Aquarium is part of the AZA Reciproc",
               "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented"
@@ -636,7 +636,7 @@
             "benefitSummary": "10% off",
             "offerDescription": "s Show your valid active or retired military ID at the ticket window to receive 10% off your entire order — no online reservation needed. Learn More Reciprocal Memberships The Florida Aquarium is part of the AZA Reciproc",
             "expiresInDays": 14,
-            "expiresAt": "2026-12-29T04:38:17.448Z",
+            "expiresAt": "2026-12-29T05:14:37.993Z",
             "cityId": "tampa-bay",
             "_claimIndex": 1
           }
@@ -666,11 +666,11 @@
     ],
     "savingsPromoDiscovery": {
       "candidates": 0,
-      "merchantCandidates": 1,
+      "merchantCandidates": 0,
       "merchantsNamed": [],
-      "deepDiscovery": true,
+      "deepDiscovery": false,
       "note": "Allowlisted tourism + derived specials paths — no fabricated prices/codes"
     }
   },
-  "publishedBy": "qa_cf_integrity_repair"
+  "publishedBy": "ticket_price_worker+savings_intelligence"
 }

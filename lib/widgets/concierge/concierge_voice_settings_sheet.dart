@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/models/concierge/concierge_device_voice.dart';
 import 'package:luxora_ai/models/concierge/concierge_voice_preset.dart';
+import 'package:luxora_ai/models/concierge/openai_concierge_voice.dart';
+import 'package:luxora_ai/services/concierge_openai_tts_client.dart';
 import 'package:luxora_ai/services/concierge_voice_service.dart';
 import 'package:luxora_ai/services/concierge_voice_settings_store.dart';
 import 'package:luxora_ai/services/house_api_config.dart';
@@ -48,12 +50,38 @@ class _ConciergeVoiceSettingsSheetState extends State<ConciergeVoiceSettingsShee
   bool _refreshing = false;
   bool _showAllLanguages = false;
   List<ConciergeDeviceVoice> _deviceVoices = const [];
+  Set<String> _availableOpenAiVoices = {
+    for (final v in OpenAiConciergeVoice.all)
+      if (!v.requiresPremiumSpeechModel) v.apiName,
+  };
 
   @override
   void initState() {
     super.initState();
     _settings.load();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _refreshVoices());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      unawaited(_refreshVoices());
+      unawaited(_loadOpenAiCapabilities());
+    });
+  }
+
+  Future<void> _loadOpenAiCapabilities() async {
+    if (!HouseApiConfig.isConfigured) return;
+    try {
+      final res = await ConciergeOpenAiTtsClient().fetchCapabilities();
+      if (!mounted || res == null) return;
+      final available = <String>{};
+      for (final row in res) {
+        if (row['available'] == true && row['id'] is String) {
+          available.add(row['id'] as String);
+        }
+      }
+      if (available.isNotEmpty) {
+        setState(() => _availableOpenAiVoices = available);
+      }
+    } catch (_) {
+      /* keep local defaults */
+    }
   }
 
   Future<void> _refreshVoices() async {
@@ -168,6 +196,58 @@ class _ConciergeVoiceSettingsSheetState extends State<ConciergeVoiceSettingsShee
                     color: t.textMuted,
                   ),
                 ),
+                const SizedBox(height: 10),
+                Text(
+                  l.conciergeVoiceAiDisclosure,
+                  style: TextStyle(
+                    fontSize: 12,
+                    height: 1.35,
+                    fontWeight: FontWeight.w600,
+                    color: t.accent.withValues(alpha: 0.9),
+                  ),
+                ),
+                if (HouseApiConfig.isConfigured) ...[
+                  const SizedBox(height: 18),
+                  Text(
+                    l.conciergeVoiceNaturalSection,
+                    style: TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      letterSpacing: 1.4,
+                      color: t.textMuted.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    l.conciergeVoiceNaturalHint,
+                    style: TextStyle(
+                      fontSize: 12,
+                      height: 1.35,
+                      color: t.textMuted.withValues(alpha: 0.85),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  for (final voice in OpenAiConciergeVoice.all)
+                    _VoicePresetTile(
+                      label: _openAiVoiceLabel(l, voice),
+                      selected: _settings.engine == ConciergeVoiceEngine.openai &&
+                          _settings.openaiVoiceId == voice.id,
+                      previewing: _previewing &&
+                          _previewingKey == 'openai:${voice.apiName}',
+                      onTap: _availableOpenAiVoices.contains(voice.apiName)
+                          ? () => _settings.setOpenAiVoice(voice.id)
+                          : null,
+                      onPreview: _previewing
+                          ? null
+                          : () => _preview(
+                                l,
+                                previewKey: 'openai:${voice.apiName}',
+                                preview: () => _voice.previewOpenAiVoiceAsset(
+                                  voice.previewAsset,
+                                ),
+                              ),
+                    ),
+                ],
                 if (HouseApiConfig.isConfigured) ...[
                   const SizedBox(height: 16),
                   Text(
@@ -419,6 +499,24 @@ class _ConciergeVoiceSettingsSheetState extends State<ConciergeVoiceSettingsShee
       },
     );
   }
+
+  String _openAiVoiceLabel(AppLocalizations l, OpenAiConciergeVoice voice) {
+    final name = switch (voice.id) {
+      OpenAiConciergeVoiceId.nova => l.conciergeVoiceNova,
+      OpenAiConciergeVoiceId.marin => l.conciergeVoiceMarin,
+      OpenAiConciergeVoiceId.coral => l.conciergeVoiceCoral,
+      OpenAiConciergeVoiceId.cedar => l.conciergeVoiceCedar,
+      OpenAiConciergeVoiceId.ash => l.conciergeVoiceAsh,
+    };
+    final gender = voice.gender == ConciergeVoiceGender.female
+        ? l.conciergeVoiceGenderFeminine
+        : l.conciergeVoiceGenderMasculine;
+    final available = _availableOpenAiVoices.contains(voice.apiName);
+    if (!available) {
+      return '$name · $gender · ${l.conciergeVoiceRequiresUpgrade}';
+    }
+    return '$name · $gender';
+  }
 }
 
 class _VoicePresetTile extends StatelessWidget {
@@ -434,7 +532,7 @@ class _VoicePresetTile extends StatelessWidget {
   final String label;
   final String? subtitle;
   final bool selected;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final VoidCallback? onPreview;
   final bool previewing;
 
@@ -442,9 +540,12 @@ class _VoicePresetTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = luxThemeTokensOf(context);
     final l = AppLocalizations.of(context);
+    final enabled = onTap != null;
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
-      child: Material(
+      child: Opacity(
+        opacity: enabled ? 1 : 0.55,
+        child: Material(
         color: selected ? t.accent.withValues(alpha: 0.12) : t.panelFill,
         borderRadius: BorderRadius.circular(14),
         child: InkWell(
@@ -520,6 +621,7 @@ class _VoicePresetTile extends StatelessWidget {
             ),
           ),
         ),
+      ),
       ),
     );
   }
