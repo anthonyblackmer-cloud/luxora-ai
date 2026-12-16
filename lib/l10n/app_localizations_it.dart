@@ -377,6 +377,30 @@ class AppLocalizationsIt extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Ancora a caccia di risparmi';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora sta ancora verificando sconti reali per questa destinazione. Le offerte salvate restano in I miei risparmi — Sfoglia si espande automaticamente quando arriva inventario verificato.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'Qui ci sono alcune offerte verificate. Le categorie senza risultati restano nascoste.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Risparmi verificati qui';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Offerta verificata';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Gratis / omaggio';
+
+  @override
+  String get moreCardTicketsSubQuiet => 'Offerte salvate e scoperte verificate';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'Alcune offerte verificate per questa destinazione';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Offerte potenzialmente risparmiate: $count · Confermato dai clienti: $amount (separato dalle stime)';
   }

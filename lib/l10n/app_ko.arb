@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "인사이더 느낌",
   "detailVibeEmotionFirst": "감정 우선",
   "detailDurationTypical": "75-120 분",
-  "savingsCenterEmptyTitle": "절약 정보를 계속 찾는 중"
+  "savingsCenterEmptyTitle": "절약 정보를 계속 찾는 중",
+  "savingsCenterQuietEmptyBody": "Luxora가 이 목적지의 실제 할인을 아직 확인 중입니다. 저장된 혜택은 내 절약에 그대로 있으며, 확인된 재고가 생기면 둘러보기가 자동으로 확장됩니다.",
+  "savingsCenterLimitedBody": "확인된 혜택이 몇 개 있습니다. 일치 항목이 없는 카테고리는 숨깁니다.",
+  "placeVerifiedOffersTitle": "여기서의 확인된 절약",
+  "placeVerifiedOfferLabel": "확인된 혜택",
+  "placeVerifiedOfferFreeLabel": "무료 / 제공",
+  "moreCardTicketsSubQuiet": "저장된 혜택 및 확인된 발견",
+  "moreCardTicketsSubLimited": "이 목적지의 확인된 혜택 소수"
 }

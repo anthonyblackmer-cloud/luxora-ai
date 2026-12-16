@@ -373,6 +373,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Still hunting for savings';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'A few verified offers are available here. Categories without matches stay hidden so you only see what’s real.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Verified savings here';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Verified offer';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Free / complimentary';
+
+  @override
+  String get moreCardTicketsSubQuiet => 'Saved offers & verified finds';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'A few verified offers for this destination';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Potential saved offers: $count · Customer-confirmed: $amount (separate from estimates)';
   }

@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "Sensación de insider",
   "detailVibeEmotionFirst": "Primero la emoción",
   "detailDurationTypical": "75–120 min",
-  "savingsCenterEmptyTitle": "Todavía buscando ahorros"
+  "savingsCenterEmptyTitle": "Todavía buscando ahorros",
+  "savingsCenterQuietEmptyBody": "Luxora aún está verificando descuentos reales para este destino. Tus ofertas guardadas permanecen en Mis ahorros; Explorar se amplía automáticamente cuando llegue inventario verificado.",
+  "savingsCenterLimitedBody": "Hay algunas ofertas verificadas aquí. Las categorías sin coincidencias permanecen ocultas.",
+  "placeVerifiedOffersTitle": "Ahorros verificados aquí",
+  "placeVerifiedOfferLabel": "Oferta verificada",
+  "placeVerifiedOfferFreeLabel": "Gratis / cortesía",
+  "moreCardTicketsSubQuiet": "Ofertas guardadas y hallazgos verificados",
+  "moreCardTicketsSubLimited": "Algunas ofertas verificadas para este destino"
 }

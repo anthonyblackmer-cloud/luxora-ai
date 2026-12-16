@@ -18,6 +18,7 @@ import 'package:luxora_ai/models/sponsorship_extensions.dart';
 import 'package:luxora_ai/widgets/partner_sponsor_badge.dart';
 import 'package:luxora_ai/widgets/lux_button.dart';
 import 'package:luxora_ai/widgets/lux_place_image.dart';
+import 'package:luxora_ai/widgets/savings/place_verified_offers_section.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
 
 Future<void> showHotelDetailSheet(
@@ -195,6 +196,7 @@ class HotelDetailSheet extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(height: 16),
+                            PlaceVerifiedOffersSection(placeId: place.id),
                             _ScoreGrid(hotel: hotel),
                             const SizedBox(height: 16),
                             _AttractionDistances(hotel: hotel),

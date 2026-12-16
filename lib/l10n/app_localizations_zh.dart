@@ -361,6 +361,28 @@ class AppLocalizationsZh extends AppLocalizations {
   String get savingsCenterEmptyTitle => '仍在寻找优惠';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora 仍在为该目的地核实真实折扣。已保存的优惠仍在“我的优惠”中——一旦有核实库存，浏览区会自动扩展。';
+
+  @override
+  String get savingsCenterLimitedBody => '这里有少量已核实优惠。没有匹配的分类会保持隐藏。';
+
+  @override
+  String get placeVerifiedOffersTitle => '此处已核实优惠';
+
+  @override
+  String get placeVerifiedOfferLabel => '已核实优惠';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => '免费 / 赠送';
+
+  @override
+  String get moreCardTicketsSubQuiet => '已保存优惠与核实发现';
+
+  @override
+  String get moreCardTicketsSubLimited => '该目的地的少量已核实优惠';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return '已保存优惠：$count · 您确认节省：$amount（与估算分开）';
   }
@@ -5278,6 +5300,28 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get savingsCenterEmptyTitle => '仍在尋找優惠';
+
+  @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora 仍在為此地點核實真實折扣。已儲存的優惠仍在「我的優惠」中——一旦有核實庫存，瀏覽區會自動擴展。';
+
+  @override
+  String get savingsCenterLimitedBody => '這裡有少量已核實優惠。沒有符合項目的分類會保持隱藏。';
+
+  @override
+  String get placeVerifiedOffersTitle => '此處已核實優惠';
+
+  @override
+  String get placeVerifiedOfferLabel => '已核實優惠';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => '免費 / 贈送';
+
+  @override
+  String get moreCardTicketsSubQuiet => '已儲存優惠與核實發現';
+
+  @override
+  String get moreCardTicketsSubLimited => '此地點的少量已核實優惠';
 
   @override
   String savingsCenterPotentialConfirmed(int count, String amount) {

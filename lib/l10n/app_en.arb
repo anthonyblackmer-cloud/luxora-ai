@@ -149,19 +149,34 @@
   "savingsCenterLiveUpdated": "Live offers · updated {when} · {source}",
   "@savingsCenterLiveUpdated": {
     "placeholders": {
-      "when": { "type": "String" },
-      "source": { "type": "String" }
+      "when": {
+        "type": "String"
+      },
+      "source": {
+        "type": "String"
+      }
     }
   },
   "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
   "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
   "savingsCenterEmptyFilter": "Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.",
   "savingsCenterEmptyTitle": "Still hunting for savings",
+  "savingsCenterQuietEmptyBody": "Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.",
+  "savingsCenterLimitedBody": "A few verified offers are available here. Categories without matches stay hidden so you only see what’s real.",
+  "placeVerifiedOffersTitle": "Verified savings here",
+  "placeVerifiedOfferLabel": "Verified offer",
+  "placeVerifiedOfferFreeLabel": "Free / complimentary",
+  "moreCardTicketsSubQuiet": "Saved offers & verified finds",
+  "moreCardTicketsSubLimited": "A few verified offers for this destination",
   "savingsCenterPotentialConfirmed": "Potential saved offers: {count} · Customer-confirmed: {amount} (separate from estimates)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
-      "count": { "type": "int" },
-      "amount": { "type": "String" }
+      "count": {
+        "type": "int"
+      },
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "savingsCenterExpiringSoon": "Expiring soon",
@@ -174,7 +189,9 @@
   "savingsCenterConfirmedUsd": "Confirmed {amount}",
   "@savingsCenterConfirmedUsd": {
     "placeholders": {
-      "amount": { "type": "String" }
+      "amount": {
+        "type": "String"
+      }
     }
   },
   "savingsFilterAll": "All",
@@ -213,37 +230,49 @@
   "savingsOfferCodeLabel": "Code: {code}",
   "@savingsOfferCodeLabel": {
     "placeholders": {
-      "code": { "type": "String" }
+      "code": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferEligibilityConfirm": "Eligibility: {detail} — confirm before claiming",
   "@savingsOfferEligibilityConfirm": {
     "placeholders": {
-      "detail": { "type": "String" }
+      "detail": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferEligibility": "Eligibility: {detail}",
   "@savingsOfferEligibility": {
     "placeholders": {
-      "detail": { "type": "String" }
+      "detail": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferBlackouts": "Blackouts: {detail}",
   "@savingsOfferBlackouts": {
     "placeholders": {
-      "detail": { "type": "String" }
+      "detail": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferExpires": "Expires {when}",
   "@savingsOfferExpires": {
     "placeholders": {
-      "when": { "type": "String" }
+      "when": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferVerified": "Verified {when}",
   "@savingsOfferVerified": {
     "placeholders": {
-      "when": { "type": "String" }
+      "when": {
+        "type": "String"
+      }
     }
   },
   "savingsOfferMerchantConfirmed": "Merchant-confirmed",
@@ -1274,14 +1303,20 @@
   "detailFallbackEmotionalHook": "Arrive, exhale, and let {location} recalibrate your pace before the next moment unfolds.",
   "@detailFallbackEmotionalHook": {
     "placeholders": {
-      "location": { "type": "String" }
+      "location": {
+        "type": "String"
+      }
     }
   },
   "detailFallbackWhySpecial": "{title} is where Luxora turns planning into atmosphere. It blends {category} energy with an intentionally curated rhythm so your day feels composed, not crowded. You get the sense of discovery without the stress of guesswork. The result is a chapter that feels personal, cinematic, and quietly exclusive.",
   "@detailFallbackWhySpecial": {
     "placeholders": {
-      "title": { "type": "String" },
-      "category": { "type": "String" }
+      "title": {
+        "type": "String"
+      },
+      "category": {
+        "type": "String"
+      }
     }
   },
   "detailFallbackBestTime": "Best enjoyed in shoulder windows (early morning or golden hour) when lines are lighter and the mood is calmer. Midday can be busier; if crowds spike, Luxora can pivot this stop to a nearby alternative.",

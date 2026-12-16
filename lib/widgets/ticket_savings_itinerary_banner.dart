@@ -8,6 +8,8 @@ import 'package:luxora_ai/services/active_trip_plan_store.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_ticket_sync.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
+import 'package:luxora_ai/services/savings_presentation_policy.dart';
+import 'package:luxora_ai/services/ticket_deals_repository.dart';
 import 'package:luxora_ai/services/ticket_savings_service.dart';
 import 'package:luxora_ai/services/trip_profile_store.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
@@ -23,6 +25,7 @@ class TicketSavingsItineraryBanner extends StatelessWidget {
       listenable: Listenable.merge([
         CityPackRegistry.instance,
         ActiveTripPlanStore.instance,
+        TicketDealsRepository.instance,
       ]),
       builder: (context, _) {
         final plan = samplePlanForActiveCity();
@@ -34,11 +37,17 @@ class TicketSavingsItineraryBanner extends StatelessWidget {
               builder: (context, savedIds, _) {
                 final agendaMatches =
                     ConciergeTicketSync.matchesForPlan(plan);
+                // Only promote when agenda has verified matches, or destination
+                // has substantial CF inventory (never empty-promo chrome).
                 if (agendaMatches.isNotEmpty) {
                   return _AgendaDealsBanner(
                     matches: agendaMatches,
                     profile: profile,
                   );
+                }
+
+                if (!SavingsPresentationPolicy.showPromotionalBanner()) {
+                  return const SizedBox.shrink();
                 }
 
                 final insights = TicketSavingsService.insightsFor(

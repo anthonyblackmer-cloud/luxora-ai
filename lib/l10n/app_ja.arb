@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "インサイダー感",
   "detailVibeEmotionFirst": "感情優先",
   "detailDurationTypical": "75〜120分",
-  "savingsCenterEmptyTitle": "お得情報を引き続き探しています"
+  "savingsCenterEmptyTitle": "お得情報を引き続き探しています",
+  "savingsCenterQuietEmptyBody": "Luxoraはこの目的地の本物の割引をまだ確認中です。保存したお得情報は「マイお得」に残ります。確認済みの在庫が増えると、自動的に表示が広がります。",
+  "savingsCenterLimitedBody": "確認済みのお得情報がいくつかあります。該当なしのカテゴリは表示しません。",
+  "placeVerifiedOffersTitle": "ここでの確認済みお得情報",
+  "placeVerifiedOfferLabel": "確認済みオファー",
+  "placeVerifiedOfferFreeLabel": "無料 / 特典",
+  "moreCardTicketsSubQuiet": "保存済み＆確認済みのお得情報",
+  "moreCardTicketsSubLimited": "この目的地の確認済みお得情報（少数）"
 }

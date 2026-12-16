@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
+import 'package:luxora_ai/services/city_pack_registry.dart';
+import 'package:luxora_ai/services/savings_presentation_policy.dart';
+import 'package:luxora_ai/services/ticket_deals_repository.dart';
 import 'package:luxora_ai/services/weather_concierge_launcher.dart';
 import 'package:luxora_ai/settings/luxora_language_catalog.dart';
 import 'package:luxora_ai/state/luxora_app_state.dart';
@@ -131,13 +134,29 @@ class MoreScreen extends StatelessWidget {
                     subtitle: l.moreCardGemsSub,
                     onTap: () => context.push('/gems'),
                   ),
-                  LuxoraMoreGridTile(
-                    animationIndex: 4,
-                    compact: compactTiles,
-                    icon: Icons.savings_rounded,
-                    title: l.navTicketSavings,
-                    subtitle: l.moreCardTicketsSub,
-                    onTap: () => context.push('/savings-center'),
+                  ListenableBuilder(
+                    listenable: Listenable.merge([
+                      CityPackRegistry.instance,
+                      TicketDealsRepository.instance,
+                    ]),
+                    builder: (context, _) {
+                      final coverage =
+                          SavingsPresentationPolicy.coverageFor();
+                      final sub = switch (coverage) {
+                        SavingsCoverage.none => l.moreCardTicketsSubQuiet,
+                        SavingsCoverage.limited =>
+                          l.moreCardTicketsSubLimited,
+                        SavingsCoverage.substantial => l.moreCardTicketsSub,
+                      };
+                      return LuxoraMoreGridTile(
+                        animationIndex: 4,
+                        compact: compactTiles,
+                        icon: Icons.savings_rounded,
+                        title: l.navTicketSavings,
+                        subtitle: sub,
+                        onTap: () => context.push('/savings-center'),
+                      );
+                    },
                   ),
                   LuxoraMoreGridTile(
                     animationIndex: 5,

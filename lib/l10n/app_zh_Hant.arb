@@ -1578,5 +1578,12 @@
   "detailVibeInsider": "內部感受",
   "detailVibeEmotionFirst": "情感優先",
   "detailDurationTypical": "75–120 分鐘",
-  "savingsCenterEmptyTitle": "仍在尋找優惠"
+  "savingsCenterEmptyTitle": "仍在尋找優惠",
+  "savingsCenterQuietEmptyBody": "Luxora 仍在為此地點核實真實折扣。已儲存的優惠仍在「我的優惠」中——一旦有核實庫存，瀏覽區會自動擴展。",
+  "savingsCenterLimitedBody": "這裡有少量已核實優惠。沒有符合項目的分類會保持隱藏。",
+  "placeVerifiedOffersTitle": "此處已核實優惠",
+  "placeVerifiedOfferLabel": "已核實優惠",
+  "placeVerifiedOfferFreeLabel": "免費 / 贈送",
+  "moreCardTicketsSubQuiet": "已儲存優惠與核實發現",
+  "moreCardTicketsSubLimited": "此地點的少量已核實優惠"
 }

@@ -377,6 +377,31 @@ class AppLocalizationsDe extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Noch auf der Suche nach Ersparnissen';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora prüft für dieses Reiseziel noch echte Rabatte. Ihre gespeicherten Angebote bleiben unter Meine Ersparnisse — Browse erweitert sich automatisch, sobald geprüftes Inventar eintrifft.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'Hier sind einige geprüfte Angebote verfügbar. Kategorien ohne Treffer bleiben ausgeblendet.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Geprüfte Ersparnisse hier';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Geprüftes Angebot';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Kostenlos / inklusive';
+
+  @override
+  String get moreCardTicketsSubQuiet =>
+      'Gespeicherte Angebote & geprüfte Funde';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'Einige geprüfte Angebote für dieses Reiseziel';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Gespeicherte Angebote: $count · Von Ihnen bestätigt: $amount (getrennt von Schätzungen)';
   }

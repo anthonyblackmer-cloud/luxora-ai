@@ -64,7 +64,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.56"
 
-        APP_BUILD_NUMBER: "2018"
+        APP_BUILD_NUMBER: "2019"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -178,7 +178,7 @@ workflows:
 
         APP_BUILD_NAME: "1.0.56"
 
-        APP_BUILD_NUMBER: "2018"
+        APP_BUILD_NUMBER: "2019"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 

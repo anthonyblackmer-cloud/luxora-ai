@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "Sensação de insider",
   "detailVibeEmotionFirst": "Emoção em primeiro lugar",
   "detailDurationTypical": "75–120 min",
-  "savingsCenterEmptyTitle": "Ainda à procura de poupanças"
+  "savingsCenterEmptyTitle": "Ainda à procura de poupanças",
+  "savingsCenterQuietEmptyBody": "A Luxora ainda está a verificar descontos reais para este destino. As suas ofertas guardadas ficam em As minhas poupanças — Explorar expande-se automaticamente quando chegar inventário verificado.",
+  "savingsCenterLimitedBody": "Há algumas ofertas verificadas aqui. Categorias sem resultados permanecem ocultas.",
+  "placeVerifiedOffersTitle": "Poupanças verificadas aqui",
+  "placeVerifiedOfferLabel": "Oferta verificada",
+  "placeVerifiedOfferFreeLabel": "Grátis / cortesia",
+  "moreCardTicketsSubQuiet": "Ofertas guardadas e achados verificados",
+  "moreCardTicketsSubLimited": "Algumas ofertas verificadas para este destino"
 }

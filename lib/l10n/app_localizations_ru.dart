@@ -377,6 +377,31 @@ class AppLocalizationsRu extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Всё ещё ищем выгоду';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora ещё проверяет реальные скидки для этого направления. Сохранённые предложения остаются в «Моей экономии» — раздел «Обзор» расширится автоматически, когда появится проверенный инвентарь.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'Здесь есть несколько проверенных предложений. Категории без совпадений скрыты.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Проверенная экономия здесь';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Проверенное предложение';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Бесплатно / в подарок';
+
+  @override
+  String get moreCardTicketsSubQuiet =>
+      'Сохранённые предложения и проверенные находки';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'Несколько проверенных предложений для направления';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Потенциальные сэкономленные предложения: $count · Подтверждено клиентами: $amount (отдельно от оценок)';
   }

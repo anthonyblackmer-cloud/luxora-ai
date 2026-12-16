@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "अंदरूनी अनुभव",
   "detailVibeEmotionFirst": "भावना-प्रथम",
   "detailDurationTypical": "75–120 मिनट",
-  "savingsCenterEmptyTitle": "अभी बचत की तलाश जारी"
+  "savingsCenterEmptyTitle": "अभी बचत की तलाश जारी",
+  "savingsCenterQuietEmptyBody": "Luxora इस गंतव्य के लिए अभी भी वास्तविक छूट सत्यापित कर रहा है। आपकी सहेजी गई पेशकशें मेरी बचत में रहती हैं — सत्यापित इन्वेंटरी आने पर ब्राउज़ अपने आप बढ़ेगा।",
+  "savingsCenterLimitedBody": "यहाँ कुछ सत्यापित ऑफर उपलब्ध हैं। बिना मेल वाली श्रेणियाँ छिपी रहती हैं।",
+  "placeVerifiedOffersTitle": "यहाँ सत्यापित बचत",
+  "placeVerifiedOfferLabel": "सत्यापित ऑफर",
+  "placeVerifiedOfferFreeLabel": "मुफ़्त / आतिथ्य",
+  "moreCardTicketsSubQuiet": "सहेजे ऑफर और सत्यापित खोज",
+  "moreCardTicketsSubLimited": "इस गंतव्य के कुछ सत्यापित ऑफर"
 }

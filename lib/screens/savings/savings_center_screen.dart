@@ -7,6 +7,7 @@ import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/ticket_deal.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/my_savings_store.dart';
+import 'package:luxora_ai/services/savings_presentation_policy.dart';
 import 'package:luxora_ai/services/savings_telemetry_service.dart';
 import 'package:luxora_ai/services/ticket_deals_repository.dart';
 import 'package:luxora_ai/services/ticket_savings_service.dart';
@@ -19,23 +20,6 @@ import 'package:luxora_ai/widgets/savings/savings_offer_detail_sheet.dart';
 import 'package:luxora_ai/widgets/ticket_deal_card.dart';
 
 /// Customer-facing Savings Center — live house offers + My Savings.
-enum SavingsCenterFilter {
-  all,
-  nearby,
-  accommodation,
-  dining,
-  attractions,
-  recreation,
-  entertainment,
-  transport,
-  shopping,
-  family,
-  freeExperiences,
-  eligibility,
-  newlyDiscovered,
-  expiring,
-}
-
 class SavingsCenterScreen extends StatefulWidget {
   const SavingsCenterScreen({super.key});
 
@@ -71,15 +55,8 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
     super.dispose();
   }
 
-  List<TicketDeal> _browseDeals() {
-    // TicketSavingsService.allDeals already applies CustomerFacingOffer gate.
-    var deals = TicketSavingsService.allDeals()
-        .where((d) => !d.isExpired)
-        .toList();
-
-    deals = _applyFilter(deals, _filter);
-    return TicketSavingsService.sort(deals, _sort);
-  }
+  List<TicketDeal> _allVerified() =>
+      SavingsPresentationPolicy.verifiedDeals();
 
   List<TicketDeal> _applyFilter(
     List<TicketDeal> deals,
@@ -89,7 +66,9 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
     return switch (filter) {
       SavingsCenterFilter.all => deals,
       SavingsCenterFilter.nearby =>
-        TicketSavingsService.sort(deals, TicketDealSort.closestToMe).take(40).toList(),
+        TicketSavingsService.sort(deals, TicketDealSort.closestToMe)
+            .take(40)
+            .toList(),
       SavingsCenterFilter.accommodation =>
         deals.where((d) => d.category == TicketDealCategory.accommodation).toList(),
       SavingsCenterFilter.dining =>
@@ -110,24 +89,23 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
         deals.where((d) => d.category == TicketDealCategory.transport).toList(),
       SavingsCenterFilter.shopping =>
         deals.where((d) => d.category == TicketDealCategory.shopping).toList(),
-      SavingsCenterFilter.family =>
-        deals.where((d) => d.category == TicketDealCategory.familyActivities || d.familyFriendly).toList(),
-      SavingsCenterFilter.freeExperiences => deals
+      SavingsCenterFilter.family => deals
           .where((d) =>
-              d.category == TicketDealCategory.freeAdmission ||
-              d.isPermanentAmenity ||
-              RegExp(r'free', caseSensitive: false).hasMatch(d.title) ||
-              (d.offerKind ?? '').contains('free'))
+              d.category == TicketDealCategory.familyActivities ||
+              d.familyFriendly)
+          .toList(),
+      SavingsCenterFilter.freeExperiences => deals
+          .where(SavingsPresentationPolicy.isFreeOrComplimentary)
           .toList(),
       SavingsCenterFilter.eligibility =>
         deals.where((d) => d.eligibility != null && d.eligibility!.isNotEmpty).toList(),
+      // Never pad with unrelated deals — empty means hide this chip.
       SavingsCenterFilter.newlyDiscovered => () {
           final cut = now.subtract(const Duration(days: 14));
-          final fresh = deals
+          return deals
               .where((d) =>
                   d.lastVerifiedAt != null && d.lastVerifiedAt!.isAfter(cut))
               .toList();
-          return fresh.isNotEmpty ? fresh : deals.take(12).toList();
         }(),
       SavingsCenterFilter.expiring =>
         deals.where((d) => d.isExpiringSoon).toList(),
@@ -191,13 +169,34 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
         CityPackRegistry.instance,
       ]),
       builder: (context, _) {
+        final l = context.l10n;
         final profile = TripProfileStore.instance.profile.value;
         final adults = profile?.adults ?? 2;
         final kids = profile?.kids ?? 0;
-        final deals = _browseDeals();
+        final allVerified = _allVerified();
+        final coverage = SavingsPresentationPolicy.coverageFor();
+        final visibleFilters =
+            SavingsPresentationPolicy.nonEmptyFilters(allVerified);
+        // Drop selection if that category emptied after a remote refresh.
+        final activeFilter = visibleFilters.contains(_filter)
+            ? _filter
+            : SavingsCenterFilter.all;
+        if (activeFilter != _filter) {
+          WidgetsBinding.instance.addPostFrameCallback((_) {
+            if (mounted) setState(() => _filter = activeFilter);
+          });
+        }
+        final deals = _applyFilter(allVerified, activeFilter);
+        final sorted = TicketSavingsService.sort(deals, _sort);
         final cityId = CityPackRegistry.instance.active.cityId;
         final repo = TicketDealsRepository.instance;
         final updated = repo.updatedAtFor(cityId);
+        final showFilters =
+            SavingsPresentationPolicy.showBrowseFilters() &&
+                visibleFilters.length > 1;
+        final showSort = SavingsPresentationPolicy.showSortControls();
+        final showMarketing =
+            SavingsPresentationPolicy.showMarketingSubtitle();
 
         return RefreshIndicator(
           onRefresh: () async {
@@ -212,16 +211,18 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
             physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.all(compact ? 16 : 20),
             children: [
-              Text(
-                context.l10n.savingsCenterEyebrow,
-                style: TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 2.5,
-                  color: LuxColors.gold.withValues(alpha: 0.85),
+              if (coverage == SavingsCoverage.substantial) ...[
+                Text(
+                  l.savingsCenterEyebrow,
+                  style: TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    letterSpacing: 2.5,
+                    color: LuxColors.gold.withValues(alpha: 0.85),
+                  ),
                 ),
-              ),
-              const SizedBox(height: 6),
+                const SizedBox(height: 6),
+              ],
               Text(
                 cityName,
                 style: Theme.of(context).textTheme.headlineMedium?.copyWith(
@@ -230,94 +231,112 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
               ),
               const SizedBox(height: 6),
               Text(
-                subtitle,
+                showMarketing
+                    ? subtitle
+                    : (coverage == SavingsCoverage.none
+                        ? l.savingsCenterQuietEmptyBody
+                        : l.savingsCenterLimitedBody),
                 style: TextStyle(
                   color: LuxColors.stone300,
                   height: 1.4,
                   fontSize: 13,
                 ),
               ),
-              const SizedBox(height: 8),
-              Text(
-                updated != null
-                    ? context.l10n.savingsCenterLiveUpdated(
-                        DateFormat.MMMd().add_jm().format(updated.toLocal()),
-                        repo.sourceLabelFor(cityId),
-                      )
-                    : context.l10n.savingsCenterPullToRefresh,
-                style: TextStyle(
-                  color: LuxColors.stone500,
-                  fontSize: 11.5,
+              if (coverage != SavingsCoverage.none) ...[
+                const SizedBox(height: 8),
+                Text(
+                  updated != null
+                      ? l.savingsCenterLiveUpdated(
+                          DateFormat.MMMd().add_jm().format(updated.toLocal()),
+                          repo.sourceLabelFor(cityId),
+                        )
+                      : l.savingsCenterPullToRefresh,
+                  style: TextStyle(
+                    color: LuxColors.stone500,
+                    fontSize: 11.5,
+                  ),
                 ),
-              ),
+              ],
               if (repo.lastRefreshError != null)
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                    context.l10n.savingsCenterRefreshIssue,
-                    style: TextStyle(color: LuxColors.sunset.withValues(alpha: 0.9), fontSize: 12),
+                    l.savingsCenterRefreshIssue,
+                    style: TextStyle(
+                      color: LuxColors.sunset.withValues(alpha: 0.9),
+                      fontSize: 12,
+                    ),
                   ),
                 ),
-              const SizedBox(height: 14),
-              SizedBox(
-                height: 40,
-                child: ListView(
-                  scrollDirection: Axis.horizontal,
-                  children: [
-                    for (final f in SavingsCenterFilter.values)
-                      Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: ChoiceChip(
-                          label: Text(_filterLabel(context, f)),
-                          selected: _filter == f,
-                          onSelected: (_) {
-                            setState(() => _filter = f);
-                            unawaited(SavingsTelemetryService.record(
-                              kind: 'filter_applied',
-                              cityId: cityId,
-                              meta: {'filter': f.name},
-                            ));
-                          },
-                          selectedColor: LuxColors.gold.withValues(alpha: 0.25),
-                          labelStyle: TextStyle(
-                            color: _filter == f ? LuxColors.cream : LuxColors.stone300,
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
+              if (showFilters) ...[
+                const SizedBox(height: 14),
+                SizedBox(
+                  height: 40,
+                  child: ListView(
+                    scrollDirection: Axis.horizontal,
+                    children: [
+                      for (final f in visibleFilters)
+                        Padding(
+                          padding: const EdgeInsets.only(right: 8),
+                          child: ChoiceChip(
+                            label: Text(_filterLabel(context, f)),
+                            selected: activeFilter == f,
+                            onSelected: (_) {
+                              setState(() => _filter = f);
+                              unawaited(SavingsTelemetryService.record(
+                                kind: 'filter_applied',
+                                cityId: cityId,
+                                meta: {'filter': f.name},
+                              ));
+                            },
+                            selectedColor:
+                                LuxColors.gold.withValues(alpha: 0.25),
+                            labelStyle: TextStyle(
+                              color: activeFilter == f
+                                  ? LuxColors.cream
+                                  : LuxColors.stone300,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
+                            backgroundColor: LuxColors.gemSurface,
                           ),
-                          backgroundColor: LuxColors.gemSurface,
                         ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(height: 10),
-              DropdownButtonHideUnderline(
-                child: DropdownButton<TicketDealSort>(
-                  value: _sort,
-                  dropdownColor: LuxColors.gemSurface,
-                  style: const TextStyle(color: LuxColors.cream, fontSize: 13),
-                  items: [
-                    for (final s in TicketDealSort.values)
-                      DropdownMenuItem(
-                        value: s,
-                        child: Text(_sortLabel(context.l10n, s)),
-                      ),
-                  ],
-                  onChanged: (v) {
-                    if (v == null) return;
-                    setState(() => _sort = v);
-                  },
+              ],
+              if (showSort) ...[
+                const SizedBox(height: 10),
+                DropdownButtonHideUnderline(
+                  child: DropdownButton<TicketDealSort>(
+                    value: _sort,
+                    dropdownColor: LuxColors.gemSurface,
+                    style:
+                        const TextStyle(color: LuxColors.cream, fontSize: 13),
+                    items: [
+                      for (final s in TicketDealSort.values)
+                        DropdownMenuItem(
+                          value: s,
+                          child: Text(_sortLabel(l, s)),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      if (v == null) return;
+                      setState(() => _sort = v);
+                    },
+                  ),
                 ),
-              ),
+              ],
               const SizedBox(height: 8),
-              if (deals.isEmpty)
+              if (sorted.isEmpty)
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 48, horizontal: 8),
+                  padding:
+                      const EdgeInsets.symmetric(vertical: 48, horizontal: 8),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.l10n.savingsCenterEmptyTitle,
+                        l.savingsCenterEmptyTitle,
                         style: const TextStyle(
                           color: LuxColors.cream,
                           fontSize: 18,
@@ -327,7 +346,7 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        context.l10n.savingsCenterEmptyFilter,
+                        l.savingsCenterEmptyFilter,
                         style: TextStyle(
                           color: LuxColors.stone300,
                           fontSize: 14,
@@ -338,7 +357,7 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
                   ),
                 )
               else
-                for (final deal in deals.take(40))
+                for (final deal in sorted.take(40))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: TicketDealCard(

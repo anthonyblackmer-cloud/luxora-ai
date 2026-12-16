@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "İçeriden his",
   "detailVibeEmotionFirst": "Duygu öncelikli",
   "detailDurationTypical": "75–120 dk",
-  "savingsCenterEmptyTitle": "Hâlâ tasarruf arıyoruz"
+  "savingsCenterEmptyTitle": "Hâlâ tasarruf arıyoruz",
+  "savingsCenterQuietEmptyBody": "Luxora bu destinasyon için hâlâ gerçek indirimleri doğruluyor. Kayıtlı teklifleriniz Tasarruflarım’da kalır — doğrulanmış envanter gelince Göz at otomatik genişler.",
+  "savingsCenterLimitedBody": "Burada birkaç doğrulanmış teklif var. Eşleşmeyen kategoriler gizli kalır.",
+  "placeVerifiedOffersTitle": "Buradaki doğrulanmış tasarruflar",
+  "placeVerifiedOfferLabel": "Doğrulanmış teklif",
+  "placeVerifiedOfferFreeLabel": "Ücretsiz / ikram",
+  "moreCardTicketsSubQuiet": "Kayıtlı teklifler ve doğrulanmış bulgular",
+  "moreCardTicketsSubLimited": "Bu destinasyon için birkaç doğrulanmış teklif"
 }

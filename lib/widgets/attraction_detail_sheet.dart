@@ -33,6 +33,7 @@ import 'package:luxora_ai/services/freemium_service.dart';
 import 'package:luxora_ai/util/destination_share_content.dart';
 import 'package:luxora_ai/util/share_precache_urls.dart';
 import 'package:luxora_ai/widgets/visual_share_icon_button.dart';
+import 'package:luxora_ai/widgets/savings/place_verified_offers_section.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
 
 Future<void> showAttractionDetailSheet(
@@ -162,6 +163,7 @@ class _AttractionDetailSheet extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 12),
+                PlaceVerifiedOffersSection(placeId: place.id),
                 TravelStopIntelCard(place: place),
                 if (MiamiBeachIntelligenceService.forPlace(place.id) ??
                     StAugustineBeachIntelligenceService.forPlace(place.id) ??

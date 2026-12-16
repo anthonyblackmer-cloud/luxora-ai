@@ -377,6 +377,31 @@ class AppLocalizationsTr extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Hâlâ tasarruf arıyoruz';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora bu destinasyon için hâlâ gerçek indirimleri doğruluyor. Kayıtlı teklifleriniz Tasarruflarım’da kalır — doğrulanmış envanter gelince Göz at otomatik genişler.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'Burada birkaç doğrulanmış teklif var. Eşleşmeyen kategoriler gizli kalır.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Buradaki doğrulanmış tasarruflar';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Doğrulanmış teklif';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Ücretsiz / ikram';
+
+  @override
+  String get moreCardTicketsSubQuiet =>
+      'Kayıtlı teklifler ve doğrulanmış bulgular';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'Bu destinasyon için birkaç doğrulanmış teklif';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Potansiyel tasarruf edilen teklifler: $count · Müşteri onaylı: $amount (tahminlerden ayrı)';
   }

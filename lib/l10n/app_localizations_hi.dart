@@ -372,6 +372,29 @@ class AppLocalizationsHi extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'अभी बचत की तलाश जारी';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora इस गंतव्य के लिए अभी भी वास्तविक छूट सत्यापित कर रहा है। आपकी सहेजी गई पेशकशें मेरी बचत में रहती हैं — सत्यापित इन्वेंटरी आने पर ब्राउज़ अपने आप बढ़ेगा।';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'यहाँ कुछ सत्यापित ऑफर उपलब्ध हैं। बिना मेल वाली श्रेणियाँ छिपी रहती हैं।';
+
+  @override
+  String get placeVerifiedOffersTitle => 'यहाँ सत्यापित बचत';
+
+  @override
+  String get placeVerifiedOfferLabel => 'सत्यापित ऑफर';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'मुफ़्त / आतिथ्य';
+
+  @override
+  String get moreCardTicketsSubQuiet => 'सहेजे ऑफर और सत्यापित खोज';
+
+  @override
+  String get moreCardTicketsSubLimited => 'इस गंतव्य के कुछ सत्यापित ऑफर';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'संभावित बचत ऑफ़र: $count · ग्राहक-सत्यापित: $amount (अनुमानों से अलग)';
   }

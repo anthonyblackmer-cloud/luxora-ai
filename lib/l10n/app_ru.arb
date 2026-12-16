@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "Чувство инсайдера",
   "detailVibeEmotionFirst": "Эмоции на первом месте",
   "detailDurationTypical": "75–120 мин",
-  "savingsCenterEmptyTitle": "Всё ещё ищем выгоду"
+  "savingsCenterEmptyTitle": "Всё ещё ищем выгоду",
+  "savingsCenterQuietEmptyBody": "Luxora ещё проверяет реальные скидки для этого направления. Сохранённые предложения остаются в «Моей экономии» — раздел «Обзор» расширится автоматически, когда появится проверенный инвентарь.",
+  "savingsCenterLimitedBody": "Здесь есть несколько проверенных предложений. Категории без совпадений скрыты.",
+  "placeVerifiedOffersTitle": "Проверенная экономия здесь",
+  "placeVerifiedOfferLabel": "Проверенное предложение",
+  "placeVerifiedOfferFreeLabel": "Бесплатно / в подарок",
+  "moreCardTicketsSubQuiet": "Сохранённые предложения и проверенные находки",
+  "moreCardTicketsSubLimited": "Несколько проверенных предложений для направления"
 }

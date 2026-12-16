@@ -376,6 +376,31 @@ class AppLocalizationsPt extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'Ainda à procura de poupanças';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'A Luxora ainda está a verificar descontos reais para este destino. As suas ofertas guardadas ficam em As minhas poupanças — Explorar expande-se automaticamente quando chegar inventário verificado.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      'Há algumas ofertas verificadas aqui. Categorias sem resultados permanecem ocultas.';
+
+  @override
+  String get placeVerifiedOffersTitle => 'Poupanças verificadas aqui';
+
+  @override
+  String get placeVerifiedOfferLabel => 'Oferta verificada';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => 'Grátis / cortesia';
+
+  @override
+  String get moreCardTicketsSubQuiet =>
+      'Ofertas guardadas e achados verificados';
+
+  @override
+  String get moreCardTicketsSubLimited =>
+      'Algumas ofertas verificadas para este destino';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return 'Ofertas potenciais salvas: $count · Confirmadas pelo cliente: $amount (separadas das estimativas)';
   }

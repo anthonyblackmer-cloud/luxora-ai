@@ -364,6 +364,29 @@ class AppLocalizationsKo extends AppLocalizations {
   String get savingsCenterEmptyTitle => '절약 정보를 계속 찾는 중';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxora가 이 목적지의 실제 할인을 아직 확인 중입니다. 저장된 혜택은 내 절약에 그대로 있으며, 확인된 재고가 생기면 둘러보기가 자동으로 확장됩니다.';
+
+  @override
+  String get savingsCenterLimitedBody =>
+      '확인된 혜택이 몇 개 있습니다. 일치 항목이 없는 카테고리는 숨깁니다.';
+
+  @override
+  String get placeVerifiedOffersTitle => '여기서의 확인된 절약';
+
+  @override
+  String get placeVerifiedOfferLabel => '확인된 혜택';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => '무료 / 제공';
+
+  @override
+  String get moreCardTicketsSubQuiet => '저장된 혜택 및 확인된 발견';
+
+  @override
+  String get moreCardTicketsSubLimited => '이 목적지의 확인된 혜택 소수';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return '잠재적으로 절약된 제공: $count · 고객 확인: $amount (추정치와 별개)';
   }

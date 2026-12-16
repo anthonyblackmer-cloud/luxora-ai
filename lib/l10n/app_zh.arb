@@ -2816,5 +2816,12 @@
   "detailVibeInsider": "内部感觉",
   "detailVibeEmotionFirst": "情感优先",
   "detailDurationTypical": "75-120 分钟",
-  "savingsCenterEmptyTitle": "仍在寻找优惠"
+  "savingsCenterEmptyTitle": "仍在寻找优惠",
+  "savingsCenterQuietEmptyBody": "Luxora 仍在为该目的地核实真实折扣。已保存的优惠仍在“我的优惠”中——一旦有核实库存，浏览区会自动扩展。",
+  "savingsCenterLimitedBody": "这里有少量已核实优惠。没有匹配的分类会保持隐藏。",
+  "placeVerifiedOffersTitle": "此处已核实优惠",
+  "placeVerifiedOfferLabel": "已核实优惠",
+  "placeVerifiedOfferFreeLabel": "免费 / 赠送",
+  "moreCardTicketsSubQuiet": "已保存优惠与核实发现",
+  "moreCardTicketsSubLimited": "该目的地的少量已核实优惠"
 }

@@ -797,6 +797,48 @@ abstract class AppLocalizations {
   /// **'Still hunting for savings'**
   String get savingsCenterEmptyTitle;
 
+  /// No description provided for @savingsCenterQuietEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.'**
+  String get savingsCenterQuietEmptyBody;
+
+  /// No description provided for @savingsCenterLimitedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few verified offers are available here. Categories without matches stay hidden so you only see what’s real.'**
+  String get savingsCenterLimitedBody;
+
+  /// No description provided for @placeVerifiedOffersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified savings here'**
+  String get placeVerifiedOffersTitle;
+
+  /// No description provided for @placeVerifiedOfferLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified offer'**
+  String get placeVerifiedOfferLabel;
+
+  /// No description provided for @placeVerifiedOfferFreeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free / complimentary'**
+  String get placeVerifiedOfferFreeLabel;
+
+  /// No description provided for @moreCardTicketsSubQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offers & verified finds'**
+  String get moreCardTicketsSubQuiet;
+
+  /// No description provided for @moreCardTicketsSubLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'A few verified offers for this destination'**
+  String get moreCardTicketsSubLimited;
+
   /// No description provided for @savingsCenterPotentialConfirmed.
   ///
   /// In en, this message translates to:

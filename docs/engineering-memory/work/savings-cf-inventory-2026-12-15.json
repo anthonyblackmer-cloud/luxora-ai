@@ -1,0 +1,100 @@
+{
+  "at": "2026-12-16T00:11:51.555Z",
+  "destinations": {
+    "orlando": {
+      "raw": 24,
+      "customerFacing": 0,
+      "freeOrAmenity": 0,
+      "coverage": "zero",
+      "byCategory": {},
+      "sampleTitles": []
+    },
+    "miami": {
+      "raw": 18,
+      "customerFacing": 3,
+      "freeOrAmenity": 2,
+      "coverage": "limited",
+      "byCategory": {
+        "attractions": 2,
+        "tours": 1
+      },
+      "sampleTitles": [
+        "50% off",
+        "FREE Parking",
+        "FREE Parking"
+      ]
+    },
+    "florida-keys": {
+      "raw": 5,
+      "customerFacing": 1,
+      "freeOrAmenity": 0,
+      "coverage": "limited",
+      "byCategory": {
+        "attractions": 1
+      },
+      "sampleTitles": [
+        "50% off"
+      ]
+    },
+    "tampa-bay": {
+      "raw": 5,
+      "customerFacing": 2,
+      "freeOrAmenity": 0,
+      "coverage": "limited",
+      "byCategory": {
+        "attractions": 2
+      },
+      "sampleTitles": [
+        "55% off",
+        "10% off"
+      ]
+    },
+    "st-augustine": {
+      "raw": 12,
+      "customerFacing": 3,
+      "freeOrAmenity": 3,
+      "coverage": "limited",
+      "byCategory": {
+        "attractions": 2,
+        "tours": 1
+      },
+      "sampleTitles": [
+        "FREE admission",
+        "FREE admission",
+        "FREE parking"
+      ]
+    },
+    "naples": {
+      "raw": 3,
+      "customerFacing": 0,
+      "freeOrAmenity": 0,
+      "coverage": "zero",
+      "byCategory": {},
+      "sampleTitles": []
+    },
+    "destin-30a": {
+      "raw": 3,
+      "customerFacing": 0,
+      "freeOrAmenity": 0,
+      "coverage": "zero",
+      "byCategory": {},
+      "sampleTitles": []
+    },
+    "vegas": {
+      "raw": 8,
+      "customerFacing": 0,
+      "freeOrAmenity": 0,
+      "coverage": "zero",
+      "byCategory": {},
+      "sampleTitles": []
+    },
+    "nyc": {
+      "raw": 5,
+      "customerFacing": 0,
+      "freeOrAmenity": 0,
+      "coverage": "zero",
+      "byCategory": {},
+      "sampleTitles": []
+    }
+  }
+}

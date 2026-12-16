@@ -363,6 +363,28 @@ class AppLocalizationsJa extends AppLocalizations {
   String get savingsCenterEmptyTitle => 'お得情報を引き続き探しています';
 
   @override
+  String get savingsCenterQuietEmptyBody =>
+      'Luxoraはこの目的地の本物の割引をまだ確認中です。保存したお得情報は「マイお得」に残ります。確認済みの在庫が増えると、自動的に表示が広がります。';
+
+  @override
+  String get savingsCenterLimitedBody => '確認済みのお得情報がいくつかあります。該当なしのカテゴリは表示しません。';
+
+  @override
+  String get placeVerifiedOffersTitle => 'ここでの確認済みお得情報';
+
+  @override
+  String get placeVerifiedOfferLabel => '確認済みオファー';
+
+  @override
+  String get placeVerifiedOfferFreeLabel => '無料 / 特典';
+
+  @override
+  String get moreCardTicketsSubQuiet => '保存済み＆確認済みのお得情報';
+
+  @override
+  String get moreCardTicketsSubLimited => 'この目的地の確認済みお得情報（少数）';
+
+  @override
   String savingsCenterPotentialConfirmed(int count, String amount) {
     return '潜在的な節約オファー: $count · 顧客確認済み: $amount (見積もりとは別)';
   }
