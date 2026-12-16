@@ -438,21 +438,112 @@ async function handleConcierge(req, res) {
 
   try {
     const openai = new OpenAI({ apiKey });
-    const completion = await openai.chat.completions.create({
-      model: MODEL,
-      messages: [
-        { role: "system", content: buildSystemPrompt(enriched) },
-        ...messages.map((m) => ({
-          role: m.role === "assistant" ? "assistant" : "user",
-          content: String(m.content ?? ""),
-        })),
-      ],
-      max_tokens: 900,
-      temperature: 0.72,
-    });
-    const reply = completion.choices[0]?.message?.content?.trim();
+    const system = buildSystemPrompt(enriched);
+    const chatMessages = [
+      { role: "system", content: system },
+      ...messages.map((m) => ({
+        role: m.role === "assistant" ? "assistant" : "user",
+        content: String(m.content ?? ""),
+      })),
+    ];
+    const diningApplied = enriched.diningGuidance != null;
+    const allowedTitles = new Set(
+      [
+        ...(enriched.places || []).map((p) => String(p.title || "")),
+        ...(enriched.verifiedIntelligencePlaces || []).map((p) =>
+          String(p.title || ""),
+        ),
+      ]
+        .filter(Boolean)
+        .map((t) => t.toLowerCase()),
+    );
+
+    async function completeOnce(msgs, temperature) {
+      const completion = await openai.chat.completions.create({
+        model: MODEL,
+        messages: msgs,
+        max_tokens: 900,
+        temperature,
+      });
+      return completion.choices[0]?.message?.content?.trim() || "";
+    }
+
+    function inventedBoldNames(reply) {
+      if (!diningApplied || allowedTitles.size === 0) return [];
+      const bold = [...String(reply).matchAll(/\*\*([^*]{2,80})\*\*/g)].map(
+        (m) => m[1].replace(/\s+/g, " ").trim(),
+      );
+      const invented = [];
+      for (const name of bold) {
+        const lower = name.toLowerCase();
+        // Skip non-venue phrases
+        if (/^(orlando|dinner|lunch|breakfast|brunch|here|option)/i.test(name)) {
+          continue;
+        }
+        const hit = [...allowedTitles].some(
+          (t) => t === lower || lower.includes(t) || t.includes(lower),
+        );
+        if (!hit) invented.push(name);
+      }
+      return invented;
+    }
+
+    let reply = await completeOnce(chatMessages, diningApplied ? 0.55 : 0.72);
     if (!reply) {
       return json(req, res, 502, { error: "Empty model response" });
+    }
+    let invented = inventedBoldNames(reply);
+    if (invented.length) {
+      const unusedVerified = [...allowedTitles]
+        .filter((t) => {
+          const blob = chatMessages
+            .filter((m) => m.role === "assistant")
+            .map((m) => String(m.content || "").toLowerCase())
+            .join("\n");
+          return !blob.includes(t);
+        })
+        .slice(0, 8);
+      const retryMessages = [
+        ...chatMessages,
+        { role: "assistant", content: reply },
+        {
+          role: "user",
+          content:
+            `Those recommendations included venues not in Luxora verified knowledge (${invented.join(", ")}). ` +
+            "Rewrite using ONLY restaurant titles from the Trusted catalog / Independently discovered lists in your system instructions. " +
+            (unusedVerified.length
+              ? `Prefer these unused verified titles when they fit: ${unusedVerified.join(", ")}. `
+              : "") +
+            "If unused verified options are scarce, say so honestly — never invent names.",
+        },
+      ];
+      const retry = await completeOnce(retryMessages, 0.25);
+      if (retry) reply = retry;
+      invented = inventedBoldNames(reply);
+      // Hard fallback: do not ship invented venue names to the customer.
+      if (invented.length) {
+        const prior = chatMessages
+          .filter((m) => m.role === "assistant")
+          .map((m) => String(m.content || "").toLowerCase())
+          .join("\n");
+        const titles = [
+          ...(enriched.places || []).map((p) => String(p.title || "").trim()),
+          ...(enriched.verifiedIntelligencePlaces || []).map((p) =>
+            String(p.title || "").trim(),
+          ),
+        ].filter((t) => t && !prior.includes(t.toLowerCase()));
+        const uniqueTitles = [...new Set(titles)].slice(0, 6);
+        if (uniqueTitles.length) {
+          reply =
+            "I stay with Luxora’s verified Orlando dining list rather than inventing new names. " +
+            `Strong options still in our knowledge: ${uniqueTitles.join(", ")}. ` +
+            "Tell me a cuisine, neighborhood, or mood and I’ll narrow from those.";
+        } else {
+          reply =
+            "My verified dining inventory for this destination is thinner than your ask right now, " +
+            "so I won’t invent restaurant names. Share a cuisine or area and I’ll work from what Luxora has confirmed.";
+        }
+      }
     }
     // Structured savings for clients that understand it; older apps ignore and still get natural reply.
     return json(req, res, 200, {
@@ -461,6 +552,7 @@ async function handleConcierge(req, res) {
       intelligence: {
         verifiedPlacesN: (enriched.verifiedIntelligencePlaces || []).length,
         savings: savingsPayload,
+        diningEnriched: diningApplied,
       },
     });
   } catch (e) {

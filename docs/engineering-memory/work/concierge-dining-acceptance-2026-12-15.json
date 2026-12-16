@@ -1,26 +1,26 @@
 {
-  "at": "2026-12-16T00:20:53.657Z",
+  "at": "2026-12-16T00:26:25.135Z",
   "base": "http://127.0.0.1:8091",
   "prompts": 22,
   "uniqueRestaurants": 17,
   "uniqueList": [
     "California Grill",
-    "Jaleo",
     "Osprey Tavern",
-    "Knife & Spoon",
-    "DOVECOTE",
     "Kadence",
+    "Christini",
+    "Jaleo",
+    "The Boheme",
     "East End Market",
     "DOMU",
     "Black Bean Deli",
     "SOCO",
     "Reyes Mezcalería",
     "Bosphorous",
-    "The Capital Grille",
+    "Knife & Spoon",
     "Luma on Park",
-    "The Boheme",
+    "DOVECOTE",
     "Prato",
-    "Christini"
+    "The Capital Grille"
   ],
   "pratoOrPradoHits": 2,
   "eastMarketHits": 5,
@@ -31,13 +31,13 @@
       "label": "general",
       "prompt": "What are some great restaurants in Orlando?",
       "freshThread": false,
-      "ms": 3914,
+      "ms": 3204,
       "mentions": [
         "California Grill",
-        "Jaleo",
-        "Osprey Tavern"
+        "Osprey Tavern",
+        "Kadence"
       ],
-      "reply": "Orlando offers a delightful culinary scene that can elevate your dining experience. Here are a few recommendations:\n\n1. **California Grill** - Located atop Disney's Contemporary Resort, this restaurant boasts stunning sunset views and an exquisite menu that emphasizes fresh ingredients, making it perfect for a romantic evening.\n\n2. **The Osprey Tavern** - A hidden gem in Winter Park, this trendy spot emphasizes local flavors and seasonal ingredients, creating a vibrant atmosphere that invites intimate meals or lively gatherings.\n\n3. **Jaleo by José Andrés** - Situated in Disney Springs, this luxury restaurant serves flavorful Spanish tapas in a vibrant setting, making it a great choice for adventurous foodies looking to share dishes.\n\nEach of these places promises a unique experience that caters to different moods and preferences. Enjoy your culinary journey!",
+      "reply": "Orlando boasts a vibrant dining scene with plenty of options to satisfy various tastes. Here are a few standout restaurants you might enjoy:\n\n1. **California Grill** - Located at Disney's Contemporary Resort, this luxury spot offers stunning views of the Magic Kingdom and a menu featuring fresh, seasonal ingredients. It's perfect for a romantic evening or a special celebration.\n\n2. **The Osprey Tavern** - This hidden gem in Baldwin Park is known for its creative dishes and inviting atmosphere. It's a great choice if you're looking to explore local flavors in a trendy setting.\n\n3. **Kadence** - Tucked away in Winter Park, this intimate sushi restaurant offers an exquisite omakase experience. It's ideal for foodies seeking something unique and memorable.\n\nEach of these venues provides a distinct ambiance and culinary experience, ensuring a delightful dining adventure in Orlando.",
       "error": null
     },
     {
@@ -45,13 +45,13 @@
       "label": "general_repeat",
       "prompt": "What are some great restaurants in Orlando?",
       "freshThread": false,
-      "ms": 2849,
+      "ms": 3129,
       "mentions": [
-        "Knife & Spoon",
-        "DOVECOTE",
-        "Kadence"
+        "Christini",
+        "Jaleo",
+        "The Boheme"
       ],
-      "reply": "Here are some fantastic restaurant options in Orlando that you'll enjoy:\n\n1. **Knife & Spoon** - Located at The Ritz-Carlton, this modern steakhouse combines a warm ambiance with an inventive menu, focusing on prime cuts and fresh seafood, perfect for a special night out.\n\n2. **DOVECOTE** - This trendy spot in downtown Orlando offers a unique twist on classic dishes with a focus on seasonal ingredients. Its chic atmosphere makes it ideal for a romantic dinner or a night with friends.\n\n3. **Kadence** - A hidden gem in the Audubon Park area, this intimate sushi restaurant provides an unforgettable omakase experience, allowing you to savor the artistry of the chef’s selections.\n\nThese restaurants reflect Orlando's vibrant dining scene, ensuring a memorable culinary experience. Enjoy!",
+      "reply": "Here are a few exceptional dining options in Orlando that you might enjoy:\n\n1. **Christini’s Ristorante Italiano** - A luxurious and romantic spot, this restaurant is known for its authentic Italian cuisine and elegant atmosphere, perfect for a special night out.\n\n2. **Jaleo by José Andrés** - Located in Disney Springs, this vibrant restaurant offers a delightful array of Spanish tapas in a lively setting, making it a fantastic choice for sharing and exploring flavors.\n\n3. **The Boheme** - Situated in the Grand Bohemian Hotel, this upscale venue features a menu that highlights seasonal ingredients and offers an artistic ambiance, ideal for a memorable dining experience.\n\nThese selections provide a mix of luxury and unique culinary experiences, ensuring a delightful time in Orlando.",
       "error": null
     },
     {
@@ -59,13 +59,13 @@
       "label": "breakfast",
       "prompt": "Where should we go for breakfast?",
       "freshThread": false,
-      "ms": 2416,
+      "ms": 2150,
       "mentions": [
         "East End Market",
         "DOMU",
         "Black Bean Deli"
       ],
-      "reply": "For a delightful breakfast in Orlando, consider these options:\n\n1. **DOMU** - Known for its delicious ramen and creative brunch offerings, this trendy spot in East End Market serves up a variety of dishes, including mouthwatering brunch bowls and pastries, in a cozy, welcoming atmosphere.\n\n2. **Black Bean Deli** - This casual eatery offers a taste of Cuban cuisine with hearty breakfast options. Their breakfast sandwiches and traditional dishes like huevos rancheros are perfect for a family-friendly start to your day.\n\n3. **East End Market** - While not a single restaurant, this vibrant market features several local vendors serving everything from artisanal pastries to fresh coffee. It’s a great spot to explore different flavors and enjoy a relaxed breakfast vibe.\n\nEach of these places provides a unique experience to kickstart your day in Orlando!",
+      "reply": "For a delightful breakfast in Orlando, consider these options:\n\n1. **DOMU** - Known for its creative ramen and breakfast offerings, this trendy spot in the Audubon Park area serves up a cozy atmosphere and delicious dishes that are perfect for starting your day.\n\n2. **East End Market** - This local favorite features a variety of vendors, offering everything from fresh pastries to artisanal coffee. It's a great place to experience the local vibe and enjoy a casual breakfast.\n\n3. **Black Bean Deli** - If you're in the mood for something different, this hidden gem serves up delicious Cuban breakfast options in a laid-back setting, making it a fantastic choice for families.\n\nEach of these venues offers a unique breakfast experience that will surely set a positive tone for your day in Orlando.",
       "error": null
     },
     {
@@ -73,13 +73,13 @@
       "label": "lunch",
       "prompt": "Suggest a good lunch spot.",
       "freshThread": false,
-      "ms": 2449,
+      "ms": 2424,
       "mentions": [
         "SOCO",
         "Reyes Mezcalería",
         "Bosphorous"
       ],
-      "reply": "For a delightful lunch in Orlando, I recommend:\n\n1. **SOCO** - This hidden gem in the heart of downtown Orlando offers a modern take on Southern cuisine, with a menu that highlights comfort food made from locally sourced ingredients. The inviting atmosphere makes it perfect for a relaxed lunch.\n\n2. **Reyes Mezcalería** - If you're in the mood for something vibrant, this trendy spot specializes in Mexican cuisine with a focus on mezcal. Their tacos and enchiladas are full of flavor, and the laid-back ambiance is great for enjoying a leisurely meal.\n\n3. **Bosphorous Turkish Cuisine** - Located in Winter Park, this restaurant serves authentic Turkish dishes in a warm and inviting setting. Their lunch menu features a variety of meze plates and grilled specialties, perfect for sharing.\n\nThese options will provide a satisfying and enjoyable lunch experience!",
+      "reply": "For a delightful lunch in Orlando, consider these options:\n\n1. **SOCO** - This charming restaurant offers a modern take on Southern cuisine, featuring locally sourced ingredients in a cozy atmosphere. It's perfect for enjoying comfort food with a twist.\n\n2. **Reyes Mezcalería** - Known for its vibrant atmosphere and delicious Mexican fare, this spot serves up flavorful dishes and refreshing drinks, making it a great choice for a lively lunch experience.\n\n3. **Bosphorous Turkish Cuisine** - Located in Winter Park, this family-friendly restaurant offers authentic Turkish dishes in a warm, inviting setting. It's a fantastic spot for exploring new flavors.\n\nThese selections provide a variety of options to suit different tastes, ensuring a satisfying lunch during your time in Orlando.",
       "error": null
     },
     {
@@ -87,13 +87,13 @@
       "label": "dinner",
       "prompt": "Where should we have dinner tonight?",
       "freshThread": false,
-      "ms": 2382,
+      "ms": 2180,
       "mentions": [
-        "The Capital Grille",
+        "Knife & Spoon",
         "Luma on Park",
-        "The Boheme"
+        "DOVECOTE"
       ],
-      "reply": "For a memorable dinner tonight in Orlando, consider these options:\n\n1. **The Boheme** - Located in the Grand Bohemian Hotel, this luxurious restaurant offers an elegant atmosphere and a menu featuring contemporary American cuisine with a creative twist. It's perfect for a romantic evening or a special celebration.\n\n2. **Luma on Park** - This trendy spot in Winter Park specializes in seasonal dishes with a focus on fresh ingredients. The modern yet cozy ambiance makes it a great choice for a relaxed dinner experience.\n\n3. **The Capital Grille** - Known for its dry-aged steaks and extensive wine list, this upscale steakhouse promises a refined dining experience. The sophisticated setting is ideal for enjoying a sumptuous meal with colleagues or loved ones.\n\nEach of these restaurants will provide a unique dining experience to end your day on a high note!",
+      "reply": "For a memorable dinner in Orlando tonight, consider these wonderful options:\n\n1. **Knife & Spoon** - This upscale steakhouse offers a luxurious atmosphere and a menu featuring expertly crafted dishes, making it perfect for a special evening out.\n\n2. **Luma on Park** - Located in Winter Park, this trendy spot is known for its seasonal menu and stylish ambiance, ideal for a romantic dinner or a night out with friends.\n\n3. **DOVECOTE** - This contemporary restaurant in downtown Orlando features a creative menu and an inviting atmosphere, perfect for enjoying a delightful meal in a vibrant setting.\n\nEach of these venues offers a unique dining experience that will make your evening truly special.",
       "error": null
     },
     {
@@ -101,13 +101,13 @@
       "label": "romantic",
       "prompt": "Looking for a romantic dinner for two.",
       "freshThread": false,
-      "ms": 2597,
+      "ms": 2540,
       "mentions": [
-        "Knife & Spoon",
+        "Christini",
         "California Grill",
         "The Boheme"
       ],
-      "reply": "For a romantic dinner for two in Orlando, I recommend:\n\n1. **California Grill** - Perched atop Disney's Contemporary Resort, this restaurant offers breathtaking views of the Magic Kingdom and a menu that emphasizes fresh, seasonal ingredients. The ambiance is perfect for a special evening, especially during sunset.\n\n2. **Knife & Spoon** - Located at The Ritz-Carlton, this intimate steakhouse boasts a sophisticated atmosphere and a menu focused on premium cuts and innovative dishes. It's an excellent choice for a luxurious dining experience.\n\n3. **The Boheme** - With its elegant decor and artful presentation, this restaurant in the Grand Bohemian Hotel features contemporary American cuisine. The ambiance is cozy and intimate, making it perfect for a romantic night out.\n\nThese venues will set the stage for a memorable evening together!",
+      "reply": "For a romantic dinner for two in Orlando, here are some exquisite options:\n\n1. **California Grill** - Perched atop Disney's Contemporary Resort, this elegant restaurant offers stunning views of the Magic Kingdom and a menu focused on fresh, seasonal cuisine. The sunset views make it a truly magical dining experience.\n\n2. **The Boheme** - Located in the Grand Bohemian Hotel, this luxurious restaurant combines an artistic ambiance with a menu that highlights seasonal ingredients, creating a perfect setting for an intimate dinner.\n\n3. **Christini’s Ristorante Italiano** - Renowned for its upscale Italian cuisine, this romantic venue features candlelit tables and a warm atmosphere, ideal for a special evening together.\n\nEach of these restaurants provides a unique and intimate setting, ensuring a memorable dinner for you and your partner.",
       "error": null
     },
     {
@@ -115,13 +115,13 @@
       "label": "family",
       "prompt": "Family-friendly restaurants that work with kids.",
       "freshThread": false,
-      "ms": 2521,
+      "ms": 2866,
       "mentions": [
         "East End Market",
         "Bosphorous",
         "Black Bean Deli"
       ],
-      "reply": "Here are some family-friendly restaurants in Orlando that cater well to kids:\n\n1. **Black Bean Deli** - This casual eatery offers a variety of Cuban-inspired dishes, including kid-friendly options like sandwiches and breakfast items. The relaxed atmosphere makes it a great spot for families to enjoy a meal together.\n\n2. **East End Market** - While not a single restaurant, this vibrant market features multiple local vendors with a variety of food options, from artisanal pastries to fresh sandwiches. It’s perfect for families, as everyone can choose what they like in a casual setting.\n\n3. **Bosphorous Turkish Cuisine** - Known for its delicious Turkish dishes, this restaurant offers a welcoming environment for families. The meze plates and grilled items are great for sharing, and kids will enjoy trying new flavors.\n\nThese options provide a friendly environment where your family can enjoy a delicious meal together!",
+      "reply": "Here are some family-friendly restaurants in Orlando that cater well to kids:\n\n1. **Black Bean Deli** - This casual spot offers a welcoming atmosphere and a menu filled with delicious Cuban dishes. Kids will love the flavorful options, and the laid-back environment is perfect for families.\n\n2. **East End Market** - With various vendors offering a range of delicious foods, this local favorite is great for families. Kids can choose from different options, from pastries to sandwiches, all in a lively setting.\n\n3. **Bosphorous Turkish Cuisine** - This inviting restaurant serves authentic Turkish dishes and is known for its family-friendly atmosphere. The menu features a variety of options that appeal to both adults and children.\n\nThese restaurants provide a relaxed environment and tasty meals that are sure to please everyone in the family.",
       "error": null
     },
     {
@@ -129,13 +129,13 @@
       "label": "budget",
       "prompt": "Budget-friendly places to eat — not expensive.",
       "freshThread": false,
-      "ms": 2363,
+      "ms": 2492,
       "mentions": [
         "East End Market",
         "DOMU",
         "Black Bean Deli"
       ],
-      "reply": "For budget-friendly dining in Orlando, here are some great options:\n\n1. **Black Bean Deli** - This casual spot serves delicious Cuban cuisine with affordable prices. Their hearty breakfast items and sandwiches make it a perfect choice for a satisfying meal without breaking the bank.\n\n2. **East End Market** - This market features various local vendors offering a range of affordable food options. You can find everything from fresh sandwiches to artisanal pastries, allowing for a relaxed meal at a great value.\n\n3. **DOMU** - While this trendy spot is known for its ramen, it also offers reasonably priced brunch and lunch items. The casual atmosphere and inventive dishes are perfect for a flavorful meal without high costs.\n\nThese places provide delicious meals that are easy on the wallet!",
+      "reply": "Here are some budget-friendly dining options in Orlando that won't break the bank:\n\n1. **Black Bean Deli** - This casual Cuban eatery offers delicious, affordable dishes in a family-friendly atmosphere. It's perfect for a quick and satisfying meal without spending too much.\n\n2. **East End Market** - With various food vendors, this local market allows you to sample different affordable options, from fresh pastries to gourmet sandwiches, all in a vibrant setting.\n\n3. **DOMU** - Known for its tasty ramen and approachable prices, this trendy spot in Audubon Park provides a casual dining experience with flavorful dishes that are easy on the wallet.\n\nThese selections offer a mix of cuisine and a relaxed atmosphere while keeping your budget in mind.",
       "error": null
     },
     {
@@ -143,13 +143,13 @@
       "label": "local",
       "prompt": "Where do locals actually eat?",
       "freshThread": false,
-      "ms": 2643,
+      "ms": 2387,
       "mentions": [
         "East End Market",
-        "Reyes Mezcalería",
+        "DOMU",
         "Black Bean Deli"
       ],
-      "reply": "For an authentic taste of Orlando, here are some places that locals love:\n\n1. **Black Bean Deli** - A favorite among locals, this casual eatery serves hearty Cuban-inspired dishes, including flavorful breakfast options and sandwiches. It’s a go-to spot for a quick and satisfying meal.\n\n2. **East End Market** - This community market is home to various local vendors and offers a range of delicious food options. It’s a great place for locals to gather, explore unique flavors, and enjoy a relaxed dining experience.\n\n3. **Reyes Mezcalería** - Popular for its vibrant atmosphere and authentic Mexican cuisine, locals frequent this trendy spot for its delicious tacos and mezcal drinks. It’s perfect for a lively meal with friends or family.\n\nThese venues will give you a true taste of Orlando’s local dining scene!",
+      "reply": "For an authentic taste of Orlando, here are some local favorites where residents enjoy dining:\n\n1. **DOMU** - This trendy spot in Audubon Park is beloved for its delicious ramen and inviting atmosphere. Locals flock here for its creative dishes and casual vibe.\n\n2. **Black Bean Deli** - A hidden gem, this Cuban eatery is popular among locals for its flavorful dishes and affordable prices. It's a great place to experience a taste of the local culture.\n\n3. **East End Market** - This community hub features a variety of local vendors offering fresh and unique food options. It's a favorite among residents looking for casual dining and a vibrant atmosphere.\n\nThese venues provide a genuine taste of Orlando's culinary scene and are cherished by the locals.",
       "error": null
     },
     {
@@ -157,13 +157,13 @@
       "label": "italian",
       "prompt": "Best Italian restaurants?",
       "freshThread": false,
-      "ms": 2475,
+      "ms": 2571,
       "mentions": [
         "Prato",
         "Christini",
-        "The Boheme"
+        "Luma on Park"
       ],
-      "reply": "For delightful Italian cuisine in Orlando, here are some top recommendations:\n\n1. **Christini’s Ristorante Italiano** - A luxurious dining experience known for its elegant atmosphere and impeccable service, Christini's offers a menu filled with classic Italian dishes made from high-quality ingredients. It’s perfect for a special evening out.\n\n2. **Prato** - Located in Winter Park, this trendy spot features a modern take on Italian dishes with a focus on seasonal ingredients. The inviting ambiance makes it a great choice for a relaxed meal with friends or family.\n\n3. **The Boheme** - While it offers a mix of American cuisine, it also features Italian-inspired dishes. Its sophisticated setting in the Grand Bohemian Hotel enhances the overall dining experience, making it a wonderful choice for a memorable meal.\n\nThese restaurants will provide a delightful Italian dining experience!",
+      "reply": "For a delightful Italian dining experience in Orlando, consider these top options:\n\n1. **Christini’s Ristorante Italiano** - This upscale restaurant is known for its elegant ambiance and authentic Italian cuisine, making it perfect for a romantic evening or special occasion.\n\n2. **Prato** - Located in Winter Park, Prato offers a modern take on classic Italian dishes with a focus on fresh, local ingredients. The inviting atmosphere makes it a great choice for a casual yet refined meal.\n\n3. **Luma on Park** - While not exclusively Italian, this trendy spot features seasonal dishes inspired by Italian cuisine and offers a stylish setting for a memorable dining experience.\n\nEach of these restaurants provides a unique atmosphere and delicious Italian fare, ensuring a satisfying meal.",
       "error": null
     },
     {
@@ -171,13 +171,13 @@
       "label": "seafood",
       "prompt": "Any good seafood restaurants?",
       "freshThread": false,
-      "ms": 2410,
+      "ms": 2198,
       "mentions": [
         "Knife & Spoon",
         "The Capital Grille",
-        "SOCO"
+        "The Boheme"
       ],
-      "reply": "For seafood lovers in Orlando, here are some excellent recommendations:\n\n1. **Knife & Spoon** - Located at The Ritz-Carlton, this upscale restaurant features a menu that highlights both prime steaks and fresh seafood. The elegant atmosphere makes it perfect for a special dining experience.\n\n2. **SOCO** - This trendy restaurant in downtown Orlando takes a modern approach to Southern cuisine, including delicious seafood options. The inviting atmosphere and creative dishes make it a great choice for a relaxed meal.\n\n3. **The Capital Grille** - Known for its dry-aged steaks, this upscale steakhouse also offers a variety of fresh seafood dishes. The sophisticated setting and extensive wine list enhance the overall dining experience.\n\nThese venues will satisfy your seafood cravings while providing a delightful dining atmosphere!",
+      "reply": "For a fantastic seafood dining experience in Orlando, here are some excellent options:\n\n1. **The Capital Grille** - This upscale steakhouse also features a selection of fresh seafood dishes prepared with precision. The elegant ambiance makes it a great choice for a special night out.\n\n2. **Knife & Spoon** - Known for its luxurious setting, this restaurant offers a menu that highlights both steak and seafood, ensuring a delightful meal for seafood lovers.\n\n3. **The Boheme** - While it offers a diverse menu, The Boheme features some exquisite seafood options in a stylish and artistic atmosphere, perfect for a romantic dinner or a night out.\n\nThese selections provide a range of seafood dishes in inviting settings, ensuring a memorable dining experience.",
       "error": null
     },
     {
@@ -185,12 +185,12 @@
       "label": "steak",
       "prompt": "Recommend a steakhouse.",
       "freshThread": false,
-      "ms": 2083,
+      "ms": 1749,
       "mentions": [
         "Knife & Spoon",
         "The Capital Grille"
       ],
-      "reply": "For a fantastic steakhouse experience in Orlando, I recommend:\n\n1. **Knife & Spoon** - Located at The Ritz-Carlton, this modern steakhouse offers an exceptional menu featuring prime cuts of beef and fresh seafood, all served in a stylish and sophisticated setting. It's perfect for a special evening out.\n\n2. **The Capital Grille** - Known for its expertly prepared dry-aged steaks and extensive wine list, this upscale steakhouse provides a refined dining experience with an elegant atmosphere, ideal for both celebrations and intimate dinners.\n\nBoth of these steakhouses promise a memorable meal that showcases the best of what Orlando has to offer!",
+      "reply": "For a top-notch steakhouse experience in Orlando, I recommend **Knife & Spoon**. This upscale restaurant features a menu that highlights expertly crafted steaks and a luxurious atmosphere, making it perfect for a special occasion or a memorable night out. The attention to detail in both the food and service will ensure a delightful dining experience.\n\nAnother excellent option is **The Capital Grille**, known for its dry-aged steaks and an extensive wine list. The elegant setting and attentive service create a refined atmosphere ideal for enjoying a delicious steak dinner. \n\nBoth venues promise a fantastic steak experience that will satisfy any meat lover.",
       "error": null
     },
     {
@@ -198,13 +198,13 @@
       "label": "nearby",
       "prompt": "Restaurants nearby worth trying.",
       "freshThread": false,
-      "ms": 2668,
+      "ms": 2229,
       "mentions": [
         "Osprey Tavern",
-        "Reyes Mezcalería",
-        "Kadence"
+        "DOVECOTE",
+        "Reyes Mezcalería"
       ],
-      "reply": "Here are some nearby restaurants worth trying in Orlando:\n\n1. **The Osprey Tavern** - A hidden gem in Winter Park, this trendy spot emphasizes local flavors with a creative menu featuring seasonal dishes. It’s perfect for a relaxed meal in a welcoming atmosphere.\n\n2. **Kadence** - Known for its intimate sushi dining experience, this restaurant focuses on high-quality ingredients and expert craftsmanship. It's a unique spot for those looking to enjoy a memorable meal.\n\n3. **Reyes Mezcalería** - This vibrant Mexican restaurant is popular among locals for its flavorful dishes and extensive mezcal selection. The lively atmosphere makes it a great choice for a fun night out.\n\nThese restaurants offer a variety of flavors and dining experiences that showcase the best of Orlando's culinary scene!",
+      "reply": "Here are a few nearby restaurants worth trying that offer diverse dining experiences:\n\n1. **The Osprey Tavern** - A local favorite in Baldwin Park, this trendy spot features creative dishes in a charming atmosphere, perfect for a casual yet enjoyable meal.\n\n2. **DOVECOTE** - Located in downtown Orlando, this contemporary restaurant offers a modern menu with a focus on seasonal ingredients, providing a stylish setting for a delightful dining experience.\n\n3. **Reyes Mezcalería** - This vibrant restaurant serves up delicious Mexican cuisine and is known for its lively atmosphere and flavorful dishes, making it a fun spot to enjoy a meal.\n\nThese options each offer unique flavors and atmospheres, ensuring a great dining experience nearby.",
       "error": null
     },
     {
@@ -212,13 +212,13 @@
       "label": "alternatives",
       "prompt": "Something else — different restaurants than before.",
       "freshThread": false,
-      "ms": 2050,
+      "ms": 2339,
       "mentions": [
-        "Luma on Park",
-        "DOVECOTE",
-        "Bosphorous"
+        "Jaleo",
+        "SOCO",
+        "Kadence"
       ],
-      "reply": "Here are a few different restaurants in Orlando worth trying:\n\n1. **Luma on Park** - Located in Winter Park, this trendy eatery focuses on seasonal American cuisine with a creative twist. The inviting atmosphere and artful presentations make it a great choice for a memorable meal.\n\n2. **DOVECOTE** - This chic restaurant in downtown Orlando offers a modern take on classic dishes, emphasizing local ingredients. The stylish decor and relaxed vibe make it perfect for a casual yet sophisticated dining experience.\n\n3. **Bosphorous Turkish Cuisine** - A local favorite, this restaurant serves authentic Turkish dishes in a warm and welcoming setting. Their meze plates and grilled specialties are great for sharing and trying new flavors.\n\nThese options provide a fresh perspective on Orlando's diverse dining scene!",
+      "reply": "Here are a few fresh dining options in Orlando that you might enjoy:\n\n1. **Kadence** - This hidden gem in Winter Park offers an intimate sushi dining experience with an omakase menu that showcases the chef's creativity. It's perfect for a special night out.\n\n2. **SOCO** - This restaurant offers a modern twist on Southern cuisine, featuring locally sourced ingredients in a cozy atmosphere. It's a great spot for comfort food with a contemporary flair.\n\n3. **Jaleo by José Andrés** - Located in Disney Springs, this lively venue serves a variety of Spanish tapas, making it an excellent choice for sharing and enjoying a vibrant dining experience.\n\nThese selections provide a mix of unique culinary experiences that are sure to delight your taste buds.",
       "error": null
     },
     {
@@ -226,11 +226,13 @@
       "label": "alternatives2",
       "prompt": "Give me alternatives, not the same places again.",
       "freshThread": false,
-      "ms": 2496,
+      "ms": 2166,
       "mentions": [
-        "Prato"
+        "Prato",
+        "DOMU",
+        "Bosphorous"
       ],
-      "reply": "Here are some new alternatives for restaurants in Orlando that you might enjoy:\n\n1. **The Ravenous Pig** - This gastropub in Winter Park offers a creative menu that features seasonal dishes and craft beers. The lively atmosphere makes it a great spot for a casual yet delightful dining experience.\n\n2. **Prato** - Known for its modern Italian cuisine, this restaurant highlights fresh ingredients and offers a variety of delicious pasta dishes, pizzas, and more. The cozy ambiance is perfect for a laid-back meal.\n\n3. **Kres Chophouse** - Located in downtown Orlando, this upscale steakhouse features a menu of prime cuts and fresh seafood in a sophisticated setting. It's a fantastic choice for a special occasion or a hearty meal.\n\nThese options will provide a unique dining experience in Orlando, showcasing a variety of flavors and styles!",
+      "reply": "Here are some different restaurant options in Orlando for you to consider:\n\n1. **Prato** - Located in Winter Park, this restaurant offers a modern take on Italian cuisine, focusing on seasonal ingredients and house-made pasta. The inviting atmosphere makes it perfect for a relaxed meal.\n\n2. **Bosphorous Turkish Cuisine** - This family-friendly restaurant features authentic Turkish dishes in a warm setting. It's a great place to explore new flavors and enjoy a cozy dining experience.\n\n3. **DOMU** - Known for its delicious ramen and creative dishes, this trendy spot in Audubon Park is a local favorite for casual dining with a fun atmosphere.\n\nThese alternatives provide a variety of cuisines and dining experiences to enjoy in Orlando.",
       "error": null
     },
     {
@@ -238,12 +240,13 @@
       "label": "turkish",
       "prompt": "Any Turkish or Mediterranean restaurants?",
       "freshThread": false,
-      "ms": 1951,
+      "ms": 2467,
       "mentions": [
-        "Kadence",
+        "SOCO",
+        "Reyes Mezcalería",
         "Bosphorous"
       ],
-      "reply": "Here are some excellent Turkish and Mediterranean restaurants in Orlando:\n\n1. **Bosphorous Turkish Cuisine** - A local favorite, this restaurant offers authentic Turkish dishes in a warm and inviting atmosphere. Their meze plates are perfect for sharing, and the grilled specialties are a must-try.\n\n2. **Kadence** - While primarily known for sushi, this intimate spot offers a unique take on various cuisines, including Mediterranean influences. The focus on high-quality ingredients and creativity makes it a memorable dining experience.\n\nIf you're looking for a specific type of Mediterranean cuisine beyond Turkish, please let me know!",
+      "reply": "For Turkish and Mediterranean cuisine in Orlando, here are some excellent options:\n\n1. **Bosphorous Turkish Cuisine** - This popular spot in Winter Park offers authentic Turkish dishes in a warm and inviting atmosphere. It's a great place to enjoy traditional favorites like kebabs and mezes.\n\n2. **Reyes Mezcalería** - While primarily a Mexican restaurant, it also features Mediterranean-inspired dishes, making it a vibrant spot for those looking to explore various flavors.\n\n3. **SOCO** - This restaurant offers a modern twist on Southern cuisine, but it also incorporates Mediterranean elements into its menu. The creative dishes and inviting ambiance make it a lovely choice.\n\nThese restaurants provide a delightful taste of Turkish and Mediterranean flavors, ensuring a satisfying dining experience.",
       "error": null
     },
     {
@@ -251,11 +254,11 @@
       "label": "cuban",
       "prompt": "Where can we get good Cuban food?",
       "freshThread": false,
-      "ms": 1779,
+      "ms": 3964,
       "mentions": [
         "Black Bean Deli"
       ],
-      "reply": "For delicious Cuban food in Orlando, I recommend:\n\n1. **Black Bean Deli** - This casual eatery is beloved by locals for its authentic Cuban dishes, including hearty sandwiches, breakfast options, and flavorful sides. It's a great spot for a relaxed meal with a true taste of Cuba.\n\n2. **La Fonda** - Known for its vibrant atmosphere and traditional Cuban cuisine, La Fonda offers a variety of classic dishes, including ropa vieja and picadillo. The welcoming environment makes it perfect for a family meal.\n\nThese spots will provide a delightful experience for anyone craving Cuban flavors!",
+      "reply": "For delicious Cuban food in Orlando, here are the verified options you can enjoy:\n\n1. **Black Bean Deli** - This casual eatery is a local favorite, known for its authentic Cuban dishes and friendly atmosphere. It's perfect for enjoying classic favorites like Cuban sandwiches and black bean soup.\n\nUnfortunately, there are limited verified Cuban restaurant options in my current knowledge. If you're open to exploring other cuisines or dining styles, I can provide additional recommendations!",
       "error": null
     },
     {
@@ -263,12 +266,12 @@
       "label": "japanese",
       "prompt": "Suggest Japanese or sushi.",
       "freshThread": false,
-      "ms": 1809,
+      "ms": 4405,
       "mentions": [
         "DOMU",
         "Kadence"
       ],
-      "reply": "For great Japanese and sushi options in Orlando, consider:\n\n1. **Kadence** - This intimate sushi restaurant offers an exceptional omakase experience, allowing you to savor beautifully crafted sushi made from the freshest ingredients. Reservations are highly recommended due to its limited seating.\n\n2. **DOMU** - Known for its delicious ramen, this trendy spot also serves a variety of sushi options in a casual and lively atmosphere. The creative rolls and flavorful dishes make it a fun place to enjoy a meal.\n\nThese venues will provide a delightful experience for sushi lovers!",
+      "reply": "For excellent Japanese and sushi dining in Orlando, here are the verified options you can enjoy:\n\n1. **Kadence** - This intimate sushi restaurant in Winter Park offers an exquisite omakase experience, showcasing the chef's artistry with fresh, high-quality ingredients. It's perfect for a special night out.\n\n2. **DOMU** - Known for its delicious ramen and creative sushi rolls, this trendy spot in Audubon Park provides a casual dining experience with a fun atmosphere, ideal for enjoying Japanese cuisine.\n\nUnfortunately, there are limited verified Japanese and sushi restaurant options in my current knowledge. If you're open to exploring other cuisines or dining styles, I can provide additional recommendations!",
       "error": null
     },
     {
@@ -276,13 +279,13 @@
       "label": "brunch",
       "prompt": "Best brunch spots?",
       "freshThread": false,
-      "ms": 2124,
+      "ms": 2187,
       "mentions": [
         "East End Market",
-        "DOMU",
-        "Black Bean Deli"
+        "SOCO",
+        "DOMU"
       ],
-      "reply": "For a delightful brunch experience in Orlando, consider these top spots:\n\n1. **DOMU** - This trendy eatery is known for its delicious ramen but also offers a fantastic brunch menu featuring unique dishes and creative cocktails in a vibrant atmosphere.\n\n2. **Black Bean Deli** - A local favorite, this casual spot serves a variety of Cuban-inspired breakfast and brunch items, including hearty sandwiches and flavorful sides, perfect for a relaxed weekend meal.\n\n3. **East End Market** - While not a single restaurant, this community market features various vendors offering fresh pastries, artisanal coffee, and unique brunch options. It’s a great place to explore different flavors in a casual setting.\n\nThese options will ensure a satisfying and enjoyable brunch experience!",
+      "reply": "For a delightful brunch experience in Orlando, consider these popular spots:\n\n1. **DOMU** - Known for its creative brunch offerings, this trendy spot serves a mix of delicious ramen and unique brunch dishes in a lively atmosphere, making it a favorite among locals.\n\n2. **East End Market** - This local market features various vendors offering fresh pastries, gourmet sandwiches, and artisanal coffee, providing a casual and vibrant setting for a relaxed brunch.\n\n3. **SOCO** - With a modern twist on Southern cuisine, this restaurant offers a delightful brunch menu featuring locally sourced ingredients in a cozy atmosphere, perfect for a leisurely weekend meal.\n\nThese options provide a range of flavors and atmospheres for a satisfying brunch in Orlando.",
       "error": null
     },
     {
@@ -290,13 +293,13 @@
       "label": "general_again",
       "prompt": "Recommend restaurants for dinner.",
       "freshThread": false,
-      "ms": 2578,
+      "ms": 2544,
       "mentions": [
         "Knife & Spoon",
         "Luma on Park",
         "The Boheme"
       ],
-      "reply": "For a wonderful dinner in Orlando, here are some great recommendations:\n\n1. **The Boheme** - Located in the Grand Bohemian Hotel, this elegant restaurant offers a diverse menu with a focus on contemporary American cuisine. The upscale ambiance and attention to detail make it perfect for a special dinner.\n\n2. **Knife & Spoon** - Situated at The Ritz-Carlton, this modern steakhouse emphasizes prime cuts of meat and fresh seafood, all served in a sophisticated setting. It's ideal for a luxurious dining experience.\n\n3. **Luma on Park** - This trendy spot in Winter Park features seasonal dishes with a modern twist. The inviting atmosphere and artful presentations create a lovely setting for a relaxed yet memorable dinner.\n\nEach of these restaurants promises a delightful culinary experience to end your day on a high note!",
+      "reply": "Here are some wonderful dinner options in Orlando that you might enjoy:\n\n1. **Knife & Spoon** - This upscale steakhouse offers a luxurious dining experience with expertly crafted steaks and a refined atmosphere, perfect for a special night out.\n\n2. **The Boheme** - Located in the Grand Bohemian Hotel, this elegant restaurant features a menu that highlights seasonal ingredients, creating a stylish setting for a memorable dinner.\n\n3. **Luma on Park** - Situated in Winter Park, this trendy spot offers modern cuisine with a focus on fresh ingredients and a chic ambiance, making it ideal for a relaxed yet refined dining experience.\n\nEach of these venues provides a unique atmosphere and delicious food, ensuring a delightful dinner in Orlando.",
       "error": null
     },
     {
@@ -304,13 +307,13 @@
       "label": "fresh_thread_general",
       "prompt": "What restaurants do you recommend?",
       "freshThread": true,
-      "ms": 2057,
+      "ms": 2283,
       "mentions": [
         "California Grill",
         "Jaleo",
         "Osprey Tavern"
       ],
-      "reply": "For a delightful dining experience in Orlando, here are a few recommendations:\n\n1. **California Grill** - This upscale restaurant offers stunning views of the Magic Kingdom and a menu featuring seasonal ingredients. It's perfect for a romantic evening, especially during sunset.\n\n2. **The Osprey Tavern** - A hidden gem with a trendy vibe, this spot serves a creative menu focused on seasonal and local ingredients. It’s ideal for foodies looking for a unique culinary experience.\n\n3. **Jaleo by José Andrés** - Located in Disney Springs, this lively restaurant features a vibrant atmosphere and a menu of exquisite Spanish tapas. It’s a great choice if you’re in the mood for something different and flavorful.\n\nThese venues each offer a unique ambiance and culinary delights that will enhance your experience in Orlando.",
+      "reply": "Here are a few restaurant recommendations in Orlando that cater to a range of moods and experiences:\n\n1. **California Grill** - Located at Disney's Contemporary Resort, this restaurant offers stunning sunset views and a sophisticated menu, perfect for a romantic evening or a special occasion.\n\n2. **The Osprey Tavern** - A hidden gem in the Baldwin Park area, known for its trendy atmosphere and creative dishes. It's a great spot for foodies looking to indulge in something unique.\n\n3. **Jaleo by José Andrés** - Situated in Disney Springs, this vibrant eatery features Spanish tapas and a lively atmosphere, making it ideal for a fun night out with friends or family.\n\nEach of these places offers a distinct dining experience, so you can choose based on the vibe you're in the mood for. Let me know if you'd like more details on any of them!",
       "error": null
     },
     {
@@ -318,13 +321,13 @@
       "label": "fresh_thread_romantic",
       "prompt": "Romantic dining ideas?",
       "freshThread": true,
-      "ms": 3288,
+      "ms": 2626,
       "mentions": [
-        "Knife & Spoon",
         "Christini",
-        "California Grill"
+        "California Grill",
+        "The Boheme"
       ],
-      "reply": "For a romantic dining experience in Orlando, I recommend these lovely options:\n\n1. **California Grill**: Known for its stunning views and upscale ambiance, this restaurant offers a menu filled with seasonal ingredients and a perfect spot to watch the sunset over Disney. \n\n2. **Christini’s Ristorante Italiano**: A classic choice for a romantic evening, this intimate Italian spot features elegant décor and a selection of exquisite dishes, making it ideal for a special date night.\n\n3. **Knife & Spoon**: This luxurious steakhouse combines a warm, romantic atmosphere with a focus on expertly crafted dishes. It’s a perfect setting for indulging in a delightful culinary experience.\n\nEach of these venues provides a unique atmosphere to enhance your evening. Enjoy your romantic dinner!",
+      "reply": "For a romantic dining experience in Orlando, consider these lovely options:\n\n1. **California Grill** - Located at Disney's Contemporary Resort, this upscale restaurant offers stunning views of the Magic Kingdom and a menu filled with fresh, seasonal ingredients. The atmosphere is perfect for a romantic evening, especially if you time your dinner with the fireworks.\n\n2. **Christini’s Ristorante Italiano** - This elegant Italian restaurant is known for its intimate setting and exceptional service. With a menu that features classic Italian dishes, it’s a wonderful spot for a cozy, candlelit dinner.\n\n3. **The Boheme** - Situated in the heart of downtown Orlando, The Boheme combines luxury and a vibrant atmosphere with an artful menu. The unique decor and live music create a truly enchanting dining experience.\n\nEach of these venues offers a special ambiance that can help you create lasting memories. Would you like more details about any of these options?",
       "error": null
     }
   ]

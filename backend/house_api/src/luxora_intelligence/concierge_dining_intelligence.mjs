@@ -18,7 +18,7 @@ const DINING_INTENT_RE =
   /\b(restaurant|restaurants|dining|dinner|lunch|brunch|breakfast|eat|eats|food|cuisine|romantic dinner|date night|steakhouse|sushi|italian|mexican|thai|indian|chinese|seafood|cafe|café|bistro|tavern|where (?:should|can|to) (?:we |i )?(?:eat|dine)|something to eat|foodie|reservations?)\b/i;
 
 const ALTERNATIVES_RE =
-  /\b(something else|alternatives?|another (?:option|place|spot)|different (?:restaurant|place|spot)|other (?:options?|places?|restaurants?)|not that|besides (?:those|that)|fresh (?:ideas?|suggestions?)|more options)\b/i;
+  /\b(something else|alternatives?|another (?:option|place|spot)|different (?:restaurant|place|spot)|other (?:options?|places?|restaurants?)|not (?:that|the same)|besides (?:those|that)|fresh (?:ideas?|suggestions?)|more options|not .*again)\b/i;
 
 const MEAL_SLOT_RE = {
   breakfast: /\b(breakfast|brunch|morning (?:meal|coffee))\b/i,
@@ -100,11 +100,34 @@ function loadCuratedDiningFromDart() {
   return places;
 }
 
-export function detectDiningIntent(query) {
+function conversationHasDiningContext(messages = []) {
+  for (const m of messages || []) {
+    const content = String(m?.content || "");
+    if (!content) continue;
+    if (DINING_INTENT_RE.test(content)) return true;
+    // Prior assistant dining lists usually bold restaurant titles.
+    if (
+      (m.role === "assistant" || m.role === "model") &&
+      /\*\*[^*]{2,60}\*\*/.test(content) &&
+      /\b(restaurant|dining|cuisine|menu|ambiance|dish|pasta|steak)\b/i.test(
+        content,
+      )
+    ) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function detectDiningIntent(query, messages = []) {
   const q = String(query || "");
   if (!q.trim()) return { isDining: false };
-  const isDining = DINING_INTENT_RE.test(q);
   const wantAlternatives = ALTERNATIVES_RE.test(q);
+  const directDining = DINING_INTENT_RE.test(q);
+  // Follow-ups like "give me alternatives" inherit dining when the thread
+  // already discussed restaurants — otherwise enrichment (and invent guards) skip.
+  const isDining =
+    directDining || (wantAlternatives && conversationHasDiningContext(messages));
   let mealSlot = null;
   for (const [slot, re] of Object.entries(MEAL_SLOT_RE)) {
     if (re.test(q)) {
@@ -187,11 +210,10 @@ function scoreDiningCandidate(place, intent, mentioned) {
   if (intent.mealSlot === "dinner" && (tags.includes("romantic") || tags.includes("luxury"))) {
     score += 6;
   }
-  // Prefer real restaurants over markets/halls unless traveler asked casual/local/budget.
+  // Prefer real restaurants over markets/halls. East End Market was over-recommended
+  // for general dining; keep a soft preference only for explicit budget/breakfast.
   if (/\bmarket\b|\bfood hall\b|east end market/.test(blob)) {
-    score -= intent.budget || intent.local || intent.mealSlot === "breakfast"
-      ? 4
-      : 28;
+    score -= intent.budget || intent.mealSlot === "breakfast" ? 12 : 40;
   }
   // Light diversity salt from title hash so ties don't always pick the same three.
   let h = 0;
@@ -226,7 +248,7 @@ export function enrichConciergeContextForDining({
   context = {},
   userQuery = "",
 } = {}) {
-  const intent = detectDiningIntent(userQuery);
+  const intent = detectDiningIntent(userQuery, messages);
   if (!intent.isDining) {
     return { applied: false, intent };
   }
@@ -287,14 +309,22 @@ export function enrichConciergeContextForDining({
     }))
     .sort((a, b) => b.score - a.score);
 
-  // Always keep a broad verified pool in context (≥12 when available) so the
-  // model is never forced to invent when "alternatives" depletes unused names.
-  const selected = ranked.slice(0, Math.max(22, Math.min(pool.length, 22))).map(
-    (r) => r.place,
-  );
+  const unused = ranked.filter((r) => !mentioned.has(r.place.title));
+  const used = ranked.filter((r) => mentioned.has(r.place.title));
+  // On "something else" / alternatives: surface unused verified titles first and
+  // omit already-discussed ones from the primary catalog so the model cannot
+  // re-loop Prato / East End when fresher verified options remain.
+  let selected;
+  if (intent.wantAlternatives && unused.length >= 3) {
+    selected = unused.slice(0, 22).map((r) => r.place);
+  } else {
+    selected = ranked.slice(0, Math.max(22, Math.min(pool.length, 22))).map(
+      (r) => r.place,
+    );
+  }
 
-  const unusedCount = ranked.filter((r) => !mentioned.has(r.place.title)).length;
-  const thin = selected.length < 6 || unusedCount < 3;
+  const unusedCount = unused.length;
+  const thin = selected.length < 6 || (intent.wantAlternatives && unusedCount < 3);
   const deprioritized = [...mentioned];
 
   return {
@@ -314,14 +344,17 @@ export function enrichConciergeContextForDining({
           ? "trusted_catalog"
           : p.source || "trusted_catalog",
     })),
-    verifiedIntelligencePlaces: intelDining.slice(0, 12).map((p) => ({
-      id: p.id,
-      title: p.title,
-      category: "dining",
-      location: p.location,
-      moodTags: p.moodTags || [],
-      source: "intelligence_verified",
-    })),
+    verifiedIntelligencePlaces: intelDining
+      .filter((p) => !(intent.wantAlternatives && mentioned.has(p.title)))
+      .slice(0, 12)
+      .map((p) => ({
+        id: p.id,
+        title: p.title,
+        category: "dining",
+        location: p.location,
+        moodTags: p.moodTags || [],
+        source: "intelligence_verified",
+      })),
     diningGuidance: {
       wantAlternatives: intent.wantAlternatives,
       mealSlot: intent.mealSlot,
@@ -333,8 +366,10 @@ export function enrichConciergeContextForDining({
       deprioritizedTitles: deprioritized,
       thinInventory: thin,
       note: thin
-        ? "Verified dining inventory is limited for this destination; recommend only from the provided lists and state limitations honestly if the ask cannot be fully met."
-        : "Prefer restaurants not already mentioned in this conversation. Do not recommend Sanford RiverWalk or other districts as a restaurant. Do not rotate irrelevant venues for variety.",
+        ? "Verified unused dining options are scarce for this thread; recommend only from the provided lists and state limitations honestly — never invent venues."
+        : intent.wantAlternatives
+          ? "Traveler asked for alternatives. Recommend ONLY from the Trusted catalog below. Do NOT re-recommend titles listed as already discussed. Do not invent venues. Do not recommend Sanford RiverWalk or districts as restaurants."
+          : "Prefer restaurants not already mentioned in this conversation. Do not recommend Sanford RiverWalk or other districts as a restaurant. Do not rotate irrelevant venues for variety.",
     },
   };
 }
