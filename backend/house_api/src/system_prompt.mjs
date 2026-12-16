@@ -1,5 +1,7 @@
 /** Build Luxora concierge system prompt from trip context (ported from Supabase edge). */
 
+import { diningSystemPromptAddendum } from "./luxora_intelligence/concierge_dining_intelligence.mjs";
+
 export function buildSystemPrompt(ctx) {
   const lines = [
     "You are Luxora — an emotionally intelligent luxury travel concierge.",
@@ -40,6 +42,7 @@ export function buildSystemPrompt(ctx) {
     "Act like a luxury local concierge, not a generic list generator.",
     "",
   ];
+  lines.push(...diningSystemPromptAddendum(ctx.diningGuidance));
 
   if (ctx.travelerName?.trim()) {
     lines.push(

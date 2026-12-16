@@ -20,6 +20,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import OpenAI from "openai";
 import { buildSystemPrompt } from "./system_prompt.mjs";
+import { enrichConciergeContextForDining } from "./luxora_intelligence/concierge_dining_intelligence.mjs";
 import {
   readLiveBundle,
   statusSnapshot,
@@ -348,31 +349,63 @@ async function handleConcierge(req, res) {
         ? context.agendaTitles
         : [];
 
-    const hints = buildVerifiedKnowledgeHints(cityId, { limit: 12 });
-    if (hints.length) {
+    const diningEnrichment = enrichConciergeContextForDining({
+      cityId,
+      messages,
+      context,
+      userQuery,
+    });
+    if (diningEnrichment.applied) {
       enriched = {
         ...enriched,
-        verifiedIntelligencePlaces: hints.map((h) => ({
-          id: h.id,
-          title: h.title,
-          category: h.category,
-          location: h.location,
-          moodTags: h.moodTags,
-          source: h.source,
-        })),
+        places: diningEnrichment.places,
+        verifiedIntelligencePlaces:
+          diningEnrichment.verifiedIntelligencePlaces,
+        diningGuidance: diningEnrichment.diningGuidance,
       };
       try {
         recordConciergeReachEvent({
-          kind: "concierge_chat_hints",
+          kind: "concierge_dining_enrichment",
           cityId,
-          hintsN: hints.length,
-          intelHintsN: hints.filter((h) => h.source === "intelligence_verified")
-            .length,
-          outsideCatalogN: hints.filter((h) => h.outsideCatalog).length,
-          sampleTitles: hints.slice(0, 6).map((h) => h.title),
+          diningCandidateCount: diningEnrichment.diningCandidateCount,
+          thinInventory: diningEnrichment.thinInventory,
+          deprioritizedN: diningEnrichment.deprioritizedTitles?.length || 0,
+          sampleTitles: (diningEnrichment.places || [])
+            .slice(0, 8)
+            .map((p) => p.title),
+          intent: diningEnrichment.intent,
         });
       } catch {
         /* reach metering optional */
+      }
+    } else {
+      const hints = buildVerifiedKnowledgeHints(cityId, { limit: 12 });
+      if (hints.length) {
+        enriched = {
+          ...enriched,
+          verifiedIntelligencePlaces: hints.map((h) => ({
+            id: h.id,
+            title: h.title,
+            category: h.category,
+            location: h.location,
+            moodTags: h.moodTags,
+            source: h.source,
+          })),
+        };
+        try {
+          recordConciergeReachEvent({
+            kind: "concierge_chat_hints",
+            cityId,
+            hintsN: hints.length,
+            intelHintsN: hints.filter(
+              (h) => h.source === "intelligence_verified",
+            ).length,
+            outsideCatalogN: hints.filter((h) => h.outsideCatalog).length,
+            sampleTitles: hints.slice(0, 6).map((h) => h.title),
+          });
+        } catch {
+          /* reach metering optional */
+        }
       }
     }
     try {
