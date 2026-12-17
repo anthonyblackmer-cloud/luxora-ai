@@ -9,31 +9,31 @@ class ConciergePromptChip {
 const conciergePromptChips = [
   ConciergePromptChip(
     'Romantic getaway',
-    'Plan a romantic Florida getaway with rooftop sunsets, intimate dining, and slow mornings — emotionally warm, not rushed.',
+    'Plan a romantic getaway in {destination} with sunset views, intimate dining, and slow mornings — emotionally warm, not rushed.',
   ),
   ConciergePromptChip(
     'Wellness reset',
-    'I need a wellness reset: spas, springs, quiet nature, and restorative pacing across Orlando and nearby.',
+    'I need a wellness reset in {destination}: spas, quiet nature, and restorative pacing nearby.',
   ),
   ConciergePromptChip(
     'Family magic',
-    'Create family magic with theme parks balanced by springs and easy dinners — low stress for parents, wonder for kids.',
+    'Create family magic in {destination} with standout attractions balanced by easy dinners — low stress for parents, wonder for kids.',
   ),
   ConciergePromptChip(
     'Hidden luxury',
-    'Surprise me with hidden luxury — local-only gems, insider tables, and places tourists rarely find.',
+    'Surprise me with hidden luxury in {destination} — local-only gems, insider tables, and places tourists rarely find.',
   ),
   ConciergePromptChip(
     'Foodie adventure',
-    'Build a foodie adventure: rooftops, local chefs, seasonal Florida ingredients, and one unforgettable splurge night.',
+    'Build a foodie adventure in {destination}: local chefs, seasonal ingredients, and one unforgettable splurge night.',
   ),
   ConciergePromptChip(
     'Soft luxury escape',
-    'Design a soft luxury escape — premium but unhurried, ocean or springs, no packed schedule.',
+    'Design a soft luxury escape in {destination} — premium but unhurried, no packed schedule.',
   ),
   ConciergePromptChip(
     'Adventure mode',
-    'Turn on adventure mode: eco paddles, island energy, and one bold day trip — still elegant, not backpacker.',
+    'Turn on adventure mode in {destination}: outdoor energy and one bold day trip — still elegant, not backpacker.',
   ),
   ConciergePromptChip(
     'Disney after-dark',

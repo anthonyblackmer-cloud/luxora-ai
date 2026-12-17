@@ -788,19 +788,19 @@ abstract class AppLocalizations {
   /// No description provided for @savingsCenterEmptyFilter.
   ///
   /// In en, this message translates to:
-  /// **'Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.'**
+  /// **'Saved offers stay in My Savings. Explore the destination while verified discounts are still being checked.'**
   String get savingsCenterEmptyFilter;
 
   /// No description provided for @savingsCenterEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Still hunting for savings'**
+  /// **'No verified offers yet'**
   String get savingsCenterEmptyTitle;
 
   /// No description provided for @savingsCenterQuietEmptyBody.
   ///
   /// In en, this message translates to:
-  /// **'Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.'**
+  /// **'No verified offers for this destination yet. Saved offers stay in My Savings.'**
   String get savingsCenterQuietEmptyBody;
 
   /// No description provided for @savingsCenterLimitedBody.
@@ -1712,7 +1712,7 @@ abstract class AppLocalizations {
   /// No description provided for @conciergeWelcome.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Luxora — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.'**
+  /// **'Welcome to Luxora.\n\nChoose a prompt, or describe the feeling you want this trip to create.'**
   String get conciergeWelcome;
 
   /// No description provided for @conciergeQuickPrompts.
@@ -1760,7 +1760,7 @@ abstract class AppLocalizations {
   /// No description provided for @conciergeWelcomeWarm.
   ///
   /// In en, this message translates to:
-  /// **'I\'m here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?'**
+  /// **'Tell me how you want this trip to feel. I will shape the day around that.'**
   String get conciergeWelcomeWarm;
 
   /// No description provided for @conciergeRefineStyle.
@@ -8726,13 +8726,13 @@ abstract class AppLocalizations {
   /// No description provided for @conciergeWelcomeNamed.
   ///
   /// In en, this message translates to:
-  /// **'Welcome, {name} — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.'**
+  /// **'Welcome, {name}.\n\nChoose a prompt, or describe the feeling you want this trip to create.'**
   String conciergeWelcomeNamed(String name);
 
   /// No description provided for @conciergeWelcomeWarmNamed.
   ///
   /// In en, this message translates to:
-  /// **'{name}, I\'m here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?'**
+  /// **'{name}, tell me how you want this trip to feel. I will shape the day around that.'**
   String conciergeWelcomeWarmNamed(String name);
 
   /// No description provided for @onboardWelcomeEyebrow.
@@ -9142,6 +9142,534 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You need to make at least one choice to move forward.'**
   String get onboardNeedChoiceHint;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navExplore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get navExplore;
+
+  /// No description provided for @homeEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'YOUR NEXT EXPERIENCE AWAITS'**
+  String get homeEyebrow;
+
+  /// No description provided for @homeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover extraordinary.'**
+  String get homeHeadline;
+
+  /// No description provided for @homeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience {cityName}, your way.'**
+  String homeSubtitle(String cityName);
+
+  /// No description provided for @homeAskLuxora.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask Luxora'**
+  String get homeAskLuxora;
+
+  /// No description provided for @homeAskHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Where would you like to go?'**
+  String get homeAskHint;
+
+  /// No description provided for @homeDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining'**
+  String get homeDining;
+
+  /// No description provided for @homeStays.
+  ///
+  /// In en, this message translates to:
+  /// **'Stays'**
+  String get homeStays;
+
+  /// No description provided for @homeNearby.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby'**
+  String get homeNearby;
+
+  /// No description provided for @homeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get homeToday;
+
+  /// No description provided for @homeHandpicked.
+  ///
+  /// In en, this message translates to:
+  /// **'Handpicked for you'**
+  String get homeHandpicked;
+
+  /// No description provided for @homeExceptionalDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Exceptional dining'**
+  String get homeExceptionalDining;
+
+  /// No description provided for @homeHiddenGems.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden gems'**
+  String get homeHiddenGems;
+
+  /// No description provided for @homeUpNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Up next'**
+  String get homeUpNext;
+
+  /// No description provided for @homeOpenToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Today'**
+  String get homeOpenToday;
+
+  /// No description provided for @exploreKicker.
+  ///
+  /// In en, this message translates to:
+  /// **'EXPLORE · {cityName}'**
+  String exploreKicker(String cityName);
+
+  /// No description provided for @exploreHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the feeling, then the place.'**
+  String get exploreHeadline;
+
+  /// No description provided for @exploreOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get exploreOpenMap;
+
+  /// No description provided for @exploreOpenMapCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {cityName} map'**
+  String exploreOpenMapCity(String cityName);
+
+  /// No description provided for @exploreShowLiveDiscovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Show live discovery'**
+  String get exploreShowLiveDiscovery;
+
+  /// No description provided for @exploreHideLiveDiscovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to handpicked places'**
+  String get exploreHideLiveDiscovery;
+
+  /// No description provided for @homeMorningEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS MORNING'**
+  String get homeMorningEyebrow;
+
+  /// No description provided for @homeAfternoonEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'THIS AFTERNOON'**
+  String get homeAfternoonEyebrow;
+
+  /// No description provided for @homeEveningEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'TONIGHT'**
+  String get homeEveningEyebrow;
+
+  /// No description provided for @homeDaypartMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'morning'**
+  String get homeDaypartMorning;
+
+  /// No description provided for @homeDaypartAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'afternoon'**
+  String get homeDaypartAfternoon;
+
+  /// No description provided for @homeDaypartEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'evening'**
+  String get homeDaypartEvening;
+
+  /// No description provided for @homeRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'RIGHT NOW'**
+  String get homeRightNow;
+
+  /// No description provided for @homeDaypartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {cityName} {daypart}'**
+  String homeDaypartTitle(String cityName, String daypart);
+
+  /// No description provided for @homeRightNowFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Live weather and verified destination intelligence appear here.'**
+  String get homeRightNowFallback;
+
+  /// No description provided for @homeRightNowWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'{weatherLine} · verified content only'**
+  String homeRightNowWeather(String weatherLine);
+
+  /// No description provided for @homeStayIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay · hotel intelligence'**
+  String get homeStayIntel;
+
+  /// No description provided for @homeNearbyIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearby · map and directions'**
+  String get homeNearbyIntel;
+
+  /// No description provided for @homeOpenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Open map'**
+  String get homeOpenMap;
+
+  /// No description provided for @homeResumeTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume {tripTitle}'**
+  String homeResumeTrip(String tripTitle);
+
+  /// No description provided for @homeVerifiedSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified savings'**
+  String get homeVerifiedSavings;
+
+  /// No description provided for @homeSavingsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} verified offers for this destination'**
+  String homeSavingsCount(int count);
+
+  /// No description provided for @restaurantCollectionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'COLLECTIONS'**
+  String get restaurantCollectionsTitle;
+
+  /// No description provided for @restaurantCollectionRomantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Romantic dining'**
+  String get restaurantCollectionRomantic;
+
+  /// No description provided for @restaurantCollectionLocalFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Local favorites'**
+  String get restaurantCollectionLocalFavorites;
+
+  /// No description provided for @restaurantCollectionFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family dining'**
+  String get restaurantCollectionFamily;
+
+  /// No description provided for @restaurantCollectionFineDining.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine dining'**
+  String get restaurantCollectionFineDining;
+
+  /// No description provided for @restaurantCollectionBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Budget dining'**
+  String get restaurantCollectionBudget;
+
+  /// No description provided for @restaurantCollectionDaypart.
+  ///
+  /// In en, this message translates to:
+  /// **'For this time of day'**
+  String get restaurantCollectionDaypart;
+
+  /// No description provided for @restaurantVerifiedClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified closed — not recommended'**
+  String get restaurantVerifiedClosed;
+
+  /// No description provided for @restaurantHoursUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours not independently verified'**
+  String get restaurantHoursUnverified;
+
+  /// No description provided for @exploreSectionAttractions.
+  ///
+  /// In en, this message translates to:
+  /// **'ATTRACTIONS'**
+  String get exploreSectionAttractions;
+
+  /// No description provided for @exploreSectionHiddenGems.
+  ///
+  /// In en, this message translates to:
+  /// **'HIDDEN GEMS'**
+  String get exploreSectionHiddenGems;
+
+  /// No description provided for @exploreSectionEntertainment.
+  ///
+  /// In en, this message translates to:
+  /// **'ENTERTAINMENT'**
+  String get exploreSectionEntertainment;
+
+  /// No description provided for @exploreSectionOutdoor.
+  ///
+  /// In en, this message translates to:
+  /// **'OUTDOOR'**
+  String get exploreSectionOutdoor;
+
+  /// No description provided for @exploreSectionNightlife.
+  ///
+  /// In en, this message translates to:
+  /// **'NIGHTLIFE'**
+  String get exploreSectionNightlife;
+
+  /// No description provided for @exploreSectionDining.
+  ///
+  /// In en, this message translates to:
+  /// **'DINING'**
+  String get exploreSectionDining;
+
+  /// No description provided for @exploreSectionDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'{cityName} DISCOVERIES'**
+  String exploreSectionDestination(String cityName);
+
+  /// No description provided for @exploreSectionLiveIntel.
+  ///
+  /// In en, this message translates to:
+  /// **'LIVE DISCOVERY'**
+  String get exploreSectionLiveIntel;
+
+  /// No description provided for @savingsCenterExploreCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore this destination'**
+  String get savingsCenterExploreCta;
+
+  /// No description provided for @mapToolsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Map tools'**
+  String get mapToolsTitle;
+
+  /// No description provided for @mapIntelTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weather, layers, and day intel'**
+  String get mapIntelTitle;
+
+  /// No description provided for @tripClosedVenueFlag.
+  ///
+  /// In en, this message translates to:
+  /// **'This saved stop is permanently closed.'**
+  String get tripClosedVenueFlag;
+
+  /// No description provided for @tripClosedVenueUnchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Your plan was not changed. Review a verified alternative if you want to replace it.'**
+  String get tripClosedVenueUnchanged;
+
+  /// No description provided for @tripClosedVenueAlternative.
+  ///
+  /// In en, this message translates to:
+  /// **'View alternative: {name}'**
+  String tripClosedVenueAlternative(String name);
+
+  /// No description provided for @weatherForecastHorizonNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable forecast covers today and tomorrow only.'**
+  String get weatherForecastHorizonNote;
+
+  /// No description provided for @conciergeTripTools.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip tools'**
+  String get conciergeTripTools;
+
+  /// No description provided for @conciergeNewConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'New Conversation'**
+  String get conciergeNewConversation;
+
+  /// No description provided for @conciergeConversationHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Conversation History'**
+  String get conciergeConversationHistory;
+
+  /// No description provided for @conciergeClearConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear conversation'**
+  String get conciergeClearConversation;
+
+  /// No description provided for @conciergeClearConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear this conversation?'**
+  String get conciergeClearConfirmTitle;
+
+  /// No description provided for @conciergeClearConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This starts a fresh Concierge chat. Saved trips, preferences, favorites, and remaining free questions stay as they are.'**
+  String get conciergeClearConfirmBody;
+
+  /// No description provided for @conciergeClearConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear'**
+  String get conciergeClearConfirmAction;
+
+  /// No description provided for @conciergeDeleteConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete conversation'**
+  String get conciergeDeleteConversation;
+
+  /// No description provided for @conciergeStopSpeaking.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop speaking'**
+  String get conciergeStopSpeaking;
+
+  /// No description provided for @conciergeMutePlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute playback'**
+  String get conciergeMutePlayback;
+
+  /// No description provided for @conciergeUnmutePlayback.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute playback'**
+  String get conciergeUnmutePlayback;
+
+  /// No description provided for @conciergeReplayResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay response'**
+  String get conciergeReplayResponse;
+
+  /// No description provided for @conciergeHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No saved conversations yet.'**
+  String get conciergeHistoryEmpty;
+
+  /// No description provided for @conciergeLandingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning in {destination}.'**
+  String conciergeLandingMorning(String destination);
+
+  /// No description provided for @conciergeLandingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon in {destination}.'**
+  String conciergeLandingAfternoon(String destination);
+
+  /// No description provided for @conciergeLandingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening in {destination}.'**
+  String conciergeLandingEvening(String destination);
+
+  /// No description provided for @conciergeLandingNamed.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {greeting}'**
+  String conciergeLandingNamed(String name, String greeting);
+
+  /// No description provided for @conciergeScreenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Concierge'**
+  String get conciergeScreenTitle;
+
+  /// No description provided for @conciergeAskDestination.
+  ///
+  /// In en, this message translates to:
+  /// **'What would make your time in {destination} extraordinary?'**
+  String conciergeAskDestination(String destination);
+
+  /// No description provided for @conciergeTapToSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to speak · I\'m here for you'**
+  String get conciergeTapToSpeak;
+
+  /// No description provided for @conciergeInspirationEyebrow.
+  ///
+  /// In en, this message translates to:
+  /// **'A LITTLE INSPIRATION'**
+  String get conciergeInspirationEyebrow;
+
+  /// No description provided for @conciergeInspirationDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Find somewhere wonderful for dinner'**
+  String get conciergeInspirationDinner;
+
+  /// No description provided for @conciergeInspirationRomantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan a romantic evening'**
+  String get conciergeInspirationRomantic;
+
+  /// No description provided for @conciergeInspirationUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover something unexpected'**
+  String get conciergeInspirationUnexpected;
+
+  /// No description provided for @conciergeTripToolsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip tools & preferences'**
+  String get conciergeTripToolsPreferences;
+
+  /// No description provided for @conciergeAskAnything.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask me anything…'**
+  String get conciergeAskAnything;
 }
 
 class _AppLocalizationsDelegate

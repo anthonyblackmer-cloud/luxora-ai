@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "El conserje por voz llegará pronto; por ahora, toque un momento o escriba cómo quiere sentirse.",
   "conciergeVoiceSpeaking": "Luxora está hablando...",
   "conciergeVoiceUnavailable": "La voz no está disponible en este dispositivo.",
-  "conciergeWelcome": "Bienvenido a Luxora, tu compañero de Florida emocionalmente inteligente.\n\nElige una sugerencia abajo o describe la sensación que quieres que cree tu viaje.",
-  "conciergeWelcomeNamed": "Bienvenido, {name}, tu compañero de Florida emocionalmente inteligente.\n\nElija un mensaje a continuación o describa la sensación que desea que cree su viaje.",
+  "conciergeWelcome": "Bienvenido a Luxora.\n\nElige una sugerencia o describe la sensación que quieres que cree este viaje.",
+  "conciergeWelcomeNamed": "Bienvenido, {name}.\n\nElige una sugerencia o describe la sensación que quieres que cree este viaje.",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "Estoy aquí para darle forma a Florida según cómo usted quiere sentirse, no una lista de lugares de interés. ¿Qué se te antoja hoy?",
-  "conciergeWelcomeWarmNamed": "{name}, estoy aquí para darle forma a Florida según cómo quieres sentirte, no para una lista de lugares de interés. ¿Qué se te antoja hoy?",
+  "conciergeWelcomeWarm": "Dime cómo quieres que se sienta este viaje. Daré forma al día en torno a eso.",
+  "conciergeWelcomeWarmNamed": "{name}, dime cómo quieres que se sienta este viaje. Daré forma al día en torno a eso.",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Desliza para actualizar ofertas verificadas",
   "savingsCenterRefreshIssue": "Error al actualizar — mostrando últimas ofertas",
-  "savingsCenterEmptyFilter": "Aún no hay ofertas verificadas para ti aquí. Luxora busca con dedicación en sitios oficiales y promociones de comercios descuentos reales — en cuanto algo se confirme, aparecerá en Ahorros.",
+  "savingsCenterEmptyFilter": "Las ofertas guardadas permanecen en Mis ahorros. Explora el destino mientras se siguen verificando descuentos reales.",
   "savingsCenterPotentialConfirmed": "Ofertas guardadas: {count} · Confirmado por ti: {amount} (aparte de estimaciones)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "Sensación de insider",
   "detailVibeEmotionFirst": "Primero la emoción",
   "detailDurationTypical": "75–120 min",
-  "savingsCenterEmptyTitle": "Todavía buscando ahorros",
-  "savingsCenterQuietEmptyBody": "Luxora aún está verificando descuentos reales para este destino. Tus ofertas guardadas permanecen en Mis ahorros; Explorar se amplía automáticamente cuando llegue inventario verificado.",
+  "savingsCenterEmptyTitle": "Aún no hay ofertas verificadas",
+  "savingsCenterQuietEmptyBody": "Aún no hay ofertas verificadas para este destino. Las ofertas guardadas permanecen en Mis ahorros.",
   "savingsCenterLimitedBody": "Hay algunas ofertas verificadas aquí. Las categorías sin coincidencias permanecen ocultas.",
   "placeVerifiedOffersTitle": "Ahorros verificados aquí",
   "placeVerifiedOfferLabel": "Oferta verificada",
   "placeVerifiedOfferFreeLabel": "Gratis / cortesía",
   "moreCardTicketsSubQuiet": "Ofertas guardadas y hallazgos verificados",
-  "moreCardTicketsSubLimited": "Algunas ofertas verificadas para este destino"
+  "moreCardTicketsSubLimited": "Algunas ofertas verificadas para este destino",
+  "restaurantCollectionsTitle": "COLECCIONES",
+  "restaurantCollectionRomantic": "Cenas románticas",
+  "restaurantCollectionLocalFavorites": "Favoritos locales",
+  "restaurantCollectionFamily": "Comida en familia",
+  "restaurantCollectionFineDining": "Alta cocina",
+  "restaurantCollectionBudget": "Opciones económicas",
+  "restaurantCollectionDaypart": "Para este momento del día",
+  "restaurantVerifiedClosed": "Cerrado verificado — no recomendado",
+  "restaurantHoursUnverified": "Horario no verificado de forma independiente",
+  "exploreSectionAttractions": "ATRACCIONES",
+  "exploreSectionHiddenGems": "JOYAS OCULTAS",
+  "exploreSectionEntertainment": "ENTRETENIMIENTO",
+  "exploreSectionOutdoor": "AIRE LIBRE",
+  "exploreSectionNightlife": "VIDA NOCTURNA",
+  "exploreSectionDining": "GASTRONOMÍA",
+  "exploreSectionDestination": "DESCUBRIMIENTOS DE {cityName}",
+  "exploreSectionLiveIntel": "DESCUBRIMIENTO EN VIVO",
+  "savingsCenterExploreCta": "Explorar este destino",
+  "mapToolsTitle": "Herramientas del mapa",
+  "mapIntelTitle": "Clima, capas e información del día",
+  "tripClosedVenueFlag": "Esta parada guardada está cerrada de forma permanente.",
+  "tripClosedVenueUnchanged": "Tu plan no se modificó. Revisa una alternativa verificada si quieres reemplazarla.",
+  "tripClosedVenueAlternative": "Ver alternativa: {name}",
+  "weatherForecastHorizonNote": "El pronóstico fiable cubre solo hoy y mañana.",
+  "conciergeTripTools": "Herramientas del viaje",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Inicio",
+  "navExplore": "Explorar",
+  "homeEyebrow": "TU PRÓXIMA EXPERIENCIA TE ESPERA",
+  "homeHeadline": "Descubre lo extraordinario.",
+  "homeSubtitle": "Vive {cityName} a tu manera.",
+  "homeAskLuxora": "Pregunta a Luxora",
+  "homeAskHint": "¿Adónde te gustaría ir?",
+  "homeDining": "Restaurantes",
+  "homeStays": "Estancias",
+  "homeNearby": "Cerca",
+  "homeToday": "Hoy",
+  "homeHandpicked": "Seleccionado para ti",
+  "homeExceptionalDining": "Cocina excepcional",
+  "homeHiddenGems": "Joyas ocultas",
+  "homeUpNext": "A continuación",
+  "homeOpenToday": "Abrir Hoy",
+  "exploreKicker": "EXPLORAR · {cityName}",
+  "exploreHeadline": "Encuentra la sensación, luego el lugar.",
+  "exploreOpenMap": "Abrir mapa",
+  "exploreOpenMapCity": "Abrir mapa de {cityName}",
+  "exploreShowLiveDiscovery": "Mostrar descubrimiento en vivo",
+  "exploreHideLiveDiscovery": "Volver a lugares seleccionados",
+  "homeMorningEyebrow": "ESTA MAÑANA",
+  "homeAfternoonEyebrow": "ESTA TARDE",
+  "homeEveningEyebrow": "ESTA NOCHE",
+  "homeDaypartMorning": "mañana",
+  "homeDaypartAfternoon": "tarde",
+  "homeDaypartEvening": "noche",
+  "homeRightNow": "AHORA MISMO",
+  "homeDaypartTitle": "Tu {cityName} de {daypart}",
+  "homeRightNowFallback": "El clima en vivo y la inteligencia verificada del destino aparecen aquí.",
+  "homeRightNowWeather": "{weatherLine} · solo contenido verificado",
+  "homeStayIntel": "Estancia · inteligencia hotelera",
+  "homeNearbyIntel": "Cerca · mapa e indicaciones",
+  "homeOpenMap": "Abrir mapa",
+  "homeResumeTrip": "Reanudar {tripTitle}",
+  "homeVerifiedSavings": "Ahorros verificados",
+  "homeSavingsCount": "{count} ofertas verificadas para este destino",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "Nueva conversación",
+  "conciergeConversationHistory": "Historial de conversaciones",
+  "conciergeClearConversation": "Borrar conversación",
+  "conciergeClearConfirmTitle": "¿Borrar esta conversación?",
+  "conciergeClearConfirmBody": "Esto inicia un chat nuevo del Concierge. Los viajes guardados, las preferencias, los favoritos y las preguntas gratis restantes se mantienen.",
+  "conciergeClearConfirmAction": "Borrar",
+  "conciergeDeleteConversation": "Eliminar conversación",
+  "conciergeStopSpeaking": "Dejar de hablar",
+  "conciergeMutePlayback": "Silenciar reproducción",
+  "conciergeUnmutePlayback": "Activar reproducción",
+  "conciergeReplayResponse": "Repetir respuesta",
+  "conciergeHistoryEmpty": "Aún no hay conversaciones guardadas.",
+  "conciergeLandingMorning": "Buenos días en {destination}.",
+  "conciergeLandingAfternoon": "Buenas tardes en {destination}.",
+  "conciergeLandingEvening": "Buenas noches en {destination}.",
+  "conciergeLandingNamed": "{name}, {greeting}",
+  "conciergeScreenTitle": "Tu Concierge",
+  "conciergeAskDestination": "¿Qué haría extraordinario tu tiempo en {destination}?",
+  "conciergeTapToSpeak": "Toca para hablar · Estoy aquí para ti",
+  "conciergeInspirationEyebrow": "UN POCO DE INSPIRACIÓN",
+  "conciergeInspirationDinner": "Encontrar un lugar maravilloso para cenar",
+  "conciergeInspirationRomantic": "Planear una velada romántica",
+  "conciergeInspirationUnexpected": "Descubrir algo inesperado",
+  "conciergeTripToolsPreferences": "Herramientas y preferencias del viaje",
+  "conciergeAskAnything": "Pregúntame lo que quieras…"
 }

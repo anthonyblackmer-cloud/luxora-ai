@@ -371,14 +371,14 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Burada sizin için henüz doğrulanmış bir teklif yok. Luxora resmi siteleri ve satıcı kampanyalarını titizlikle tarayıp gerçek indirimler arıyor — bir şey onaylanır onaylanmaz Tasarruflar\'da görünecek.';
+      'Kaydedilen teklifler Tasarruflarım’da kalır. Gerçek indirimler doğrulanırken destinasyonu keşfedin.';
 
   @override
-  String get savingsCenterEmptyTitle => 'Hâlâ tasarruf arıyoruz';
+  String get savingsCenterEmptyTitle => 'Henüz doğrulanmış teklif yok';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxora bu destinasyon için hâlâ gerçek indirimleri doğruluyor. Kayıtlı teklifleriniz Tasarruflarım’da kalır — doğrulanmış envanter gelince Göz at otomatik genişler.';
+      'Bu destinasyon için henüz doğrulanmış teklif yok. Kaydedilen teklifler Tasarruflarım’da kalır.';
 
   @override
   String get savingsCenterLimitedBody =>
@@ -908,7 +908,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeWelcome =>
-      'Duygusal açıdan zeki Florida arkadaşınız Luxora\'ya hoş geldiniz.\n\nAşağıdan bir bilgi istemi seçin veya seyahatinizin yaratmasını istediğiniz duyguyu tanımlayın.';
+      'Luxora\'ya hoş geldiniz.\n\nBir öneri seçin veya bu gezinin yaratmasını istediğiniz hissi anlatın.';
 
   @override
   String get conciergeQuickPrompts => 'Hızlı istemler';
@@ -934,7 +934,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeWelcomeWarm =>
-      'Florida\'yı nasıl hissetmek istediğinize göre şekillendirmek için buradayım; görülecek yerlerin bir kontrol listesi değil. Bugün neyi arzuluyorsun?';
+      'Bu gezinin nasıl hissettirmesini istediğinizi söyleyin. Günü buna göre şekillendireceğim.';
 
   @override
   String get conciergeRefineStyle => 'Stilimi Geliştir';
@@ -4909,12 +4909,12 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return 'Hoş geldin $name; duygusal açıdan zeki Florida arkadaşın.\n\nAşağıdan bir bilgi istemi seçin veya seyahatinizin yaratmasını istediğiniz duyguyu tanımlayın.';
+    return 'Hoş geldiniz, $name.\n\nBir öneri seçin veya bu gezinin yaratmasını istediğiniz hissi anlatın.';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name, Florida\'yı nasıl hissetmek istediğine göre şekillendirmek için buradayım; görülecek yerlerin bir kontrol listesi değil. Bugün neyi arzuluyorsun?';
+    return '$name, bu gezinin nasıl hissettirmesini istediğinizi söyleyin. Günü buna göre şekillendireceğim.';
   }
 
   @override
@@ -5201,4 +5201,302 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get onboardNeedChoiceHint =>
       'Devam etmek için en az bir seçim yapmalısınız.';
+
+  @override
+  String get navHome => 'Ana sayfa';
+
+  @override
+  String get navExplore => 'Keşfet';
+
+  @override
+  String get homeEyebrow => 'SIRADAKİ DENEYİMİNİZ SİZİ BEKLİYOR';
+
+  @override
+  String get homeHeadline => 'Olağanüstüyü keşfedin.';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return '$cityName şehrini kendi tarzınızda yaşayın.';
+  }
+
+  @override
+  String get homeAskLuxora => 'Luxora’ya sor';
+
+  @override
+  String get homeAskHint => 'Nereye gitmek istersiniz?';
+
+  @override
+  String get homeDining => 'Yemek';
+
+  @override
+  String get homeStays => 'Konaklama';
+
+  @override
+  String get homeNearby => 'Yakında';
+
+  @override
+  String get homeToday => 'Bugün';
+
+  @override
+  String get homeHandpicked => 'Sizin için seçildi';
+
+  @override
+  String get homeExceptionalDining => 'Olağanüstü yemek';
+
+  @override
+  String get homeHiddenGems => 'Gizli inciler';
+
+  @override
+  String get homeUpNext => 'Sıradaki';
+
+  @override
+  String get homeOpenToday => 'Bugünü aç';
+
+  @override
+  String exploreKicker(String cityName) {
+    return 'KEŞFET · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => 'Önce hissi, sonra yeri bulun.';
+
+  @override
+  String get exploreOpenMap => 'Haritayı aç';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return '$cityName haritasını aç';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => 'Canlı keşfi göster';
+
+  @override
+  String get exploreHideLiveDiscovery => 'Seçilmiş yerlere dön';
+
+  @override
+  String get homeMorningEyebrow => 'BU SABAH';
+
+  @override
+  String get homeAfternoonEyebrow => 'BUGÜN ÖĞLEDEN SONRA';
+
+  @override
+  String get homeEveningEyebrow => 'BU AKŞAM';
+
+  @override
+  String get homeDaypartMorning => 'sabah';
+
+  @override
+  String get homeDaypartAfternoon => 'öğleden sonra';
+
+  @override
+  String get homeDaypartEvening => 'akşam';
+
+  @override
+  String get homeRightNow => 'ŞİMDİ';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return '$cityName $daypart';
+  }
+
+  @override
+  String get homeRightNowFallback =>
+      'Canlı hava ve doğrulanmış destinasyon bilgisi burada görünür.';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · yalnızca doğrulanmış içerik';
+  }
+
+  @override
+  String get homeStayIntel => 'Konaklama · otel zekâsı';
+
+  @override
+  String get homeNearbyIntel => 'Yakında · harita ve yol tarifi';
+
+  @override
+  String get homeOpenMap => 'Haritayı aç';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return '$tripTitle devam et';
+  }
+
+  @override
+  String get homeVerifiedSavings => 'Doğrulanmış tasarruf';
+
+  @override
+  String homeSavingsCount(int count) {
+    return 'Bu destinasyon için $count doğrulanmış teklif';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => 'KOLEKSİYONLAR';
+
+  @override
+  String get restaurantCollectionRomantic => 'Romantik yemek';
+
+  @override
+  String get restaurantCollectionLocalFavorites => 'Yerel favoriler';
+
+  @override
+  String get restaurantCollectionFamily => 'Aile yemeği';
+
+  @override
+  String get restaurantCollectionFineDining => 'Üst düzey yemek';
+
+  @override
+  String get restaurantCollectionBudget => 'Bütçe dostu yemek';
+
+  @override
+  String get restaurantCollectionDaypart => 'Günün bu saati için';
+
+  @override
+  String get restaurantVerifiedClosed => 'Kapanış doğrulandı — önerilmez';
+
+  @override
+  String get restaurantHoursUnverified =>
+      'Saatler bağımsız olarak doğrulanmadı';
+
+  @override
+  String get exploreSectionAttractions => 'GEZİLECEK YERLER';
+
+  @override
+  String get exploreSectionHiddenGems => 'GİZLİ İNCİLER';
+
+  @override
+  String get exploreSectionEntertainment => 'EĞLENCE';
+
+  @override
+  String get exploreSectionOutdoor => 'AÇIK HAVA';
+
+  @override
+  String get exploreSectionNightlife => 'GECE HAYATI';
+
+  @override
+  String get exploreSectionDining => 'YEMEK';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityName KEŞİFLERİ';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => 'CANLI KEŞİF';
+
+  @override
+  String get savingsCenterExploreCta => 'Bu destinasyonu keşfet';
+
+  @override
+  String get mapToolsTitle => 'Harita araçları';
+
+  @override
+  String get mapIntelTitle => 'Hava, katmanlar ve gün bilgisi';
+
+  @override
+  String get tripClosedVenueFlag => 'Bu kayıtlı durak kalıcı olarak kapalı.';
+
+  @override
+  String get tripClosedVenueUnchanged =>
+      'Planınız değiştirilmedi. Değiştirmek isterseniz doğrulanmış bir alternatife bakın.';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return 'Alternatifi gör: $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote =>
+      'Güvenilir tahmin yalnızca bugün ve yarını kapsar.';
+
+  @override
+  String get conciergeTripTools => 'Seyahat araçları';
+
+  @override
+  String get conciergeNewConversation => 'Yeni konuşma';
+
+  @override
+  String get conciergeConversationHistory => 'Konuşma geçmişi';
+
+  @override
+  String get conciergeClearConversation => 'Konuşmayı temizle';
+
+  @override
+  String get conciergeClearConfirmTitle => 'Bu konuşma temizlensin mi?';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      'Yeni bir Concierge sohbeti başlar. Kayıtlı geziler, tercihler, favoriler ve kalan ücretsiz sorular aynı kalır.';
+
+  @override
+  String get conciergeClearConfirmAction => 'Temizle';
+
+  @override
+  String get conciergeDeleteConversation => 'Konuşmayı sil';
+
+  @override
+  String get conciergeStopSpeaking => 'Konuşmayı durdur';
+
+  @override
+  String get conciergeMutePlayback => 'Sesi kapat';
+
+  @override
+  String get conciergeUnmutePlayback => 'Sesi aç';
+
+  @override
+  String get conciergeReplayResponse => 'Yanıtı yeniden oynat';
+
+  @override
+  String get conciergeHistoryEmpty => 'Henüz kayıtlı konuşma yok.';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return '$destination için günaydın.';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return '$destination için iyi günler.';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return '$destination için iyi akşamlar.';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name, $greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => 'Concierge’iniz';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return '$destination zamanınızı olağanüstü kılacak şey ne olurdu?';
+  }
+
+  @override
+  String get conciergeTapToSpeak => 'Konuşmak için dokunun · Buradayım';
+
+  @override
+  String get conciergeInspirationEyebrow => 'KÜÇÜK BİR İLHAM';
+
+  @override
+  String get conciergeInspirationDinner =>
+      'Akşam yemeği için harika bir yer bul';
+
+  @override
+  String get conciergeInspirationRomantic => 'Romantik bir akşam planla';
+
+  @override
+  String get conciergeInspirationUnexpected => 'Beklenmedik bir şey keşfet';
+
+  @override
+  String get conciergeTripToolsPreferences => 'Gezi araçları ve tercihler';
+
+  @override
+  String get conciergeAskAnything => 'Bana her şeyi sor…';
 }

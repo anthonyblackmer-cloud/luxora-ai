@@ -371,14 +371,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Пока здесь нет проверенных предложений для вас. Luxora тщательно ищет на официальных сайтах и в акциях продавцов настоящие скидки — как только что-то подтвердится, оно появится в разделе «Экономия».';
+      'Сохранённые предложения остаются в «Моя экономия». Изучайте направление, пока настоящие скидки ещё проверяются.';
 
   @override
-  String get savingsCenterEmptyTitle => 'Всё ещё ищем выгоду';
+  String get savingsCenterEmptyTitle => 'Пока нет проверенных предложений';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxora ещё проверяет реальные скидки для этого направления. Сохранённые предложения остаются в «Моей экономии» — раздел «Обзор» расширится автоматически, когда появится проверенный инвентарь.';
+      'Для этого направления пока нет проверенных предложений. Сохранённые предложения остаются в «Моя экономия».';
 
   @override
   String get savingsCenterLimitedBody =>
@@ -908,7 +908,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get conciergeWelcome =>
-      'Добро пожаловать в Луксору — вашего эмоционально умного компаньона из Флориды.\n\nВыберите подсказку ниже или опишите ощущение, которое вы хотите, чтобы ваша поездка вызвала.';
+      'Добро пожаловать в Luxora.\n\nВыберите подсказку или опишите ощущение, которое должна создать эта поездка.';
 
   @override
   String get conciergeQuickPrompts => 'Быстрые подсказки';
@@ -934,7 +934,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get conciergeWelcomeWarm =>
-      'Я здесь для того, чтобы сформировать Флориду так, как вы хотите себя чувствовать, а не просто список достопримечательностей. Чего вы жаждете сегодня?';
+      'Расскажите, каким должно быть ощущение этой поездки. Я выстрою день вокруг него.';
 
   @override
   String get conciergeRefineStyle => 'Уточнить мой стиль';
@@ -4917,12 +4917,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return 'Добро пожаловать, $name — ваш эмоционально умный компаньон из Флориды.\n\nВыберите подсказку ниже или опишите ощущение, которое вы хотите, чтобы ваша поездка вызвала.';
+    return 'Добро пожаловать, $name.\n\nВыберите подсказку или опишите ощущение, которое должна создать эта поездка.';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name, я здесь для того, чтобы сформировать Флориду так, как вы хотите себя чувствовать, а не просто список достопримечательностей. Чего вы жаждете сегодня?';
+    return '$name, расскажите, каким должно быть ощущение этой поездки. Я выстрою день вокруг него.';
   }
 
   @override
@@ -5212,4 +5212,303 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get onboardNeedChoiceHint =>
       'Выберите хотя бы один вариант, чтобы продолжить.';
+
+  @override
+  String get navHome => 'Главная';
+
+  @override
+  String get navExplore => 'Обзор';
+
+  @override
+  String get homeEyebrow => 'ВАШ СЛЕДУЮЩИЙ ОПЫТ ЖДЁТ';
+
+  @override
+  String get homeHeadline => 'Откройте необычное.';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return 'Почувствуйте $cityName по-своему.';
+  }
+
+  @override
+  String get homeAskLuxora => 'Спросить Luxora';
+
+  @override
+  String get homeAskHint => 'Куда вы хотите отправиться?';
+
+  @override
+  String get homeDining => 'Еда';
+
+  @override
+  String get homeStays => 'Проживание';
+
+  @override
+  String get homeNearby => 'Рядом';
+
+  @override
+  String get homeToday => 'Сегодня';
+
+  @override
+  String get homeHandpicked => 'Подобрано для вас';
+
+  @override
+  String get homeExceptionalDining => 'Исключительная кухня';
+
+  @override
+  String get homeHiddenGems => 'Скрытые жемчужины';
+
+  @override
+  String get homeUpNext => 'Далее';
+
+  @override
+  String get homeOpenToday => 'Открыть Сегодня';
+
+  @override
+  String exploreKicker(String cityName) {
+    return 'ОБЗОР · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => 'Сначала ощущение, потом место.';
+
+  @override
+  String get exploreOpenMap => 'Открыть карту';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return 'Открыть карту $cityName';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => 'Показать живые находки';
+
+  @override
+  String get exploreHideLiveDiscovery => 'Назад к отобранным местам';
+
+  @override
+  String get homeMorningEyebrow => 'ЭТИМ УТРОМ';
+
+  @override
+  String get homeAfternoonEyebrow => 'ДНЁМ';
+
+  @override
+  String get homeEveningEyebrow => 'СЕГОДНЯ ВЕЧЕРОМ';
+
+  @override
+  String get homeDaypartMorning => 'утро';
+
+  @override
+  String get homeDaypartAfternoon => 'день';
+
+  @override
+  String get homeDaypartEvening => 'вечер';
+
+  @override
+  String get homeRightNow => 'СЕЙЧАС';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return 'Ваш $cityName: $daypart';
+  }
+
+  @override
+  String get homeRightNowFallback =>
+      'Здесь появляются живая погода и проверенные сведения о направлении.';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · только проверенный контент';
+  }
+
+  @override
+  String get homeStayIntel => 'Проживание · гостиничная аналитика';
+
+  @override
+  String get homeNearbyIntel => 'Рядом · карта и маршрут';
+
+  @override
+  String get homeOpenMap => 'Открыть карту';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return 'Продолжить $tripTitle';
+  }
+
+  @override
+  String get homeVerifiedSavings => 'Проверенная экономия';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '$count проверенных предложений для этого направления';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => 'ПОДБОРКИ';
+
+  @override
+  String get restaurantCollectionRomantic => 'Романтический ужин';
+
+  @override
+  String get restaurantCollectionLocalFavorites => 'Местные фавориты';
+
+  @override
+  String get restaurantCollectionFamily => 'Семейный ужин';
+
+  @override
+  String get restaurantCollectionFineDining => 'Высокая кухня';
+
+  @override
+  String get restaurantCollectionBudget => 'Недорогая еда';
+
+  @override
+  String get restaurantCollectionDaypart => 'На это время дня';
+
+  @override
+  String get restaurantVerifiedClosed =>
+      'Закрытие подтверждено — не рекомендуется';
+
+  @override
+  String get restaurantHoursUnverified => 'Часы работы независимо не проверены';
+
+  @override
+  String get exploreSectionAttractions => 'ДОСТОПРИМЕЧАТЕЛЬНОСТИ';
+
+  @override
+  String get exploreSectionHiddenGems => 'СКРЫТЫЕ ЖЕМЧУЖИНЫ';
+
+  @override
+  String get exploreSectionEntertainment => 'РАЗВЛЕЧЕНИЯ';
+
+  @override
+  String get exploreSectionOutdoor => 'НА ПРИРОДЕ';
+
+  @override
+  String get exploreSectionNightlife => 'НОЧНАЯ ЖИЗНЬ';
+
+  @override
+  String get exploreSectionDining => 'ЕДА';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return 'ОТКРЫТИЯ: $cityName';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => 'ЖИВЫЕ НАХОДКИ';
+
+  @override
+  String get savingsCenterExploreCta => 'Исследовать это направление';
+
+  @override
+  String get mapToolsTitle => 'Инструменты карты';
+
+  @override
+  String get mapIntelTitle => 'Погода, слои и сведения дня';
+
+  @override
+  String get tripClosedVenueFlag =>
+      'Эта сохранённая остановка закрыта навсегда.';
+
+  @override
+  String get tripClosedVenueUnchanged =>
+      'План не изменён. Если хотите заменить остановку, посмотрите проверенную альтернативу.';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return 'Смотреть альтернативу: $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote =>
+      'Надёжный прогноз охватывает только сегодня и завтра.';
+
+  @override
+  String get conciergeTripTools => 'Инструменты поездки';
+
+  @override
+  String get conciergeNewConversation => 'Новый разговор';
+
+  @override
+  String get conciergeConversationHistory => 'История разговоров';
+
+  @override
+  String get conciergeClearConversation => 'Очистить разговор';
+
+  @override
+  String get conciergeClearConfirmTitle => 'Очистить этот разговор?';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      'Начнётся новый чат консьержа. Сохранённые поездки, предпочтения, избранное и оставшиеся бесплатные вопросы не изменятся.';
+
+  @override
+  String get conciergeClearConfirmAction => 'Очистить';
+
+  @override
+  String get conciergeDeleteConversation => 'Удалить разговор';
+
+  @override
+  String get conciergeStopSpeaking => 'Остановить речь';
+
+  @override
+  String get conciergeMutePlayback => 'Отключить звук';
+
+  @override
+  String get conciergeUnmutePlayback => 'Включить звук';
+
+  @override
+  String get conciergeReplayResponse => 'Повторить ответ';
+
+  @override
+  String get conciergeHistoryEmpty => 'Сохранённых разговоров пока нет.';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return 'Доброе утро в $destination.';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return 'Добрый день в $destination.';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return 'Добрый вечер в $destination.';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name, $greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => 'Ваш консьерж';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return 'Что сделает ваше время в $destination особенным?';
+  }
+
+  @override
+  String get conciergeTapToSpeak => 'Нажмите, чтобы говорить · Я рядом';
+
+  @override
+  String get conciergeInspirationEyebrow => 'НЕМНОГО ВДОХНОВЕНИЯ';
+
+  @override
+  String get conciergeInspirationDinner => 'Найти чудесное место для ужина';
+
+  @override
+  String get conciergeInspirationRomantic => 'Спланировать романтический вечер';
+
+  @override
+  String get conciergeInspirationUnexpected => 'Открыть что-то неожиданное';
+
+  @override
+  String get conciergeTripToolsPreferences =>
+      'Инструменты и предпочтения поездки';
+
+  @override
+  String get conciergeAskAnything => 'Спросите меня о чём угодно…';
 }

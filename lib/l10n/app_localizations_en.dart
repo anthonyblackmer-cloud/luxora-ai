@@ -367,14 +367,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.';
+      'Saved offers stay in My Savings. Explore the destination while verified discounts are still being checked.';
 
   @override
-  String get savingsCenterEmptyTitle => 'Still hunting for savings';
+  String get savingsCenterEmptyTitle => 'No verified offers yet';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.';
+      'No verified offers for this destination yet. Saved offers stay in My Savings.';
 
   @override
   String get savingsCenterLimitedBody =>
@@ -897,7 +897,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conciergeWelcome =>
-      'Welcome to Luxora — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.';
+      'Welcome to Luxora.\n\nChoose a prompt, or describe the feeling you want this trip to create.';
 
   @override
   String get conciergeQuickPrompts => 'Quick prompts';
@@ -923,7 +923,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get conciergeWelcomeWarm =>
-      'I\'m here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?';
+      'Tell me how you want this trip to feel. I will shape the day around that.';
 
   @override
   String get conciergeRefineStyle => 'Refine My Style';
@@ -4881,12 +4881,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return 'Welcome, $name — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.';
+    return 'Welcome, $name.\n\nChoose a prompt, or describe the feeling you want this trip to create.';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name, I\'m here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?';
+    return '$name, tell me how you want this trip to feel. I will shape the day around that.';
   }
 
   @override
@@ -5171,4 +5171,301 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboardNeedChoiceHint =>
       'You need to make at least one choice to move forward.';
+
+  @override
+  String get navHome => 'Home';
+
+  @override
+  String get navExplore => 'Explore';
+
+  @override
+  String get homeEyebrow => 'YOUR NEXT EXPERIENCE AWAITS';
+
+  @override
+  String get homeHeadline => 'Discover extraordinary.';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return 'Experience $cityName, your way.';
+  }
+
+  @override
+  String get homeAskLuxora => 'Ask Luxora';
+
+  @override
+  String get homeAskHint => 'Where would you like to go?';
+
+  @override
+  String get homeDining => 'Dining';
+
+  @override
+  String get homeStays => 'Stays';
+
+  @override
+  String get homeNearby => 'Nearby';
+
+  @override
+  String get homeToday => 'Today';
+
+  @override
+  String get homeHandpicked => 'Handpicked for you';
+
+  @override
+  String get homeExceptionalDining => 'Exceptional dining';
+
+  @override
+  String get homeHiddenGems => 'Hidden gems';
+
+  @override
+  String get homeUpNext => 'Up next';
+
+  @override
+  String get homeOpenToday => 'Open Today';
+
+  @override
+  String exploreKicker(String cityName) {
+    return 'EXPLORE · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => 'Find the feeling, then the place.';
+
+  @override
+  String get exploreOpenMap => 'Open map';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return 'Open $cityName map';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => 'Show live discovery';
+
+  @override
+  String get exploreHideLiveDiscovery => 'Back to handpicked places';
+
+  @override
+  String get homeMorningEyebrow => 'THIS MORNING';
+
+  @override
+  String get homeAfternoonEyebrow => 'THIS AFTERNOON';
+
+  @override
+  String get homeEveningEyebrow => 'TONIGHT';
+
+  @override
+  String get homeDaypartMorning => 'morning';
+
+  @override
+  String get homeDaypartAfternoon => 'afternoon';
+
+  @override
+  String get homeDaypartEvening => 'evening';
+
+  @override
+  String get homeRightNow => 'RIGHT NOW';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return 'Your $cityName $daypart';
+  }
+
+  @override
+  String get homeRightNowFallback =>
+      'Live weather and verified destination intelligence appear here.';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · verified content only';
+  }
+
+  @override
+  String get homeStayIntel => 'Stay · hotel intelligence';
+
+  @override
+  String get homeNearbyIntel => 'Nearby · map and directions';
+
+  @override
+  String get homeOpenMap => 'Open map';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return 'Resume $tripTitle';
+  }
+
+  @override
+  String get homeVerifiedSavings => 'Verified savings';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '$count verified offers for this destination';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => 'COLLECTIONS';
+
+  @override
+  String get restaurantCollectionRomantic => 'Romantic dining';
+
+  @override
+  String get restaurantCollectionLocalFavorites => 'Local favorites';
+
+  @override
+  String get restaurantCollectionFamily => 'Family dining';
+
+  @override
+  String get restaurantCollectionFineDining => 'Fine dining';
+
+  @override
+  String get restaurantCollectionBudget => 'Budget dining';
+
+  @override
+  String get restaurantCollectionDaypart => 'For this time of day';
+
+  @override
+  String get restaurantVerifiedClosed => 'Verified closed — not recommended';
+
+  @override
+  String get restaurantHoursUnverified => 'Hours not independently verified';
+
+  @override
+  String get exploreSectionAttractions => 'ATTRACTIONS';
+
+  @override
+  String get exploreSectionHiddenGems => 'HIDDEN GEMS';
+
+  @override
+  String get exploreSectionEntertainment => 'ENTERTAINMENT';
+
+  @override
+  String get exploreSectionOutdoor => 'OUTDOOR';
+
+  @override
+  String get exploreSectionNightlife => 'NIGHTLIFE';
+
+  @override
+  String get exploreSectionDining => 'DINING';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityName DISCOVERIES';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => 'LIVE DISCOVERY';
+
+  @override
+  String get savingsCenterExploreCta => 'Explore this destination';
+
+  @override
+  String get mapToolsTitle => 'Map tools';
+
+  @override
+  String get mapIntelTitle => 'Weather, layers, and day intel';
+
+  @override
+  String get tripClosedVenueFlag => 'This saved stop is permanently closed.';
+
+  @override
+  String get tripClosedVenueUnchanged =>
+      'Your plan was not changed. Review a verified alternative if you want to replace it.';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return 'View alternative: $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote =>
+      'Reliable forecast covers today and tomorrow only.';
+
+  @override
+  String get conciergeTripTools => 'Trip tools';
+
+  @override
+  String get conciergeNewConversation => 'New Conversation';
+
+  @override
+  String get conciergeConversationHistory => 'Conversation History';
+
+  @override
+  String get conciergeClearConversation => 'Clear conversation';
+
+  @override
+  String get conciergeClearConfirmTitle => 'Clear this conversation?';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      'This starts a fresh Concierge chat. Saved trips, preferences, favorites, and remaining free questions stay as they are.';
+
+  @override
+  String get conciergeClearConfirmAction => 'Clear';
+
+  @override
+  String get conciergeDeleteConversation => 'Delete conversation';
+
+  @override
+  String get conciergeStopSpeaking => 'Stop speaking';
+
+  @override
+  String get conciergeMutePlayback => 'Mute playback';
+
+  @override
+  String get conciergeUnmutePlayback => 'Unmute playback';
+
+  @override
+  String get conciergeReplayResponse => 'Replay response';
+
+  @override
+  String get conciergeHistoryEmpty => 'No saved conversations yet.';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return 'Good morning in $destination.';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return 'Good afternoon in $destination.';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return 'Good evening in $destination.';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name, $greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => 'Your Concierge';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return 'What would make your time in $destination extraordinary?';
+  }
+
+  @override
+  String get conciergeTapToSpeak => 'Tap to speak · I\'m here for you';
+
+  @override
+  String get conciergeInspirationEyebrow => 'A LITTLE INSPIRATION';
+
+  @override
+  String get conciergeInspirationDinner =>
+      'Find somewhere wonderful for dinner';
+
+  @override
+  String get conciergeInspirationRomantic => 'Plan a romantic evening';
+
+  @override
+  String get conciergeInspirationUnexpected => 'Discover something unexpected';
+
+  @override
+  String get conciergeTripToolsPreferences => 'Trip tools & preferences';
+
+  @override
+  String get conciergeAskAnything => 'Ask me anything…';
 }

@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "वॉयस कंसीयज जल्द ही आ रहा है - अभी के लिए, एक क्षण टैप करें या टाइप करें कि आप कैसा महसूस करना चाहते हैं।",
   "conciergeVoiceSpeaking": "लक्सोरा बोल रही है...",
   "conciergeVoiceUnavailable": "इस डिवाइस पर आवाज़ उपलब्ध नहीं है.",
-  "conciergeWelcome": "लक्सोरा में आपका स्वागत है - आपका भावनात्मक रूप से बुद्धिमान फ्लोरिडा साथी।\n\nनीचे एक संकेत चुनें, या उस भावना का वर्णन करें जिसे आप अपनी यात्रा में पैदा करना चाहते हैं।",
-  "conciergeWelcomeNamed": "आपका स्वागत है, {name} - आपका भावनात्मक रूप से बुद्धिमान फ़्लोरिडा साथी।\n\nनीचे एक संकेत चुनें, या उस भावना का वर्णन करें जिसे आप अपनी यात्रा में पैदा करना चाहते हैं।",
+  "conciergeWelcome": "लक्ज़ोरा में आपका स्वागत है।\n\nकोई सुझाव चुनें, या बताएं कि आप इस यात्रा से कैसा महसूस करना चाहते हैं।",
+  "conciergeWelcomeNamed": "स्वागत है, {name}।\n\nकोई सुझाव चुनें, या बताएं कि आप इस यात्रा से कैसा महसूस करना चाहते हैं।",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "मैं यहां फ्लोरिडा को आकार देने के लिए आया हूं कि आप कैसा महसूस करना चाहते हैं - दर्शनीय स्थलों की चेकलिस्ट नहीं। आज आप क्या चाह रहे हैं?",
-  "conciergeWelcomeWarmNamed": "{name}, मैं यहां फ्लोरिडा को आकार देने आया हूं कि आप कैसा महसूस करना चाहते हैं - दर्शनीय स्थलों की चेकलिस्ट नहीं। आज आप क्या चाह रहे हैं?",
+  "conciergeWelcomeWarm": "बताएं कि आप इस यात्रा को कैसा महसूस करना चाहते हैं। मैं दिन उसी के अनुसार गढूंगी।",
+  "conciergeWelcomeWarmNamed": "{name}, बताएं कि आप इस यात्रा को कैसा महसूस करना चाहते हैं। मैं दिन उसी के अनुसार गढूंगी।",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "लाइव सत्यापित ऑफ़र को ताज़ा करने के लिए खींचें",
   "savingsCenterRefreshIssue": "ताज़ा करने में समस्या — अंतिम ज्ञात ऑफ़र दिखा रहा है",
-  "savingsCenterEmptyFilter": "यहाँ अभी आपके लिए कोई सत्यापित ऑफ़र नहीं है। Luxora आधिकारिक साइटों और व्यापारियों के प्रचारों में वास्तविक छूट ढूँढ रहा है — जैसे ही कुछ पुष्टि होगा, वह सेविंग्स में दिखेगा।",
+  "savingsCenterEmptyFilter": "सहेजे गए ऑफ़र मेरी बचत में रहते हैं। असली छूट की जाँच जारी रहते हुए गंतव्य देखें।",
   "savingsCenterPotentialConfirmed": "संभावित बचत ऑफ़र: {count} · ग्राहक-सत्यापित: {amount} (अनुमानों से अलग)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "अंदरूनी अनुभव",
   "detailVibeEmotionFirst": "भावना-प्रथम",
   "detailDurationTypical": "75–120 मिनट",
-  "savingsCenterEmptyTitle": "अभी बचत की तलाश जारी",
-  "savingsCenterQuietEmptyBody": "Luxora इस गंतव्य के लिए अभी भी वास्तविक छूट सत्यापित कर रहा है। आपकी सहेजी गई पेशकशें मेरी बचत में रहती हैं — सत्यापित इन्वेंटरी आने पर ब्राउज़ अपने आप बढ़ेगा।",
+  "savingsCenterEmptyTitle": "अभी कोई सत्यापित ऑफ़र नहीं",
+  "savingsCenterQuietEmptyBody": "इस गंतव्य के लिए अभी कोई सत्यापित ऑफ़र नहीं है। सहेजे गए ऑफ़र मेरी बचत में रहते हैं।",
   "savingsCenterLimitedBody": "यहाँ कुछ सत्यापित ऑफर उपलब्ध हैं। बिना मेल वाली श्रेणियाँ छिपी रहती हैं।",
   "placeVerifiedOffersTitle": "यहाँ सत्यापित बचत",
   "placeVerifiedOfferLabel": "सत्यापित ऑफर",
   "placeVerifiedOfferFreeLabel": "मुफ़्त / आतिथ्य",
   "moreCardTicketsSubQuiet": "सहेजे ऑफर और सत्यापित खोज",
-  "moreCardTicketsSubLimited": "इस गंतव्य के कुछ सत्यापित ऑफर"
+  "moreCardTicketsSubLimited": "इस गंतव्य के कुछ सत्यापित ऑफर",
+  "restaurantCollectionsTitle": "संग्रह",
+  "restaurantCollectionRomantic": "रोमांटिक भोजन",
+  "restaurantCollectionLocalFavorites": "स्थानीय पसंदीदा",
+  "restaurantCollectionFamily": "पारिवारिक भोजन",
+  "restaurantCollectionFineDining": "फाइन डाइनिंग",
+  "restaurantCollectionBudget": "किफायती भोजन",
+  "restaurantCollectionDaypart": "इस समय के लिए",
+  "restaurantVerifiedClosed": "बंद होना सत्यापित — अनुशंसित नहीं",
+  "restaurantHoursUnverified": "समय स्वतंत्र रूप से सत्यापित नहीं",
+  "exploreSectionAttractions": "आकर्षण",
+  "exploreSectionHiddenGems": "छिपे रत्न",
+  "exploreSectionEntertainment": "मनोरंजन",
+  "exploreSectionOutdoor": "आउटडोर",
+  "exploreSectionNightlife": "नाइटलाइफ़",
+  "exploreSectionDining": "भोजन",
+  "exploreSectionDestination": "{cityName} खोजें",
+  "exploreSectionLiveIntel": "लाइव खोज",
+  "savingsCenterExploreCta": "इस गंतव्य को देखें",
+  "mapToolsTitle": "मानचित्र उपकरण",
+  "mapIntelTitle": "मौसम, परतें और दिन की जानकारी",
+  "tripClosedVenueFlag": "यह सहेजा गया पड़ाव स्थायी रूप से बंद है।",
+  "tripClosedVenueUnchanged": "आपकी योजना नहीं बदली गई। बदलना हो तो सत्यापित विकल्प देखें।",
+  "tripClosedVenueAlternative": "विकल्प देखें: {name}",
+  "weatherForecastHorizonNote": "विश्वसनीय पूर्वानुमान केवल आज और कल के लिए है।",
+  "conciergeTripTools": "यात्रा उपकरण",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "होम",
+  "navExplore": "एक्सप्लोर",
+  "homeEyebrow": "आपका अगला अनुभव आपका इंतज़ार कर रहा है",
+  "homeHeadline": "असाधारण खोजें।",
+  "homeSubtitle": "{cityName} को अपने अंदाज़ में जिएँ।",
+  "homeAskLuxora": "Luxora से पूछें",
+  "homeAskHint": "आप कहाँ जाना चाहेंगे?",
+  "homeDining": "भोजन",
+  "homeStays": "ठहराव",
+  "homeNearby": "आस-पास",
+  "homeToday": "आज",
+  "homeHandpicked": "आपके लिए चुना गया",
+  "homeExceptionalDining": "उत्कृष्ट भोजन",
+  "homeHiddenGems": "छिपे रत्न",
+  "homeUpNext": "अगला",
+  "homeOpenToday": "आज खोलें",
+  "exploreKicker": "एक्सप्लोर · {cityName}",
+  "exploreHeadline": "पहले एहसास, फिर जगह।",
+  "exploreOpenMap": "मानचित्र खोलें",
+  "exploreOpenMapCity": "{cityName} मानचित्र खोलें",
+  "exploreShowLiveDiscovery": "लाइव खोज दिखाएँ",
+  "exploreHideLiveDiscovery": "चुनी हुई जगहों पर वापस जाएँ",
+  "homeMorningEyebrow": "आज सुबह",
+  "homeAfternoonEyebrow": "आज दोपहर",
+  "homeEveningEyebrow": "आज रात",
+  "homeDaypartMorning": "सुबह",
+  "homeDaypartAfternoon": "दोपहर",
+  "homeDaypartEvening": "शाम",
+  "homeRightNow": "अभी",
+  "homeDaypartTitle": "आपका {cityName} {daypart}",
+  "homeRightNowFallback": "लाइव मौसम और सत्यापित गंतव्य जानकारी यहाँ दिखती है।",
+  "homeRightNowWeather": "{weatherLine} · केवल सत्यापित सामग्री",
+  "homeStayIntel": "ठहराव · होटल इंटेलिजेंस",
+  "homeNearbyIntel": "आस-पास · मानचित्र और दिशाएँ",
+  "homeOpenMap": "मानचित्र खोलें",
+  "homeResumeTrip": "{tripTitle} फिर शुरू करें",
+  "homeVerifiedSavings": "सत्यापित बचत",
+  "homeSavingsCount": "इस गंतव्य के लिए {count} सत्यापित ऑफ़र",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "नई बातचीत",
+  "conciergeConversationHistory": "बातचीत का इतिहास",
+  "conciergeClearConversation": "बातचीत साफ़ करें",
+  "conciergeClearConfirmTitle": "यह बातचीत साफ़ करें?",
+  "conciergeClearConfirmBody": "इससे नई कॉन्सियर्ज बातचीत शुरू होगी। सेव की गई यात्राएँ, पसंद, पसंदीदा और बचे हुए मुफ़्त प्रश्न वैसे ही रहेंगे।",
+  "conciergeClearConfirmAction": "साफ़ करें",
+  "conciergeDeleteConversation": "बातचीत हटाएँ",
+  "conciergeStopSpeaking": "बोलना रोकें",
+  "conciergeMutePlayback": "आवाज़ बंद करें",
+  "conciergeUnmutePlayback": "आवाज़ चालू करें",
+  "conciergeReplayResponse": "जवाब फिर सुनें",
+  "conciergeHistoryEmpty": "अभी कोई सेव की गई बातचीत नहीं है।",
+  "conciergeLandingMorning": "{destination} में सुप्रभात।",
+  "conciergeLandingAfternoon": "{destination} में नमस्कार।",
+  "conciergeLandingEvening": "{destination} में शुभ संध्या।",
+  "conciergeLandingNamed": "{name}, {greeting}",
+  "conciergeScreenTitle": "आपका कॉन्सियर्ज",
+  "conciergeAskDestination": "{destination} में आपका समय असाधारण कैसे बन सकता है?",
+  "conciergeTapToSpeak": "बोलने के लिए टैप करें · मैं आपके लिए यहाँ हूँ",
+  "conciergeInspirationEyebrow": "थोड़ी प्रेरणा",
+  "conciergeInspirationDinner": "रात के खाने के लिए कोई शानदार जगह खोजें",
+  "conciergeInspirationRomantic": "एक रोमांटिक शाम की योजना बनाएँ",
+  "conciergeInspirationUnexpected": "कुछ अप्रत्याशित खोजें",
+  "conciergeTripToolsPreferences": "यात्रा उपकरण और पसंद",
+  "conciergeAskAnything": "मुझसे कुछ भी पूछें…"
 }

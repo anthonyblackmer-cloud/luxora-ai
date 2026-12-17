@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "Sesli konsiyerj yakında geliyor; şimdilik bir dakikaya dokunun veya nasıl hissetmek istediğinizi yazın.",
   "conciergeVoiceSpeaking": "Luxora konuşuyor…",
   "conciergeVoiceUnavailable": "Ses bu cihazda kullanılamıyor.",
-  "conciergeWelcome": "Duygusal açıdan zeki Florida arkadaşınız Luxora'ya hoş geldiniz.\n\nAşağıdan bir bilgi istemi seçin veya seyahatinizin yaratmasını istediğiniz duyguyu tanımlayın.",
-  "conciergeWelcomeNamed": "Hoş geldin {name}; duygusal açıdan zeki Florida arkadaşın.\n\nAşağıdan bir bilgi istemi seçin veya seyahatinizin yaratmasını istediğiniz duyguyu tanımlayın.",
+  "conciergeWelcome": "Luxora'ya hoş geldiniz.\n\nBir öneri seçin veya bu gezinin yaratmasını istediğiniz hissi anlatın.",
+  "conciergeWelcomeNamed": "Hoş geldiniz, {name}.\n\nBir öneri seçin veya bu gezinin yaratmasını istediğiniz hissi anlatın.",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "Florida'yı nasıl hissetmek istediğinize göre şekillendirmek için buradayım; görülecek yerlerin bir kontrol listesi değil. Bugün neyi arzuluyorsun?",
-  "conciergeWelcomeWarmNamed": "{name}, Florida'yı nasıl hissetmek istediğine göre şekillendirmek için buradayım; görülecek yerlerin bir kontrol listesi değil. Bugün neyi arzuluyorsun?",
+  "conciergeWelcomeWarm": "Bu gezinin nasıl hissettirmesini istediğinizi söyleyin. Günü buna göre şekillendireceğim.",
+  "conciergeWelcomeWarmNamed": "{name}, bu gezinin nasıl hissettirmesini istediğinizi söyleyin. Günü buna göre şekillendireceğim.",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Canlı doğrulanmış teklifleri yenilemek için çekin",
   "savingsCenterRefreshIssue": "Yenileme sorunu — son bilinen teklifleri gösteriyor",
-  "savingsCenterEmptyFilter": "Burada sizin için henüz doğrulanmış bir teklif yok. Luxora resmi siteleri ve satıcı kampanyalarını titizlikle tarayıp gerçek indirimler arıyor — bir şey onaylanır onaylanmaz Tasarruflar'da görünecek.",
+  "savingsCenterEmptyFilter": "Kaydedilen teklifler Tasarruflarım’da kalır. Gerçek indirimler doğrulanırken destinasyonu keşfedin.",
   "savingsCenterPotentialConfirmed": "Potansiyel tasarruf edilen teklifler: {count} · Müşteri onaylı: {amount} (tahminlerden ayrı)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "İçeriden his",
   "detailVibeEmotionFirst": "Duygu öncelikli",
   "detailDurationTypical": "75–120 dk",
-  "savingsCenterEmptyTitle": "Hâlâ tasarruf arıyoruz",
-  "savingsCenterQuietEmptyBody": "Luxora bu destinasyon için hâlâ gerçek indirimleri doğruluyor. Kayıtlı teklifleriniz Tasarruflarım’da kalır — doğrulanmış envanter gelince Göz at otomatik genişler.",
+  "savingsCenterEmptyTitle": "Henüz doğrulanmış teklif yok",
+  "savingsCenterQuietEmptyBody": "Bu destinasyon için henüz doğrulanmış teklif yok. Kaydedilen teklifler Tasarruflarım’da kalır.",
   "savingsCenterLimitedBody": "Burada birkaç doğrulanmış teklif var. Eşleşmeyen kategoriler gizli kalır.",
   "placeVerifiedOffersTitle": "Buradaki doğrulanmış tasarruflar",
   "placeVerifiedOfferLabel": "Doğrulanmış teklif",
   "placeVerifiedOfferFreeLabel": "Ücretsiz / ikram",
   "moreCardTicketsSubQuiet": "Kayıtlı teklifler ve doğrulanmış bulgular",
-  "moreCardTicketsSubLimited": "Bu destinasyon için birkaç doğrulanmış teklif"
+  "moreCardTicketsSubLimited": "Bu destinasyon için birkaç doğrulanmış teklif",
+  "restaurantCollectionsTitle": "KOLEKSİYONLAR",
+  "restaurantCollectionRomantic": "Romantik yemek",
+  "restaurantCollectionLocalFavorites": "Yerel favoriler",
+  "restaurantCollectionFamily": "Aile yemeği",
+  "restaurantCollectionFineDining": "Üst düzey yemek",
+  "restaurantCollectionBudget": "Bütçe dostu yemek",
+  "restaurantCollectionDaypart": "Günün bu saati için",
+  "restaurantVerifiedClosed": "Kapanış doğrulandı — önerilmez",
+  "restaurantHoursUnverified": "Saatler bağımsız olarak doğrulanmadı",
+  "exploreSectionAttractions": "GEZİLECEK YERLER",
+  "exploreSectionHiddenGems": "GİZLİ İNCİLER",
+  "exploreSectionEntertainment": "EĞLENCE",
+  "exploreSectionOutdoor": "AÇIK HAVA",
+  "exploreSectionNightlife": "GECE HAYATI",
+  "exploreSectionDining": "YEMEK",
+  "exploreSectionDestination": "{cityName} KEŞİFLERİ",
+  "exploreSectionLiveIntel": "CANLI KEŞİF",
+  "savingsCenterExploreCta": "Bu destinasyonu keşfet",
+  "mapToolsTitle": "Harita araçları",
+  "mapIntelTitle": "Hava, katmanlar ve gün bilgisi",
+  "tripClosedVenueFlag": "Bu kayıtlı durak kalıcı olarak kapalı.",
+  "tripClosedVenueUnchanged": "Planınız değiştirilmedi. Değiştirmek isterseniz doğrulanmış bir alternatife bakın.",
+  "tripClosedVenueAlternative": "Alternatifi gör: {name}",
+  "weatherForecastHorizonNote": "Güvenilir tahmin yalnızca bugün ve yarını kapsar.",
+  "conciergeTripTools": "Seyahat araçları",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Ana sayfa",
+  "navExplore": "Keşfet",
+  "homeEyebrow": "SIRADAKİ DENEYİMİNİZ SİZİ BEKLİYOR",
+  "homeHeadline": "Olağanüstüyü keşfedin.",
+  "homeSubtitle": "{cityName} şehrini kendi tarzınızda yaşayın.",
+  "homeAskLuxora": "Luxora’ya sor",
+  "homeAskHint": "Nereye gitmek istersiniz?",
+  "homeDining": "Yemek",
+  "homeStays": "Konaklama",
+  "homeNearby": "Yakında",
+  "homeToday": "Bugün",
+  "homeHandpicked": "Sizin için seçildi",
+  "homeExceptionalDining": "Olağanüstü yemek",
+  "homeHiddenGems": "Gizli inciler",
+  "homeUpNext": "Sıradaki",
+  "homeOpenToday": "Bugünü aç",
+  "exploreKicker": "KEŞFET · {cityName}",
+  "exploreHeadline": "Önce hissi, sonra yeri bulun.",
+  "exploreOpenMap": "Haritayı aç",
+  "exploreOpenMapCity": "{cityName} haritasını aç",
+  "exploreShowLiveDiscovery": "Canlı keşfi göster",
+  "exploreHideLiveDiscovery": "Seçilmiş yerlere dön",
+  "homeMorningEyebrow": "BU SABAH",
+  "homeAfternoonEyebrow": "BUGÜN ÖĞLEDEN SONRA",
+  "homeEveningEyebrow": "BU AKŞAM",
+  "homeDaypartMorning": "sabah",
+  "homeDaypartAfternoon": "öğleden sonra",
+  "homeDaypartEvening": "akşam",
+  "homeRightNow": "ŞİMDİ",
+  "homeDaypartTitle": "{cityName} {daypart}",
+  "homeRightNowFallback": "Canlı hava ve doğrulanmış destinasyon bilgisi burada görünür.",
+  "homeRightNowWeather": "{weatherLine} · yalnızca doğrulanmış içerik",
+  "homeStayIntel": "Konaklama · otel zekâsı",
+  "homeNearbyIntel": "Yakında · harita ve yol tarifi",
+  "homeOpenMap": "Haritayı aç",
+  "homeResumeTrip": "{tripTitle} devam et",
+  "homeVerifiedSavings": "Doğrulanmış tasarruf",
+  "homeSavingsCount": "Bu destinasyon için {count} doğrulanmış teklif",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "Yeni konuşma",
+  "conciergeConversationHistory": "Konuşma geçmişi",
+  "conciergeClearConversation": "Konuşmayı temizle",
+  "conciergeClearConfirmTitle": "Bu konuşma temizlensin mi?",
+  "conciergeClearConfirmBody": "Yeni bir Concierge sohbeti başlar. Kayıtlı geziler, tercihler, favoriler ve kalan ücretsiz sorular aynı kalır.",
+  "conciergeClearConfirmAction": "Temizle",
+  "conciergeDeleteConversation": "Konuşmayı sil",
+  "conciergeStopSpeaking": "Konuşmayı durdur",
+  "conciergeMutePlayback": "Sesi kapat",
+  "conciergeUnmutePlayback": "Sesi aç",
+  "conciergeReplayResponse": "Yanıtı yeniden oynat",
+  "conciergeHistoryEmpty": "Henüz kayıtlı konuşma yok.",
+  "conciergeLandingMorning": "{destination} için günaydın.",
+  "conciergeLandingAfternoon": "{destination} için iyi günler.",
+  "conciergeLandingEvening": "{destination} için iyi akşamlar.",
+  "conciergeLandingNamed": "{name}, {greeting}",
+  "conciergeScreenTitle": "Concierge’iniz",
+  "conciergeAskDestination": "{destination} zamanınızı olağanüstü kılacak şey ne olurdu?",
+  "conciergeTapToSpeak": "Konuşmak için dokunun · Buradayım",
+  "conciergeInspirationEyebrow": "KÜÇÜK BİR İLHAM",
+  "conciergeInspirationDinner": "Akşam yemeği için harika bir yer bul",
+  "conciergeInspirationRomantic": "Romantik bir akşam planla",
+  "conciergeInspirationUnexpected": "Beklenmedik bir şey keşfet",
+  "conciergeTripToolsPreferences": "Gezi araçları ve tercihler",
+  "conciergeAskAnything": "Bana her şeyi sor…"
 }

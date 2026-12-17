@@ -354,15 +354,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get savingsCenterRefreshIssue => '刷新失败 — 显示上次已知优惠';
 
   @override
-  String get savingsCenterEmptyFilter =>
-      '这里暂时还没有为您验证通过的优惠。Luxora 正在认真检索官方网站与商家促销，寻找真实折扣——一经核实，就会出现在节省中。';
+  String get savingsCenterEmptyFilter => '已保存的优惠仍在“我的优惠”中。在继续核验真实折扣期间，可先探索目的地。';
 
   @override
-  String get savingsCenterEmptyTitle => '仍在寻找优惠';
+  String get savingsCenterEmptyTitle => '暂无已核验优惠';
 
   @override
-  String get savingsCenterQuietEmptyBody =>
-      'Luxora 仍在为该目的地核实真实折扣。已保存的优惠仍在“我的优惠”中——一旦有核实库存，浏览区会自动扩展。';
+  String get savingsCenterQuietEmptyBody => '该目的地暂无已核验优惠。已保存的优惠仍在“我的优惠”中。';
 
   @override
   String get savingsCenterLimitedBody => '这里有少量已核实优惠。没有匹配的分类会保持隐藏。';
@@ -862,8 +860,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get conciergeWelcome =>
-      '欢迎来到 Luxora，你的佛罗里达情绪智能旅伴。\n\n选择下方提示，或描述你希望这趟旅行带来的感觉。';
+  String get conciergeWelcome => '欢迎来到 Luxora。\n\n选择一个提示，或描述你希望这趟旅行带来的感受。';
 
   @override
   String get conciergeQuickPrompts => '快速提示';
@@ -887,8 +884,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get conciergeGreetingEvening => '晚上好。';
 
   @override
-  String get conciergeWelcomeWarm =>
-      '我来这里是为了按照您想要的感觉塑造佛罗里达——而不是一张景点清单。今天你想吃什么？';
+  String get conciergeWelcomeWarm => '告诉我你希望这趟旅行是什么感觉。我会围绕这种感觉安排这一天。';
 
   @override
   String get conciergeRefineStyle => '完善我的风格';
@@ -4667,12 +4663,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return '欢迎，$name——您高情商的佛罗里达伴侣。\n\n选择下面的提示，或描述您希望旅行营造的感觉。';
+    return '欢迎你，$name。\n\n选择一个提示，或描述你希望这趟旅行带来的感受。';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name，我来这里是为了按照您想要的感觉塑造佛罗里达，而不是一张景点清单。今天你想吃什么？';
+    return '$name，告诉我你希望这趟旅行是什么感觉。我会围绕这种感觉安排这一天。';
   }
 
   @override
@@ -4943,6 +4939,298 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboardNeedChoiceHint => '请至少选择一项后再继续。';
+
+  @override
+  String get navHome => '首页';
+
+  @override
+  String get navExplore => '探索';
+
+  @override
+  String get homeEyebrow => '下一段体验正在等你';
+
+  @override
+  String get homeHeadline => '发现非凡。';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return '按你的方式体验$cityName。';
+  }
+
+  @override
+  String get homeAskLuxora => '询问 Luxora';
+
+  @override
+  String get homeAskHint => '你想去哪里？';
+
+  @override
+  String get homeDining => '餐饮';
+
+  @override
+  String get homeStays => '住宿';
+
+  @override
+  String get homeNearby => '附近';
+
+  @override
+  String get homeToday => '今天';
+
+  @override
+  String get homeHandpicked => '为你精选';
+
+  @override
+  String get homeExceptionalDining => '出色餐饮';
+
+  @override
+  String get homeHiddenGems => '隐藏亮点';
+
+  @override
+  String get homeUpNext => '下一站';
+
+  @override
+  String get homeOpenToday => '打开今天';
+
+  @override
+  String exploreKicker(String cityName) {
+    return '探索 · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => '先找到感觉，再找到地方。';
+
+  @override
+  String get exploreOpenMap => '打开地图';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return '打开$cityName地图';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => '显示实时发现';
+
+  @override
+  String get exploreHideLiveDiscovery => '返回精选地点';
+
+  @override
+  String get homeMorningEyebrow => '今天上午';
+
+  @override
+  String get homeAfternoonEyebrow => '今天下午';
+
+  @override
+  String get homeEveningEyebrow => '今晚';
+
+  @override
+  String get homeDaypartMorning => '上午';
+
+  @override
+  String get homeDaypartAfternoon => '下午';
+
+  @override
+  String get homeDaypartEvening => '晚上';
+
+  @override
+  String get homeRightNow => '此刻';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return '你的$cityName$daypart';
+  }
+
+  @override
+  String get homeRightNowFallback => '实时天气与已核验的目的地情报会显示在这里。';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · 仅显示已核验内容';
+  }
+
+  @override
+  String get homeStayIntel => '住宿 · 酒店情报';
+
+  @override
+  String get homeNearbyIntel => '附近 · 地图与路线';
+
+  @override
+  String get homeOpenMap => '打开地图';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return '继续$tripTitle';
+  }
+
+  @override
+  String get homeVerifiedSavings => '已核验优惠';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '该目的地有 $count 条已核验优惠';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => '精选合集';
+
+  @override
+  String get restaurantCollectionRomantic => '浪漫用餐';
+
+  @override
+  String get restaurantCollectionLocalFavorites => '本地人气';
+
+  @override
+  String get restaurantCollectionFamily => '家庭用餐';
+
+  @override
+  String get restaurantCollectionFineDining => '高级餐饮';
+
+  @override
+  String get restaurantCollectionBudget => '经济用餐';
+
+  @override
+  String get restaurantCollectionDaypart => '适合此时段';
+
+  @override
+  String get restaurantVerifiedClosed => '已核实关闭 — 不推荐';
+
+  @override
+  String get restaurantHoursUnverified => '营业时间尚未独立核验';
+
+  @override
+  String get exploreSectionAttractions => '景点';
+
+  @override
+  String get exploreSectionHiddenGems => '隐藏亮点';
+
+  @override
+  String get exploreSectionEntertainment => '娱乐';
+
+  @override
+  String get exploreSectionOutdoor => '户外';
+
+  @override
+  String get exploreSectionNightlife => '夜生活';
+
+  @override
+  String get exploreSectionDining => '餐饮';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityName 发现';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => '实时发现';
+
+  @override
+  String get savingsCenterExploreCta => '探索此目的地';
+
+  @override
+  String get mapToolsTitle => '地图工具';
+
+  @override
+  String get mapIntelTitle => '天气、图层与当日信息';
+
+  @override
+  String get tripClosedVenueFlag => '此已保存站点已永久关闭。';
+
+  @override
+  String get tripClosedVenueUnchanged => '行程未被更改。如需替换，请查看已核验的替代选项。';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return '查看替代：$name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote => '可靠预报仅覆盖今天和明天。';
+
+  @override
+  String get conciergeTripTools => '行程工具';
+
+  @override
+  String get conciergeNewConversation => '新对话';
+
+  @override
+  String get conciergeConversationHistory => '对话记录';
+
+  @override
+  String get conciergeClearConversation => '清除对话';
+
+  @override
+  String get conciergeClearConfirmTitle => '清除这次对话？';
+
+  @override
+  String get conciergeClearConfirmBody => '这将开始新的礼宾对话。已保存的行程、偏好、收藏和剩余免费提问都会保留。';
+
+  @override
+  String get conciergeClearConfirmAction => '清除';
+
+  @override
+  String get conciergeDeleteConversation => '删除对话';
+
+  @override
+  String get conciergeStopSpeaking => '停止朗读';
+
+  @override
+  String get conciergeMutePlayback => '静音播放';
+
+  @override
+  String get conciergeUnmutePlayback => '取消静音';
+
+  @override
+  String get conciergeReplayResponse => '重播回复';
+
+  @override
+  String get conciergeHistoryEmpty => '还没有保存的对话。';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return '$destination，早上好。';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return '$destination，下午好。';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return '$destination，晚上好。';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name，$greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => '你的礼宾';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return '怎样才能让你在$destination的时光变得非凡？';
+  }
+
+  @override
+  String get conciergeTapToSpeak => '点按说话 · 我在这里';
+
+  @override
+  String get conciergeInspirationEyebrow => '一点灵感';
+
+  @override
+  String get conciergeInspirationDinner => '找一处美妙的晚餐地点';
+
+  @override
+  String get conciergeInspirationRomantic => '安排一个浪漫的夜晚';
+
+  @override
+  String get conciergeInspirationUnexpected => '发现一些意想不到的事物';
+
+  @override
+  String get conciergeTripToolsPreferences => '行程工具与偏好';
+
+  @override
+  String get conciergeAskAnything => '问我任何事…';
 }
 
 /// The translations for Chinese, using the Han script (`zh_Hant`).
@@ -5295,15 +5583,13 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get savingsCenterRefreshIssue => '重新整理失敗 — 顯示上次已知優惠';
 
   @override
-  String get savingsCenterEmptyFilter =>
-      '這裡暫時還沒有為您驗證通過的優惠。Luxora 正在認真檢索官方網站與商家促銷，尋找真實折扣——一經核實，就會出現在節省中。';
+  String get savingsCenterEmptyFilter => '已儲存的優惠仍在「我的優惠」中。在繼續核驗真實折扣期間，可先探索目的地。';
 
   @override
-  String get savingsCenterEmptyTitle => '仍在尋找優惠';
+  String get savingsCenterEmptyTitle => '尚無已核驗優惠';
 
   @override
-  String get savingsCenterQuietEmptyBody =>
-      'Luxora 仍在為此地點核實真實折扣。已儲存的優惠仍在「我的優惠」中——一旦有核實庫存，瀏覽區會自動擴展。';
+  String get savingsCenterQuietEmptyBody => '此目的地尚無已核驗優惠。已儲存的優惠仍在「我的優惠」中。';
 
   @override
   String get savingsCenterLimitedBody => '這裡有少量已核實優惠。沒有符合項目的分類會保持隱藏。';
@@ -5803,8 +6089,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   }
 
   @override
-  String get conciergeWelcome =>
-      '歡迎來到 Luxora，你的佛羅里達情緒智能旅伴。\n\n選擇下方提示，或描述你希望這趟旅行帶來的感覺。';
+  String get conciergeWelcome => '歡迎來到 Luxora。\n\n選擇一個提示，或描述你希望這趟旅行帶來的感受。';
 
   @override
   String get conciergeQuickPrompts => '快速提示';
@@ -5828,8 +6113,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get conciergeGreetingEvening => '晚上好。';
 
   @override
-  String get conciergeWelcomeWarm =>
-      '我來這裡是為了按照您想要的感覺塑造佛羅里達——而不是一張景點清單。今天你想吃什麼？';
+  String get conciergeWelcomeWarm => '告訴我你希望這趟旅行是什麼感覺。我會圍繞這種感覺安排這一天。';
 
   @override
   String get conciergeRefineStyle => '完善我的風格';
@@ -9607,12 +9891,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return '歡迎，$name——您高情商的佛羅里達伴侶。\n\n選擇下面的提示，或描述您希望旅行營造的感覺。';
+    return '歡迎你，$name。\n\n選擇一個提示，或描述你希望這趟旅行帶來的感受。';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name，我來這裡是為了按照您想要的感覺塑造佛羅里達，而不是一張景點清單。今天你想吃什麼？';
+    return '$name，告訴我你希望這趟旅行是什麼感覺。我會圍繞這種感覺安排這一天。';
   }
 
   @override
@@ -9883,4 +10167,296 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get onboardNeedChoiceHint => '請至少選擇一項後再繼續。';
+
+  @override
+  String get navHome => '首頁';
+
+  @override
+  String get navExplore => '探索';
+
+  @override
+  String get homeEyebrow => '下一段體驗正在等你';
+
+  @override
+  String get homeHeadline => '發現非凡。';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return '按你的方式體驗$cityName。';
+  }
+
+  @override
+  String get homeAskLuxora => '詢問 Luxora';
+
+  @override
+  String get homeAskHint => '你想去哪裡？';
+
+  @override
+  String get homeDining => '餐飲';
+
+  @override
+  String get homeStays => '住宿';
+
+  @override
+  String get homeNearby => '附近';
+
+  @override
+  String get homeToday => '今天';
+
+  @override
+  String get homeHandpicked => '為你精選';
+
+  @override
+  String get homeExceptionalDining => '出色餐飲';
+
+  @override
+  String get homeHiddenGems => '隱藏亮點';
+
+  @override
+  String get homeUpNext => '下一站';
+
+  @override
+  String get homeOpenToday => '打開今天';
+
+  @override
+  String exploreKicker(String cityName) {
+    return '探索 · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => '先找到感覺，再找到地方。';
+
+  @override
+  String get exploreOpenMap => '打開地圖';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return '打開$cityName地圖';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => '顯示即時發現';
+
+  @override
+  String get exploreHideLiveDiscovery => '返回精選地點';
+
+  @override
+  String get homeMorningEyebrow => '今天上午';
+
+  @override
+  String get homeAfternoonEyebrow => '今天下午';
+
+  @override
+  String get homeEveningEyebrow => '今晚';
+
+  @override
+  String get homeDaypartMorning => '上午';
+
+  @override
+  String get homeDaypartAfternoon => '下午';
+
+  @override
+  String get homeDaypartEvening => '晚上';
+
+  @override
+  String get homeRightNow => '此刻';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return '你的$cityName$daypart';
+  }
+
+  @override
+  String get homeRightNowFallback => '即時天氣與已核驗的目的地情報會顯示在這裡。';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · 僅顯示已核驗內容';
+  }
+
+  @override
+  String get homeStayIntel => '住宿 · 酒店情報';
+
+  @override
+  String get homeNearbyIntel => '附近 · 地圖與路線';
+
+  @override
+  String get homeOpenMap => '打開地圖';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return '繼續$tripTitle';
+  }
+
+  @override
+  String get homeVerifiedSavings => '已核驗優惠';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '此目的地有 $count 條已核驗優惠';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => '精選合集';
+
+  @override
+  String get restaurantCollectionRomantic => '浪漫用餐';
+
+  @override
+  String get restaurantCollectionLocalFavorites => '在地人氣';
+
+  @override
+  String get restaurantCollectionFamily => '家庭用餐';
+
+  @override
+  String get restaurantCollectionFineDining => '高級餐飲';
+
+  @override
+  String get restaurantCollectionBudget => '經濟用餐';
+
+  @override
+  String get restaurantCollectionDaypart => '適合此時段';
+
+  @override
+  String get restaurantVerifiedClosed => '已核實關閉 — 不推薦';
+
+  @override
+  String get restaurantHoursUnverified => '營業時間尚未獨立核驗';
+
+  @override
+  String get exploreSectionAttractions => '景點';
+
+  @override
+  String get exploreSectionHiddenGems => '隱藏亮點';
+
+  @override
+  String get exploreSectionEntertainment => '娛樂';
+
+  @override
+  String get exploreSectionOutdoor => '戶外';
+
+  @override
+  String get exploreSectionNightlife => '夜生活';
+
+  @override
+  String get exploreSectionDining => '餐飲';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityName 發現';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => '即時發現';
+
+  @override
+  String get savingsCenterExploreCta => '探索此目的地';
+
+  @override
+  String get mapToolsTitle => '地圖工具';
+
+  @override
+  String get mapIntelTitle => '天氣、圖層與當日資訊';
+
+  @override
+  String get tripClosedVenueFlag => '此已儲存站點已永久關閉。';
+
+  @override
+  String get tripClosedVenueUnchanged => '行程未被更改。如需替換，請查看已核驗的替代選項。';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return '查看替代：$name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote => '可靠預報僅涵蓋今天和明天。';
+
+  @override
+  String get conciergeTripTools => '行程工具';
+
+  @override
+  String get conciergeNewConversation => '新對話';
+
+  @override
+  String get conciergeConversationHistory => '對話紀錄';
+
+  @override
+  String get conciergeClearConversation => '清除對話';
+
+  @override
+  String get conciergeClearConfirmTitle => '清除這次對話？';
+
+  @override
+  String get conciergeClearConfirmBody => '這會開始新的禮賓對話。已儲存的行程、偏好、收藏和剩餘免費提問都會保留。';
+
+  @override
+  String get conciergeClearConfirmAction => '清除';
+
+  @override
+  String get conciergeDeleteConversation => '刪除對話';
+
+  @override
+  String get conciergeStopSpeaking => '停止朗讀';
+
+  @override
+  String get conciergeMutePlayback => '靜音播放';
+
+  @override
+  String get conciergeUnmutePlayback => '取消靜音';
+
+  @override
+  String get conciergeReplayResponse => '重播回覆';
+
+  @override
+  String get conciergeHistoryEmpty => '還沒有儲存的對話。';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return '$destination，早安。';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return '$destination，午安。';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return '$destination，晚安。';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name，$greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => '你的禮賓';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return '怎樣才能讓你在$destination的時光變得非凡？';
+  }
+
+  @override
+  String get conciergeTapToSpeak => '點按說話 · 我在這裡';
+
+  @override
+  String get conciergeInspirationEyebrow => '一點靈感';
+
+  @override
+  String get conciergeInspirationDinner => '找一處美妙的晚餐地點';
+
+  @override
+  String get conciergeInspirationRomantic => '安排一個浪漫的夜晚';
+
+  @override
+  String get conciergeInspirationUnexpected => '發現一些意想不到的事物';
+
+  @override
+  String get conciergeTripToolsPreferences => '行程工具與偏好';
+
+  @override
+  String get conciergeAskAnything => '問我任何事…';
 }

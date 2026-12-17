@@ -373,14 +373,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'Rien de vérifié pour vous ici pour le moment. Luxora cherche diligemment sur les sites officiels et les promotions des commerçants de vraies réductions — dès qu\'une offre est confirmée, elle apparaîtra dans Économies.';
+      'Les offres enregistrées restent dans Mes économies. Explorez la destination pendant que les réductions réelles sont encore vérifiées.';
 
   @override
-  String get savingsCenterEmptyTitle => 'Toujours à la chasse aux économies';
+  String get savingsCenterEmptyTitle => 'Pas encore d’offres vérifiées';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxora vérifie encore de vraies réductions pour cette destination. Vos offres enregistrées restent dans Mes économies — Parcourir s’étend automatiquement dès qu’un inventaire vérifié arrive.';
+      'Pas encore d’offres vérifiées pour cette destination. Les offres enregistrées restent dans Mes économies.';
 
   @override
   String get savingsCenterLimitedBody =>
@@ -911,7 +911,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get conciergeWelcome =>
-      'Bienvenue sur Luxora, votre compagnon floridien émotionnellement intelligent.\n\nChoisissez une suggestion ci-dessous ou décrivez l’émotion que vous voulez créer pendant votre voyage.';
+      'Bienvenue sur Luxora.\n\nChoisissez une suggestion, ou décrivez le sentiment que ce voyage doit créer.';
 
   @override
   String get conciergeQuickPrompts => 'Suggestions rapides';
@@ -937,7 +937,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get conciergeWelcomeWarm =>
-      'Je suis ici pour façonner la Floride en fonction de ce que vous souhaitez ressentir – et non d\'une liste de sites touristiques. De quoi as-tu envie aujourd’hui ?';
+      'Dites-moi comment vous voulez que ce voyage se sente. Je construirai la journée autour de cela.';
 
   @override
   String get conciergeRefineStyle => 'Affiner mon style';
@@ -4946,12 +4946,12 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return 'Bienvenue, $name, votre compagnon de Floride émotionnellement intelligent.\n\nChoisissez une invite ci-dessous ou décrivez le sentiment que vous souhaitez que votre voyage crée.';
+    return 'Bienvenue, $name.\n\nChoisissez une suggestion, ou décrivez le sentiment que ce voyage doit créer.';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name, je suis ici pour façonner la Floride en fonction de ce que vous souhaitez ressentir, et non d\'une liste de sites touristiques. De quoi as-tu envie aujourd’hui ?';
+    return '$name, dites-moi comment vous voulez que ce voyage se sente. Je construirai la journée autour de cela.';
   }
 
   @override
@@ -5238,4 +5238,306 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onboardNeedChoiceHint =>
       'Choisissez au moins une option pour continuer.';
+
+  @override
+  String get navHome => 'Accueil';
+
+  @override
+  String get navExplore => 'Explorer';
+
+  @override
+  String get homeEyebrow => 'VOTRE PROCHAINE EXPÉRIENCE VOUS ATTEND';
+
+  @override
+  String get homeHeadline => 'Découvrez l’extraordinaire.';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return 'Vivez $cityName à votre façon.';
+  }
+
+  @override
+  String get homeAskLuxora => 'Demander à Luxora';
+
+  @override
+  String get homeAskHint => 'Où aimeriez-vous aller ?';
+
+  @override
+  String get homeDining => 'Tables';
+
+  @override
+  String get homeStays => 'Séjours';
+
+  @override
+  String get homeNearby => 'À proximité';
+
+  @override
+  String get homeToday => 'Aujourd’hui';
+
+  @override
+  String get homeHandpicked => 'Sélectionné pour vous';
+
+  @override
+  String get homeExceptionalDining => 'Tables d’exception';
+
+  @override
+  String get homeHiddenGems => 'Trésors cachés';
+
+  @override
+  String get homeUpNext => 'À suivre';
+
+  @override
+  String get homeOpenToday => 'Ouvrir Aujourd’hui';
+
+  @override
+  String exploreKicker(String cityName) {
+    return 'EXPLORER · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => 'Trouvez l’émotion, puis le lieu.';
+
+  @override
+  String get exploreOpenMap => 'Ouvrir la carte';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return 'Ouvrir la carte de $cityName';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => 'Afficher la découverte en direct';
+
+  @override
+  String get exploreHideLiveDiscovery => 'Retour aux lieux sélectionnés';
+
+  @override
+  String get homeMorningEyebrow => 'CE MATIN';
+
+  @override
+  String get homeAfternoonEyebrow => 'CET APRÈS-MIDI';
+
+  @override
+  String get homeEveningEyebrow => 'CE SOIR';
+
+  @override
+  String get homeDaypartMorning => 'matin';
+
+  @override
+  String get homeDaypartAfternoon => 'après-midi';
+
+  @override
+  String get homeDaypartEvening => 'soir';
+
+  @override
+  String get homeRightNow => 'EN CE MOMENT';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return 'Votre $cityName $daypart';
+  }
+
+  @override
+  String get homeRightNowFallback =>
+      'La météo en direct et l’intelligence vérifiée de la destination apparaissent ici.';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · contenu vérifié uniquement';
+  }
+
+  @override
+  String get homeStayIntel => 'Séjour · intelligence hôtelière';
+
+  @override
+  String get homeNearbyIntel => 'À proximité · carte et itinéraire';
+
+  @override
+  String get homeOpenMap => 'Ouvrir la carte';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return 'Reprendre $tripTitle';
+  }
+
+  @override
+  String get homeVerifiedSavings => 'Économies vérifiées';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '$count offres vérifiées pour cette destination';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => 'COLLECTIONS';
+
+  @override
+  String get restaurantCollectionRomantic => 'Tables romantiques';
+
+  @override
+  String get restaurantCollectionLocalFavorites => 'Favoris locaux';
+
+  @override
+  String get restaurantCollectionFamily => 'Tables en famille';
+
+  @override
+  String get restaurantCollectionFineDining => 'Grande cuisine';
+
+  @override
+  String get restaurantCollectionBudget => 'Tables abordables';
+
+  @override
+  String get restaurantCollectionDaypart => 'Pour ce moment de la journée';
+
+  @override
+  String get restaurantVerifiedClosed => 'Fermeture vérifiée — non recommandé';
+
+  @override
+  String get restaurantHoursUnverified =>
+      'Horaires non vérifiés indépendamment';
+
+  @override
+  String get exploreSectionAttractions => 'ATTRACTIONS';
+
+  @override
+  String get exploreSectionHiddenGems => 'TRÉSORS CACHÉS';
+
+  @override
+  String get exploreSectionEntertainment => 'DIVERTISSEMENT';
+
+  @override
+  String get exploreSectionOutdoor => 'PLEIN AIR';
+
+  @override
+  String get exploreSectionNightlife => 'VIE NOCTURNE';
+
+  @override
+  String get exploreSectionDining => 'TABLES';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return 'DÉCOUVERTES $cityName';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => 'DÉCOUVERTE EN DIRECT';
+
+  @override
+  String get savingsCenterExploreCta => 'Explorer cette destination';
+
+  @override
+  String get mapToolsTitle => 'Outils de carte';
+
+  @override
+  String get mapIntelTitle => 'Météo, calques et infos du jour';
+
+  @override
+  String get tripClosedVenueFlag =>
+      'Cette étape enregistrée est définitivement fermée.';
+
+  @override
+  String get tripClosedVenueUnchanged =>
+      'Votre plan n’a pas été modifié. Consultez une alternative vérifiée si vous souhaitez la remplacer.';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return 'Voir l’alternative : $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote =>
+      'Les prévisions fiables couvrent uniquement aujourd’hui et demain.';
+
+  @override
+  String get conciergeTripTools => 'Outils du voyage';
+
+  @override
+  String get conciergeNewConversation => 'Nouvelle conversation';
+
+  @override
+  String get conciergeConversationHistory => 'Historique des conversations';
+
+  @override
+  String get conciergeClearConversation => 'Effacer la conversation';
+
+  @override
+  String get conciergeClearConfirmTitle => 'Effacer cette conversation ?';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      'Cela démarre un nouveau chat Concierge. Les voyages enregistrés, les préférences, les favoris et les questions gratuites restantes sont conservés.';
+
+  @override
+  String get conciergeClearConfirmAction => 'Effacer';
+
+  @override
+  String get conciergeDeleteConversation => 'Supprimer la conversation';
+
+  @override
+  String get conciergeStopSpeaking => 'Arrêter la lecture';
+
+  @override
+  String get conciergeMutePlayback => 'Couper la lecture';
+
+  @override
+  String get conciergeUnmutePlayback => 'Réactiver la lecture';
+
+  @override
+  String get conciergeReplayResponse => 'Réécouter la réponse';
+
+  @override
+  String get conciergeHistoryEmpty =>
+      'Aucune conversation enregistrée pour le moment.';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return 'Bonjour à $destination.';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return 'Bon après-midi à $destination.';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return 'Bonsoir à $destination.';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name, $greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => 'Votre Concierge';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return 'Qu’est-ce qui rendrait votre séjour à $destination extraordinaire ?';
+  }
+
+  @override
+  String get conciergeTapToSpeak =>
+      'Touchez pour parler · Je suis là pour vous';
+
+  @override
+  String get conciergeInspirationEyebrow => 'UN PEU D’INSPIRATION';
+
+  @override
+  String get conciergeInspirationDinner =>
+      'Trouver un endroit merveilleux pour dîner';
+
+  @override
+  String get conciergeInspirationRomantic => 'Préparer une soirée romantique';
+
+  @override
+  String get conciergeInspirationUnexpected =>
+      'Découvrir quelque chose d’inattendu';
+
+  @override
+  String get conciergeTripToolsPreferences => 'Outils et préférences du voyage';
+
+  @override
+  String get conciergeAskAnything => 'Demandez-moi n’importe quoi…';
 }

@@ -357,14 +357,14 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      'ここに表示できる確認済みのオファーはまだありません。Luxoraは公式サイトや店舗のプロモーションを丹念に調べ、本物の割引を探しています。確認でき次第、セービングに表示します。';
+      '保存した特典は「マイ節約」に残ります。実際の割引を確認している間に目的地を探索できます。';
 
   @override
-  String get savingsCenterEmptyTitle => 'お得情報を引き続き探しています';
+  String get savingsCenterEmptyTitle => '確認済みの特典はまだありません';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxoraはこの目的地の本物の割引をまだ確認中です。保存したお得情報は「マイお得」に残ります。確認済みの在庫が増えると、自動的に表示が広がります。';
+      'この目的地の確認済み特典はまだありません。保存した特典は「マイ節約」に残ります。';
 
   @override
   String get savingsCenterLimitedBody => '確認済みのお得情報がいくつかあります。該当なしのカテゴリは表示しません。';
@@ -870,8 +870,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get conciergeWelcome =>
-      'Luxora へようこそ – 感情的に知的なフロリダの仲間です。\n\n以下のプロンプトを選択するか、旅行で作りたい雰囲気を説明してください。';
+  String get conciergeWelcome => 'Luxoraへようこそ。\n\n提案を選ぶか、この旅で味わいたい気持ちを書いてください。';
 
   @override
   String get conciergeQuickPrompts => 'クイックプロンプト';
@@ -895,8 +894,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get conciergeGreetingEvening => 'こんばんは。';
 
   @override
-  String get conciergeWelcomeWarm =>
-      '私がここにいるのは、観光スポットのチェックリストではなく、あなたが感じたいようにフロリダを形作るためです。今日は何が食べたいですか？';
+  String get conciergeWelcomeWarm => 'この旅をどんな気持ちにしたいか教えてください。その感覚に合わせて一日を整えます。';
 
   @override
   String get conciergeRefineStyle => '自分のスタイルを洗練する';
@@ -4752,12 +4750,12 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return 'ようこそ、$name — 感情的に知的なフロリダの仲間です。\n\n以下のプロンプトを選択するか、旅行で作りたい雰囲気を説明してください。';
+    return 'ようこそ、$nameさん。\n\n提案を選ぶか、この旅で味わいたい気持ちを書いてください。';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name さん、私はフロリダをあなたがどう感じたいかを形作るためにここにいます。観光スポットのチェックリストではありません。今日は何が食べたいですか？';
+    return '$nameさん、この旅をどんな気持ちにしたいか教えてください。その感覚に合わせて一日を整えます。';
   }
 
   @override
@@ -5030,4 +5028,297 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get onboardNeedChoiceHint => '続けるには、少なくとも1つ選択してください。';
+
+  @override
+  String get navHome => 'ホーム';
+
+  @override
+  String get navExplore => '探索';
+
+  @override
+  String get homeEyebrow => '次の体験が待っています';
+
+  @override
+  String get homeHeadline => '非凡な体験を見つける。';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return '$cityNameを、あなたらしく。';
+  }
+
+  @override
+  String get homeAskLuxora => 'Luxoraに聞く';
+
+  @override
+  String get homeAskHint => 'どこへ行きたいですか？';
+
+  @override
+  String get homeDining => 'ダイニング';
+
+  @override
+  String get homeStays => '滞在';
+
+  @override
+  String get homeNearby => '周辺';
+
+  @override
+  String get homeToday => '今日';
+
+  @override
+  String get homeHandpicked => 'あなたへの厳選';
+
+  @override
+  String get homeExceptionalDining => '特別なダイニング';
+
+  @override
+  String get homeHiddenGems => '隠れた名所';
+
+  @override
+  String get homeUpNext => '次の予定';
+
+  @override
+  String get homeOpenToday => '今日を開く';
+
+  @override
+  String exploreKicker(String cityName) {
+    return '探索 · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => 'まず感覚を、それから場所を。';
+
+  @override
+  String get exploreOpenMap => '地図を開く';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return '$cityNameの地図を開く';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => 'ライブディスカバリーを表示';
+
+  @override
+  String get exploreHideLiveDiscovery => '厳選スポットに戻る';
+
+  @override
+  String get homeMorningEyebrow => '今朝';
+
+  @override
+  String get homeAfternoonEyebrow => '今日の午後';
+
+  @override
+  String get homeEveningEyebrow => '今夜';
+
+  @override
+  String get homeDaypartMorning => '朝';
+
+  @override
+  String get homeDaypartAfternoon => '午後';
+
+  @override
+  String get homeDaypartEvening => '夜';
+
+  @override
+  String get homeRightNow => 'いま';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return '$cityNameの$daypart';
+  }
+
+  @override
+  String get homeRightNowFallback => 'ライブ天気と確認済みの目的地情報がここに表示されます。';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · 確認済みコンテンツのみ';
+  }
+
+  @override
+  String get homeStayIntel => '滞在 · ホテルインテリジェンス';
+
+  @override
+  String get homeNearbyIntel => '周辺 · 地図と道順';
+
+  @override
+  String get homeOpenMap => '地図を開く';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return '$tripTitleを再開';
+  }
+
+  @override
+  String get homeVerifiedSavings => '確認済みの節約';
+
+  @override
+  String homeSavingsCount(int count) {
+    return 'この目的地の確認済み特典 $count件';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => 'コレクション';
+
+  @override
+  String get restaurantCollectionRomantic => 'ロマンティックダイニング';
+
+  @override
+  String get restaurantCollectionLocalFavorites => '地元の人気店';
+
+  @override
+  String get restaurantCollectionFamily => '家族向けダイニング';
+
+  @override
+  String get restaurantCollectionFineDining => 'ファインダイニング';
+
+  @override
+  String get restaurantCollectionBudget => '手頃な食事';
+
+  @override
+  String get restaurantCollectionDaypart => 'この時間帯向け';
+
+  @override
+  String get restaurantVerifiedClosed => '閉店を確認 — 推奨しません';
+
+  @override
+  String get restaurantHoursUnverified => '営業時間は独自に未確認';
+
+  @override
+  String get exploreSectionAttractions => '観光スポット';
+
+  @override
+  String get exploreSectionHiddenGems => '隠れた名所';
+
+  @override
+  String get exploreSectionEntertainment => 'エンターテインメント';
+
+  @override
+  String get exploreSectionOutdoor => 'アウトドア';
+
+  @override
+  String get exploreSectionNightlife => 'ナイトライフ';
+
+  @override
+  String get exploreSectionDining => 'ダイニング';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityNameの発見';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => 'ライブディスカバリー';
+
+  @override
+  String get savingsCenterExploreCta => 'この目的地を探索';
+
+  @override
+  String get mapToolsTitle => 'マップツール';
+
+  @override
+  String get mapIntelTitle => '天気、レイヤー、当日の情報';
+
+  @override
+  String get tripClosedVenueFlag => '保存済みのこの立ち寄り先は永久閉店しています。';
+
+  @override
+  String get tripClosedVenueUnchanged => 'プランは変更していません。差し替える場合は確認済みの代替をご覧ください。';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return '代替を見る: $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote => '信頼できる予報は今日と明日のみです。';
+
+  @override
+  String get conciergeTripTools => '旅のツール';
+
+  @override
+  String get conciergeNewConversation => '新しい会話';
+
+  @override
+  String get conciergeConversationHistory => '会話履歴';
+
+  @override
+  String get conciergeClearConversation => '会話をクリア';
+
+  @override
+  String get conciergeClearConfirmTitle => 'この会話をクリアしますか？';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      '新しいコンシェルジュの会話が始まります。保存した旅行、好み、お気に入り、残りの無料質問はそのまま残ります。';
+
+  @override
+  String get conciergeClearConfirmAction => 'クリア';
+
+  @override
+  String get conciergeDeleteConversation => '会話を削除';
+
+  @override
+  String get conciergeStopSpeaking => '読み上げを停止';
+
+  @override
+  String get conciergeMutePlayback => '再生をミュート';
+
+  @override
+  String get conciergeUnmutePlayback => 'ミュートを解除';
+
+  @override
+  String get conciergeReplayResponse => '返答を再生';
+
+  @override
+  String get conciergeHistoryEmpty => '保存された会話はまだありません。';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return '$destination、おはようございます。';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return '$destination、こんにちは。';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return '$destination、こんばんは。';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$nameさん、$greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => 'あなたのコンシェルジュ';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return '$destinationでの時間を特別にするなら、何がいいですか？';
+  }
+
+  @override
+  String get conciergeTapToSpeak => 'タップして話す · ここにいます';
+
+  @override
+  String get conciergeInspirationEyebrow => '少しのヒント';
+
+  @override
+  String get conciergeInspirationDinner => '素敵なディナーの場所を見つける';
+
+  @override
+  String get conciergeInspirationRomantic => 'ロマンチックな夜を計画する';
+
+  @override
+  String get conciergeInspirationUnexpected => '思いがけない発見をする';
+
+  @override
+  String get conciergeTripToolsPreferences => '旅のツールと好み';
+
+  @override
+  String get conciergeAskAnything => '何でも聞いてください…';
 }

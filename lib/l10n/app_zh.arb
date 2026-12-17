@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "语音礼宾服务即将推出 - 现在，只需轻按某个时刻或输入您想要的感受即可。",
   "conciergeVoiceSpeaking": "卢克索拉正在讲话……",
   "conciergeVoiceUnavailable": "此设备上无法使用语音。",
-  "conciergeWelcome": "欢迎来到 Luxora，你的佛罗里达情绪智能旅伴。\n\n选择下方提示，或描述你希望这趟旅行带来的感觉。",
-  "conciergeWelcomeNamed": "欢迎，{name}——您高情商的佛罗里达伴侣。\n\n选择下面的提示，或描述您希望旅行营造的感觉。",
+  "conciergeWelcome": "欢迎来到 Luxora。\n\n选择一个提示，或描述你希望这趟旅行带来的感受。",
+  "conciergeWelcomeNamed": "欢迎你，{name}。\n\n选择一个提示，或描述你希望这趟旅行带来的感受。",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "我来这里是为了按照您想要的感觉塑造佛罗里达——而不是一张景点清单。今天你想吃什么？",
-  "conciergeWelcomeWarmNamed": "{name}，我来这里是为了按照您想要的感觉塑造佛罗里达，而不是一张景点清单。今天你想吃什么？",
+  "conciergeWelcomeWarm": "告诉我你希望这趟旅行是什么感觉。我会围绕这种感觉安排这一天。",
+  "conciergeWelcomeWarmNamed": "{name}，告诉我你希望这趟旅行是什么感觉。我会围绕这种感觉安排这一天。",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "下拉刷新已验证优惠",
   "savingsCenterRefreshIssue": "刷新失败 — 显示上次已知优惠",
-  "savingsCenterEmptyFilter": "这里暂时还没有为您验证通过的优惠。Luxora 正在认真检索官方网站与商家促销，寻找真实折扣——一经核实，就会出现在节省中。",
+  "savingsCenterEmptyFilter": "已保存的优惠仍在“我的优惠”中。在继续核验真实折扣期间，可先探索目的地。",
   "savingsCenterPotentialConfirmed": "已保存优惠：{count} · 您确认节省：{amount}（与估算分开）",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "内部感觉",
   "detailVibeEmotionFirst": "情感优先",
   "detailDurationTypical": "75-120 分钟",
-  "savingsCenterEmptyTitle": "仍在寻找优惠",
-  "savingsCenterQuietEmptyBody": "Luxora 仍在为该目的地核实真实折扣。已保存的优惠仍在“我的优惠”中——一旦有核实库存，浏览区会自动扩展。",
+  "savingsCenterEmptyTitle": "暂无已核验优惠",
+  "savingsCenterQuietEmptyBody": "该目的地暂无已核验优惠。已保存的优惠仍在“我的优惠”中。",
   "savingsCenterLimitedBody": "这里有少量已核实优惠。没有匹配的分类会保持隐藏。",
   "placeVerifiedOffersTitle": "此处已核实优惠",
   "placeVerifiedOfferLabel": "已核实优惠",
   "placeVerifiedOfferFreeLabel": "免费 / 赠送",
   "moreCardTicketsSubQuiet": "已保存优惠与核实发现",
-  "moreCardTicketsSubLimited": "该目的地的少量已核实优惠"
+  "moreCardTicketsSubLimited": "该目的地的少量已核实优惠",
+  "restaurantCollectionsTitle": "精选合集",
+  "restaurantCollectionRomantic": "浪漫用餐",
+  "restaurantCollectionLocalFavorites": "本地人气",
+  "restaurantCollectionFamily": "家庭用餐",
+  "restaurantCollectionFineDining": "高级餐饮",
+  "restaurantCollectionBudget": "经济用餐",
+  "restaurantCollectionDaypart": "适合此时段",
+  "restaurantVerifiedClosed": "已核实关闭 — 不推荐",
+  "restaurantHoursUnverified": "营业时间尚未独立核验",
+  "exploreSectionAttractions": "景点",
+  "exploreSectionHiddenGems": "隐藏亮点",
+  "exploreSectionEntertainment": "娱乐",
+  "exploreSectionOutdoor": "户外",
+  "exploreSectionNightlife": "夜生活",
+  "exploreSectionDining": "餐饮",
+  "exploreSectionDestination": "{cityName} 发现",
+  "exploreSectionLiveIntel": "实时发现",
+  "savingsCenterExploreCta": "探索此目的地",
+  "mapToolsTitle": "地图工具",
+  "mapIntelTitle": "天气、图层与当日信息",
+  "tripClosedVenueFlag": "此已保存站点已永久关闭。",
+  "tripClosedVenueUnchanged": "行程未被更改。如需替换，请查看已核验的替代选项。",
+  "tripClosedVenueAlternative": "查看替代：{name}",
+  "weatherForecastHorizonNote": "可靠预报仅覆盖今天和明天。",
+  "conciergeTripTools": "行程工具",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "首页",
+  "navExplore": "探索",
+  "homeEyebrow": "下一段体验正在等你",
+  "homeHeadline": "发现非凡。",
+  "homeSubtitle": "按你的方式体验{cityName}。",
+  "homeAskLuxora": "询问 Luxora",
+  "homeAskHint": "你想去哪里？",
+  "homeDining": "餐饮",
+  "homeStays": "住宿",
+  "homeNearby": "附近",
+  "homeToday": "今天",
+  "homeHandpicked": "为你精选",
+  "homeExceptionalDining": "出色餐饮",
+  "homeHiddenGems": "隐藏亮点",
+  "homeUpNext": "下一站",
+  "homeOpenToday": "打开今天",
+  "exploreKicker": "探索 · {cityName}",
+  "exploreHeadline": "先找到感觉，再找到地方。",
+  "exploreOpenMap": "打开地图",
+  "exploreOpenMapCity": "打开{cityName}地图",
+  "exploreShowLiveDiscovery": "显示实时发现",
+  "exploreHideLiveDiscovery": "返回精选地点",
+  "homeMorningEyebrow": "今天上午",
+  "homeAfternoonEyebrow": "今天下午",
+  "homeEveningEyebrow": "今晚",
+  "homeDaypartMorning": "上午",
+  "homeDaypartAfternoon": "下午",
+  "homeDaypartEvening": "晚上",
+  "homeRightNow": "此刻",
+  "homeDaypartTitle": "你的{cityName}{daypart}",
+  "homeRightNowFallback": "实时天气与已核验的目的地情报会显示在这里。",
+  "homeRightNowWeather": "{weatherLine} · 仅显示已核验内容",
+  "homeStayIntel": "住宿 · 酒店情报",
+  "homeNearbyIntel": "附近 · 地图与路线",
+  "homeOpenMap": "打开地图",
+  "homeResumeTrip": "继续{tripTitle}",
+  "homeVerifiedSavings": "已核验优惠",
+  "homeSavingsCount": "该目的地有 {count} 条已核验优惠",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "新对话",
+  "conciergeConversationHistory": "对话记录",
+  "conciergeClearConversation": "清除对话",
+  "conciergeClearConfirmTitle": "清除这次对话？",
+  "conciergeClearConfirmBody": "这将开始新的礼宾对话。已保存的行程、偏好、收藏和剩余免费提问都会保留。",
+  "conciergeClearConfirmAction": "清除",
+  "conciergeDeleteConversation": "删除对话",
+  "conciergeStopSpeaking": "停止朗读",
+  "conciergeMutePlayback": "静音播放",
+  "conciergeUnmutePlayback": "取消静音",
+  "conciergeReplayResponse": "重播回复",
+  "conciergeHistoryEmpty": "还没有保存的对话。",
+  "conciergeLandingMorning": "{destination}，早上好。",
+  "conciergeLandingAfternoon": "{destination}，下午好。",
+  "conciergeLandingEvening": "{destination}，晚上好。",
+  "conciergeLandingNamed": "{name}，{greeting}",
+  "conciergeScreenTitle": "你的礼宾",
+  "conciergeAskDestination": "怎样才能让你在{destination}的时光变得非凡？",
+  "conciergeTapToSpeak": "点按说话 · 我在这里",
+  "conciergeInspirationEyebrow": "一点灵感",
+  "conciergeInspirationDinner": "找一处美妙的晚餐地点",
+  "conciergeInspirationRomantic": "安排一个浪漫的夜晚",
+  "conciergeInspirationUnexpected": "发现一些意想不到的事物",
+  "conciergeTripToolsPreferences": "行程工具与偏好",
+  "conciergeAskAnything": "问我任何事…"
 }

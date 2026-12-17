@@ -358,14 +358,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get savingsCenterEmptyFilter =>
-      '아직 여기에 표시할 검증된 혜택이 없습니다. Luxora는 공식 사이트와 판매자 프로모션을 꼼꼼히 살펴 실제 할인을 찾고 있으며, 확인되는 대로 세이빙에 표시됩니다.';
+      '저장한 혜택은 내 절약에 남아 있습니다. 실제 할인을 확인하는 동안 목적지를 둘러보세요.';
 
   @override
-  String get savingsCenterEmptyTitle => '절약 정보를 계속 찾는 중';
+  String get savingsCenterEmptyTitle => '아직 확인된 혜택이 없습니다';
 
   @override
   String get savingsCenterQuietEmptyBody =>
-      'Luxora가 이 목적지의 실제 할인을 아직 확인 중입니다. 저장된 혜택은 내 절약에 그대로 있으며, 확인된 재고가 생기면 둘러보기가 자동으로 확장됩니다.';
+      '이 목적지의 확인된 혜택이 아직 없습니다. 저장한 혜택은 내 절약에 남아 있습니다.';
 
   @override
   String get savingsCenterLimitedBody =>
@@ -874,7 +874,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeWelcome =>
-      '감성 지능이 뛰어난 플로리다의 동반자인 Luxora에 오신 것을 환영합니다.\n\n아래에서 프롬프트를 선택하거나 여행으로 만들고 싶은 느낌을 설명하세요.';
+      'Luxora에 오신 것을 환영합니다.\n\n제안을 고르거나, 이번 여행에서 느끼고 싶은 기분을 적어 주세요.';
 
   @override
   String get conciergeQuickPrompts => '빠른 프롬프트';
@@ -899,7 +899,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeWelcomeWarm =>
-      '저는 명소에 대한 체크리스트가 아니라 여러분이 느끼고 싶은 대로 플로리다를 형성하기 위해 왔습니다. 오늘 당신은 무엇을 갈망하고 있습니까?';
+      '이번 여행을 어떤 느낌으로 만들고 싶은지 알려 주세요. 그 기분에 맞춰 하루를 짜겠습니다.';
 
   @override
   String get conciergeRefineStyle => '내 스타일 다듬기';
@@ -4759,12 +4759,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String conciergeWelcomeNamed(String name) {
-    return '환영합니다, $name 님. 감정적으로 지능적인 플로리다의 동반자입니다.\n\n아래에서 프롬프트를 선택하거나 여행으로 만들고 싶은 느낌을 설명하세요.';
+    return '환영합니다, $name님.\n\n제안을 고르거나, 이번 여행에서 느끼고 싶은 기분을 적어 주세요.';
   }
 
   @override
   String conciergeWelcomeWarmNamed(String name) {
-    return '$name 님, 저는 관광지 체크리스트가 아니라 여러분이 원하는 느낌에 따라 플로리다를 형성하기 위해 왔습니다. 오늘 당신은 무엇을 갈망하고 있습니까?';
+    return '$name님, 이번 여행을 어떤 느낌으로 만들고 싶은지 알려 주세요. 그 기분에 맞춰 하루를 짜겠습니다.';
   }
 
   @override
@@ -5037,4 +5037,297 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboardNeedChoiceHint => '계속하려면 최소 한 가지를 선택해 주세요.';
+
+  @override
+  String get navHome => '홈';
+
+  @override
+  String get navExplore => '탐색';
+
+  @override
+  String get homeEyebrow => '다음 경험이 기다립니다';
+
+  @override
+  String get homeHeadline => '특별함을 발견하세요.';
+
+  @override
+  String homeSubtitle(String cityName) {
+    return '$cityName을 나만의 방식으로.';
+  }
+
+  @override
+  String get homeAskLuxora => 'Luxora에게 묻기';
+
+  @override
+  String get homeAskHint => '어디로 가고 싶으신가요?';
+
+  @override
+  String get homeDining => '다이닝';
+
+  @override
+  String get homeStays => '숙소';
+
+  @override
+  String get homeNearby => '주변';
+
+  @override
+  String get homeToday => '오늘';
+
+  @override
+  String get homeHandpicked => '맞춤 추천';
+
+  @override
+  String get homeExceptionalDining => '특별한 다이닝';
+
+  @override
+  String get homeHiddenGems => '숨은 명소';
+
+  @override
+  String get homeUpNext => '다음 일정';
+
+  @override
+  String get homeOpenToday => '오늘 열기';
+
+  @override
+  String exploreKicker(String cityName) {
+    return '탐색 · $cityName';
+  }
+
+  @override
+  String get exploreHeadline => '느낌을 먼저, 그다음 장소를.';
+
+  @override
+  String get exploreOpenMap => '지도 열기';
+
+  @override
+  String exploreOpenMapCity(String cityName) {
+    return '$cityName 지도 열기';
+  }
+
+  @override
+  String get exploreShowLiveDiscovery => '라이브 디스커버리 보기';
+
+  @override
+  String get exploreHideLiveDiscovery => '추천 장소로 돌아가기';
+
+  @override
+  String get homeMorningEyebrow => '오늘 아침';
+
+  @override
+  String get homeAfternoonEyebrow => '오늘 오후';
+
+  @override
+  String get homeEveningEyebrow => '오늘 밤';
+
+  @override
+  String get homeDaypartMorning => '아침';
+
+  @override
+  String get homeDaypartAfternoon => '오후';
+
+  @override
+  String get homeDaypartEvening => '저녁';
+
+  @override
+  String get homeRightNow => '지금';
+
+  @override
+  String homeDaypartTitle(String cityName, String daypart) {
+    return '$cityName $daypart';
+  }
+
+  @override
+  String get homeRightNowFallback => '실시간 날씨와 확인된 목적지 정보가 여기에 표시됩니다.';
+
+  @override
+  String homeRightNowWeather(String weatherLine) {
+    return '$weatherLine · 확인된 콘텐츠만';
+  }
+
+  @override
+  String get homeStayIntel => '숙소 · 호텔 인텔리전스';
+
+  @override
+  String get homeNearbyIntel => '주변 · 지도와 길찾기';
+
+  @override
+  String get homeOpenMap => '지도 열기';
+
+  @override
+  String homeResumeTrip(String tripTitle) {
+    return '$tripTitle 이어가기';
+  }
+
+  @override
+  String get homeVerifiedSavings => '확인된 절약';
+
+  @override
+  String homeSavingsCount(int count) {
+    return '이 목적지의 확인된 혜택 $count건';
+  }
+
+  @override
+  String get restaurantCollectionsTitle => '컬렉션';
+
+  @override
+  String get restaurantCollectionRomantic => '로맨틱 다이닝';
+
+  @override
+  String get restaurantCollectionLocalFavorites => '현지 인기 맛집';
+
+  @override
+  String get restaurantCollectionFamily => '가족 식사';
+
+  @override
+  String get restaurantCollectionFineDining => '파인 다이닝';
+
+  @override
+  String get restaurantCollectionBudget => '실속 식사';
+
+  @override
+  String get restaurantCollectionDaypart => '지금 시간대에 맞춰';
+
+  @override
+  String get restaurantVerifiedClosed => '폐업 확인 — 추천하지 않음';
+
+  @override
+  String get restaurantHoursUnverified => '영업시간이 독립적으로 확인되지 않음';
+
+  @override
+  String get exploreSectionAttractions => '명소';
+
+  @override
+  String get exploreSectionHiddenGems => '숨은 명소';
+
+  @override
+  String get exploreSectionEntertainment => '엔터테인먼트';
+
+  @override
+  String get exploreSectionOutdoor => '야외';
+
+  @override
+  String get exploreSectionNightlife => '나이트라이프';
+
+  @override
+  String get exploreSectionDining => '다이닝';
+
+  @override
+  String exploreSectionDestination(String cityName) {
+    return '$cityName 발견';
+  }
+
+  @override
+  String get exploreSectionLiveIntel => '라이브 디스커버리';
+
+  @override
+  String get savingsCenterExploreCta => '이 목적지 둘러보기';
+
+  @override
+  String get mapToolsTitle => '지도 도구';
+
+  @override
+  String get mapIntelTitle => '날씨, 레이어, 하루 정보';
+
+  @override
+  String get tripClosedVenueFlag => '저장된 이 경유지는 영구 폐업했습니다.';
+
+  @override
+  String get tripClosedVenueUnchanged => '일정은 변경되지 않았습니다. 바꾸려면 확인된 대안을 살펴보세요.';
+
+  @override
+  String tripClosedVenueAlternative(String name) {
+    return '대안 보기: $name';
+  }
+
+  @override
+  String get weatherForecastHorizonNote => '신뢰할 수 있는 예보는 오늘과 내일만 해당합니다.';
+
+  @override
+  String get conciergeTripTools => '여행 도구';
+
+  @override
+  String get conciergeNewConversation => '새 대화';
+
+  @override
+  String get conciergeConversationHistory => '대화 기록';
+
+  @override
+  String get conciergeClearConversation => '대화 지우기';
+
+  @override
+  String get conciergeClearConfirmTitle => '이 대화를 지울까요?';
+
+  @override
+  String get conciergeClearConfirmBody =>
+      '새 컨시어지 대화가 시작됩니다. 저장된 여행, 취향, 즐겨찾기, 남은 무료 질문은 그대로 유지됩니다.';
+
+  @override
+  String get conciergeClearConfirmAction => '지우기';
+
+  @override
+  String get conciergeDeleteConversation => '대화 삭제';
+
+  @override
+  String get conciergeStopSpeaking => '말하기 중지';
+
+  @override
+  String get conciergeMutePlayback => '재생 음소거';
+
+  @override
+  String get conciergeUnmutePlayback => '음소거 해제';
+
+  @override
+  String get conciergeReplayResponse => '답변 다시 듣기';
+
+  @override
+  String get conciergeHistoryEmpty => '저장된 대화가 아직 없습니다.';
+
+  @override
+  String conciergeLandingMorning(String destination) {
+    return '$destination에서 좋은 아침입니다.';
+  }
+
+  @override
+  String conciergeLandingAfternoon(String destination) {
+    return '$destination에서 좋은 오후입니다.';
+  }
+
+  @override
+  String conciergeLandingEvening(String destination) {
+    return '$destination에서 좋은 저녁입니다.';
+  }
+
+  @override
+  String conciergeLandingNamed(String name, String greeting) {
+    return '$name님, $greeting';
+  }
+
+  @override
+  String get conciergeScreenTitle => '나의 컨시어지';
+
+  @override
+  String conciergeAskDestination(String destination) {
+    return '$destination에서의 시간을 특별하게 만들려면 무엇이 필요할까요?';
+  }
+
+  @override
+  String get conciergeTapToSpeak => '탭하여 말하기 · 여기 있어요';
+
+  @override
+  String get conciergeInspirationEyebrow => '작은 영감';
+
+  @override
+  String get conciergeInspirationDinner => '근사한 저녁 식사 장소 찾기';
+
+  @override
+  String get conciergeInspirationRomantic => '로맨틱한 저녁 계획하기';
+
+  @override
+  String get conciergeInspirationUnexpected => '예상치 못한 발견하기';
+
+  @override
+  String get conciergeTripToolsPreferences => '여행 도구 및 취향';
+
+  @override
+  String get conciergeAskAnything => '무엇이든 물어보세요…';
 }

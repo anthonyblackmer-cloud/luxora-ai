@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "音声コンシェルジュが間もなく登場します。今のところは、瞬間をタップするか、感じたいことを入力してください。",
   "conciergeVoiceSpeaking": "ルクソラが話している…",
   "conciergeVoiceUnavailable": "このデバイスでは音声を利用できません。",
-  "conciergeWelcome": "Luxora へようこそ – 感情的に知的なフロリダの仲間です。\n\n以下のプロンプトを選択するか、旅行で作りたい雰囲気を説明してください。",
-  "conciergeWelcomeNamed": "ようこそ、{name} — 感情的に知的なフロリダの仲間です。\n\n以下のプロンプトを選択するか、旅行で作りたい雰囲気を説明してください。",
+  "conciergeWelcome": "Luxoraへようこそ。\n\n提案を選ぶか、この旅で味わいたい気持ちを書いてください。",
+  "conciergeWelcomeNamed": "ようこそ、{name}さん。\n\n提案を選ぶか、この旅で味わいたい気持ちを書いてください。",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "私がここにいるのは、観光スポットのチェックリストではなく、あなたが感じたいようにフロリダを形作るためです。今日は何が食べたいですか？",
-  "conciergeWelcomeWarmNamed": "{name} さん、私はフロリダをあなたがどう感じたいかを形作るためにここにいます。観光スポットのチェックリストではありません。今日は何が食べたいですか？",
+  "conciergeWelcomeWarm": "この旅をどんな気持ちにしたいか教えてください。その感覚に合わせて一日を整えます。",
+  "conciergeWelcomeWarmNamed": "{name}さん、この旅をどんな気持ちにしたいか教えてください。その感覚に合わせて一日を整えます。",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "プルしてライブ確認済みオファーを更新",
   "savingsCenterRefreshIssue": "更新の問題 — 最後に確認されたオファーを表示中",
-  "savingsCenterEmptyFilter": "ここに表示できる確認済みのオファーはまだありません。Luxoraは公式サイトや店舗のプロモーションを丹念に調べ、本物の割引を探しています。確認でき次第、セービングに表示します。",
+  "savingsCenterEmptyFilter": "保存した特典は「マイ節約」に残ります。実際の割引を確認している間に目的地を探索できます。",
   "savingsCenterPotentialConfirmed": "潜在的な節約オファー: {count} · 顧客確認済み: {amount} (見積もりとは別)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "インサイダー感",
   "detailVibeEmotionFirst": "感情優先",
   "detailDurationTypical": "75〜120分",
-  "savingsCenterEmptyTitle": "お得情報を引き続き探しています",
-  "savingsCenterQuietEmptyBody": "Luxoraはこの目的地の本物の割引をまだ確認中です。保存したお得情報は「マイお得」に残ります。確認済みの在庫が増えると、自動的に表示が広がります。",
+  "savingsCenterEmptyTitle": "確認済みの特典はまだありません",
+  "savingsCenterQuietEmptyBody": "この目的地の確認済み特典はまだありません。保存した特典は「マイ節約」に残ります。",
   "savingsCenterLimitedBody": "確認済みのお得情報がいくつかあります。該当なしのカテゴリは表示しません。",
   "placeVerifiedOffersTitle": "ここでの確認済みお得情報",
   "placeVerifiedOfferLabel": "確認済みオファー",
   "placeVerifiedOfferFreeLabel": "無料 / 特典",
   "moreCardTicketsSubQuiet": "保存済み＆確認済みのお得情報",
-  "moreCardTicketsSubLimited": "この目的地の確認済みお得情報（少数）"
+  "moreCardTicketsSubLimited": "この目的地の確認済みお得情報（少数）",
+  "restaurantCollectionsTitle": "コレクション",
+  "restaurantCollectionRomantic": "ロマンティックダイニング",
+  "restaurantCollectionLocalFavorites": "地元の人気店",
+  "restaurantCollectionFamily": "家族向けダイニング",
+  "restaurantCollectionFineDining": "ファインダイニング",
+  "restaurantCollectionBudget": "手頃な食事",
+  "restaurantCollectionDaypart": "この時間帯向け",
+  "restaurantVerifiedClosed": "閉店を確認 — 推奨しません",
+  "restaurantHoursUnverified": "営業時間は独自に未確認",
+  "exploreSectionAttractions": "観光スポット",
+  "exploreSectionHiddenGems": "隠れた名所",
+  "exploreSectionEntertainment": "エンターテインメント",
+  "exploreSectionOutdoor": "アウトドア",
+  "exploreSectionNightlife": "ナイトライフ",
+  "exploreSectionDining": "ダイニング",
+  "exploreSectionDestination": "{cityName}の発見",
+  "exploreSectionLiveIntel": "ライブディスカバリー",
+  "savingsCenterExploreCta": "この目的地を探索",
+  "mapToolsTitle": "マップツール",
+  "mapIntelTitle": "天気、レイヤー、当日の情報",
+  "tripClosedVenueFlag": "保存済みのこの立ち寄り先は永久閉店しています。",
+  "tripClosedVenueUnchanged": "プランは変更していません。差し替える場合は確認済みの代替をご覧ください。",
+  "tripClosedVenueAlternative": "代替を見る: {name}",
+  "weatherForecastHorizonNote": "信頼できる予報は今日と明日のみです。",
+  "conciergeTripTools": "旅のツール",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "ホーム",
+  "navExplore": "探索",
+  "homeEyebrow": "次の体験が待っています",
+  "homeHeadline": "非凡な体験を見つける。",
+  "homeSubtitle": "{cityName}を、あなたらしく。",
+  "homeAskLuxora": "Luxoraに聞く",
+  "homeAskHint": "どこへ行きたいですか？",
+  "homeDining": "ダイニング",
+  "homeStays": "滞在",
+  "homeNearby": "周辺",
+  "homeToday": "今日",
+  "homeHandpicked": "あなたへの厳選",
+  "homeExceptionalDining": "特別なダイニング",
+  "homeHiddenGems": "隠れた名所",
+  "homeUpNext": "次の予定",
+  "homeOpenToday": "今日を開く",
+  "exploreKicker": "探索 · {cityName}",
+  "exploreHeadline": "まず感覚を、それから場所を。",
+  "exploreOpenMap": "地図を開く",
+  "exploreOpenMapCity": "{cityName}の地図を開く",
+  "exploreShowLiveDiscovery": "ライブディスカバリーを表示",
+  "exploreHideLiveDiscovery": "厳選スポットに戻る",
+  "homeMorningEyebrow": "今朝",
+  "homeAfternoonEyebrow": "今日の午後",
+  "homeEveningEyebrow": "今夜",
+  "homeDaypartMorning": "朝",
+  "homeDaypartAfternoon": "午後",
+  "homeDaypartEvening": "夜",
+  "homeRightNow": "いま",
+  "homeDaypartTitle": "{cityName}の{daypart}",
+  "homeRightNowFallback": "ライブ天気と確認済みの目的地情報がここに表示されます。",
+  "homeRightNowWeather": "{weatherLine} · 確認済みコンテンツのみ",
+  "homeStayIntel": "滞在 · ホテルインテリジェンス",
+  "homeNearbyIntel": "周辺 · 地図と道順",
+  "homeOpenMap": "地図を開く",
+  "homeResumeTrip": "{tripTitle}を再開",
+  "homeVerifiedSavings": "確認済みの節約",
+  "homeSavingsCount": "この目的地の確認済み特典 {count}件",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "新しい会話",
+  "conciergeConversationHistory": "会話履歴",
+  "conciergeClearConversation": "会話をクリア",
+  "conciergeClearConfirmTitle": "この会話をクリアしますか？",
+  "conciergeClearConfirmBody": "新しいコンシェルジュの会話が始まります。保存した旅行、好み、お気に入り、残りの無料質問はそのまま残ります。",
+  "conciergeClearConfirmAction": "クリア",
+  "conciergeDeleteConversation": "会話を削除",
+  "conciergeStopSpeaking": "読み上げを停止",
+  "conciergeMutePlayback": "再生をミュート",
+  "conciergeUnmutePlayback": "ミュートを解除",
+  "conciergeReplayResponse": "返答を再生",
+  "conciergeHistoryEmpty": "保存された会話はまだありません。",
+  "conciergeLandingMorning": "{destination}、おはようございます。",
+  "conciergeLandingAfternoon": "{destination}、こんにちは。",
+  "conciergeLandingEvening": "{destination}、こんばんは。",
+  "conciergeLandingNamed": "{name}さん、{greeting}",
+  "conciergeScreenTitle": "あなたのコンシェルジュ",
+  "conciergeAskDestination": "{destination}での時間を特別にするなら、何がいいですか？",
+  "conciergeTapToSpeak": "タップして話す · ここにいます",
+  "conciergeInspirationEyebrow": "少しのヒント",
+  "conciergeInspirationDinner": "素敵なディナーの場所を見つける",
+  "conciergeInspirationRomantic": "ロマンチックな夜を計画する",
+  "conciergeInspirationUnexpected": "思いがけない発見をする",
+  "conciergeTripToolsPreferences": "旅のツールと好み",
+  "conciergeAskAnything": "何でも聞いてください…"
 }

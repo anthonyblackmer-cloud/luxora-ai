@@ -35,12 +35,11 @@ import 'package:luxora_ai/util/lux_snack_bar.dart';
 import 'package:luxora_ai/util/concierge_ai_user_message.dart';
 import 'package:luxora_ai/util/traveler_name.dart';
 import 'package:luxora_ai/models/ticket_deal.dart';
-import 'package:luxora_ai/widgets/glass_card.dart';
 import 'package:luxora_ai/widgets/concierge/concierge_offer_card.dart';
+import 'package:luxora_ai/widgets/concierge/concierge_voice_orb.dart';
 import 'package:luxora_ai/widgets/concierge/concierge_voice_settings_sheet.dart';
 import 'package:luxora_ai/widgets/trip_name_fields.dart';
 import 'package:luxora_ai/widgets/luxora_moment_chips.dart';
-import 'package:luxora_ai/widgets/freemium/freemium_concierge_banner.dart';
 import 'package:luxora_ai/widgets/settings/luxora_premium_sheet_shell.dart';
 
 typedef ConciergeBubble = ({
@@ -74,6 +73,9 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
   bool _voiceProcessing = false;
   bool _luxoraSpeaking = false;
   bool _ackPlaying = false;
+  bool _tripToolsExpanded = false;
+  bool _voiceMuted = false;
+  String? _recallText;
   int _conciergeRemaining = FreemiumLimits.freeConciergeMessages;
   int _requestGeneration = 0;
   String _voicePartial = '';
@@ -90,6 +92,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     super.initState();
     unawaited(_voice.initialize());
     unawaited(_refreshConciergeRemaining());
+    unawaited(_loadVoiceMute());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _load();
       if (!mounted) return;
@@ -102,6 +105,50 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     final remaining = await FreemiumService.conciergeMessagesRemaining();
     if (!mounted) return;
     setState(() => _conciergeRemaining = remaining);
+  }
+
+  Future<void> _loadVoiceMute() async {
+    final muted = await ConciergeConversationArchive.instance.voiceMuted();
+    if (!mounted) return;
+    setState(() => _voiceMuted = muted);
+  }
+
+  bool get _conversationActive =>
+      _messages.isNotEmpty || _isThinking || _voiceListening || _voiceProcessing;
+
+  String _selectedDestination() {
+    final fromProfile = _profile?.destination.trim() ?? '';
+    if (fromProfile.isNotEmpty) return fromProfile;
+    return CityPackRegistry.instance.active.cityName;
+  }
+
+  ConciergeVoiceOrbState get _voiceOrbState {
+    if (_voiceListening) return ConciergeVoiceOrbState.listening;
+    if (_voiceProcessing || _isThinking || _isResearching) {
+      return ConciergeVoiceOrbState.thinking;
+    }
+    if (_luxoraSpeaking) return ConciergeVoiceOrbState.speaking;
+    return ConciergeVoiceOrbState.idle;
+  }
+
+  void _persistCurrent() {
+    unawaited(
+      ConciergeConversationArchive.instance.saveCurrent(
+        messages: [
+          for (final message in _messages)
+            (user: message.user, text: message.text),
+        ],
+        apiHistory: List<ConciergeChatMessage>.from(_apiHistory),
+      ),
+    );
+  }
+
+  void _boundApiHistory() {
+    if (_apiHistory.length <= conciergeApiHistoryLimit) return;
+    final bounded = boundConciergeApiHistory(_apiHistory);
+    _apiHistory
+      ..clear()
+      ..addAll(bounded);
   }
 
   @override
@@ -302,27 +349,27 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     final profile = await TripProfileStorage().load();
     final prefs = await _memory.load();
     final lastVisit = await _memory.lastVisit();
+    final current = await ConciergeConversationArchive.instance.loadCurrent();
     if (!mounted) return;
     final l = AppLocalizations.of(context);
     final recall = _recallLine(l, profile, prefs, returning: lastVisit != null);
-    final firstName = TravelerNameDisplay.firstName(profile?.travelerName);
-    final welcome = firstName == null
-        ? l.conciergeWelcome
-        : l.conciergeWelcomeNamed(firstName);
     setState(() {
       _profile = profile;
       _tripFeel = profile?.tripFeel;
       _stylePrefs = prefs;
-      _messages.add((user: false, text: welcome, offers: null));
-      if (recall != null) {
-        _messages.add((user: false, text: recall, offers: null));
-      }
-      if (!ConciergeAiService.isConfigured) {
-        _messages.add((
-          user: false,
-          text: l.conciergeLocalTryPlanning,
-          offers: null,
-        ));
+      _recallText = recall;
+      _messages.clear();
+      _apiHistory.clear();
+      if (current != null && current.messages.isNotEmpty) {
+        for (final message in current.messages) {
+          _messages.add((user: message.user, text: message.text, offers: null));
+        }
+        _apiHistory.addAll(boundConciergeApiHistory(current.apiHistory));
+      } else if (!ConciergeAiService.isConfigured) {
+        _recallText = [
+          if (recall != null) recall,
+          l.conciergeLocalTryPlanning,
+        ].join('\n');
       }
     });
     unawaited(_memory.markVisited());
@@ -392,8 +439,13 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     _voicePartial = '';
   }
 
-  Future<void> _speakLuxora(String text, {required int requestId}) async {
+  Future<void> _speakLuxora(
+    String text, {
+    required int requestId,
+    bool force = false,
+  }) async {
     if (kIsWeb || !mounted) return;
+    if (_voiceMuted && !force) return;
     if (requestId != _requestGeneration) return;
     final locale = Localizations.localeOf(context).languageCode;
     await _awaitAckIfNeeded(requestId);
@@ -408,6 +460,24 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
         }
       },
     );
+  }
+
+  Future<void> _replayAssistant(String text) async {
+    await _cancelInFlightRequest(stopSpeech: true);
+    if (!mounted) return;
+    final requestId = _requestGeneration;
+    await _speakLuxora(text, requestId: requestId, force: true);
+  }
+
+  Future<void> _toggleVoiceMute() async {
+    final next = !_voiceMuted;
+    await ConciergeConversationArchive.instance.setVoiceMuted(next);
+    if (next) await _voice.stopSpeaking();
+    if (!mounted) return;
+    setState(() {
+      _voiceMuted = next;
+      if (next) _luxoraSpeaking = false;
+    });
   }
 
   Future<void> _interruptLuxoraSpeech() async {
@@ -509,6 +579,14 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     } finally {
       _voiceFinishing = false;
     }
+  }
+
+  void _onVoiceTap(AppLocalizations l) {
+    if (_voiceListening || _voiceStarting) {
+      _onVoicePointerRelease();
+      return;
+    }
+    _onVoicePointerDown(l);
   }
 
   void _onVoicePointerDown(AppLocalizations l) {
@@ -681,6 +759,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     }
 
     _apiHistory.add(ConciergeChatMessage(role: 'user', content: trimmed));
+    _boundApiHistory();
 
     try {
       final contextPayload = ConciergeContextBuilder.build(
@@ -698,6 +777,7 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
       final runtimeOffers = aiResult.offers;
       if (requestId != _requestGeneration) return;
       _apiHistory.add(ConciergeChatMessage(role: 'assistant', content: reply));
+      _boundApiHistory();
       if (!mounted) return;
       _progressAckTimer?.cancel();
       _followUpTimer?.cancel();
@@ -973,20 +1053,20 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     String summary = '',
     bool showSnackBar = true,
   }) async {
-    if (_messages.isEmpty && _apiHistory.isEmpty) return;
+    if (_messages.isEmpty && _apiHistory.isEmpty) {
+      await _resetConversationSurface();
+      return;
+    }
+    await _cancelInFlightRequest();
     await ConciergeConversationArchive.instance.archiveThread(
-      messages: List.from(_messages),
+      messages: [
+        for (final message in _messages)
+          (user: message.user, text: message.text),
+      ],
       apiHistory: List.from(_apiHistory),
       summary: summary,
     );
-    if (!mounted) return;
-    setState(() {
-      _messages
-        ..clear()
-        ..add((user: false, text: l.conciergeFreshThread, offers: null));
-      _apiHistory.clear();
-    });
-    _scrollToEnd();
+    await _resetConversationSurface();
     if (showSnackBar && mounted) {
       LuxSnackBar.show(
         context,
@@ -995,7 +1075,188 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     }
   }
 
+  Future<void> _resetConversationSurface() async {
+    await _cancelInFlightRequest();
+    await ConciergeConversationArchive.instance.saveCurrent(
+      messages: const [],
+      apiHistory: const [],
+    );
+    if (!mounted) return;
+    setState(() {
+      _messages.clear();
+      _apiHistory.clear();
+      _controller.clear();
+      _tripToolsExpanded = false;
+    });
+  }
+
+  Future<void> _startNewConversation(AppLocalizations l) async {
+    if (_messages.isEmpty && _apiHistory.isEmpty) {
+      await _resetConversationSurface();
+      return;
+    }
+    await _archiveAndStartFreshThread(l, showSnackBar: false);
+  }
+
+  Future<void> _confirmClearConversation(AppLocalizations l) async {
+    if (_messages.isEmpty && _apiHistory.isEmpty) return;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) {
+        return AlertDialog(
+          title: Text(l.conciergeClearConfirmTitle),
+          content: Text(l.conciergeClearConfirmBody),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(false),
+              child: Text(l.commonCancel),
+            ),
+            TextButton(
+              onPressed: () => Navigator.of(ctx).pop(true),
+              child: Text(l.conciergeClearConfirmAction),
+            ),
+          ],
+        );
+      },
+    );
+    if (confirmed != true || !mounted) return;
+    await _archiveAndStartFreshThread(l, showSnackBar: false);
+  }
+
+  Future<void> _resumeArchivedThread(
+    ConciergeArchivedThread thread,
+    AppLocalizations l,
+  ) async {
+    if (_messages.isNotEmpty || _apiHistory.isNotEmpty) {
+      await ConciergeConversationArchive.instance.archiveThread(
+        messages: [
+          for (final message in _messages)
+            (user: message.user, text: message.text),
+        ],
+        apiHistory: List.from(_apiHistory),
+      );
+    }
+    await _cancelInFlightRequest();
+    if (!mounted) return;
+    setState(() {
+      _messages
+        ..clear()
+        ..addAll([
+          for (final message in thread.messages)
+            (user: message.user, text: message.text, offers: null),
+        ]);
+      _apiHistory
+        ..clear()
+        ..addAll(boundConciergeApiHistory(thread.apiHistory));
+    });
+    _persistCurrent();
+    _scrollToEnd();
+  }
+
+  Future<void> _showConversationHistory(AppLocalizations l) async {
+    final t = luxThemeTokensOf(context);
+    var threads = await ConciergeConversationArchive.instance.loadArchived();
+    if (!mounted) return;
+    await showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: t.bgSecondary,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (ctx) {
+        return StatefulBuilder(
+          builder: (ctx, setSheetState) {
+            return SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 12, 16, 20),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: Text(
+                            l.conciergeConversationHistory,
+                            style: const TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: l.commonClose,
+                          onPressed: () => Navigator.of(ctx).pop(),
+                          icon: const Icon(Icons.close_rounded),
+                        ),
+                      ],
+                    ),
+                    if (threads.isEmpty)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 28),
+                        child: Text(
+                          l.conciergeHistoryEmpty,
+                          style: TextStyle(color: t.textMuted),
+                        ),
+                      )
+                    else
+                      ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxHeight: MediaQuery.sizeOf(ctx).height * 0.55,
+                        ),
+                        child: ListView.separated(
+                          shrinkWrap: true,
+                          itemCount: threads.length,
+                          separatorBuilder: (_, __) => const Divider(height: 1),
+                          itemBuilder: (context, index) {
+                            final thread = threads[index];
+                            final preview = thread.messages.isEmpty
+                                ? thread.summary
+                                : thread.messages.last.text;
+                            return ListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: Text(
+                                preview,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              subtitle: Text(
+                                _historyTimestamp(context, thread.archivedAt),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                              onTap: () async {
+                                Navigator.of(ctx).pop();
+                                await _resumeArchivedThread(thread, l);
+                              },
+                              trailing: IconButton(
+                                tooltip: l.conciergeDeleteConversation,
+                                icon: const Icon(Icons.delete_outline_rounded),
+                                onPressed: () async {
+                                  await ConciergeConversationArchive.instance
+                                      .deleteArchived(thread.id);
+                                  threads = await ConciergeConversationArchive
+                                      .instance
+                                      .loadArchived();
+                                  setSheetState(() {});
+                                },
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _scrollToEnd() {
+    _persistCurrent();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scrollController.hasClients) return;
       _scrollController.animateTo(
@@ -1006,19 +1267,16 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     });
   }
 
-  String _greeting(AppLocalizations l) {
+  String _landingGreeting(AppLocalizations l) {
     final hour = DateTime.now().hour;
-    if (hour < 12) return l.conciergeGreetingMorning;
-    if (hour < 18) return l.conciergeGreetingAfternoon;
-    return l.conciergeGreetingEvening;
-  }
-
-  String _welcomeWarmLine(AppLocalizations l) {
+    final greeting = hour < 12
+        ? l.conciergeGreetingMorning
+        : hour < 18
+            ? l.conciergeGreetingAfternoon
+            : l.conciergeGreetingEvening;
     final firstName = TravelerNameDisplay.firstName(_profile?.travelerName);
-    final warm = firstName == null
-        ? l.conciergeWelcomeWarm
-        : l.conciergeWelcomeWarmNamed(firstName);
-    return '${_greeting(l)} $warm';
+    if (firstName == null) return greeting;
+    return l.conciergeLandingNamed(firstName, greeting);
   }
 
   Future<void> _showStyleRefineSheet(AppLocalizations l) async {
@@ -1091,492 +1349,431 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     );
   }
 
+  String _historyTimestamp(BuildContext context, DateTime archivedAt) {
+    final local = archivedAt.toLocal();
+    final material = MaterialLocalizations.of(context);
+    final date = material.formatShortDate(local);
+    final time = material.formatTimeOfDay(TimeOfDay.fromDateTime(local));
+    return '$date · $time';
+  }
+
+  List<ConciergePromptChip> _relevantPrompts(AppLocalizations l) {
+    final destination = _selectedDestination();
+    return [
+      ConciergePromptChip(
+        l.conciergeInspirationDinner,
+        'Find somewhere wonderful for dinner in $destination — intimate, well reviewed, and easy to reach.',
+      ),
+      ConciergePromptChip(
+        l.conciergeInspirationRomantic,
+        'Plan a romantic evening in $destination with a beautiful table, a memorable view, and unhurried pacing.',
+      ),
+      ConciergePromptChip(
+        l.conciergeInspirationUnexpected,
+        'Discover something unexpected in $destination that most visitors miss.',
+      ),
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
     final t = luxThemeTokensOf(context);
-    final prompts = conciergePromptChipsL10n(l);
-    final primaryPrompts = [
-      prompts[0], // Romantic
-      prompts[1], // Wellness
-      prompts[2], // Family
-      prompts[6], // Adventure
-    ];
-    final activeStylePreview = _stylePrefs.take(5).toList();
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
+    final prompts = _relevantPrompts(l);
+    final showLanding = !_conversationActive;
 
     return SafeArea(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 10),
+        padding: EdgeInsets.fromLTRB(16, 10, 16, 8 + (kIsWeb ? keyboardInset : 0)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            FreemiumConciergeBanner(remaining: _conciergeRemaining),
-            Expanded(
-              child: GlassCard(
-                padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
-                child: ListView(
-                  controller: _scrollController,
-                  keyboardDismissBehavior:
-                      ScrollViewKeyboardDismissBehavior.onDrag,
-                  padding: const EdgeInsets.only(bottom: 8),
-                  children: [
-                    ..._buildIntroSection(
-                      l,
-                      t,
-                      primaryPrompts,
-                      activeStylePreview,
+            _buildHeader(l, t),
+            if (!FreemiumService.hasFullAccess() && _conciergeRemaining <= 0)
+              Padding(
+                padding: const EdgeInsets.only(top: 2, bottom: 2),
+                child: GestureDetector(
+                  onTap: _conciergeRemaining <= 0
+                      ? () => FreemiumService.promptUnlock(
+                            context,
+                            trigger: FreemiumUnlockTrigger.conciergeLimit,
+                          )
+                      : null,
+                  child: Text(
+                    _conciergeRemaining <= 0
+                        ? l.freemiumConciergeLimitReached
+                        : l.freemiumConciergeRemaining(_conciergeRemaining),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 11,
+                      color: t.textMuted.withValues(alpha: 0.7),
                     ),
-                    for (var i = 0; i < _messages.length; i++)
-                      _buildMessageBubble(context, t, _messages[i]),
-                    if (_isThinking)
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Container(
-                          margin: const EdgeInsets.only(bottom: 10),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 14,
-                            vertical: 10,
-                          ),
-                          decoration: BoxDecoration(
-                            color: t.panelFill,
-                            borderRadius: BorderRadius.circular(16),
-                            border: _isResearching
-                                ? Border.all(
-                                    color: t.accent.withValues(alpha: 0.28),
-                                  )
-                                : null,
-                          ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              if (_isResearching) ...[
-                                SizedBox(
-                                  width: 14,
-                                  height: 14,
-                                  child: CircularProgressIndicator(
-                                    strokeWidth: 2,
-                                    color: t.accent.withValues(alpha: 0.85),
-                                  ),
-                                ),
-                                const SizedBox(width: 10),
-                              ],
-                              Flexible(
-                                child: Text(
-                                  _isResearching
-                                      ? (_researchStatusLabel ??
-                                          ConciergeVoiceAcknowledgments
-                                              .statusLooking(
-                                            Localizations.localeOf(context)
-                                                .languageCode,
-                                          ))
-                                      : l.conciergeThinking,
-                                  style: TextStyle(
-                                    fontSize: 14,
-                                    fontStyle: FontStyle.italic,
-                                    color: t.textMuted,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                  ],
+                  ),
                 ),
               ),
+            Expanded(
+              child: showLanding
+                  ? _buildLanding(l, t, prompts)
+                  : _buildConversation(l, t),
             ),
+            if (showLanding) _buildTripTools(l, t),
             const SizedBox(height: 8),
-            TextField(
-              controller: _controller,
-              style: TextStyle(
-                color: t.textPrimary,
-                fontSize: 16,
-                fontWeight: FontWeight.w500,
-              ),
-              decoration: InputDecoration(
-                hintText: l.conciergeInputHint,
-                hintStyle: TextStyle(
-                  color: t.textMuted.withValues(alpha: 0.72),
-                  fontSize: 16,
-                ),
-                filled: true,
-                fillColor: t.panelFill,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(26),
-                  borderSide: BorderSide(
-                    color: t.accent.withValues(alpha: 0.2),
-                  ),
-                ),
-                enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(26),
-                  borderSide: BorderSide(
-                    color: t.accent.withValues(alpha: 0.22),
-                  ),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(26),
-                  borderSide: BorderSide(
-                    color: t.accent.withValues(alpha: 0.55),
-                    width: 1.2,
-                  ),
-                ),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    Icons.send_rounded,
-                    color: _isThinking
-                        ? t.textMuted.withValues(alpha: 0.4)
-                        : t.accent,
-                  ),
-                  onPressed:
-                      _isThinking ? null : () => _send(_controller.text),
-                ),
-              ),
-              onSubmitted: _isThinking ? null : _send,
-            ),
+            _buildComposer(l, t),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _buildIntroSection(
-    AppLocalizations l,
-    LuxThemeTokens t,
-    List<ConciergePromptChip> primaryPrompts,
-    List<String> activeStylePreview,
-  ) {
-    return [
-      Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  l.conciergeBrand,
-                  style: TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 3,
-                    color: t.accent.withValues(alpha: 0.85),
-                  ),
-                ),
-                Text(
-                  l.conciergeTitle,
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                if (_tripFeel != null && _tripFeel!.isNotEmpty) ...[
-                  const SizedBox(height: 4),
+  Widget _buildHeader(AppLocalizations l, LuxThemeTokens t) {
+    return Column(
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                   Text(
-                    l.conciergeTripFeel(_tripFeel!),
+                    l.conciergeBrand,
                     style: TextStyle(
-                      color: t.textMuted,
-                      fontSize: 13,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 2.4,
+                      color: t.accent,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    l.conciergeScreenTitle,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 26,
+                      height: 1.05,
+                      fontWeight: FontWeight.w700,
+                      color: t.textPrimary,
                     ),
                   ),
                 ],
-              ],
-            ),
-          ),
-        ],
-      ),
-      const SizedBox(height: 14),
-      Container(
-        width: double.infinity,
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        decoration: BoxDecoration(
-          color: t.panelFill,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: t.borderSubtle),
-        ),
-        child: Text(
-          _welcomeWarmLine(l),
-          style: TextStyle(
-            fontSize: 15,
-            height: 1.42,
-            color: t.textMuted.withValues(alpha: 0.96),
-          ),
-        ),
-      ),
-      if (_profile != null) ...[
-        const SizedBox(height: 14),
-        Text(
-          l.conciergeTripNameLabel,
-          style: TextStyle(
-            fontWeight: FontWeight.w700,
-            fontSize: 13,
-            color: t.textPrimary,
-          ),
-        ),
-        const SizedBox(height: 8),
-        TripNameFields(
-          profile: _profile!,
-          compact: true,
-          onChanged: (next) => unawaited(_updateTripName(next)),
-        ),
-      ],
-      const SizedBox(height: 14),
-      LuxoraMomentChips(onMomentSelected: _send),
-      const SizedBox(height: 12),
-      Row(
-        children: [
-          Expanded(
-            child: Listener(
-              behavior: HitTestBehavior.opaque,
-              onPointerDown: (_) => _onVoicePointerDown(l),
-              onPointerUp: (_) => _onVoicePointerRelease(),
-              onPointerCancel: (_) => _onVoicePointerRelease(),
-              child: AnimatedContainer(
-                duration: const Duration(milliseconds: 180),
-                padding: const EdgeInsets.symmetric(vertical: 10),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: (_voiceListening ||
-                          _voiceProcessing ||
-                          _luxoraSpeaking ||
-                          _isResearching)
-                      ? t.accent.withValues(alpha: 0.12)
-                      : null,
-                  border: Border.all(
-                    color: (_voiceListening ||
-                            _voiceProcessing ||
-                            _luxoraSpeaking ||
-                            _isResearching)
-                        ? t.accent.withValues(alpha: 0.55)
-                        : t.accent.withValues(alpha: 0.25),
-                  ),
-                ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (_voiceProcessing ||
-                            (_isResearching && !_voiceListening))
-                          SizedBox(
-                            width: 16,
-                            height: 16,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: t.accent.withValues(alpha: 0.9),
-                            ),
-                          )
-                        else
-                          Icon(
-                            _voiceListening
-                                ? Icons.graphic_eq_rounded
-                                : _luxoraSpeaking
-                                    ? Icons.volume_up_rounded
-                                    : Icons.mic_rounded,
-                            size: 18,
-                            color: t.accent.withValues(alpha: 0.9),
-                          ),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            _voiceProcessing
-                                ? l.conciergeVoiceProcessing
-                                : _voiceListening
-                                    ? l.conciergeVoiceListening
-                                    : _isResearching
-                                        ? (_researchStatusLabel ??
-                                            ConciergeVoiceAcknowledgments
-                                                .statusLooking(
-                                              Localizations.localeOf(context)
-                                                  .languageCode,
-                                            ))
-                                        : _luxoraSpeaking
-                                            ? l.conciergeVoiceSpeaking
-                                            : l.conciergeVoiceHold,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: t.textMuted,
-                            ),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ),
-                      ],
-                    ),
-                    if (_voiceListening && !_voiceProcessing) ...[
-                      const SizedBox(height: 4),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Text(
-                          _voicePartial.isEmpty
-                              ? l.conciergeVoiceRelease
-                              : _voicePartial,
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 12,
-                            height: 1.3,
-                            color: _voicePartial.isEmpty
-                                ? t.textMuted.withValues(alpha: 0.8)
-                                : t.textPrimary,
-                          ),
-                        ),
-                      ),
-                      if (_voicePartial.isNotEmpty) ...[
-                        const SizedBox(height: 6),
-                        TextButton(
-                          onPressed: _voiceFinishing
-                              ? null
-                              : () => unawaited(_finishVoiceInput()),
-                          child: Text(l.conciergeVoiceSend),
-                        ),
-                      ],
-                    ],
-                  ],
-                ),
               ),
             ),
-          ),
-          const SizedBox(width: 10),
-          IconButton(
-            tooltip: l.conciergeVoiceSettingsTitle,
-            onPressed: () => ConciergeVoiceSettingsSheet.show(context),
-            style: IconButton.styleFrom(
-              backgroundColor: t.panelFill,
-              foregroundColor: t.accent,
-              side: BorderSide(color: t.accent.withValues(alpha: 0.25)),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+            if (_luxoraSpeaking)
+              _HeaderIcon(
+                tooltip: l.conciergeStopSpeaking,
+                icon: Icons.stop_circle_outlined,
+                color: t.accent,
+                onPressed: () => unawaited(_interruptLuxoraSpeech()),
               ),
-            ),
-            icon: const Icon(Icons.record_voice_over_rounded),
-          ),
-        ],
-      ),
-      const SizedBox(height: 16),
-      Text(
-        l.conciergeQuickPrompts,
-        style: TextStyle(
-          fontSize: 11,
-          fontWeight: FontWeight.w700,
-          letterSpacing: 0.5,
-          color: t.textMuted.withValues(alpha: 0.9),
-        ),
-      ),
-      const SizedBox(height: 10),
-      SizedBox(
-        height: 122,
-        child: IgnorePointer(
-          ignoring: _isThinking,
-          child: Opacity(
-            opacity: _isThinking ? 0.45 : 1,
-            child: ListView.separated(
-              scrollDirection: Axis.horizontal,
-              itemCount: primaryPrompts.length,
-              separatorBuilder: (_, index) => const SizedBox(width: 10),
-              itemBuilder: (context, i) {
-                final chip = primaryPrompts[i];
-                return SizedBox(
-                  width: 176,
-                  child: Material(
-                    color: Colors.transparent,
-                    child: InkWell(
-                      onTap: () => _send(chip.prompt),
-                      borderRadius: BorderRadius.circular(16),
-                      child: Container(
-                        padding: const EdgeInsets.all(12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          gradient: LinearGradient(
-                            colors: [
-                              t.accent.withValues(alpha: 0.15),
-                              t.panelFill,
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          border: Border.all(
-                            color: t.accent.withValues(alpha: 0.35),
-                          ),
-                          boxShadow: [
-                            BoxShadow(
-                              color: t.accent.withValues(alpha: 0.07),
-                              blurRadius: 14,
-                            ),
-                          ],
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Icon(
-                              switch (i) {
-                                0 => Icons.favorite_rounded,
-                                1 => Icons.spa_rounded,
-                                2 => Icons.family_restroom_rounded,
-                                _ => Icons.explore_rounded,
-                              },
-                              color: t.accent.withValues(alpha: 0.95),
-                              size: 20,
-                            ),
-                            Text(
-                              chip.label,
-                              style: const TextStyle(
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                                height: 1.2,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
-            ),
-          ),
-        ),
-      ),
-      const SizedBox(height: 12),
-      OutlinedButton.icon(
-        onPressed: () => _showStyleRefineSheet(l),
-        icon: const Icon(Icons.tune_rounded, size: 18),
-        label: Text(l.conciergeRefineStyle),
-        style: OutlinedButton.styleFrom(
-          foregroundColor: t.textPrimary,
-          side: BorderSide(
-            color: LuxColors.gemAccent.withValues(alpha: 0.42),
-          ),
-          padding: const EdgeInsets.symmetric(vertical: 12),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-          ),
-          backgroundColor: t.panelFill,
-        ),
-      ),
-      if (activeStylePreview.isNotEmpty) ...[
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
-          children: [
-            for (final s in activeStylePreview)
-              InputChip(
-                label: Text(localizeStylePref(l, s)),
-                onDeleted: () => _removeStylePref(s),
-                labelStyle: const TextStyle(fontSize: 11),
-                deleteIcon: const Icon(Icons.close, size: 14),
-                backgroundColor: LuxColors.gemSurface.withValues(alpha: 0.86),
-                side: BorderSide(
-                  color: LuxColors.gemAccent.withValues(alpha: 0.35),
-                ),
+            if (_conversationActive || _voiceMuted)
+              _HeaderIcon(
+                tooltip: _voiceMuted
+                    ? l.conciergeUnmutePlayback
+                    : l.conciergeMutePlayback,
+                icon: _voiceMuted
+                    ? Icons.volume_off_rounded
+                    : Icons.volume_up_outlined,
+                color: t.accent,
+                onPressed: () => unawaited(_toggleVoiceMute()),
               ),
-            if (_stylePrefs.length > activeStylePreview.length)
-              Chip(
-                label: Text('+${_stylePrefs.length - activeStylePreview.length}'),
-                backgroundColor: t.panelFill,
+            _HeaderIcon(
+              tooltip: l.conciergeNewConversation,
+              icon: Icons.edit_outlined,
+              color: t.accent,
+              onPressed: () => unawaited(_startNewConversation(l)),
+            ),
+            _HeaderIcon(
+              tooltip: l.conciergeConversationHistory,
+              icon: Icons.history_rounded,
+              color: t.accent,
+              onPressed: () => unawaited(_showConversationHistory(l)),
+            ),
+            if (_conversationActive)
+              _HeaderIcon(
+                tooltip: l.conciergeClearConversation,
+                icon: Icons.delete_sweep_outlined,
+                color: t.accent,
+                onPressed: () => unawaited(_confirmClearConversation(l)),
               ),
           ],
         ),
+        const SizedBox(height: 10),
+        Divider(height: 1, color: t.borderSubtle.withValues(alpha: 0.7)),
       ],
-      const SizedBox(height: 16),
-    ];
+    );
+  }
+
+  Widget _buildLanding(
+    AppLocalizations l,
+    LuxThemeTokens t,
+    List<ConciergePromptChip> prompts,
+  ) {
+    final voiceLabel = _voiceProcessing
+        ? l.conciergeVoiceProcessing
+        : _voiceListening
+            ? l.conciergeVoiceListening
+            : _luxoraSpeaking
+                ? l.conciergeVoiceSpeaking
+                : l.conciergeTapToSpeak;
+    return ListView(
+      controller: _scrollController,
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      children: [
+        const SizedBox(height: 18),
+        Center(
+          child: ConciergeVoiceOrb(
+            state: _voiceOrbState,
+            onTap: () => _onVoiceTap(l),
+          ),
+        ),
+        const SizedBox(height: 18),
+        Text(
+          _landingGreeting(l),
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 22,
+            height: 1.2,
+            fontWeight: FontWeight.w600,
+            color: t.accent,
+          ),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          l.conciergeAskDestination(_selectedDestination()),
+          textAlign: TextAlign.center,
+          style: TextStyle(
+            fontSize: 16,
+            height: 1.35,
+            color: t.textPrimary,
+          ),
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _voiceListening && _voicePartial.isNotEmpty
+              ? _voicePartial
+              : voiceLabel,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 13, color: t.textMuted),
+        ),
+        const SizedBox(height: 22),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            l.conciergeInspirationEyebrow,
+            style: TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+              letterSpacing: 1.4,
+              color: t.textMuted,
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        for (var i = 0; i < prompts.length; i++) ...[
+          _InspirationRow(
+            icon: switch (i) {
+              0 => Icons.restaurant_outlined,
+              1 => Icons.local_florist_outlined,
+              _ => Icons.explore_outlined,
+            },
+            label: prompts[i].label,
+            accent: t.accent,
+            fill: const Color(0xFF17140F),
+            textColor: const Color(0xFFF6F1E8),
+            muted: t.textMuted,
+            onTap: _isThinking ? null : () => _send(prompts[i].prompt),
+          ),
+          const SizedBox(height: 8),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildConversation(AppLocalizations l, LuxThemeTokens t) {
+    return ListView(
+      controller: _scrollController,
+      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+      padding: const EdgeInsets.only(top: 8, bottom: 8),
+      children: [
+        if (_voiceListening || _voiceProcessing || _luxoraSpeaking)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(
+              children: [
+                ConciergeVoiceOrb(
+                  size: 42,
+                  state: _voiceOrbState,
+                  onTap: () => _onVoiceTap(l),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    _voiceProcessing
+                        ? l.conciergeVoiceProcessing
+                        : _voiceListening
+                            ? (_voicePartial.isEmpty
+                                ? l.conciergeVoiceListening
+                                : _voicePartial)
+                            : l.conciergeVoiceSpeaking,
+                    style: TextStyle(fontSize: 13, color: t.textMuted),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        for (final message in _messages) _buildMessageBubble(context, t, message),
+        if (_isThinking)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text(
+                _isResearching
+                    ? (_researchStatusLabel ??
+                        ConciergeVoiceAcknowledgments.statusLooking(
+                          Localizations.localeOf(context).languageCode,
+                        ))
+                    : l.conciergeThinking,
+                style: TextStyle(
+                  fontSize: 14,
+                  fontStyle: FontStyle.italic,
+                  color: t.textMuted,
+                ),
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _buildTripTools(AppLocalizations l, LuxThemeTokens t) {
+    return Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        trailing: const SizedBox.shrink(),
+        initiallyExpanded: _tripToolsExpanded,
+        onExpansionChanged: (open) => setState(() => _tripToolsExpanded = open),
+        title: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Icon(Icons.tune_rounded, size: 16, color: t.accent),
+            const SizedBox(width: 8),
+            Text(
+              l.conciergeTripToolsPreferences,
+              style: TextStyle(
+                fontWeight: FontWeight.w600,
+                fontSize: 14,
+                color: t.accent,
+              ),
+            ),
+          ],
+        ),
+        children: [
+          if (_profile != null) ...[
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Text(
+                l.conciergeTripNameLabel,
+                style: TextStyle(
+                  fontWeight: FontWeight.w700,
+                  fontSize: 13,
+                  color: t.textPrimary,
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            TripNameFields(
+              profile: _profile!,
+              compact: true,
+              onChanged: (next) => unawaited(_updateTripName(next)),
+            ),
+            const SizedBox(height: 8),
+          ],
+          if (_tripFeel != null && _tripFeel!.trim().isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                AppLocalizations.of(context).conciergeTripFeel(_tripFeel!.trim()),
+                style: TextStyle(fontSize: 13, color: t.textMuted),
+              ),
+            ),
+          if (_recallText != null && _recallText!.trim().isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Text(
+                _recallText!,
+                style: TextStyle(fontSize: 13, height: 1.35, color: t.textMuted),
+              ),
+            ),
+          LuxoraMomentChips(onMomentSelected: _send),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => _showStyleRefineSheet(l),
+              icon: const Icon(Icons.tune_rounded, size: 18),
+              label: Text(l.conciergeRefineStyle),
+            ),
+          ),
+          IconButton(
+            tooltip: l.conciergeVoiceSettingsTitle,
+            onPressed: () => ConciergeVoiceSettingsSheet.show(context),
+            icon: Icon(Icons.record_voice_over_rounded, color: t.accent),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildComposer(AppLocalizations l, LuxThemeTokens t) {
+    return TextField(
+      controller: _controller,
+      style: TextStyle(
+        color: t.textPrimary,
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+      ),
+      decoration: InputDecoration(
+        hintText: l.conciergeAskAnything,
+        hintStyle: TextStyle(
+          color: t.textMuted.withValues(alpha: 0.72),
+          fontSize: 16,
+        ),
+        filled: true,
+        fillColor: t.bg.withValues(alpha: 0.35),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+        prefixIcon: IconButton(
+          tooltip: l.conciergeTapToSpeak,
+          onPressed: () => _onVoiceTap(l),
+          icon: Icon(
+            _voiceListening ? Icons.graphic_eq_rounded : Icons.mic_none_rounded,
+            color: t.accent,
+          ),
+        ),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(28),
+          borderSide: BorderSide(color: t.accent.withValues(alpha: 0.45)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(28),
+          borderSide: BorderSide(color: t.accent.withValues(alpha: 0.45)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(28),
+          borderSide: BorderSide(color: t.accent.withValues(alpha: 0.8), width: 1.2),
+        ),
+        suffixIcon: IconButton(
+          icon: Icon(
+            Icons.send_outlined,
+            color: _isThinking ? t.textMuted.withValues(alpha: 0.4) : t.accent,
+          ),
+          onPressed: _isThinking ? null : () => _send(_controller.text),
+        ),
+      ),
+      onSubmitted: _isThinking ? null : _send,
+    );
   }
 
   Widget _buildMessageBubble(
@@ -1584,22 +1781,18 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
     LuxThemeTokens t,
     ConciergeBubble message,
   ) {
+    final l = AppLocalizations.of(context);
     final offers = message.offers ?? const <TicketDeal>[];
     return Align(
       alignment: message.user ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.symmetric(
-          horizontal: 14,
-          vertical: 10,
-        ),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         constraints: BoxConstraints(
           maxWidth: MediaQuery.sizeOf(context).width * 0.86,
         ),
         decoration: BoxDecoration(
-          color: message.user
-              ? t.accent.withValues(alpha: 0.18)
-              : t.panelFill,
+          color: message.user ? t.accent.withValues(alpha: 0.18) : t.panelFill,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Column(
@@ -1613,6 +1806,20 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                 color: message.user ? t.textPrimary : t.textMuted,
               ),
             ),
+            if (!message.user)
+              Align(
+                alignment: Alignment.centerRight,
+                child: IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: l.conciergeReplayResponse,
+                  onPressed: () => unawaited(_replayAssistant(message.text)),
+                  icon: Icon(
+                    Icons.replay_rounded,
+                    size: 16,
+                    color: t.textMuted,
+                  ),
+                ),
+              ),
             if (!message.user && offers.isNotEmpty)
               ...offers.take(4).map(
                     (deal) => ConciergeOfferCard(
@@ -1630,6 +1837,86 @@ class _ConciergeScreenState extends State<ConciergeScreen> {
                     ),
                   ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HeaderIcon extends StatelessWidget {
+  const _HeaderIcon({
+    required this.tooltip,
+    required this.icon,
+    required this.color,
+    required this.onPressed,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      visualDensity: VisualDensity.compact,
+      padding: EdgeInsets.zero,
+      constraints: const BoxConstraints.tightFor(width: 34, height: 34),
+      icon: Icon(icon, color: color, size: 22),
+    );
+  }
+}
+
+class _InspirationRow extends StatelessWidget {
+  const _InspirationRow({
+    required this.icon,
+    required this.label,
+    required this.accent,
+    required this.fill,
+    required this.textColor,
+    required this.muted,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final Color accent;
+  final Color fill;
+  final Color textColor;
+  final Color muted;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: fill.withValues(alpha: 0.72),
+      borderRadius: BorderRadius.circular(16),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(16),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+          child: Row(
+            children: [
+              Icon(icon, size: 18, color: accent),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w500,
+                    color: textColor,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right_rounded, color: muted),
+            ],
+          ),
         ),
       ),
     );

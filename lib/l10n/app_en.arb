@@ -159,9 +159,9 @@
   },
   "savingsCenterPullToRefresh": "Pull to refresh live verified offers",
   "savingsCenterRefreshIssue": "Refresh issue — showing last known offers",
-  "savingsCenterEmptyFilter": "Nothing verified for you here yet. Luxora is diligently searching official sites and merchant promotions for real discounts — as soon as something checks out, it will appear in Savings.",
-  "savingsCenterEmptyTitle": "Still hunting for savings",
-  "savingsCenterQuietEmptyBody": "Luxora is still verifying real discounts for this destination. Your saved offers stay in My Savings — Browse expands automatically when verified inventory arrives.",
+  "savingsCenterEmptyFilter": "Saved offers stay in My Savings. Explore the destination while verified discounts are still being checked.",
+  "savingsCenterEmptyTitle": "No verified offers yet",
+  "savingsCenterQuietEmptyBody": "No verified offers for this destination yet. Saved offers stay in My Savings.",
   "savingsCenterLimitedBody": "A few verified offers are available here. Categories without matches stay hidden so you only see what’s real.",
   "placeVerifiedOffersTitle": "Verified savings here",
   "placeVerifiedOfferLabel": "Verified offer",
@@ -442,7 +442,7 @@
       }
     }
   },
-  "conciergeWelcome": "Welcome to Luxora — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.",
+  "conciergeWelcome": "Welcome to Luxora.\n\nChoose a prompt, or describe the feeling you want this trip to create.",
   "conciergeQuickPrompts": "Quick prompts",
   "conciergeRemembering": "Remembering for this trip",
   "conciergeStyleMemory": "Style memory",
@@ -450,7 +450,7 @@
   "conciergeGreetingMorning": "Good morning.",
   "conciergeGreetingAfternoon": "Good afternoon.",
   "conciergeGreetingEvening": "Good evening.",
-  "conciergeWelcomeWarm": "I'm here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?",
+  "conciergeWelcomeWarm": "Tell me how you want this trip to feel. I will shape the day around that.",
   "conciergeRefineStyle": "Refine My Style",
   "conciergeRecallReturning": "Welcome back.",
   "conciergeRecallStyle": "I remember you like {prefs}.",
@@ -2576,7 +2576,7 @@
   "onboardTravelerNameSubtitle": "Your first name is enough — Luxora will use it when you chat.",
   "onboardTravelerNameLabel": "Your first name",
   "onboardTravelerNameHint": "e.g. Maria",
-  "conciergeWelcomeNamed": "Welcome, {name} — your emotionally intelligent Florida companion.\n\nChoose a prompt below, or describe the feeling you want your trip to create.",
+  "conciergeWelcomeNamed": "Welcome, {name}.\n\nChoose a prompt, or describe the feeling you want this trip to create.",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -2584,7 +2584,7 @@
       }
     }
   },
-  "conciergeWelcomeWarmNamed": "{name}, I'm here to shape Florida around how you want to feel — not a checklist of sights. What are you craving today?",
+  "conciergeWelcomeWarmNamed": "{name}, tell me how you want this trip to feel. I will shape the day around that.",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2830,5 +2830,197 @@
   "freemiumHeadlineFullItinerary": "Unlock your full vacation plan.",
   "freemiumLocalSecretsTitle": "Local secrets",
   "freemiumLocalSecretsSubtitle": "Insider timing, parking, and viewing spots locals guard.",
-  "onboardNeedChoiceHint": "You need to make at least one choice to move forward."
+  "onboardNeedChoiceHint": "You need to make at least one choice to move forward.",
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "homeEyebrow": "YOUR NEXT EXPERIENCE AWAITS",
+  "homeHeadline": "Discover extraordinary.",
+  "homeSubtitle": "Experience {cityName}, your way.",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "homeAskLuxora": "Ask Luxora",
+  "homeAskHint": "Where would you like to go?",
+  "homeDining": "Dining",
+  "homeStays": "Stays",
+  "homeNearby": "Nearby",
+  "homeToday": "Today",
+  "homeHandpicked": "Handpicked for you",
+  "homeExceptionalDining": "Exceptional dining",
+  "homeHiddenGems": "Hidden gems",
+  "homeUpNext": "Up next",
+  "homeOpenToday": "Open Today",
+  "exploreKicker": "EXPLORE · {cityName}",
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreHeadline": "Find the feeling, then the place.",
+  "exploreOpenMap": "Open map",
+  "exploreOpenMapCity": "Open {cityName} map",
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreShowLiveDiscovery": "Show live discovery",
+  "exploreHideLiveDiscovery": "Back to handpicked places",
+  "homeMorningEyebrow": "THIS MORNING",
+  "homeAfternoonEyebrow": "THIS AFTERNOON",
+  "homeEveningEyebrow": "TONIGHT",
+  "homeDaypartMorning": "morning",
+  "homeDaypartAfternoon": "afternoon",
+  "homeDaypartEvening": "evening",
+  "homeRightNow": "RIGHT NOW",
+  "homeDaypartTitle": "Your {cityName} {daypart}",
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "homeRightNowFallback": "Live weather and verified destination intelligence appear here.",
+  "homeRightNowWeather": "{weatherLine} · verified content only",
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "homeStayIntel": "Stay · hotel intelligence",
+  "homeNearbyIntel": "Nearby · map and directions",
+  "homeOpenMap": "Open map",
+  "homeResumeTrip": "Resume {tripTitle}",
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "homeVerifiedSavings": "Verified savings",
+  "homeSavingsCount": "{count} verified offers for this destination",
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "restaurantCollectionsTitle": "COLLECTIONS",
+  "restaurantCollectionRomantic": "Romantic dining",
+  "restaurantCollectionLocalFavorites": "Local favorites",
+  "restaurantCollectionFamily": "Family dining",
+  "restaurantCollectionFineDining": "Fine dining",
+  "restaurantCollectionBudget": "Budget dining",
+  "restaurantCollectionDaypart": "For this time of day",
+  "restaurantVerifiedClosed": "Verified closed — not recommended",
+  "restaurantHoursUnverified": "Hours not independently verified",
+  "exploreSectionAttractions": "ATTRACTIONS",
+  "exploreSectionHiddenGems": "HIDDEN GEMS",
+  "exploreSectionEntertainment": "ENTERTAINMENT",
+  "exploreSectionOutdoor": "OUTDOOR",
+  "exploreSectionNightlife": "NIGHTLIFE",
+  "exploreSectionDining": "DINING",
+  "exploreSectionDestination": "{cityName} DISCOVERIES",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "exploreSectionLiveIntel": "LIVE DISCOVERY",
+  "savingsCenterExploreCta": "Explore this destination",
+  "mapToolsTitle": "Map tools",
+  "mapIntelTitle": "Weather, layers, and day intel",
+  "tripClosedVenueFlag": "This saved stop is permanently closed.",
+  "tripClosedVenueUnchanged": "Your plan was not changed. Review a verified alternative if you want to replace it.",
+  "tripClosedVenueAlternative": "View alternative: {name}",
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "weatherForecastHorizonNote": "Reliable forecast covers today and tomorrow only.",
+  "conciergeTripTools": "Trip tools",
+  "conciergeNewConversation": "New Conversation",
+  "conciergeConversationHistory": "Conversation History",
+  "conciergeClearConversation": "Clear conversation",
+  "conciergeClearConfirmTitle": "Clear this conversation?",
+  "conciergeClearConfirmBody": "This starts a fresh Concierge chat. Saved trips, preferences, favorites, and remaining free questions stay as they are.",
+  "conciergeClearConfirmAction": "Clear",
+  "conciergeDeleteConversation": "Delete conversation",
+  "conciergeStopSpeaking": "Stop speaking",
+  "conciergeMutePlayback": "Mute playback",
+  "conciergeUnmutePlayback": "Unmute playback",
+  "conciergeReplayResponse": "Replay response",
+  "conciergeHistoryEmpty": "No saved conversations yet.",
+  "conciergeLandingMorning": "Good morning in {destination}.",
+  "@conciergeLandingMorning": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "conciergeLandingAfternoon": "Good afternoon in {destination}.",
+  "@conciergeLandingAfternoon": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "conciergeLandingEvening": "Good evening in {destination}.",
+  "@conciergeLandingEvening": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "conciergeLandingNamed": "{name}, {greeting}",
+  "@conciergeLandingNamed": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "greeting": {
+        "type": "String"
+      }
+    }
+  },
+  "conciergeScreenTitle": "Your Concierge",
+  "conciergeAskDestination": "What would make your time in {destination} extraordinary?",
+  "conciergeTapToSpeak": "Tap to speak · I'm here for you",
+  "conciergeInspirationEyebrow": "A LITTLE INSPIRATION",
+  "conciergeInspirationDinner": "Find somewhere wonderful for dinner",
+  "conciergeInspirationRomantic": "Plan a romantic evening",
+  "conciergeInspirationUnexpected": "Discover something unexpected",
+  "conciergeTripToolsPreferences": "Trip tools & preferences",
+  "conciergeAskAnything": "Ask me anything…",
+  "@conciergeAskDestination": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  }
 }

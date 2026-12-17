@@ -329,8 +329,8 @@
   "conciergeVoiceSoon": "Скоро появится голосовой консьерж — а пока коснитесь момента или введите, что вы хотите чувствовать.",
   "conciergeVoiceSpeaking": "Луксора говорит…",
   "conciergeVoiceUnavailable": "Голос недоступен на этом устройстве.",
-  "conciergeWelcome": "Добро пожаловать в Луксору — вашего эмоционально умного компаньона из Флориды.\n\nВыберите подсказку ниже или опишите ощущение, которое вы хотите, чтобы ваша поездка вызвала.",
-  "conciergeWelcomeNamed": "Добро пожаловать, {name} — ваш эмоционально умный компаньон из Флориды.\n\nВыберите подсказку ниже или опишите ощущение, которое вы хотите, чтобы ваша поездка вызвала.",
+  "conciergeWelcome": "Добро пожаловать в Luxora.\n\nВыберите подсказку или опишите ощущение, которое должна создать эта поездка.",
+  "conciergeWelcomeNamed": "Добро пожаловать, {name}.\n\nВыберите подсказку или опишите ощущение, которое должна создать эта поездка.",
   "@conciergeWelcomeNamed": {
     "placeholders": {
       "name": {
@@ -338,8 +338,8 @@
       }
     }
   },
-  "conciergeWelcomeWarm": "Я здесь для того, чтобы сформировать Флориду так, как вы хотите себя чувствовать, а не просто список достопримечательностей. Чего вы жаждете сегодня?",
-  "conciergeWelcomeWarmNamed": "{name}, я здесь для того, чтобы сформировать Флориду так, как вы хотите себя чувствовать, а не просто список достопримечательностей. Чего вы жаждете сегодня?",
+  "conciergeWelcomeWarm": "Расскажите, каким должно быть ощущение этой поездки. Я выстрою день вокруг него.",
+  "conciergeWelcomeWarmNamed": "{name}, расскажите, каким должно быть ощущение этой поездки. Я выстрою день вокруг него.",
   "@conciergeWelcomeWarmNamed": {
     "placeholders": {
       "name": {
@@ -2656,7 +2656,7 @@
   },
   "savingsCenterPullToRefresh": "Потяните, чтобы обновить актуальные проверенные предложения",
   "savingsCenterRefreshIssue": "Проблема с обновлением — показываются последние известные предложения",
-  "savingsCenterEmptyFilter": "Пока здесь нет проверенных предложений для вас. Luxora тщательно ищет на официальных сайтах и в акциях продавцов настоящие скидки — как только что-то подтвердится, оно появится в разделе «Экономия».",
+  "savingsCenterEmptyFilter": "Сохранённые предложения остаются в «Моя экономия». Изучайте направление, пока настоящие скидки ещё проверяются.",
   "savingsCenterPotentialConfirmed": "Потенциальные сэкономленные предложения: {count} · Подтверждено клиентами: {amount} (отдельно от оценок)",
   "@savingsCenterPotentialConfirmed": {
     "placeholders": {
@@ -2816,12 +2816,166 @@
   "detailVibeInsider": "Чувство инсайдера",
   "detailVibeEmotionFirst": "Эмоции на первом месте",
   "detailDurationTypical": "75–120 мин",
-  "savingsCenterEmptyTitle": "Всё ещё ищем выгоду",
-  "savingsCenterQuietEmptyBody": "Luxora ещё проверяет реальные скидки для этого направления. Сохранённые предложения остаются в «Моей экономии» — раздел «Обзор» расширится автоматически, когда появится проверенный инвентарь.",
+  "savingsCenterEmptyTitle": "Пока нет проверенных предложений",
+  "savingsCenterQuietEmptyBody": "Для этого направления пока нет проверенных предложений. Сохранённые предложения остаются в «Моя экономия».",
   "savingsCenterLimitedBody": "Здесь есть несколько проверенных предложений. Категории без совпадений скрыты.",
   "placeVerifiedOffersTitle": "Проверенная экономия здесь",
   "placeVerifiedOfferLabel": "Проверенное предложение",
   "placeVerifiedOfferFreeLabel": "Бесплатно / в подарок",
   "moreCardTicketsSubQuiet": "Сохранённые предложения и проверенные находки",
-  "moreCardTicketsSubLimited": "Несколько проверенных предложений для направления"
+  "moreCardTicketsSubLimited": "Несколько проверенных предложений для направления",
+  "restaurantCollectionsTitle": "ПОДБОРКИ",
+  "restaurantCollectionRomantic": "Романтический ужин",
+  "restaurantCollectionLocalFavorites": "Местные фавориты",
+  "restaurantCollectionFamily": "Семейный ужин",
+  "restaurantCollectionFineDining": "Высокая кухня",
+  "restaurantCollectionBudget": "Недорогая еда",
+  "restaurantCollectionDaypart": "На это время дня",
+  "restaurantVerifiedClosed": "Закрытие подтверждено — не рекомендуется",
+  "restaurantHoursUnverified": "Часы работы независимо не проверены",
+  "exploreSectionAttractions": "ДОСТОПРИМЕЧАТЕЛЬНОСТИ",
+  "exploreSectionHiddenGems": "СКРЫТЫЕ ЖЕМЧУЖИНЫ",
+  "exploreSectionEntertainment": "РАЗВЛЕЧЕНИЯ",
+  "exploreSectionOutdoor": "НА ПРИРОДЕ",
+  "exploreSectionNightlife": "НОЧНАЯ ЖИЗНЬ",
+  "exploreSectionDining": "ЕДА",
+  "exploreSectionDestination": "ОТКРЫТИЯ: {cityName}",
+  "exploreSectionLiveIntel": "ЖИВЫЕ НАХОДКИ",
+  "savingsCenterExploreCta": "Исследовать это направление",
+  "mapToolsTitle": "Инструменты карты",
+  "mapIntelTitle": "Погода, слои и сведения дня",
+  "tripClosedVenueFlag": "Эта сохранённая остановка закрыта навсегда.",
+  "tripClosedVenueUnchanged": "План не изменён. Если хотите заменить остановку, посмотрите проверенную альтернативу.",
+  "tripClosedVenueAlternative": "Смотреть альтернативу: {name}",
+  "weatherForecastHorizonNote": "Надёжный прогноз охватывает только сегодня и завтра.",
+  "conciergeTripTools": "Инструменты поездки",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "Главная",
+  "navExplore": "Обзор",
+  "homeEyebrow": "ВАШ СЛЕДУЮЩИЙ ОПЫТ ЖДЁТ",
+  "homeHeadline": "Откройте необычное.",
+  "homeSubtitle": "Почувствуйте {cityName} по-своему.",
+  "homeAskLuxora": "Спросить Luxora",
+  "homeAskHint": "Куда вы хотите отправиться?",
+  "homeDining": "Еда",
+  "homeStays": "Проживание",
+  "homeNearby": "Рядом",
+  "homeToday": "Сегодня",
+  "homeHandpicked": "Подобрано для вас",
+  "homeExceptionalDining": "Исключительная кухня",
+  "homeHiddenGems": "Скрытые жемчужины",
+  "homeUpNext": "Далее",
+  "homeOpenToday": "Открыть Сегодня",
+  "exploreKicker": "ОБЗОР · {cityName}",
+  "exploreHeadline": "Сначала ощущение, потом место.",
+  "exploreOpenMap": "Открыть карту",
+  "exploreOpenMapCity": "Открыть карту {cityName}",
+  "exploreShowLiveDiscovery": "Показать живые находки",
+  "exploreHideLiveDiscovery": "Назад к отобранным местам",
+  "homeMorningEyebrow": "ЭТИМ УТРОМ",
+  "homeAfternoonEyebrow": "ДНЁМ",
+  "homeEveningEyebrow": "СЕГОДНЯ ВЕЧЕРОМ",
+  "homeDaypartMorning": "утро",
+  "homeDaypartAfternoon": "день",
+  "homeDaypartEvening": "вечер",
+  "homeRightNow": "СЕЙЧАС",
+  "homeDaypartTitle": "Ваш {cityName}: {daypart}",
+  "homeRightNowFallback": "Здесь появляются живая погода и проверенные сведения о направлении.",
+  "homeRightNowWeather": "{weatherLine} · только проверенный контент",
+  "homeStayIntel": "Проживание · гостиничная аналитика",
+  "homeNearbyIntel": "Рядом · карта и маршрут",
+  "homeOpenMap": "Открыть карту",
+  "homeResumeTrip": "Продолжить {tripTitle}",
+  "homeVerifiedSavings": "Проверенная экономия",
+  "homeSavingsCount": "{count} проверенных предложений для этого направления",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "Новый разговор",
+  "conciergeConversationHistory": "История разговоров",
+  "conciergeClearConversation": "Очистить разговор",
+  "conciergeClearConfirmTitle": "Очистить этот разговор?",
+  "conciergeClearConfirmBody": "Начнётся новый чат консьержа. Сохранённые поездки, предпочтения, избранное и оставшиеся бесплатные вопросы не изменятся.",
+  "conciergeClearConfirmAction": "Очистить",
+  "conciergeDeleteConversation": "Удалить разговор",
+  "conciergeStopSpeaking": "Остановить речь",
+  "conciergeMutePlayback": "Отключить звук",
+  "conciergeUnmutePlayback": "Включить звук",
+  "conciergeReplayResponse": "Повторить ответ",
+  "conciergeHistoryEmpty": "Сохранённых разговоров пока нет.",
+  "conciergeLandingMorning": "Доброе утро в {destination}.",
+  "conciergeLandingAfternoon": "Добрый день в {destination}.",
+  "conciergeLandingEvening": "Добрый вечер в {destination}.",
+  "conciergeLandingNamed": "{name}, {greeting}",
+  "conciergeScreenTitle": "Ваш консьерж",
+  "conciergeAskDestination": "Что сделает ваше время в {destination} особенным?",
+  "conciergeTapToSpeak": "Нажмите, чтобы говорить · Я рядом",
+  "conciergeInspirationEyebrow": "НЕМНОГО ВДОХНОВЕНИЯ",
+  "conciergeInspirationDinner": "Найти чудесное место для ужина",
+  "conciergeInspirationRomantic": "Спланировать романтический вечер",
+  "conciergeInspirationUnexpected": "Открыть что-то неожиданное",
+  "conciergeTripToolsPreferences": "Инструменты и предпочтения поездки",
+  "conciergeAskAnything": "Спросите меня о чём угодно…"
 }

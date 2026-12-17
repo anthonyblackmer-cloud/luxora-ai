@@ -286,7 +286,10 @@ abstract final class ConciergeConversationalItineraryControl {
     }
 
     // Fallback: treat as restore/add of mentioned place.
-    final mentioned = ConciergeIntentPlaceMatcher.placesMentionedIn(trimmed, pool);
+    final mentioned = ConciergeIntentPlaceMatcher.placesMentionedIn(
+      trimmed,
+      _explicitMentionPool(pool),
+    );
     if (mentioned.isNotEmpty) {
       return _restore(
         plan: plan,
@@ -428,7 +431,10 @@ abstract final class ConciergeConversationalItineraryControl {
   }) async {
     final lower = message.toLowerCase();
     final mentioned =
-        ConciergeIntentPlaceMatcher.placesMentionedIn(message, pool);
+        ConciergeIntentPlaceMatcher.placesMentionedIn(
+          message,
+          _explicitMentionPool(pool),
+        );
     final idx = dayIndex.clamp(0, plan.days.length - 1);
     final day = plan.days[idx];
     final removeIds = mentioned.map((p) => p.id).toSet();
@@ -636,7 +642,10 @@ abstract final class ConciergeConversationalItineraryControl {
     required String editLabel,
   }) async {
     final mentioned =
-        ConciergeIntentPlaceMatcher.placesMentionedIn(message, pool);
+        ConciergeIntentPlaceMatcher.placesMentionedIn(
+          message,
+          _explicitMentionPool(pool),
+        );
     if (mentioned.isEmpty) {
       return const ItineraryEditResult(
         ok: false,
@@ -744,7 +753,10 @@ abstract final class ConciergeConversationalItineraryControl {
   }) async {
     LuxPlace? place = forcedPlace;
     final mentionedList =
-        ConciergeIntentPlaceMatcher.placesMentionedIn(message, pool);
+        ConciergeIntentPlaceMatcher.placesMentionedIn(
+          message,
+          _explicitMentionPool(pool),
+        );
     place ??= mentionedList.isEmpty ? null : mentionedList.first;
     if (place == null) {
       final memId =
@@ -752,7 +764,7 @@ abstract final class ConciergeConversationalItineraryControl {
       if (memId != null) place = PlacesRepository.instance.byId(memId);
     }
     // Fuzzy title match for common Orlando names in message
-    place ??= _fuzzyPoolMatch(message, pool);
+    place ??= _fuzzyPoolMatch(message, _explicitMentionPool(pool));
     if (place == null) {
       return const ItineraryEditResult(
         ok: false,
@@ -829,10 +841,13 @@ abstract final class ConciergeConversationalItineraryControl {
     required String editLabel,
   }) async {
     final mentioned =
-        ConciergeIntentPlaceMatcher.placesMentionedIn(message, pool);
+        ConciergeIntentPlaceMatcher.placesMentionedIn(
+          message,
+          _explicitMentionPool(pool),
+        );
     final replacement = mentioned.isNotEmpty
         ? mentioned.first
-        : _fuzzyPoolMatch(message, pool);
+        : _fuzzyPoolMatch(message, _explicitMentionPool(pool));
     if (replacement == null) {
       return const ItineraryEditResult(
         ok: false,
@@ -957,6 +972,19 @@ abstract final class ConciergeConversationalItineraryControl {
       prev = b;
     }
     return warnings;
+  }
+
+  /// Explicit customer edits may still name a closed venue already in a saved
+  /// plan. Automatic discovery pools stay closed-venue free.
+  static List<LuxPlace> _explicitMentionPool(List<LuxPlace> discoverable) {
+    final seen = {for (final place in discoverable) place.id};
+    return [
+      ...discoverable,
+      for (final place in PlacesRepository.instance.activePlaces)
+        if (seen.add(place.id) &&
+            CityPackRegistry.instance.placeBelongsToActivePack(place.cityPackId))
+          place,
+    ];
   }
 
   static LuxPlace? _fuzzyPoolMatch(String message, List<LuxPlace> pool) {

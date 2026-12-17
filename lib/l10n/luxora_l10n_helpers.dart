@@ -7,17 +7,26 @@ import 'package:luxora_ai/models/trip_occasion.dart';
 import 'package:luxora_ai/models/trip_profile.dart';
 
 /// Localized concierge quick-prompt chips (AI prompts stay English).
-List<ConciergePromptChip> conciergePromptChipsL10n(AppLocalizations l) {
+List<ConciergePromptChip> conciergePromptChipsL10n(
+  AppLocalizations l, {
+  String destination = '',
+  String cityId = '',
+}) {
   final base = conciergePromptChips;
+  final place = destination.trim().isEmpty ? 'this destination' : destination.trim();
+  String filled(String template) =>
+      template.replaceAll('{destination}', place);
   return [
-    ConciergePromptChip(l.conciergePromptRomantic, base[0].prompt),
-    ConciergePromptChip(l.conciergePromptWellness, base[1].prompt),
-    ConciergePromptChip(l.conciergePromptFamily, base[2].prompt),
-    ConciergePromptChip(l.conciergePromptHiddenLuxury, base[3].prompt),
-    ConciergePromptChip(l.conciergePromptFoodie, base[4].prompt),
-    ConciergePromptChip(l.conciergePromptSoftLuxury, base[5].prompt),
-    ConciergePromptChip(l.conciergePromptAdventure, base[6].prompt),
-    ConciergePromptChip(l.conciergePromptDisney, base[7].prompt),
+    ConciergePromptChip(l.conciergePromptRomantic, filled(base[0].prompt)),
+    ConciergePromptChip(l.conciergePromptWellness, filled(base[1].prompt)),
+    ConciergePromptChip(l.conciergePromptFamily, filled(base[2].prompt)),
+    ConciergePromptChip(l.conciergePromptHiddenLuxury, filled(base[3].prompt)),
+    ConciergePromptChip(l.conciergePromptFoodie, filled(base[4].prompt)),
+    ConciergePromptChip(l.conciergePromptSoftLuxury, filled(base[5].prompt)),
+    ConciergePromptChip(l.conciergePromptAdventure, filled(base[6].prompt)),
+    if (cityId.trim().toLowerCase() == 'orlando' ||
+        place.toLowerCase().contains('orlando'))
+      ConciergePromptChip(l.conciergePromptDisney, base[7].prompt),
   ];
 }
 

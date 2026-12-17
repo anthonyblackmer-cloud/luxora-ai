@@ -4,7 +4,7 @@
   "savingsCenterLiveUpdated": "即時優惠 · 更新於 {when} · {source}",
   "savingsCenterPullToRefresh": "下拉重新整理已驗證優惠",
   "savingsCenterRefreshIssue": "重新整理失敗 — 顯示上次已知優惠",
-  "savingsCenterEmptyFilter": "這裡暫時還沒有為您驗證通過的優惠。Luxora 正在認真檢索官方網站與商家促銷，尋找真實折扣——一經核實，就會出現在節省中。",
+  "savingsCenterEmptyFilter": "已儲存的優惠仍在「我的優惠」中。在繼續核驗真實折扣期間，可先探索目的地。",
   "savingsCenterPotentialConfirmed": "已儲存優惠：{count} · 您確認節省：{amount}（與估算分開）",
   "savingsCenterExpiringSoon": "即將到期",
   "savingsCenterExpiresSoon": "即將到期",
@@ -331,7 +331,7 @@
   "ticketItineraryMatchTitle": "行程優惠核對",
   "conciergeTitle": "禮賓",
   "conciergeTripFeel": "旅行氛圍：“{feel}”",
-  "conciergeWelcome": "歡迎來到 Luxora，你的佛羅里達情緒智能旅伴。\n\n選擇下方提示，或描述你希望這趟旅行帶來的感覺。",
+  "conciergeWelcome": "歡迎來到 Luxora。\n\n選擇一個提示，或描述你希望這趟旅行帶來的感受。",
   "conciergeQuickPrompts": "快速提示",
   "conciergeRemembering": "為本次旅行記住",
   "conciergeStyleMemory": "風格記憶",
@@ -339,7 +339,7 @@
   "conciergeGreetingMorning": "早上好。",
   "conciergeGreetingAfternoon": "下午好。",
   "conciergeGreetingEvening": "晚上好。",
-  "conciergeWelcomeWarm": "我來這裡是為了按照您想要的感覺塑造佛羅里達——而不是一張景點清單。今天你想吃什麼？",
+  "conciergeWelcomeWarm": "告訴我你希望這趟旅行是什麼感覺。我會圍繞這種感覺安排這一天。",
   "conciergeRefineStyle": "完善我的風格",
   "conciergeRecallReturning": "歡迎回來。",
   "conciergeRecallStyle": "我記得你喜歡{prefs}。",
@@ -1478,8 +1478,8 @@
   "onboardTravelerNameSubtitle": "您的名字就足夠了——Luxora 會在你們聊天時使用它。",
   "onboardTravelerNameLabel": "你的名字",
   "onboardTravelerNameHint": "例如瑪麗亞",
-  "conciergeWelcomeNamed": "歡迎，{name}——您高情商的佛羅里達伴侶。\n\n選擇下面的提示，或描述您希望旅行營造的感覺。",
-  "conciergeWelcomeWarmNamed": "{name}，我來這裡是為了按照您想要的感覺塑造佛羅里達，而不是一張景點清單。今天你想吃什麼？",
+  "conciergeWelcomeNamed": "歡迎你，{name}。\n\n選擇一個提示，或描述你希望這趟旅行帶來的感受。",
+  "conciergeWelcomeWarmNamed": "{name}，告訴我你希望這趟旅行是什麼感覺。我會圍繞這種感覺安排這一天。",
   "onboardWelcomeEyebrow": "LUXORA",
   "onboardWelcomeTitle": "你好，我是 Luxora。",
   "onboardWelcomeTagline": "你的私人旅行禮賓。",
@@ -1578,12 +1578,166 @@
   "detailVibeInsider": "內部感受",
   "detailVibeEmotionFirst": "情感優先",
   "detailDurationTypical": "75–120 分鐘",
-  "savingsCenterEmptyTitle": "仍在尋找優惠",
-  "savingsCenterQuietEmptyBody": "Luxora 仍在為此地點核實真實折扣。已儲存的優惠仍在「我的優惠」中——一旦有核實庫存，瀏覽區會自動擴展。",
+  "savingsCenterEmptyTitle": "尚無已核驗優惠",
+  "savingsCenterQuietEmptyBody": "此目的地尚無已核驗優惠。已儲存的優惠仍在「我的優惠」中。",
   "savingsCenterLimitedBody": "這裡有少量已核實優惠。沒有符合項目的分類會保持隱藏。",
   "placeVerifiedOffersTitle": "此處已核實優惠",
   "placeVerifiedOfferLabel": "已核實優惠",
   "placeVerifiedOfferFreeLabel": "免費 / 贈送",
   "moreCardTicketsSubQuiet": "已儲存優惠與核實發現",
-  "moreCardTicketsSubLimited": "此地點的少量已核實優惠"
+  "moreCardTicketsSubLimited": "此地點的少量已核實優惠",
+  "restaurantCollectionsTitle": "精選合集",
+  "restaurantCollectionRomantic": "浪漫用餐",
+  "restaurantCollectionLocalFavorites": "在地人氣",
+  "restaurantCollectionFamily": "家庭用餐",
+  "restaurantCollectionFineDining": "高級餐飲",
+  "restaurantCollectionBudget": "經濟用餐",
+  "restaurantCollectionDaypart": "適合此時段",
+  "restaurantVerifiedClosed": "已核實關閉 — 不推薦",
+  "restaurantHoursUnverified": "營業時間尚未獨立核驗",
+  "exploreSectionAttractions": "景點",
+  "exploreSectionHiddenGems": "隱藏亮點",
+  "exploreSectionEntertainment": "娛樂",
+  "exploreSectionOutdoor": "戶外",
+  "exploreSectionNightlife": "夜生活",
+  "exploreSectionDining": "餐飲",
+  "exploreSectionDestination": "{cityName} 發現",
+  "exploreSectionLiveIntel": "即時發現",
+  "savingsCenterExploreCta": "探索此目的地",
+  "mapToolsTitle": "地圖工具",
+  "mapIntelTitle": "天氣、圖層與當日資訊",
+  "tripClosedVenueFlag": "此已儲存站點已永久關閉。",
+  "tripClosedVenueUnchanged": "行程未被更改。如需替換，請查看已核驗的替代選項。",
+  "tripClosedVenueAlternative": "查看替代：{name}",
+  "weatherForecastHorizonNote": "可靠預報僅涵蓋今天和明天。",
+  "conciergeTripTools": "行程工具",
+  "@exploreSectionDestination": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@tripClosedVenueAlternative": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "navHome": "首頁",
+  "navExplore": "探索",
+  "homeEyebrow": "下一段體驗正在等你",
+  "homeHeadline": "發現非凡。",
+  "homeSubtitle": "按你的方式體驗{cityName}。",
+  "homeAskLuxora": "詢問 Luxora",
+  "homeAskHint": "你想去哪裡？",
+  "homeDining": "餐飲",
+  "homeStays": "住宿",
+  "homeNearby": "附近",
+  "homeToday": "今天",
+  "homeHandpicked": "為你精選",
+  "homeExceptionalDining": "出色餐飲",
+  "homeHiddenGems": "隱藏亮點",
+  "homeUpNext": "下一站",
+  "homeOpenToday": "打開今天",
+  "exploreKicker": "探索 · {cityName}",
+  "exploreHeadline": "先找到感覺，再找到地方。",
+  "exploreOpenMap": "打開地圖",
+  "exploreOpenMapCity": "打開{cityName}地圖",
+  "exploreShowLiveDiscovery": "顯示即時發現",
+  "exploreHideLiveDiscovery": "返回精選地點",
+  "homeMorningEyebrow": "今天上午",
+  "homeAfternoonEyebrow": "今天下午",
+  "homeEveningEyebrow": "今晚",
+  "homeDaypartMorning": "上午",
+  "homeDaypartAfternoon": "下午",
+  "homeDaypartEvening": "晚上",
+  "homeRightNow": "此刻",
+  "homeDaypartTitle": "你的{cityName}{daypart}",
+  "homeRightNowFallback": "即時天氣與已核驗的目的地情報會顯示在這裡。",
+  "homeRightNowWeather": "{weatherLine} · 僅顯示已核驗內容",
+  "homeStayIntel": "住宿 · 酒店情報",
+  "homeNearbyIntel": "附近 · 地圖與路線",
+  "homeOpenMap": "打開地圖",
+  "homeResumeTrip": "繼續{tripTitle}",
+  "homeVerifiedSavings": "已核驗優惠",
+  "homeSavingsCount": "此目的地有 {count} 條已核驗優惠",
+  "@homeSubtitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreKicker": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@exploreOpenMapCity": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeDaypartTitle": {
+    "placeholders": {
+      "cityName": {
+        "type": "String"
+      },
+      "daypart": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeRightNowWeather": {
+    "placeholders": {
+      "weatherLine": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeResumeTrip": {
+    "placeholders": {
+      "tripTitle": {
+        "type": "String"
+      }
+    }
+  },
+  "@homeSavingsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "conciergeNewConversation": "新對話",
+  "conciergeConversationHistory": "對話紀錄",
+  "conciergeClearConversation": "清除對話",
+  "conciergeClearConfirmTitle": "清除這次對話？",
+  "conciergeClearConfirmBody": "這會開始新的禮賓對話。已儲存的行程、偏好、收藏和剩餘免費提問都會保留。",
+  "conciergeClearConfirmAction": "清除",
+  "conciergeDeleteConversation": "刪除對話",
+  "conciergeStopSpeaking": "停止朗讀",
+  "conciergeMutePlayback": "靜音播放",
+  "conciergeUnmutePlayback": "取消靜音",
+  "conciergeReplayResponse": "重播回覆",
+  "conciergeHistoryEmpty": "還沒有儲存的對話。",
+  "conciergeLandingMorning": "{destination}，早安。",
+  "conciergeLandingAfternoon": "{destination}，午安。",
+  "conciergeLandingEvening": "{destination}，晚安。",
+  "conciergeLandingNamed": "{name}，{greeting}",
+  "conciergeScreenTitle": "你的禮賓",
+  "conciergeAskDestination": "怎樣才能讓你在{destination}的時光變得非凡？",
+  "conciergeTapToSpeak": "點按說話 · 我在這裡",
+  "conciergeInspirationEyebrow": "一點靈感",
+  "conciergeInspirationDinner": "找一處美妙的晚餐地點",
+  "conciergeInspirationRomantic": "安排一個浪漫的夜晚",
+  "conciergeInspirationUnexpected": "發現一些意想不到的事物",
+  "conciergeTripToolsPreferences": "行程工具與偏好",
+  "conciergeAskAnything": "問我任何事…"
 }
