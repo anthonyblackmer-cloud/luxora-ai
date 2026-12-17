@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "naples",
-  "updatedAt": "2026-12-15T05:26:31.627Z",
+  "updatedAt": "2026-12-17T01:13:48.965Z",
   "deals": [
     {
       "id": "deal-naples-botanical",
@@ -23,13 +23,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-15T05:26:19.524Z",
+        "checkedAt": "2026-12-17T01:13:41.663Z",
         "lastMaintainedAt": "2026-12-15T04:40:38.286Z",
         "termsFingerprint": "a1aebfaaba88dff534f6",
         "nextMaintenanceDueAt": "2026-12-18T04:40:38.286Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-29T05:26:19.524Z",
+      "expiresAt": "2026-12-31T01:13:41.663Z",
       "cityId": "naples",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -47,7 +47,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.naplesgarden.org/visit/",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-15T05:26:19.524Z",
+      "lastVerifiedAtUtc": "2026-12-17T01:13:41.663Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -67,7 +67,7 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-15T05:26:19.524Z",
+        "checkedAt": "2026-12-17T01:13:41.663Z",
         "note": "Promo language only — prices not extracted; not shown as savings math",
         "lastMaintainedAt": "2026-12-15T04:40:38.287Z",
         "lastContentCheckedAt": "2026-12-15T04:40:38.287Z",
@@ -86,7 +86,7 @@
       "fabricated": false,
       "cityId": "naples",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-29T05:26:19.524Z",
+      "expiresAt": "2026-12-31T01:13:41.663Z",
       "merchant": "paradisecoast_things",
       "location": "naples",
       "offerDescription": "Family Fun Naples, Marco Island and the Everglades are all ideal family vacation spots.",
@@ -102,7 +102,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.paradisecoast.com/things-to-do/",
       "supportingSource": "paradisecoast_things",
-      "lastVerifiedAtUtc": "2026-12-15T05:26:19.524Z",
+      "lastVerifiedAtUtc": "2026-12-17T01:13:41.663Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "customerFacing": false,
@@ -128,14 +128,14 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe | Maintenance: source unavailable — scheduled sooner recheck",
-        "checkedAt": "2026-12-15T05:26:19.524Z",
+        "checkedAt": "2026-12-17T01:13:41.663Z",
         "lastMaintainedAt": "2026-12-15T04:40:38.287Z",
         "lastContentCheckedAt": "2026-12-15T04:40:38.287Z",
         "lastContentCheckResult": "source_unavailable",
         "termsFingerprint": "369cdaee16950ef363f2",
         "nextMaintenanceDueAt": "2026-12-20T04:40:38.286Z"
       },
-      "expiresAt": "2026-12-29T05:26:19.524Z",
+      "expiresAt": "2026-12-31T01:13:41.663Z",
       "cityId": "naples",
       "sourceTitleRaw": "Collier-Seminole State Park — Entry",
       "offerKind": "admission_or_experience",
@@ -154,7 +154,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.floridastateparks.org/parks-and-trails/collier-seminole-state-park",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-15T05:26:19.524Z",
+      "lastVerifiedAtUtc": "2026-12-17T01:13:41.663Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -172,8 +172,8 @@
   },
   "intelligence": {
     "reason": "startup",
-    "startedAt": "2026-12-15T05:24:47.250Z",
-    "finishedAt": "2026-12-15T05:26:31.627Z",
+    "startedAt": "2026-12-17T01:11:27.809Z",
+    "finishedAt": "2026-12-17T01:13:48.965Z",
     "probes": [
       {
         "dealId": "deal-naples-botanical",

@@ -56,7 +56,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   TripProfile _profile = const TripProfile();
   late final TextEditingController _travelerNameController;
 
-  static const _stepCount = 16;
+  static const _stepCount = 8;
 
   int get _firstStepIndex =>
       _isReturning ? ReturningTravelerService.cityStepIndex : 0;
@@ -163,7 +163,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       }
 
       if (!mounted) return;
-      context.go('/agenda');
+      context.go('/home');
     } finally {
       if (mounted) setState(() => _finishing = false);
     }
@@ -186,7 +186,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   Future<void> _next() async {
     if (_finishing) return;
 
-    if (_step == 6 &&
+    if (_step == 4 &&
         _profile.cityId == OrlandoAddonCatalog.parentCityId) {
       await PaywallService.prepareOrlandoBeforeOccasion(context);
       if (!mounted) return;
@@ -206,13 +206,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   bool _stepIsValid(int step) {
     return switch (step) {
       1 => _profile.travelerName.trim().isNotEmpty,
-      6 => _profile.tripStyles.isNotEmpty,
-      7 => _profile.hotelTypePreferences.isNotEmpty,
-      8 =>
-        _profile.cuisinePreferences.isNotEmpty ||
-            _profile.diningPreferences.isNotEmpty,
-      10 => _profile.vacationGoals.isNotEmpty,
-      11 => _profile.experiencePreferences.isNotEmpty,
+      4 => _profile.tripStyles.isNotEmpty &&
+          _profile.vacationGoals.isNotEmpty &&
+          _profile.experiencePreferences.isNotEmpty,
+      5 => _profile.hotelTypePreferences.isNotEmpty &&
+          (_profile.cuisinePreferences.isNotEmpty ||
+              _profile.diningPreferences.isNotEmpty),
       _ => true,
     };
   }
@@ -240,7 +239,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     if (context.canPop()) {
                       context.pop();
                     } else {
-                      context.go('/agenda');
+                      context.go('/home');
                     }
                   },
                 ),
@@ -326,27 +325,25 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   Widget _buildStep(AppLocalizations l) {
     return GlassCard(
-      glow: _step >= 13,
+      glow: _step >= 6,
       padding: const EdgeInsets.all(20),
       child: ListView(
         children: [
           ...switch (_step) {
             0 => [OnboardingWelcomeStep(l: l)],
-            1 => _travelerNameStep(l),
-            2 => _luxoraReplyStep(l),
-            3 => _cityStep(l),
-            4 => _datesStep(l),
-            5 => _travelerStep(l),
-            6 => _tripStyleStep(l),
-            7 => _hotelStep(l),
-            8 => _foodStep(l),
-            9 => _paceStep(l),
-            10 => _goalsStep(l),
-            11 => _experienceStep(l),
-            12 => _avoidStep(l),
-            13 => _emotionStep(l),
-            14 => _summaryStep(l),
-            _ => _nameStep(l),
+            1 => [..._travelerNameStep(l), const SizedBox(height: 20), ..._luxoraReplyStep(l)],
+            2 => [..._cityStep(l), const SizedBox(height: 20), ..._datesStep(l)],
+            3 => [..._travelerStep(l), const SizedBox(height: 20), ..._paceStep(l)],
+            4 => [
+                ..._tripStyleStep(l),
+                const SizedBox(height: 20),
+                ..._goalsStep(l),
+                const SizedBox(height: 20),
+                ..._experienceStep(l),
+              ],
+            5 => [..._hotelStep(l), const SizedBox(height: 20), ..._foodStep(l)],
+            6 => [..._avoidStep(l), const SizedBox(height: 20), ..._emotionStep(l)],
+            _ => [..._summaryStep(l), const SizedBox(height: 20), ..._nameStep(l)],
           },
         ],
       ),

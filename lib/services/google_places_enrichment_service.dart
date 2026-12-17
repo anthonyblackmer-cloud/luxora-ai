@@ -6,6 +6,7 @@ import 'package:luxora_ai/models/google_place_enrichment.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/services/google_places_api_client.dart';
 import 'package:luxora_ai/services/google_places_config.dart';
+import 'package:luxora_ai/services/home_photography.dart';
 import 'package:luxora_ai/util/place_distance.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -16,9 +17,9 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
   static final GooglePlacesEnrichmentService instance =
       GooglePlacesEnrichmentService._();
 
-  /// Bumped v3: nearest-neighbor-only matching could attach a neighbor's
-  /// photo (e.g. AVA MediterrAegean → Luma on Park on Park Avenue).
-  static const _prefsKey = 'luxora_google_places_enrichment_v3';
+  /// Bumped v4: generic tokens such as "park", "spa", and "winter" could
+  /// attach a neighbor photo (Imperial / Spavia) to a different venue.
+  static const _prefsKey = 'luxora_google_places_enrichment_v4';
   static const _queryOverrides = <String, String>{
     // Feed card "Space Coast launch window" maps to this place id.
     'place-kennedy-space-center':
@@ -82,7 +83,9 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
   }
 
   void scheduleEnrich(LuxPlace place) {
-    if (!isAvailable || place.moodTags.contains('trip-cover')) {
+    if (!isAvailable ||
+        place.moodTags.contains('trip-cover') ||
+        HomePhotography.isClosedVenue(place)) {
       return;
     }
     final cached = _cache[place.id];
@@ -99,7 +102,9 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
   }
 
   Future<GooglePlaceEnrichment?> enrich(LuxPlace place) async {
-    if (!isAvailable || place.moodTags.contains('trip-cover')) {
+    if (!isAvailable ||
+        place.moodTags.contains('trip-cover') ||
+        HomePhotography.isClosedVenue(place)) {
       return null;
     }
     final existing = _cache[place.id];
@@ -214,7 +219,28 @@ class GooglePlacesEnrichmentService extends ChangeNotifier {
   }
 
   static bool _tokenOverlap(String a, String b) {
-    final stop = {'the', 'a', 'an', 'and', 'of', 'at', 'on', 'in', 'fl', 'florida'};
+    final stop = {
+      'the',
+      'a',
+      'an',
+      'and',
+      'of',
+      'at',
+      'on',
+      'in',
+      'fl',
+      'florida',
+      'park',
+      'winter',
+      'orlando',
+      'spa',
+      'day',
+      'restaurant',
+      'kitchen',
+      'grill',
+      'bar',
+      'cafe',
+    };
     final ta = a.split(' ').where((t) => t.length > 2 && !stop.contains(t)).toSet();
     final tb = b.split(' ').where((t) => t.length > 2 && !stop.contains(t)).toSet();
     if (ta.isEmpty || tb.isEmpty) return false;

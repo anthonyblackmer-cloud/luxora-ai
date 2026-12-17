@@ -1,6 +1,7 @@
 ﻿import 'package:luxora_ai/data/city_pack_ui_catalog.dart';
 import 'package:luxora_ai/models/paywall/paywall_city_offer.dart';
 import 'package:luxora_ai/services/remote_destination_catalog.dart';
+import 'package:luxora_ai/services/unsplash_photo_registry.dart';
 
 /// City-pack offers — bundled legacy + remote destination registry.
 abstract final class PaywallCatalog {
@@ -161,8 +162,39 @@ abstract final class PaywallCatalog {
     );
   }
 
-  static PaywallCityOffer offerFor(String cityId) =>
-      offers[cityId] ?? _offerFromRemote(cityId);
+  static String? _usableDestinationHero(String cityId, String? photoId) {
+    if (photoId == null || photoId.isEmpty || photoId == 'luxora-neutral') {
+      return null;
+    }
+    if (photoId == '7zLvXcOcu74' && cityId != 'orlando') return null;
+    return photoId;
+  }
+
+  static PaywallCityOffer offerFor(String cityId) {
+    final base = offers[cityId] ?? _offerFromRemote(cityId);
+    final assigned =
+        UnsplashPhotoRegistry.instance.assignedUnsplashId('destination', cityId);
+    final remote = RemoteDestinationCatalog.instance.byId(cityId)?.unsplashId;
+    final hero = _usableDestinationHero(cityId, assigned) ??
+        _usableDestinationHero(cityId, remote) ??
+        _usableDestinationHero(cityId, base.heroUnsplashId) ??
+        base.heroUnsplashId;
+    if (hero == base.heroUnsplashId) return base;
+    return PaywallCityOffer(
+      cityId: base.cityId,
+      cityName: base.cityName,
+      regionLabel: base.regionLabel,
+      heroUnsplashId: hero,
+      priceUsd: base.priceUsd,
+      vacationCostMinUsd: base.vacationCostMinUsd,
+      vacationCostMaxUsd: base.vacationCostMaxUsd,
+      couplesHeroUnsplashId: base.couplesHeroUnsplashId,
+      familyHeroUnsplashId: base.familyHeroUnsplashId,
+      luxuryHeroUnsplashId: base.luxuryHeroUnsplashId,
+      adventureHeroUnsplashId: base.adventureHeroUnsplashId,
+      foodieHeroUnsplashId: base.foodieHeroUnsplashId,
+    );
+  }
 
   static bool isSupported(String cityId) =>
       offers.containsKey(cityId) ||

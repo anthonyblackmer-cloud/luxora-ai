@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:luxora_ai/l10n/catalog_localizer.dart';
+import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/models/trip_plan.dart';
+import 'package:luxora_ai/services/home_photography.dart';
 import 'package:luxora_ai/services/places_repository.dart';
+import 'package:luxora_ai/services/venue_integrity.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/attraction_detail_sheet.dart';
 import 'package:luxora_ai/widgets/glass_card.dart';
@@ -24,6 +27,15 @@ class ItineraryDayTimeline extends StatelessWidget {
       children: List.generate(day.items.length, (i) {
         final item = day.items[i];
         final thumbPlace = PlacesRepository.instance.byId(item.placeId);
+        final authenticPhoto = thumbPlace != null &&
+            HomePhotography.placeHasAuthenticPhoto(thumbPlace);
+        final authenticPlace = authenticPhoto ? thumbPlace : null;
+        final closed = VenueIntegrity.isClosedTripPlace(thumbPlace);
+        final alternative =
+            closed && thumbPlace != null
+                ? VenueIntegrity.verifiedAlternative(thumbPlace)
+                : null;
+        final l = context.l10n;
 
         return Padding(
           padding: const EdgeInsets.only(bottom: 16, left: 8),
@@ -51,7 +63,7 @@ class ItineraryDayTimeline extends StatelessWidget {
                   if (i < day.items.length - 1)
                     Container(
                       width: 2,
-                      height: thumbPlace != null ? 220 : 72,
+                      height: authenticPhoto ? 96 : 72,
                       margin: const EdgeInsets.symmetric(vertical: 4),
                       color: tokens.accent.withValues(alpha: 0.25),
                     ),
@@ -68,14 +80,14 @@ class ItineraryDayTimeline extends StatelessWidget {
                             place: thumbPlace,
                           ),
                   child: GlassCard(
-                    glow: true,
+                    glow: false,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        if (thumbPlace != null) ...[
+                        if (authenticPlace != null) ...[
                           LuxPlaceImage(
-                            place: thumbPlace,
-                            presentation: LuxImagePresentation.feedHero,
+                            place: authenticPlace,
+                            presentation: LuxImagePresentation.timelineThumb,
                             borderRadius: BorderRadius.circular(12),
                             trackUsageOnDisplay: true,
                           ),
@@ -97,6 +109,39 @@ class ItineraryDayTimeline extends StatelessWidget {
                             fontWeight: FontWeight.w700,
                           ),
                         ),
+                        if (closed) ...[
+                          const SizedBox(height: 8),
+                          Text(
+                            l.tripClosedVenueFlag,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.35,
+                              fontWeight: FontWeight.w600,
+                              color: LuxColors.sunset,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          Text(
+                            l.tripClosedVenueUnchanged,
+                            style: TextStyle(
+                              fontSize: 12,
+                              height: 1.35,
+                              color: tokens.textMuted,
+                            ),
+                          ),
+                          if (alternative != null)
+                            TextButton(
+                              onPressed: () => showAttractionDetailSheet(
+                                context,
+                                place: alternative,
+                              ),
+                              child: Text(
+                                l.tripClosedVenueAlternative(
+                                  catalogText(context, alternative.title),
+                                ),
+                              ),
+                            ),
+                        ],
                         const SizedBox(height: 8),
                         Text(
                           catalogText(context, item.emotionalLine),
@@ -114,14 +159,14 @@ class ItineraryDayTimeline extends StatelessWidget {
                           ),
                         ),
                         TripItemTicketLink(item: item),
-                        if (thumbPlace?.unsplashPhoto case final photo?) ...[
-                          const SizedBox(height: 10),
-                          UnsplashAttribution(
-                            photo: photo,
-                            compact: true,
-                            onDark: false,
-                          ),
-                        ],
+                        if (authenticPlace?.unsplashPhoto case final photo?) ...[
+                            const SizedBox(height: 10),
+                            UnsplashAttribution(
+                              photo: photo,
+                              compact: true,
+                              onDark: false,
+                            ),
+                          ],
                       ],
                     ),
                   ),

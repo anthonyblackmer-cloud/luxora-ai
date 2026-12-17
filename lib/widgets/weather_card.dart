@@ -96,7 +96,7 @@ class _WeatherCardState extends State<WeatherCard> {
           onTap: widget.onTap,
           borderRadius: BorderRadius.circular(16),
           child: GlassCard(
-            glow: widget.onTap != null,
+            glow: false,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -173,6 +173,15 @@ class _WeatherCardState extends State<WeatherCard> {
                       ),
                     ],
                   ],
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  l.weatherForecastHorizonNote,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    height: 1.3,
+                    color: LuxColors.stone500,
+                  ),
                 ),
                 if (weather.rainLikely) ...[
                   const SizedBox(height: 8),

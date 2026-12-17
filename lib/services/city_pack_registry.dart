@@ -141,7 +141,14 @@ class CityPackRegistry extends ChangeNotifier {
         (existing.experiences.isNotEmpty ||
             existing.featuredExperienceIds.isNotEmpty ||
             existing.districts.length > 1)) {
-      // Keep legacy content; still ensure state membership below.
+      // Keep legacy content; still accept a newer authentic destination hero.
+      final remoteHero = pack.heroImageUrl;
+      if (remoteHero != null &&
+          remoteHero.isNotEmpty &&
+          remoteHero != 'luxora-neutral' &&
+          !(remoteHero == '7zLvXcOcu74' && pack.cityId != 'orlando')) {
+        _cities[pack.cityId] = existing.withHeroImageUrl(remoteHero);
+      }
     } else {
       _cities[pack.cityId] = pack;
     }
@@ -177,6 +184,19 @@ class CityPackRegistry extends ChangeNotifier {
 
   void registerStatePack(StatePack state) {
     _states[state.stateId] = state;
+  }
+
+  void applyDestinationHero(String cityId, String? heroImageUrl) {
+    final existing = _cities[cityId];
+    if (existing == null) return;
+    if (heroImageUrl == null ||
+        heroImageUrl.isEmpty ||
+        heroImageUrl == 'luxora-neutral') {
+      return;
+    }
+    if (heroImageUrl == '7zLvXcOcu74' && cityId != 'orlando') return;
+    _cities[cityId] = existing.withHeroImageUrl(heroImageUrl);
+    notifyListeners();
   }
 
   bool placeBelongsToActivePack(String? cityPackId) {

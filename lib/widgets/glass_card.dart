@@ -40,8 +40,8 @@ class GlassCard extends StatelessWidget {
                   ),
                   if (glow)
                     BoxShadow(
-                      color: tokens.glow.withValues(alpha: 0.45),
-                      blurRadius: 40,
+                      color: tokens.glow.withValues(alpha: 0.16),
+                      blurRadius: 12,
                       spreadRadius: -8,
                     ),
                 ],
@@ -86,8 +86,8 @@ class GlassCard extends StatelessWidget {
               ),
             if (glow)
               BoxShadow(
-                color: tokens.glow.withValues(alpha: 0.55),
-                blurRadius: 40,
+                color: tokens.glow.withValues(alpha: 0.16),
+                blurRadius: 12,
                 spreadRadius: -8,
               ),
           ],

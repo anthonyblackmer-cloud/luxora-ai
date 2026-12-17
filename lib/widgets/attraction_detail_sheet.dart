@@ -70,6 +70,7 @@ class _AttractionDetailSheet extends StatelessWidget {
     final nearby = detail.nearbyGemPlaceIds
         .map(PlacesRepository.instance.byId)
         .whereType<LuxPlace>()
+        .where(PlacesRepository.instance.isCustomerDiscoverable)
         .take(3)
         .toList();
 

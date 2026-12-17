@@ -51,11 +51,13 @@ class UnsplashAttribution extends StatelessWidget {
           ),
           TextSpan(text: ' ${context.l10n.photoOn} '),
           TextSpan(
-            text: 'Unsplash',
+            text: photo.sourceName,
             style: linkStyle,
             recognizer: TapGestureRecognizer()
-              ..onTap = () => _open(UnsplashPhoto.unsplashHomeUrl),
+              ..onTap = () => _open(photo.sourceHomeUrl),
           ),
+          if (!photo.isUnsplash && (photo.license ?? '').isNotEmpty)
+            TextSpan(text: ' · ${photo.license}'),
         ],
       ),
     );

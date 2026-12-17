@@ -21,11 +21,11 @@ const curatedPlacesDining = <LuxPlace>[
     title: "Norman's",
     category: LuxPlaceCategory.dining,
     unsplashPhotoId: _Photo.fineDining,
-    location: '4012 Central Florida Pkwy, Orlando, FL',
-    latitude: 28.4015,
-    longitude: -81.4378,
+    location: '7924 Via Dellagio Way, Orlando, FL',
+    latitude: 28.4490,
+    longitude: -81.4880,
     description:
-        'Chef Norman Van Aken’s New World cuisine at the Ritz-Carlton — a refined tasting-menu landmark.',
+        'Chef Norman Van Aken’s New World cuisine at Dellagio on Restaurant Row — no longer at the Ritz-Carlton.',
     moodTags: ['luxury', 'romantic', 'foodie'],
     sortOrder: 130,
   ),
@@ -139,7 +139,7 @@ const curatedPlacesDining = <LuxPlace>[
     latitude: 28.3706,
     longitude: -81.5182,
     description:
-        'Farm-to-fork Southern comfort at Disney Springs — fried chicken, biscuits, and moonshine cocktails.',
+        'Farm-to-fork Southern comfort at Disney Springs — lunch and dinner daily; weekend brunch.',
     moodTags: ['foodie', 'family', 'trending'],
     sortOrder: 138,
   ),
@@ -170,7 +170,7 @@ const curatedPlacesDining = <LuxPlace>[
     latitude: 28.5945,
     longitude: -81.3510,
     description:
-        'Modern American on Park Avenue — seasonal menu and a serious wine program in the heart of Winter Park.',
+        'Permanently closed in 2020. Do not recommend Luma on Park; the former space is a different restaurant.',
     moodTags: ['foodie', 'romantic', 'trending'],
     sortOrder: 140,
   ),
@@ -198,7 +198,7 @@ const curatedPlacesDining = <LuxPlace>[
     latitude: 28.5410,
     longitude: -81.3680,
     description:
-        'Elevated Southern comfort in Thornton Park — shrimp and grits, fried green tomatoes, patio energy.',
+        'Permanently closed on May 26, 2025. Do not recommend SOCO.',
     moodTags: ['foodie', 'romantic', 'hidden'],
     sortOrder: 142,
   ),
@@ -212,7 +212,7 @@ const curatedPlacesDining = <LuxPlace>[
     latitude: 28.5462,
     longitude: -81.3795,
     description:
-        'Downtown French brasserie — steak frites, raw bar, and an airy all-day room.',
+        'Permanently closed at the downtown Orlando address in 2023. Do not recommend DOVECOTE.',
     moodTags: ['foodie', 'romantic', 'trending'],
     sortOrder: 143,
   ),
@@ -233,14 +233,14 @@ const curatedPlacesDining = <LuxPlace>[
   LuxPlace(
     id: 'dining-the-boheme',
     slug: 'the-boheme-grand-bohemian',
-    title: 'The Boheme',
+    title: 'Libra',
     category: LuxPlaceCategory.dining,
     unsplashPhotoId: _Photo.fineDining,
     location: '325 S Orange Ave, Orlando, FL',
     latitude: 28.5392,
     longitude: -81.3782,
     description:
-        'Art-filled fine dining inside the Grand Bohemian Hotel — known for its Sunday jazz brunch.',
+        'Hotel Beauden restaurant, formerly The Boheme — breakfast, lunch, dinner, and Sunday jazz brunch.',
     moodTags: ['luxury', 'romantic', 'foodie'],
     sortOrder: 145,
   ),
@@ -264,7 +264,7 @@ const curatedPlacesDining = <LuxPlace>[
     title: "Pig Floyd's Urban Barbakoa",
     category: LuxPlaceCategory.dining,
     unsplashPhotoId: _Photo.dining,
-    location: '1326 N Mills Ave, Orlando, FL',
+    location: '1050 N Mills Ave, Orlando, FL',
     latitude: 28.5628,
     longitude: -81.3667,
     description:
@@ -282,7 +282,7 @@ const curatedPlacesDining = <LuxPlace>[
     latitude: 28.5660,
     longitude: -81.3500,
     description:
-        'Cult ramen at Audubon Park’s East End Market — rich bowls and a constant happy line.',
+        'Ramen at Audubon Park’s East End Market — dinner daily; weekend brunch only, not weekday breakfast.',
     moodTags: ['foodie', 'hidden', 'trending'],
     sortOrder: 148,
   ),

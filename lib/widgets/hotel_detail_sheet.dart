@@ -8,6 +8,7 @@ import 'package:luxora_ai/services/home_base_store.dart';
 import 'package:luxora_ai/services/hotel_intelligence_service.dart';
 import 'package:luxora_ai/services/map_launcher.dart';
 import 'package:luxora_ai/services/saved_places_storage.dart';
+import 'package:luxora_ai/services/unsplash_photo_registry.dart';
 import 'package:luxora_ai/services/trip_profile_store.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/util/hotel_share_content.dart';
@@ -166,7 +167,11 @@ class HotelDetailSheet extends StatelessWidget {
                               borderRadius: BorderRadius.circular(16),
                               child: LuxPlaceImage(
                                 place: place,
-                                overridePhotoId: hotel.unsplashPhotoId,
+                                overridePhotoId: UnsplashPhotoRegistry.instance
+                                        .assignedUnsplashId('hotel', hotel.id) ??
+                                    UnsplashPhotoRegistry.instance
+                                        .assignedUnsplashId('place', hotel.placeId) ??
+                                    hotel.unsplashPhotoId,
                                 presentation: LuxImagePresentation.detailHero,
                               ),
                             ),

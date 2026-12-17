@@ -4,6 +4,7 @@ import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/unsplash_photo.dart';
 import 'package:luxora_ai/services/google_places_config.dart';
 import 'package:luxora_ai/services/google_places_enrichment_service.dart';
+import 'package:luxora_ai/services/home_photography.dart';
 import 'package:luxora_ai/services/unsplash_photo_registry.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/unsplash_image.dart';
@@ -64,6 +65,7 @@ class LuxPlaceImage extends StatelessWidget {
         if (targetPlace != null &&
             overridePhotoId == null &&
             GooglePlacesConfig.isConfigured &&
+            !HomePhotography.isClosedVenue(targetPlace) &&
             !targetPlace.moodTags.contains('trip-cover')) {
           GooglePlacesEnrichmentService.instance.scheduleEnrich(targetPlace);
           return ListenableBuilder(
@@ -81,9 +83,17 @@ class LuxPlaceImage extends StatelessWidget {
         ? UnsplashPhotoRegistry.instance.byId(overridePhotoId)
         : null;
     // Override only wins when the ID resolves; otherwise keep place fallback.
-    final photo = overridePhoto ?? targetPlace?.unsplashPhoto;
+    var photo = overridePhoto ?? targetPlace?.unsplashPhoto;
+    if (targetPlace != null &&
+        photo != null &&
+        (HomePhotography.isRejectedPhotoId(photo.id) ||
+            HomePhotography.isMismatchedPlacePhoto(targetPlace, photo.id))) {
+      photo = null;
+    }
 
-    if (overridePhotoId == null && targetPlace != null) {
+    if (overridePhotoId == null &&
+        targetPlace != null &&
+        !HomePhotography.isClosedVenue(targetPlace)) {
       final enrichment =
           GooglePlacesEnrichmentService.instance.cached(targetPlace.id);
       final googleUrl = enrichment?.heroPhotoUrl;

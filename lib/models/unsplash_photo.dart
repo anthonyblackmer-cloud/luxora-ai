@@ -9,6 +9,10 @@ class UnsplashPhoto {
     required this.photographerProfileUrl,
     required this.unsplashPhotoPageUrl,
     required this.downloadLocation,
+    this.source = 'unsplash',
+    this.sourceName = 'Unsplash',
+    this.sourceHomeUrl = unsplashHomeUrl,
+    this.license,
   });
 
   final String id;
@@ -17,8 +21,14 @@ class UnsplashPhoto {
   final String photographerProfileUrl;
   final String unsplashPhotoPageUrl;
   final String downloadLocation;
+  final String source;
+  final String sourceName;
+  final String sourceHomeUrl;
+  final String? license;
 
   static const unsplashHomeUrl = 'https://unsplash.com';
+
+  bool get isUnsplash => source.isEmpty || source == 'unsplash';
 
   factory UnsplashPhoto.fromApiJson(Map<String, dynamic> json) {
     final urls = json['urls'] as Map<String, dynamic>? ?? {};
@@ -48,20 +58,50 @@ class UnsplashPhoto {
       photographerProfileUrl: photographerProfile,
       unsplashPhotoPageUrl: photoPage,
       downloadLocation: downloadLocation,
+      source: 'unsplash',
+      sourceName: 'Unsplash',
+      sourceHomeUrl: unsplashHomeUrl,
+      license: 'unsplash_api',
     );
   }
 
-  factory UnsplashPhoto.fromJson(Map<String, dynamic> json) => UnsplashPhoto(
-        id: json['id'] as String,
-        hotlinkUrl: json['hotlinkUrl'] as String,
-        photographerName: json['photographerName'] as String,
-        photographerProfileUrl: json['photographerProfileUrl'] as String,
-        unsplashPhotoPageUrl: json['unsplashPhotoPageUrl'] as String,
-        downloadLocation: json['downloadLocation'] as String,
-      );
+  factory UnsplashPhoto.fromJson(Map<String, dynamic> json) {
+    final page = (json['unsplashPhotoPageUrl'] ??
+            json['sourcePageUrl'] ??
+            json['photographerProfileUrl'] ??
+            '')
+        .toString();
+    final download = (json['downloadLocation'] ?? page).toString();
+    final source = (json['source'] as String?)?.trim();
+    final sourceName = (json['sourceName'] as String?)?.trim();
+    return UnsplashPhoto(
+      id: json['id'] as String,
+      hotlinkUrl: json['hotlinkUrl'] as String,
+      photographerName: json['photographerName'] as String? ?? 'Photographer',
+      photographerProfileUrl:
+          json['photographerProfileUrl'] as String? ?? page,
+      unsplashPhotoPageUrl: page.isEmpty ? unsplashHomeUrl : page,
+      downloadLocation: download.isEmpty ? page : download,
+      source: (source == null || source.isEmpty) ? 'unsplash' : source,
+      sourceName: (sourceName == null || sourceName.isEmpty)
+          ? ((source == null || source.isEmpty || source == 'unsplash')
+              ? 'Unsplash'
+              : source)
+          : sourceName,
+      sourceHomeUrl: (json['sourceHomeUrl'] as String?) ??
+          ((source == null || source.isEmpty || source == 'unsplash')
+              ? unsplashHomeUrl
+              : page),
+      license: json['license'] as String?,
+    );
+  }
+
+  bool get _usesUnsplashCdn =>
+      isUnsplash && hotlinkUrl.contains('images.unsplash.com');
 
   /// Large hotlink for fullscreen / lightbox viewing (Unsplash CDN resize).
   String get hotlinkUrlExpanded {
+    if (!_usesUnsplashCdn) return hotlinkUrl;
     final uri = Uri.parse(hotlinkUrl);
     return uri.replace(
       queryParameters: {
@@ -75,6 +115,7 @@ class UnsplashPhoto {
 
   /// Sized hotlink for small thumbnails (Unsplash CDN crop).
   String hotlinkUrlSized({int width = 160, int height = 160}) {
+    if (!_usesUnsplashCdn) return hotlinkUrl;
     final uri = Uri.parse(hotlinkUrl);
     return uri.replace(
       queryParameters: {
@@ -94,6 +135,10 @@ class UnsplashPhoto {
         'photographerProfileUrl': photographerProfileUrl,
         'unsplashPhotoPageUrl': unsplashPhotoPageUrl,
         'downloadLocation': downloadLocation,
+        'source': source,
+        'sourceName': sourceName,
+        'sourceHomeUrl': sourceHomeUrl,
+        if (license != null) 'license': license,
       };
 
   static List<UnsplashPhoto> listFromJsonString(String raw) {

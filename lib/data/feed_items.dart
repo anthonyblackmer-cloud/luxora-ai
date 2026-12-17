@@ -49,12 +49,12 @@ const discoveryFeed = [
   FeedItem(
     id: 'feed-rooftop-viral',
     kind: FeedItemKind.viralSpot,
-    title: 'Luma on Park — golden hour',
-    subtitle: 'Winter Park · Park Avenue favorite',
+    title: 'Luma on Park — closed',
+    subtitle: 'Winter Park · permanently closed',
     location: 'Orlando metro',
     headline:
-        'Seasonal American on Park Avenue — reservations fill fast for sunset-adjacent tables.',
-    socialProof: 'Park Avenue favorite · sunset-adjacent tables',
+        'Luma on Park closed in 2020. This feed record is retained for saved-trip history and is not a live recommendation.',
+    socialProof: 'Verified closure · not recommended',
     gradient: [Color(0xFFFB7185), Color(0xFFF97316), Color(0xFF4C1D95)],
   ),
   FeedItem(

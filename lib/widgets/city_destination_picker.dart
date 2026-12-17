@@ -19,6 +19,7 @@ class CityDestinationPicker extends StatelessWidget {
     this.label,
     this.showOrlandoThemeParksAddon = false,
     this.limitedCityIds,
+    this.compact = false,
   });
 
   final String selectedCityId;
@@ -31,6 +32,9 @@ class CityDestinationPicker extends StatelessWidget {
 
   /// Lists [OrlandoAddonCatalog.themeParks] under Orlando when true.
   final bool showOrlandoThemeParksAddon;
+
+  /// Home-style destination line: pin, city, region, chevron.
+  final bool compact;
 
   static bool isThemeParksPickerValue(String id) =>
       OrlandoAddonCatalog.isThemeParksAddon(id);
@@ -68,6 +72,60 @@ class CityDestinationPicker extends StatelessWidget {
               ),
               const SizedBox(height: 8),
             ],
+            if (compact)
+              DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  key: ValueKey('compact-${entries.map((e) => e.id).join(',')}'),
+                  value: value,
+                  isExpanded: true,
+                  dropdownColor: tokens.bgSecondary,
+                  iconEnabledColor: tokens.accent,
+                  items: [
+                    for (final entry in entries)
+                      DropdownMenuItem(
+                        value: entry.id,
+                        child: Text(
+                          entry.isThemeParksAddon
+                              ? l.paywallAddonThemeParksTitle
+                              : '${entry.cityOffer!.cityName}, ${entry.cityOffer!.regionLabel}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                  ],
+                  selectedItemBuilder: (context) => [
+                    for (final _ in entries)
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Row(
+                          children: [
+                            Icon(
+                              Icons.place_outlined,
+                              size: 16,
+                              color: tokens.accent,
+                            ),
+                            const SizedBox(width: 6),
+                            Flexible(
+                              child: Text(
+                                '${offers.firstWhere((o) => o.cityId == value, orElse: () => offers.first).cityName}, ${offers.firstWhere((o) => o.cityId == value, orElse: () => offers.first).regionLabel}',
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  color: tokens.accent,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                  ],
+                  onChanged: (id) {
+                    if (id != null) onChanged(id);
+                  },
+                ),
+              )
+            else
             DropdownButtonFormField<String>(
               key: ValueKey(entries.map((e) => e.id).join(',')),
               initialValue: value,
@@ -132,18 +190,41 @@ class CityDestinationPicker extends StatelessWidget {
                   (o) => o.cityId == value,
                   orElse: () => offers.first,
                 );
-                final label =
-                    '${selectedOffer.cityName} · ${selectedOffer.regionLabel}';
+                final label = compact
+                    ? '${selectedOffer.cityName}, ${selectedOffer.regionLabel}'
+                    : '${selectedOffer.cityName} · ${selectedOffer.regionLabel}';
                 return [
                   for (final _ in entries)
                     Align(
                       alignment: Alignment.centerLeft,
-                      child: Text(
-                        label,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(color: tokens.textPrimary),
-                      ),
+                      child: compact
+                          ? Row(
+                              children: [
+                                Icon(
+                                  Icons.place_outlined,
+                                  size: 16,
+                                  color: tokens.accent,
+                                ),
+                                const SizedBox(width: 6),
+                                Flexible(
+                                  child: Text(
+                                    label,
+                                    maxLines: 1,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: tokens.accent,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            )
+                          : Text(
+                              label,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(color: tokens.textPrimary),
+                            ),
                     ),
                 ];
               },

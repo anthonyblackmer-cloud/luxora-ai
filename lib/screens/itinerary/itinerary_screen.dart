@@ -144,11 +144,13 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
               ItineraryReadyBanner(
                 onDismiss: () => setState(() => _showItineraryReady = false),
               ),
+            TodayDashboard(
+              plan: plan,
+              selectedDay: selectedDay,
+              profile: profile,
+            ),
             if (days.isNotEmpty) ...[
-              FreemiumLockedDaysPanel(
-                days: days,
-                onLockedDayTap: (index) => unawaited(_selectAgendaDay(index)),
-              ),
+              const SizedBox(height: 12),
               AgendaDayDropdown(
                 days: days,
                 selectedIndex: dayIndex,
@@ -159,13 +161,11 @@ class _ItineraryScreenState extends State<ItineraryScreen> {
                     unawaited(_selectAgendaDay(index)),
                 onChanged: (index) => unawaited(_selectAgendaDay(index)),
               ),
-              const SizedBox(height: 16),
+              FreemiumLockedDaysPanel(
+                days: days,
+                onLockedDayTap: (index) => unawaited(_selectAgendaDay(index)),
+              ),
             ],
-            TodayDashboard(
-              plan: plan,
-              selectedDay: selectedDay,
-              profile: profile,
-            ),
             const SizedBox(height: 12),
             const AgendaWeatherActionBar(),
             const SizedBox(height: 12),

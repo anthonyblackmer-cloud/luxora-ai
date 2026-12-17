@@ -59,7 +59,15 @@ class UnsplashPhotoRegistry extends ChangeNotifier {
     if (UnsplashConfig.hasAccessKey) {
       unawaited(_refreshFromApi(list.map((p) => p.id)));
     }
-    unawaited(refreshRemoteManifest());
+    unawaited(_refreshRemoteManifestWithRetry());
+  }
+
+  Future<void> _refreshRemoteManifestWithRetry() async {
+    for (var attempt = 0; attempt < 4; attempt++) {
+      final ok = await refreshRemoteManifest();
+      if (ok) return;
+      await Future<void>.delayed(Duration(seconds: 2 * (attempt + 1)));
+    }
   }
 
   Future<void> _loadCachedManifest() async {
@@ -91,7 +99,7 @@ class UnsplashPhotoRegistry extends ChangeNotifier {
       final uri = HouseApiConfig.photographyManifestUri();
       final res = await http
           .get(uri, headers: HouseApiConfig.headers())
-          .timeout(const Duration(seconds: 12));
+          .timeout(const Duration(seconds: 45));
       if (res.statusCode != 200) {
         _lastRemoteError = 'HTTP ${res.statusCode}';
         return false;

@@ -73,10 +73,22 @@ abstract final class AppBootstrap {
     if (!ok && catalog.destinations.isEmpty) return;
     final packs = <CityPack>[];
     for (final d in catalog.destinations) {
-      if (d.legacyBundled) continue;
+      final assigned = UnsplashPhotoRegistry.instance.assignedUnsplashId(
+        'destination',
+        d.destinationId,
+      );
+      final hero = assigned ?? d.unsplashId ?? d.heroUrl;
+      if (d.legacyBundled) {
+        CityPackRegistry.instance.applyDestinationHero(d.destinationId, hero);
+        continue;
+      }
       final fetched = await catalog.fetchPack(d.destinationId);
       final pack = fetched ?? catalog.syntheticPack(d.destinationId);
-      if (pack != null) packs.add(pack);
+      if (pack != null) {
+        packs.add(
+          hero == null ? pack : pack.withHeroImageUrl(hero),
+        );
+      }
     }
     await CityPackRegistry.instance.mergeRemoteCatalog(packs);
     // Re-query store products so newly associated premium SKUs are discovered.

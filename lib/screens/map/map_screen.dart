@@ -126,8 +126,12 @@ class MapScreen extends StatelessWidget {
                   final mapPins = <String, LuxPlace>{
                     for (final p in repo.mapPlacesWithinRadius(radius)) p.id: p,
                   };
-                  for (final p in places.where((p) => savedIds.contains(p.id))) {
-                    mapPins[p.id] = p;
+                  for (final id in savedIds) {
+                    final saved = repo.byId(id);
+                    if (saved != null &&
+                        !saved.moodTags.contains('trip-cover')) {
+                      mapPins[saved.id] = saved;
+                    }
                   }
                   for (final b in dayFlow.blocks) {
                     mapPins[b.place.id] = b.place;
@@ -137,30 +141,62 @@ class MapScreen extends StatelessWidget {
                       .where(placeIds.contains)
                       .toList();
 
-                  return ListView(
-        padding: const EdgeInsets.all(20),
+                  return Column(
         children: [
-          Text(
-            l.mapBadge,
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 2.5,
-              color: LuxColors.gold.withValues(alpha: 0.8),
+          Expanded(
+            child: Stack(
+              children: [
+                _MapRoutePlanner(
+            key: ValueKey(
+              '$activeCityId-${ActiveDayFlowStore.instance.revision}-${dayFlow.orderedPlaceIds.join('-')}-${profile?.hashCode}-${savedIds.join(',')}-$homeBaseId-${radius.name}',
+            ),
+            initialFlow: dayFlow,
+            fallbackRouteIds: fallbackRouteIds,
+            mapPlaces: mapPlaces,
+            pool: places,
+            profile: profile,
+            tripPlan: tripPlan,
+            homeBase: homeBase,
+            savedIds: savedIds,
+            gemIds: gemIds,
+            radiusMiles: radiusMiles,
+            weatherLat: homeBase?.latitude ?? hub.latitude,
+            weatherLng: homeBase?.longitude ?? hub.longitude,
+            weatherLabel: homeBase != null
+                ? catalogText(context, homeBase.title)
+                : CityPackRegistry.instance.hubLabel.split(',').first,
+            mapHubCenter: hub,
+            onPlaceTap: (place) => _showPlace(context, place),
+          ),
+                Positioned(
+                  top: 10,
+                  left: 16,
+                  right: 16,
+                  child: Material(
+                    color: const Color(0xE612100C),
+                    borderRadius: BorderRadius.circular(12),
+                    child: DestinationSearchBar(hint: l.discoverSearchHint),
+                  ),
+                ),
+              ],
             ),
           ),
-          Text(
-            l.mapTitle,
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
-          const SizedBox(height: 8),
+          ExpansionTile(
+            tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+            title: Text(l.mapToolsTitle),
+            children: [
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxHeight: 280),
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                  child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
           Text(
             l.mapSubtitle,
             style: const TextStyle(color: LuxColors.stone400, height: 1.45),
           ),
-          const SizedBox(height: 14),
-          DestinationSearchBar(hint: l.discoverSearchHint),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           const DiscoverRadiusSelector(),
           const SizedBox(height: 12),
           const DiscoverScopeBanner(),
@@ -265,29 +301,7 @@ if (CityPackRegistry.instance.active.cityId == 'tampa-bay') ...[
           ],
           const SizedBox(height: 14),
           if (homeBase == null) const HotelIntelMapBanner(),
-          _MapRoutePlanner(
-            key: ValueKey(
-              '$activeCityId-${ActiveDayFlowStore.instance.revision}-${dayFlow.orderedPlaceIds.join('-')}-${profile?.hashCode}-${savedIds.join(',')}-$homeBaseId-${radius.name}',
-            ),
-            initialFlow: dayFlow,
-            fallbackRouteIds: fallbackRouteIds,
-            mapPlaces: mapPlaces,
-            pool: places,
-            profile: profile,
-            tripPlan: tripPlan,
-            homeBase: homeBase,
-            savedIds: savedIds,
-            gemIds: gemIds,
-            radiusMiles: radiusMiles,
-            weatherLat: homeBase?.latitude ?? hub.latitude,
-            weatherLng: homeBase?.longitude ?? hub.longitude,
-            weatherLabel: homeBase != null
-                ? catalogText(context, homeBase.title)
-                : CityPackRegistry.instance.hubLabel.split(',').first,
-            mapHubCenter: hub,
-            onPlaceTap: (place) => _showPlace(context, place),
-          ),
-          const SizedBox(height: 16),
+          const SizedBox(height: 12),
           Text(
             l.mapBookingTitle,
             style: Theme.of(context).textTheme.titleMedium,
@@ -309,7 +323,12 @@ if (CityPackRegistry.instance.active.cityId == 'tampa-bay') ...[
                 ),
             ],
           ),
-          const SizedBox(height: 24),
+                  ],
+                ),
+                ),
+              ),
+            ],
+          ),
         ],
                   );
                 },
@@ -557,7 +576,6 @@ class _MapRoutePlannerState extends State<_MapRoutePlanner> {
 
   @override
   Widget build(BuildContext context) {
-    final mapHeight = (MediaQuery.sizeOf(context).height * 0.52).clamp(340.0, 560.0);
     final filteredPlaces = _showItineraryPins
         ? _placesForMap
         : MapMoodLayerFilter.filterPlaces(
@@ -579,85 +597,105 @@ class _MapRoutePlannerState extends State<_MapRoutePlanner> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        RightNowPanel(
-          pool: widget.pool,
-          origin: _origin,
-          profile: widget.profile,
-          weatherLat: widget.weatherLat,
-          weatherLng: widget.weatherLng,
-          onPlaceTap: widget.onPlaceTap,
-        ),
-        MapMoodLayerSelector(
-          selected: _mapLayer,
-          onSelected: (layer) => setState(() {
-            _showItineraryPins = false;
-            _mapLayer = layer;
-          }),
-          itinerarySelected: _showItineraryPins,
-          onItinerarySelected: (selected) {
-            if (selected) {
-              _enableItineraryMode();
-            } else {
-              _disableItineraryMode();
-            }
-          },
-        ),
-        if (_showItineraryPins && widget.tripPlan.days.isNotEmpty)
-          MapItineraryDayPicker(
-            days: widget.tripPlan.days,
-            followCurrentDay: _itineraryFollowCurrentDay,
-            selectedDayIndex: _effectiveItineraryDayIndex,
-            currentDayIndex: _autoDayIndex,
-            onFollowCurrentDay: () => setState(() {
-              _itineraryFollowCurrentDay = true;
-              _itineraryDayIndex = _autoDayIndex;
-            }),
-            onDaySelected: (index) => unawaited(_selectItineraryDay(index)),
-          ),
-        const SizedBox(height: 12),
-        SizedBox(
-          height: mapHeight,
-          child: GlassCard(
-            padding: EdgeInsets.zero,
-            glow: true,
-            child: LuxFloridaMap(
-              hubCenter: widget.mapHubCenter,
-              places: filteredPlaces,
-              routePlaceIds: routeIds,
-              gemPlaceIds: widget.gemIds,
-              sponsoredPlaceIds: PartnerSponsorshipService.sponsoredMapPlaceIds(),
-              radiusMiles: _showItineraryPins ? null : widget.radiusMiles,
-              mapMoodLayer:
-                  _showItineraryPins ? MapMoodLayer.all : _mapLayer,
-              onPlaceTap: widget.onPlaceTap,
-              onExpandTap: () => _openFullscreenMap(
-                context,
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: GlassCard(
+              padding: EdgeInsets.zero,
+              glow: false,
+              child: LuxFloridaMap(
+                hubCenter: widget.mapHubCenter,
                 places: filteredPlaces,
-                routeIds: routeIds,
+                routePlaceIds: routeIds,
+                gemPlaceIds: widget.gemIds,
+                sponsoredPlaceIds:
+                    PartnerSponsorshipService.sponsoredMapPlaceIds(),
+                radiusMiles: _showItineraryPins ? null : widget.radiusMiles,
+                mapMoodLayer:
+                    _showItineraryPins ? MapMoodLayer.all : _mapLayer,
+                onPlaceTap: widget.onPlaceTap,
+                onExpandTap: () => _openFullscreenMap(
+                  context,
+                  places: filteredPlaces,
+                  routeIds: routeIds,
+                ),
               ),
             ),
           ),
         ),
-        const SizedBox(height: 16),
-        WeatherCard(
-          latitude: widget.weatherLat,
-          longitude: widget.weatherLng,
-          placeLabel: widget.weatherLabel,
-          weather: _weather,
-          onTap: _weather == null ? null : _openWeatherConcierge,
-        ),
-        GoldenHourCard(
-          weather: _weather,
-          origin: _origin,
-          pool: widget.pool,
-          profile: widget.profile,
-          onPlaceTap: widget.onPlaceTap,
-        ),
-        VacationScoreBadge(
-          weather: _weather,
-          flow: _flow,
-          profile: widget.profile,
-          bookmarkCount: widget.savedIds.length,
+        ExpansionTile(
+          tilePadding: const EdgeInsets.symmetric(horizontal: 16),
+          title: Text(context.l10n.mapIntelTitle),
+          children: [
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 260),
+              child: SingleChildScrollView(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  RightNowPanel(
+                    pool: widget.pool,
+                    origin: _origin,
+                    profile: widget.profile,
+                    weatherLat: widget.weatherLat,
+                    weatherLng: widget.weatherLng,
+                    onPlaceTap: widget.onPlaceTap,
+                  ),
+                  MapMoodLayerSelector(
+                    selected: _mapLayer,
+                    onSelected: (layer) => setState(() {
+                      _showItineraryPins = false;
+                      _mapLayer = layer;
+                    }),
+                    itinerarySelected: _showItineraryPins,
+                    onItinerarySelected: (selected) {
+                      if (selected) {
+                        _enableItineraryMode();
+                      } else {
+                        _disableItineraryMode();
+                      }
+                    },
+                  ),
+                  if (_showItineraryPins && widget.tripPlan.days.isNotEmpty)
+                    MapItineraryDayPicker(
+                      days: widget.tripPlan.days,
+                      followCurrentDay: _itineraryFollowCurrentDay,
+                      selectedDayIndex: _effectiveItineraryDayIndex,
+                      currentDayIndex: _autoDayIndex,
+                      onFollowCurrentDay: () => setState(() {
+                        _itineraryFollowCurrentDay = true;
+                        _itineraryDayIndex = _autoDayIndex;
+                      }),
+                      onDaySelected: (index) =>
+                          unawaited(_selectItineraryDay(index)),
+                    ),
+                  const SizedBox(height: 12),
+                  WeatherCard(
+                    latitude: widget.weatherLat,
+                    longitude: widget.weatherLng,
+                    placeLabel: widget.weatherLabel,
+                    weather: _weather,
+                    onTap: _weather == null ? null : _openWeatherConcierge,
+                  ),
+                  GoldenHourCard(
+                    weather: _weather,
+                    origin: _origin,
+                    pool: widget.pool,
+                    profile: widget.profile,
+                    onPlaceTap: widget.onPlaceTap,
+                  ),
+                  VacationScoreBadge(
+                    weather: _weather,
+                    flow: _flow,
+                    profile: widget.profile,
+                    bookmarkCount: widget.savedIds.length,
+                  ),
+                ],
+              ),
+              ),
+            ),
+          ],
         ),
       ],
     );

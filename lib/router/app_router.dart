@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:luxora_ai/data/saved_trips.dart';
+import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/screens/concierge/concierge_screen.dart';
-import 'package:luxora_ai/screens/experiences/experiences_screen.dart';
+import 'package:luxora_ai/screens/explore/explore_screen.dart';
 import 'package:luxora_ai/screens/gems/gems_screen.dart';
+import 'package:luxora_ai/screens/home/home_screen.dart';
 import 'package:luxora_ai/screens/itinerary/itinerary_screen.dart';
 import 'package:luxora_ai/screens/landing/landing_screen.dart';
 import 'package:luxora_ai/screens/map/map_screen.dart';
@@ -22,6 +24,7 @@ import 'package:luxora_ai/screens/trips/trip_story_screen.dart';
 import 'package:luxora_ai/screens/trips/trips_screen.dart';
 import 'package:luxora_ai/shell/main_shell.dart';
 import 'package:luxora_ai/widgets/lux_background.dart';
+import 'package:luxora_ai/widgets/lux_secondary_app_bar.dart';
 
 final luxoraRootNavigatorKey = GlobalKey<NavigatorState>();
 
@@ -30,8 +33,9 @@ Widget _luxPage(Widget child) => LuxBackground(child: child);
 GoRouter createAppRouter() {
   return GoRouter(
     navigatorKey: luxoraRootNavigatorKey,
-    initialLocation: '/',
+    initialLocation: '/home',
     redirect: (context, state) {
+      if (state.uri.path == '/') return '/home';
       if (state.uri.path == '/experiences') return '/discover';
       if (state.uri.path == '/itinerary') return '/agenda';
       return null;
@@ -83,7 +87,6 @@ GoRouter createAppRouter() {
           return _luxPage(TripStoryScreen(trip: trip));
         },
       ),
-      // Secondary full-screen routes (outside bottom nav shell).
       GoRoute(
         parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/gems',
@@ -99,7 +102,6 @@ GoRouter createAppRouter() {
         path: '/savings-center',
         builder: (context, state) => _luxPage(const SavingsCenterScreen()),
       ),
-      // Legacy Smart Ticket Savings UI retained for diagnostics.
       GoRoute(
         parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/ticket-savings-legacy',
@@ -120,11 +122,6 @@ GoRouter createAppRouter() {
       ),
       GoRoute(
         parentNavigatorKey: luxoraRootNavigatorKey,
-        path: '/trips',
-        builder: (context, state) => _luxPage(const TripsScreen()),
-      ),
-      GoRoute(
-        parentNavigatorKey: luxoraRootNavigatorKey,
         path: '/saved-favorites',
         builder: (context, state) => _luxPage(const SavedFavoritesScreen()),
       ),
@@ -138,6 +135,25 @@ GoRouter createAppRouter() {
         path: '/partner-offers',
         builder: (context, state) => _luxPage(const PartnerOffersScreen()),
       ),
+      GoRoute(
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/agenda',
+        builder: (context, state) => _luxPage(const ItineraryScreen()),
+      ),
+      GoRoute(
+        parentNavigatorKey: luxoraRootNavigatorKey,
+        path: '/map',
+        builder: (context, state) => _luxPage(
+          Scaffold(
+            backgroundColor: Colors.transparent,
+            appBar: LuxSecondaryAppBar(
+              title: context.l10n.navMap,
+              fallbackRoute: '/home',
+            ),
+            body: const MapScreen(),
+          ),
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             MainShell(navigationShell: navigationShell),
@@ -145,17 +161,16 @@ GoRouter createAppRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/agenda',
-                builder: (context, state) =>
-                    const ItineraryScreen(primaryTab: true),
+                path: '/home',
+                builder: (context, state) => const HomeScreen(),
               ),
             ],
           ),
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/map',
-                builder: (context, state) => const MapScreen(),
+                path: '/discover',
+                builder: (context, state) => const ExploreScreen(),
               ),
             ],
           ),
@@ -170,8 +185,8 @@ GoRouter createAppRouter() {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: '/discover',
-                builder: (context, state) => const ExperiencesScreen(),
+                path: '/trips',
+                builder: (context, state) => const TripsScreen(primaryTab: true),
               ),
             ],
           ),

@@ -160,13 +160,13 @@ class AttractionDetailRepository {
       placeId: 'dining-luma-on-park',
       title: 'Luma on Park',
       emotionalHook:
-          'Park Avenue energy slows to conversation — seasonal plates and golden-hour light through the windows.',
+          'This Winter Park restaurant is permanently closed. Luxora keeps the record so saved trips can be flagged.',
       whySpecial:
-          'One of Winter Park\'s anchor restaurants — modern American cooking, a serious wine program, and a sidewalk scene that feels like the heart of the neighborhood. It works for a first-night celebration or a mid-trip reset between park days.',
+          'Luma on Park closed in 2020. The former 290 S Park Ave space is a different restaurant and is not recommended as Luma.',
       bestTimeToGo:
-          'Reserve 45–60 minutes before sunset on weekends. Weeknight early dinners are easier to walk in.',
+          'Do not plan a visit to Luma on Park. Choose a currently operating Winter Park restaurant instead.',
       insiderTips:
-          'Ask for a sidewalk table when weather cooperates. Pair with a stroll on Park Avenue before or after.',
+          'If this stop is already on a saved itinerary, keep the plan unchanged and review a verified nearby alternative.',
       practicalDetails: AttractionPracticalDetails(
         typicalDuration: '90–120 min',
         costRange: '\$\$\$',

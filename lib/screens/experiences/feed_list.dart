@@ -55,7 +55,9 @@ import 'package:luxora_ai/widgets/place_vibe_chip.dart';
 
 class FeedList extends StatefulWidget {
 
-  const FeedList({super.key});
+  const FeedList({super.key, this.embedded = false});
+
+  final bool embedded;
 
 
 
@@ -187,6 +189,12 @@ class _FeedListState extends State<FeedList> {
 
 
           return ListView.builder(
+
+        shrinkWrap: widget.embedded,
+
+        physics: widget.embedded
+            ? const NeverScrollableScrollPhysics()
+            : const AlwaysScrollableScrollPhysics(),
 
         padding: const EdgeInsets.all(20),
 

@@ -102,6 +102,17 @@ class WeatherService {
 
   static final WeatherService instance = WeatherService._();
 
+  /// Open-Meteo request uses `forecast_days: 2` (today + tomorrow).
+  static const forecastHorizonDays = 2;
+
+  static bool isWithinForecastHorizon(DateTime when, {DateTime? now}) {
+    final clock = now ?? DateTime.now();
+    final start = DateTime(clock.year, clock.month, clock.day);
+    final target = DateTime(when.year, when.month, when.day);
+    final delta = target.difference(start).inDays;
+    return delta >= 0 && delta < forecastHorizonDays;
+  }
+
   static const _ttl = Duration(minutes: 30);
   final Map<String, _CacheEntry> _cache = {};
 

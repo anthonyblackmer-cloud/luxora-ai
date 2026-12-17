@@ -16,7 +16,7 @@ class ReturningTravelerBootstrap {
 }
 
 abstract final class ReturningTravelerService {
-  static const cityStepIndex = 3;
+  static const cityStepIndex = 2;
 
   static Future<ReturningTravelerBootstrap?> detect() async {
     await SavedTripsStore.instance.load();

@@ -105,13 +105,21 @@ class MoreScreen extends StatelessWidget {
                   LuxoraMoreGridTile(
                     animationIndex: 0,
                     compact: compactTiles,
-                    icon: Icons.luggage_outlined,
-                    title: l.navTrips,
-                    subtitle: l.tripsSubtitle,
-                    onTap: () => context.push('/trips'),
+                    icon: Icons.event_note_outlined,
+                    title: l.navAgenda,
+                    subtitle: l.homeOpenToday,
+                    onTap: () => context.push('/agenda'),
                   ),
                   LuxoraMoreGridTile(
                     animationIndex: 1,
+                    compact: compactTiles,
+                    icon: Icons.map_outlined,
+                    title: l.navMap,
+                    subtitle: l.exploreOpenMap,
+                    onTap: () => context.push('/map'),
+                  ),
+                  LuxoraMoreGridTile(
+                    animationIndex: 2,
                     compact: compactTiles,
                     icon: Icons.restaurant_rounded,
                     title: l.navRestaurants,
@@ -119,7 +127,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => context.push('/restaurants'),
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 2,
+                    animationIndex: 3,
                     compact: compactTiles,
                     icon: Icons.hotel_rounded,
                     title: l.navStays,
@@ -127,7 +135,7 @@ class MoreScreen extends StatelessWidget {
                     onTap: () => context.push('/stays'),
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 3,
+                    animationIndex: 4,
                     compact: compactTiles,
                     icon: Icons.diamond_rounded,
                     title: l.navGems,
@@ -149,7 +157,7 @@ class MoreScreen extends StatelessWidget {
                         SavingsCoverage.substantial => l.moreCardTicketsSub,
                       };
                       return LuxoraMoreGridTile(
-                        animationIndex: 4,
+                        animationIndex: 5,
                         compact: compactTiles,
                         icon: Icons.savings_rounded,
                         title: l.navTicketSavings,
@@ -159,7 +167,7 @@ class MoreScreen extends StatelessWidget {
                     },
                   ),
                   LuxoraMoreGridTile(
-                    animationIndex: 5,
+                    animationIndex: 6,
                     compact: compactTiles,
                     icon: Icons.wb_sunny_rounded,
                     title: l.weatherConciergeTitle,

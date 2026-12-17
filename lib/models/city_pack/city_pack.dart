@@ -55,6 +55,33 @@ class CityPack {
 
   String get hubName => hubLabel ?? cityName;
 
+  CityPack withHeroImageUrl(String? hero) {
+    return CityPack(
+      cityId: cityId,
+      cityName: cityName,
+      stateId: stateId,
+      description: description,
+      heroImageUrl: hero ?? heroImageUrl,
+      mapCenterLat: mapCenterLat,
+      mapCenterLng: mapCenterLng,
+      hubLabel: hubLabel,
+      supportedCategories: supportedCategories,
+      featuredExperienceIds: featuredExperienceIds,
+      featuredHotelIds: featuredHotelIds,
+      featuredRestaurantIds: featuredRestaurantIds,
+      featuredTicketDealIds: featuredTicketDealIds,
+      featuredHotelIntelIds: featuredHotelIntelIds,
+      districts: districts,
+      experiences: experiences,
+      feedItemPlaceIds: feedItemPlaceIds,
+      gemPlaceIds: gemPlaceIds,
+      itineraryMomentPlaceIds: itineraryMomentPlaceIds,
+      osmAssetPath: osmAssetPath,
+      defaultRadiusMiles: defaultRadiusMiles,
+      maxRadiusMiles: maxRadiusMiles,
+    );
+  }
+
   Set<String> get allPlaceIds => {
         ...experiences.map((e) => e.experienceId),
         ...feedItemPlaceIds.values,

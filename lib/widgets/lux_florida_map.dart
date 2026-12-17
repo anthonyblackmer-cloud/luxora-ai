@@ -73,6 +73,7 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
   LatLng? _userFix;
   bool _locating = false;
   bool _nearbyGpsAttempted = false;
+  double _zoom = 8.2;
 
   @override
   void initState() {
@@ -279,6 +280,90 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
     return ((t - threshold + 0.12) / 0.28).clamp(0.0, 1.0);
   }
 
+  List<Marker> _clusteredPlaceMarkers({
+    required int routeLen,
+    required double routeT,
+    required LuxThemeTokens tokens,
+  }) {
+    Marker pin(LuxPlace place) {
+      return Marker(
+        point: LatLng(place.latitude, place.longitude),
+        width: 48,
+        height: 48,
+        child: _PlaceMarker(
+          place: place,
+          isGem: widget.gemPlaceIds.contains(place.id),
+          isOnRoute: widget.routePlaceIds.contains(place.id),
+          isSponsored: widget.sponsoredPlaceIds.contains(place.id),
+          mapMoodLayer: widget.mapMoodLayer,
+          reveal: widget.routePlaceIds.contains(place.id)
+              ? _pinReveal(
+                  widget.routePlaceIds.indexOf(place.id),
+                  routeLen,
+                  routeT,
+                )
+              : 1,
+          onTap: () => widget.onPlaceTap?.call(place),
+        ),
+      );
+    }
+
+    if (_zoom >= 13 || widget.places.length <= 6) {
+      return [for (final place in widget.places) pin(place)];
+    }
+
+    final cell = _zoom >= 11
+        ? 0.035
+        : _zoom >= 9
+            ? 0.09
+            : 0.18;
+    final buckets = <String, List<LuxPlace>>{};
+    for (final place in widget.places) {
+      final key =
+          '${(place.latitude / cell).floor()}:${(place.longitude / cell).floor()}';
+      buckets.putIfAbsent(key, () => <LuxPlace>[]).add(place);
+    }
+
+    final markers = <Marker>[];
+    for (final group in buckets.values) {
+      if (group.length == 1) {
+        markers.add(pin(group.first));
+        continue;
+      }
+      final lat =
+          group.map((p) => p.latitude).reduce((a, b) => a + b) / group.length;
+      final lng =
+          group.map((p) => p.longitude).reduce((a, b) => a + b) / group.length;
+      markers.add(
+        Marker(
+          point: LatLng(lat, lng),
+          width: 44,
+          height: 44,
+          child: GestureDetector(
+            onTap: () => _controller.move(LatLng(lat, lng), (_zoom + 2).clamp(8, 16)),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: tokens.cardFill,
+                shape: BoxShape.circle,
+                border: Border.all(color: tokens.accent.withValues(alpha: 0.7)),
+              ),
+              child: Center(
+                child: Text(
+                  '${group.length}',
+                  style: TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: tokens.textPrimary,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return markers;
+  }
+
   @override
   Widget build(BuildContext context) {
     final route = _routePoints;
@@ -309,6 +394,12 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                   interactionOptions: const InteractionOptions(
                     flags: InteractiveFlag.all,
                   ),
+                  onPositionChanged: (camera, _) {
+                    final next = camera.zoom;
+                    if ((next - _zoom).abs() >= 0.25 && mounted) {
+                      setState(() => _zoom = next);
+                    }
+                  },
                 ),
                 children: [
                   TileLayer(
@@ -407,8 +498,8 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                                   boxShadow: [
                                     BoxShadow(
                                       color: routeColor.withValues(alpha: 0.45),
-                                      blurRadius: 14,
-                                      spreadRadius: 1,
+                                      blurRadius: 6,
+                                      spreadRadius: 0,
                                     ),
                                   ],
                                 ),
@@ -440,29 +531,11 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                             ],
                           ),
                         ),
-                      for (final place in widget.places)
-                        Marker(
-                          point: LatLng(place.latitude, place.longitude),
-                          width: 48,
-                          height: 48,
-                          child: _PlaceMarker(
-                            place: place,
-                            isGem: widget.gemPlaceIds.contains(place.id),
-                            isOnRoute:
-                                widget.routePlaceIds.contains(place.id),
-                            isSponsored:
-                                widget.sponsoredPlaceIds.contains(place.id),
-                            mapMoodLayer: widget.mapMoodLayer,
-                            reveal: widget.routePlaceIds.contains(place.id)
-                                ? _pinReveal(
-                                    widget.routePlaceIds.indexOf(place.id),
-                                    routeLen,
-                                    t,
-                                  )
-                                : 1,
-                            onTap: () => widget.onPlaceTap?.call(place),
-                          ),
-                        ),
+                      ..._clusteredPlaceMarkers(
+                        routeLen: routeLen,
+                        routeT: t,
+                        tokens: tokens,
+                      ),
                     ],
                   ),
                   RichAttributionWidget(

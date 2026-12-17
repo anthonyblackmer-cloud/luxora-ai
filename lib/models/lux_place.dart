@@ -76,7 +76,18 @@ class LuxPlace {
     final remoteId = registry.assignedUnsplashId('place', id);
     // Prefer remote assignment when resolvable; never blank a bundled hero
     // because the assignment ID is not yet in the merged photo map.
-    return registry.byId(remoteId) ?? registry.byId(unsplashPhotoId);
+    final resolvedRemote = _usablePhotoId(remoteId);
+    final resolvedLocal = _usablePhotoId(unsplashPhotoId);
+    return registry.byId(resolvedRemote) ?? registry.byId(resolvedLocal);
+  }
+
+  String? _usablePhotoId(String? photoId) {
+    if (photoId == null || photoId.isEmpty) return null;
+    if (photoId == 'luxora-neutral') return null;
+    final lakeEola = photoId == '7zLvXcOcu74';
+    final isLakeEolaVenue = title.toLowerCase().contains('lake eola');
+    if (lakeEola && !isLakeEolaVenue) return null;
+    return photoId;
   }
 
   /// Supabase `places` row (see `supabase/migrations/002_places_geo.sql`).

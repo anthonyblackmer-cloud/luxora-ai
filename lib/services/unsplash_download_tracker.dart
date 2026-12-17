@@ -12,6 +12,9 @@ class UnsplashDownloadTracker {
 
   /// Call when user views/saves/selects/applies a photo in trip, itinerary, etc.
   Future<void> trackUsage(UnsplashPhoto photo, {bool force = false}) async {
+    if (!photo.isUnsplash) {
+      return;
+    }
     if (!UnsplashConfig.hasAccessKey) {
       return;
     }

@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
@@ -14,6 +15,7 @@ import 'package:luxora_ai/services/ticket_savings_service.dart';
 import 'package:luxora_ai/services/trip_profile_store.dart';
 import 'package:luxora_ai/theme/lux_breakpoints.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
+import 'package:luxora_ai/widgets/glass_card.dart';
 import 'package:luxora_ai/widgets/lux_responsive_frame.dart';
 import 'package:luxora_ai/widgets/lux_secondary_app_bar.dart';
 import 'package:luxora_ai/widgets/savings/savings_offer_detail_sheet.dart';
@@ -230,18 +232,15 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
                     ),
               ),
               const SizedBox(height: 6),
-              Text(
-                showMarketing
-                    ? subtitle
-                    : (coverage == SavingsCoverage.none
-                        ? l.savingsCenterQuietEmptyBody
-                        : l.savingsCenterLimitedBody),
-                style: TextStyle(
-                  color: LuxColors.stone300,
-                  height: 1.4,
-                  fontSize: 13,
+              if (coverage != SavingsCoverage.none || showMarketing)
+                Text(
+                  showMarketing ? subtitle : l.savingsCenterLimitedBody,
+                  style: TextStyle(
+                    color: LuxColors.stone300,
+                    height: 1.4,
+                    fontSize: 13,
+                  ),
                 ),
-              ),
               if (coverage != SavingsCoverage.none) ...[
                 const SizedBox(height: 8),
                 Text(
@@ -330,30 +329,56 @@ class _SavingsCenterScreenState extends State<SavingsCenterScreen>
               const SizedBox(height: 8),
               if (sorted.isEmpty)
                 Padding(
-                  padding:
-                      const EdgeInsets.symmetric(vertical: 48, horizontal: 8),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        l.savingsCenterEmptyTitle,
-                        style: const TextStyle(
-                          color: LuxColors.cream,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w700,
-                          height: 1.25,
+                  padding: const EdgeInsets.only(top: 18),
+                  child: GlassCard(
+                    glow: false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          l.savingsCenterEmptyTitle,
+                          style: const TextStyle(
+                            color: LuxColors.cream,
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                            height: 1.25,
+                          ),
                         ),
-                      ),
-                      const SizedBox(height: 10),
-                      Text(
-                        l.savingsCenterEmptyFilter,
-                        style: TextStyle(
-                          color: LuxColors.stone300,
-                          fontSize: 14,
-                          height: 1.45,
+                        const SizedBox(height: 8),
+                        Text(
+                          l.savingsCenterEmptyFilter,
+                          style: const TextStyle(
+                            color: LuxColors.stone300,
+                            fontSize: 14,
+                            height: 1.4,
+                          ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 16),
+                        FilledButton(
+                          onPressed: () => context.go('/discover'),
+                          child: Text(l.savingsCenterExploreCta),
+                        ),
+                        const SizedBox(height: 12),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 8,
+                          children: [
+                            ActionChip(
+                              label: Text(l.homeDining),
+                              onPressed: () => context.push('/restaurants'),
+                            ),
+                            ActionChip(
+                              label: Text(l.homeStays),
+                              onPressed: () => context.push('/stays'),
+                            ),
+                            ActionChip(
+                              label: Text(l.navMap),
+                              onPressed: () => context.push('/map'),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 )
               else

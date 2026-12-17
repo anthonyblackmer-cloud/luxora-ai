@@ -6,7 +6,8 @@ import 'package:luxora_ai/data/naples/naples_hotels_catalog.dart';
 import 'package:luxora_ai/data/nyc/nyc_hotels_catalog.dart';
 import 'package:luxora_ai/data/st_augustine/st_augustine_hotels_catalog.dart';
 import 'package:luxora_ai/data/tampa_bay/tampa_bay_hotels_catalog.dart';
-import 'package:luxora_ai/data/vegas/vegas_hotels_catalog.dart';import 'package:luxora_ai/l10n/app_localizations.dart';
+import 'package:luxora_ai/data/vegas/vegas_hotels_catalog.dart';
+import 'package:luxora_ai/l10n/app_localizations.dart';
 import 'package:luxora_ai/models/lux_hotel.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/models/trip_plan.dart';
@@ -14,6 +15,7 @@ import 'package:luxora_ai/models/trip_profile.dart';
 import 'package:luxora_ai/services/agenda_recommendation_service.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/discover_radius_controller.dart';
+import 'package:luxora_ai/services/home_photography.dart';
 import 'package:luxora_ai/services/hotel_intelligence_service.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/services/trip_budget_mapper.dart';
@@ -34,6 +36,16 @@ enum RestaurantBrowseCategory {
   themeParkDining,
   budgetFriendly,
   upscaleFineDining,
+}
+
+/// Editorial restaurant collections on the Restaurants discovery screen.
+enum RestaurantDiscoveryCollection {
+  romantic,
+  localFavorites,
+  family,
+  fineDining,
+  budget,
+  daypart,
 }
 
 /// Category-filtered stay and dining lists — 4–5 picks per tab + full search pool.
@@ -161,6 +173,78 @@ abstract final class StayDiningCatalogService {
 
   static List<LuxPlace> allRestaurants() => _restaurantPool();
 
+  static List<LuxPlace> restaurantsForCollection({
+    required RestaurantDiscoveryCollection collection,
+    required TripProfile profile,
+    DateTime? now,
+    int limit = 8,
+  }) {
+    final pool = _restaurantPool();
+    final filtered = switch (collection) {
+      RestaurantDiscoveryCollection.romantic => pool.where(_isRomanticDining),
+      RestaurantDiscoveryCollection.localFavorites =>
+        pool.where(_isLocalFavoriteDining),
+      RestaurantDiscoveryCollection.family => pool.where(_isFamilyDining),
+      RestaurantDiscoveryCollection.fineDining => pool.where((p) {
+          final tier = TripBudgetMapper.tierForPlace(p);
+          return tier == DiningPriceTier.upscale ||
+              tier == DiningPriceTier.luxury;
+        }),
+      RestaurantDiscoveryCollection.budget => pool.where((p) {
+          final tier = TripBudgetMapper.tierForPlace(p);
+          return tier == DiningPriceTier.budget ||
+              tier == DiningPriceTier.moderate;
+        }),
+      RestaurantDiscoveryCollection.daypart =>
+        pool.where((p) => _matchesDaypart(p, now ?? DateTime.now())),
+    };
+    return _rankRestaurants(filtered, profile)
+        .take(limit)
+        .map((e) => e.place)
+        .toList();
+  }
+
+  static bool _isRomanticDining(LuxPlace place) {
+    final blob = _diningBlob(place);
+    return place.category == LuxPlaceCategory.romantic ||
+        place.moodTags.any((t) => t.toLowerCase() == 'romantic') ||
+        blob.contains('romantic') ||
+        blob.contains('date night');
+  }
+
+  static bool _isLocalFavoriteDining(LuxPlace place) {
+    final tags = {for (final t in place.moodTags) t.toLowerCase()};
+    return tags.contains('hidden') ||
+        tags.contains('foodie') ||
+        _diningBlob(place).contains('neighborhood');
+  }
+
+  static bool _isFamilyDining(LuxPlace place) {
+    final tags = {for (final t in place.moodTags) t.toLowerCase()};
+    return tags.contains('family') ||
+        _diningBlob(place).contains('family') ||
+        _isThemeParkDining(place);
+  }
+
+  static bool _matchesDaypart(LuxPlace place, DateTime now) {
+    final blob = _diningBlob(place);
+    final hour = now.hour;
+    if (hour < 11) {
+      return blob.contains('breakfast') || blob.contains('brunch');
+    }
+    if (hour < 16) {
+      return blob.contains('lunch') || blob.contains('brunch');
+    }
+    return blob.contains('dinner') ||
+        blob.contains('evening') ||
+        blob.contains('supper') ||
+        place.moodTags.any((t) => t.toLowerCase() == 'romantic');
+  }
+
+  static String _diningBlob(LuxPlace place) =>
+      '${place.title} ${place.location} ${place.description} ${place.moodTags.join(' ')}'
+          .toLowerCase();
+
   static bool _isDisneyAreaHotel(LuxHotel hotel) {
     if (hotel.bestForTags.contains(HotelBestForTag.bestForDisney)) {
       return true;
@@ -229,6 +313,11 @@ abstract final class StayDiningCatalogService {
         target,
       );
       if (place.source == LuxPlaceSource.curated) score += 8;
+      if (place.id.startsWith('dining-')) score += 18;
+      if (place.id.startsWith('dining-') &&
+          HomePhotography.placeHasAuthenticPhoto(place)) {
+        score += 14;
+      }
       return (place: place, score: score);
     }).toList()
       ..sort((a, b) => b.score.compareTo(a.score));

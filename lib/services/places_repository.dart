@@ -13,6 +13,7 @@ import 'package:luxora_ai/data/tampa_bay/tampa_bay_content.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
 import 'package:luxora_ai/models/lux_place.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
+import 'package:luxora_ai/services/home_photography.dart';
 import 'package:luxora_ai/services/orlando_addon_service.dart';
 import 'package:luxora_ai/services/places_asset_repository.dart';
 import 'package:luxora_ai/services/places_remote_repository.dart';
@@ -172,6 +173,11 @@ class PlacesRepository extends ChangeNotifier {
   List<LuxPlace> get activePlaces =>
       _byId.values.where((p) => p.isActive).toList();
 
+  /// Customer discovery excludes verified closures. Saved itineraries still
+  /// resolve the original [byId] record so closed stops can be flagged.
+  bool isCustomerDiscoverable(LuxPlace place) =>
+      place.isActive && !HomePhotography.isClosedVenue(place);
+
   LuxPlace? byId(String? id) {
     if (id == null || id.isEmpty) {
       return null;
@@ -184,16 +190,21 @@ class PlacesRepository extends ChangeNotifier {
   /// Destinations with map pins (excludes mood-only trip cover assets).
   List<LuxPlace> get mappablePlaces => activePlaces
       .where((p) => !p.moodTags.contains('trip-cover'))
+      .where(isCustomerDiscoverable)
       .toList();
 
   List<LuxPlace> byMoodTag(String tag) {
     final lower = tag.toLowerCase();
     return activePlaces
+        .where(isCustomerDiscoverable)
         .where((p) => p.moodTags.any((t) => t.toLowerCase() == lower))
         .toList();
   }
 
   bool isDiscoverable(LuxPlace place, DiscoverRadius radius) {
+    if (!isCustomerDiscoverable(place)) {
+      return false;
+    }
     if (place.moodTags.contains('trip-cover')) {
       return false;
     }
@@ -249,6 +260,9 @@ class PlacesRepository extends ChangeNotifier {
       final place = byId(placeId);
       if (place == null) {
         return true;
+      }
+      if (!isCustomerDiscoverable(place)) {
+        return false;
       }
       return isDiscoverable(place, radius);
     }).toList();

@@ -6,6 +6,7 @@ import 'package:luxora_ai/l10n/luxora_l10n_ext.dart';
 import 'package:luxora_ai/data/saved_trips.dart';
 import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/saved_trips_store.dart';
+import 'package:luxora_ai/services/weather_service.dart';
 import 'package:luxora_ai/services/trip_cover_resolver.dart';
 import 'package:luxora_ai/theme/lux_theme.dart';
 import 'package:luxora_ai/widgets/attraction_detail_sheet.dart';
@@ -17,8 +18,16 @@ import 'package:luxora_ai/widgets/lux_secondary_app_bar.dart';
 import 'package:luxora_ai/widgets/trip_dates_editor_sheet.dart';
 import 'package:luxora_ai/widgets/visual_itinerary_share_card.dart';
 
+bool _tripWeatherInHorizon(SavedTripSummary trip) {
+  final start = DateTime.tryParse(trip.startDate);
+  if (start == null) return false;
+  return WeatherService.isWithinForecastHorizon(start);
+}
+
 class TripsScreen extends StatelessWidget {
-  const TripsScreen({super.key});
+  const TripsScreen({super.key, this.primaryTab = false});
+
+  final bool primaryTab;
 
   @override
   Widget build(BuildContext context) {
@@ -26,9 +35,9 @@ class TripsScreen extends StatelessWidget {
     final tokens = luxThemeTokensOf(context);
     return Scaffold(
       backgroundColor: Colors.transparent,
-      appBar: LuxSecondaryAppBar(title: l.navTrips),
+      appBar: primaryTab ? null : LuxSecondaryAppBar(title: l.navTrips),
       body: SafeArea(
-        top: false,
+        top: primaryTab,
         child: Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -372,7 +381,8 @@ class _TripCardState extends State<_TripCard> {
                       fontWeight: FontWeight.w500,
                     ),
                   ),
-                  if (trip.weatherWindow != null) ...[
+                  if (_tripWeatherInHorizon(trip) &&
+                      trip.weatherWindow != null) ...[
                     const SizedBox(height: 10),
                     Row(
                       children: [
@@ -392,6 +402,17 @@ class _TripCardState extends State<_TripCard> {
                           ),
                         ),
                       ],
+                    ),
+                  ] else if (trip.weatherWindow != null ||
+                      trip.liveWeatherNote != null) ...[
+                    const SizedBox(height: 10),
+                    Text(
+                      l.weatherForecastHorizonNote,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        height: 1.35,
+                        color: LuxColors.stone400,
+                      ),
                     ),
                   ],
                   const SizedBox(height: 10),
@@ -425,7 +446,8 @@ class _TripCardState extends State<_TripCard> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (trip.liveWeatherNote != null)
+                  if (_tripWeatherInHorizon(trip) &&
+                      trip.liveWeatherNote != null)
                     _PreviewRow(
                       icon: Icons.cloud_outlined,
                       label: l.tripsLiveWeather,
