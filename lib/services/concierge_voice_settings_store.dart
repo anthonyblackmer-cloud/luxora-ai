@@ -7,7 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 const _presetKey = 'luxora_concierge_voice_preset_v1';
 const _rateKey = 'luxora_concierge_voice_rate_v1';
 const _deviceVoiceKey = 'luxora_concierge_device_voice_v1';
-const _engineKey = 'luxora_concierge_voice_engine_v1';
+const _engineKey = 'luxora_concierge_voice_engine_v2';
 const _openaiVoiceKey = 'luxora_concierge_openai_voice_v1';
 
 enum ConciergeVoiceEngine {
@@ -46,9 +46,12 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
   bool get usesCustomDeviceVoice =>
       _deviceVoiceKeyValue != null && _deviceVoiceKeyValue!.isNotEmpty;
 
-  /// Neural OpenAI when house API is baked in and user didn't force device.
+  /// Neural OpenAI when house API is baked in and the phone voice is off.
   bool get prefersOpenAiTts =>
       _engine == ConciergeVoiceEngine.openai && HouseApiConfig.isConfigured;
+
+  /// Phone TTS only after the customer turns it on, or when OpenAI cannot run.
+  bool get usesDeviceTts => !prefersOpenAiTts;
 
   Future<void> load() async {
     if (_loaded) return;
@@ -62,13 +65,10 @@ class ConciergeVoiceSettingsStore extends ChangeNotifier {
     final engineRaw = prefs.getString(_engineKey);
     if (engineRaw == 'device') {
       _engine = ConciergeVoiceEngine.device;
-    } else if (engineRaw == 'openai') {
-      _engine = ConciergeVoiceEngine.openai;
     } else {
-      // Default to OpenAI neural when house API is available.
-      _engine = HouseApiConfig.isConfigured
-          ? ConciergeVoiceEngine.openai
-          : ConciergeVoiceEngine.device;
+      // OpenAI is the Concierge voice until the customer turns the phone voice on.
+      _engine = ConciergeVoiceEngine.openai;
+      _deviceVoiceKeyValue = null;
     }
     if (!ConciergeVoicePresets.all.any((p) => p.id == _presetId)) {
       _presetId = ConciergeVoicePresets.defaultId;

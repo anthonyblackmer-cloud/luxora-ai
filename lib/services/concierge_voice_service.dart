@@ -44,6 +44,22 @@ String mergeVoiceTranscripts({
   return '';
 }
 
+/// OpenAI speaks Concierge replies unless the customer turns the phone voice on.
+///
+/// A device-voice preview may use phone TTS. Concierge replies use one engine.
+bool conciergeUsesOpenAiSpeech({
+  required bool prefersOpenAi,
+  required bool previewingDeviceVoice,
+}) =>
+    prefersOpenAi && !previewingDeviceVoice;
+
+/// Phone TTS runs for an explicit phone-voice preview, or when OpenAI is off.
+bool conciergeUsesDeviceSpeech({
+  required bool prefersOpenAi,
+  required bool previewingDeviceVoice,
+}) =>
+    previewingDeviceVoice || !prefersOpenAi;
+
 /// On-device voice in/out for the Concierge tab (TTS replies + hold-to-speak).
 class ConciergeVoiceService {
   ConciergeVoiceService._();
@@ -376,7 +392,10 @@ class ConciergeVoiceService {
       final generation = _speakGeneration;
       await _configureIosAudioForSpeaking();
 
-      final useOpenAi = _settings.prefersOpenAiTts;
+      final useOpenAi = conciergeUsesOpenAiSpeech(
+        prefersOpenAi: _settings.prefersOpenAiTts,
+        previewingDeviceVoice: false,
+      );
       if (useOpenAi) {
         final preset = presetId == null
             ? _settings.preset
@@ -398,6 +417,7 @@ class ConciergeVoiceService {
           voice: preset.openaiVoice,
           speed: speed,
         );
+        if (generation != _speakGeneration) return false;
         if (bytes != null && bytes.isNotEmpty) {
           if (preferCache || trimmed.length <= 160) {
             unawaited(_ackCache.put(key, bytes));
@@ -410,9 +430,16 @@ class ConciergeVoiceService {
           );
           if (ok) return generation == _speakGeneration;
         }
+        if (generation == _speakGeneration) onComplete?.call();
+        return false;
       }
 
-      // Device TTS fallback (same generation — do not stopSpeaking again).
+      if (!conciergeUsesDeviceSpeech(
+        prefersOpenAi: _settings.prefersOpenAiTts,
+        previewingDeviceVoice: false,
+      )) {
+        return false;
+      }
       if (presetId != null) {
         await _applyVoiceSelection(
           languageCode: languageCode,
@@ -463,10 +490,14 @@ class ConciergeVoiceService {
       await _audio.play(BytesSource(bytes, mimeType: 'audio/mpeg'));
       if (generation != _speakGeneration) {
         await sub.cancel();
+        await _audio.stop();
         return false;
       }
       await _waitForSpeechEnd(approxText, generation);
-      if (generation != _speakGeneration) return false;
+      if (generation != _speakGeneration) {
+        await _audio.stop();
+        return false;
+      }
       _speaking = false;
       onComplete?.call();
       return true;
@@ -479,7 +510,7 @@ class ConciergeVoiceService {
     }
   }
 
-  /// Speaks [text] with OpenAI neural TTS when enabled, else device TTS.
+  /// Speaks [text] with OpenAI, or with the phone voice after it is turned on.
   Future<bool> speak(
     String text, {
     required String languageCode,
@@ -496,7 +527,11 @@ class ConciergeVoiceService {
       final generation = _speakGeneration;
       await _configureIosAudioForSpeaking();
 
-      final useOpenAi = _settings.prefersOpenAiTts && deviceVoice == null;
+      final previewingDeviceVoice = deviceVoice != null;
+      final useOpenAi = conciergeUsesOpenAiSpeech(
+        prefersOpenAi: _settings.prefersOpenAiTts,
+        previewingDeviceVoice: previewingDeviceVoice,
+      );
 
       if (useOpenAi) {
         final ok = await _speakOpenAi(
@@ -506,9 +541,19 @@ class ConciergeVoiceService {
           presetId: presetId,
           onComplete: onComplete,
         );
-        if (ok) return generation == _speakGeneration;
-        // Fall through to device TTS if neural path fails.
+        if (generation != _speakGeneration) return false;
+        if (ok) return true;
+        onComplete?.call();
+        return false;
       }
+
+      if (!conciergeUsesDeviceSpeech(
+        prefersOpenAi: _settings.prefersOpenAiTts,
+        previewingDeviceVoice: previewingDeviceVoice,
+      )) {
+        return false;
+      }
+      if (generation != _speakGeneration) return false;
 
       if (deviceVoice != null || presetId != null) {
         await _applyVoiceSelection(
@@ -600,9 +645,14 @@ class ConciergeVoiceService {
           playedAny = true;
           if (generation != _speakGeneration) {
             await sub.cancel();
+            await _audio.stop();
             return false;
           }
           await _waitForSpeechEnd(chunks[i], generation);
+          if (generation != _speakGeneration) {
+            await _audio.stop();
+            return false;
+          }
         } finally {
           await sub.cancel();
         }

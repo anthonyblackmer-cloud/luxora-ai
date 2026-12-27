@@ -37,6 +37,56 @@ void main() {
     });
   });
 
+  group('Concierge speech engine', () {
+    test('OpenAI speaks unless a phone voice is being previewed', () {
+      expect(
+        conciergeUsesOpenAiSpeech(
+          prefersOpenAi: true,
+          previewingDeviceVoice: false,
+        ),
+        isTrue,
+      );
+      expect(
+        conciergeUsesDeviceSpeech(
+          prefersOpenAi: true,
+          previewingDeviceVoice: false,
+        ),
+        isFalse,
+      );
+    });
+
+    test('phone voice speaks only when OpenAI is off or a phone voice is previewed', () {
+      expect(
+        conciergeUsesOpenAiSpeech(
+          prefersOpenAi: false,
+          previewingDeviceVoice: false,
+        ),
+        isFalse,
+      );
+      expect(
+        conciergeUsesDeviceSpeech(
+          prefersOpenAi: false,
+          previewingDeviceVoice: false,
+        ),
+        isTrue,
+      );
+      expect(
+        conciergeUsesDeviceSpeech(
+          prefersOpenAi: true,
+          previewingDeviceVoice: true,
+        ),
+        isTrue,
+      );
+      expect(
+        conciergeUsesOpenAiSpeech(
+          prefersOpenAi: true,
+          previewingDeviceVoice: true,
+        ),
+        isFalse,
+      );
+    });
+  });
+
   group('mergeVoiceTranscripts', () {
     test('prefers final transcript over partial and fallback', () {
       expect(
