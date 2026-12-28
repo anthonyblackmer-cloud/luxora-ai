@@ -10,6 +10,95 @@ import { validateOptionBundle, validateItinerary } from "./itinerary_validator.m
 import { writeJson, INTELLIGENCE_ROOT } from "./knowledge_store.mjs";
 import path from "node:path";
 
+/** Expansion batch (unseen vs prior activation) — do not tune to HOLDOUT answers. */
+export const EVAL_SCENARIOS_EXPANSION_V2 = [
+  {
+    id: "E21",
+    name: "Wheelchair-accessible culture half-day",
+    profile: {
+      travelerTypes: ["adults", "culture"],
+      priorities: ["culture", "accessibility", "short_visits"],
+      avoidThemeParks: true,
+      preferLocal: true,
+      halfDayOnly: true,
+      accessibilityNeeded: true,
+    },
+  },
+  {
+    id: "E22",
+    name: "Strict $ budget family no parks",
+    profile: {
+      travelerTypes: ["families"],
+      priorities: ["free_inexpensive", "preferLocal"],
+      avoidThemeParks: true,
+      preferLocal: true,
+      budget: "low",
+    },
+  },
+  {
+    id: "E23",
+    name: "Two-park thrill weekend",
+    profile: {
+      travelerTypes: ["thrill_seekers", "theme_parks"],
+      priorities: ["theme_parks", "thrill"],
+    },
+  },
+  {
+    id: "E24",
+    name: "Vegan foodie evening",
+    profile: {
+      travelerTypes: ["foodie", "couples"],
+      priorities: ["foodie", "dietary", "evening"],
+      avoidThemeParks: true,
+      preferLocal: true,
+      dietary: ["vegan"],
+    },
+  },
+  {
+    id: "E25",
+    name: "Rain + toddler indoor only",
+    profile: {
+      travelerTypes: ["families_with_toddlers"],
+      priorities: ["families_with_toddlers", "rainy_day"],
+      rainLikely: true,
+      avoidThemeParks: true,
+      preferLocal: true,
+    },
+  },
+  {
+    id: "E26",
+    name: "No-car Winter Park corridor",
+    profile: {
+      travelerTypes: ["couples"],
+      priorities: ["preferLocal", "short_visits"],
+      preferLocal: true,
+      avoidThemeParks: true,
+      noCar: true,
+      halfDayOnly: true,
+    },
+  },
+  {
+    id: "E27",
+    name: "Exclude I-Drive tourist strip",
+    profile: {
+      travelerTypes: ["couples", "locals_vibe"],
+      priorities: ["preferLocal", "foodie"],
+      preferLocal: true,
+      avoidThemeParks: true,
+      exclusions: ["international_drive"],
+    },
+  },
+  {
+    id: "E28",
+    name: "Hot afternoon water + evening quiet",
+    profile: {
+      travelerTypes: ["families", "outdoors"],
+      priorities: ["summer_heat", "outdoors", "evening"],
+      preferLocal: true,
+    },
+  },
+];
+
 export const EVAL_SCENARIOS = [
   {
     id: "S01",
@@ -388,6 +477,19 @@ function pickPreferredIntelligenceOption(bundle, bundleVal, profile) {
   if (bVal.ok && !aVal.ok)
     return { option: bundle.optionB, validation: bVal, score: bScore, picked: "B" };
   if (aVal.ok && bVal.ok) {
+    const wantsParkProfile = [...(profile.priorities || []), ...(profile.travelerTypes || [])].some(
+      (t) => /theme_park|thrill|first_timer/i.test(String(t)),
+    );
+    const parkRe = /magic kingdom|islands of adventure|epcot|hollywood|animal kingdom|universal/i;
+    const aHasPark = flattenItems(bundle.optionA).some((i) => parkRe.test(i.name || ""));
+    const bHasPark = flattenItems(bundle.optionB).some((i) => parkRe.test(i.name || ""));
+    // Never prefer a park-free itinerary for explicit park/thrill profiles when the other option has parks
+    if (wantsParkProfile && aHasPark && !bHasPark && !profile.avoidThemeParks) {
+      return { option: bundle.optionA, validation: aVal, score: aScore, picked: "A" };
+    }
+    if (wantsParkProfile && bHasPark && !aHasPark && !profile.avoidThemeParks) {
+      return { option: bundle.optionB, validation: bVal, score: bScore, picked: "B" };
+    }
     if (bScore.total > aScore.total)
       return { option: bundle.optionB, validation: bVal, score: bScore, picked: "B" };
     if (aScore.total > bScore.total)
@@ -395,11 +497,7 @@ function pickPreferredIntelligenceOption(bundle, bundleVal, profile) {
     // Soft preference only on true score ties — still profile-aware, not architecture-biased
     if (profile.preferLocal || profile.avoidThemeParks)
       return { option: bundle.optionB, validation: bVal, score: bScore, picked: "B" };
-    if (
-      [...(profile.priorities || []), ...(profile.travelerTypes || [])].some((t) =>
-        /theme_park|thrill|first_timer/i.test(String(t)),
-      )
-    ) {
+    if (wantsParkProfile) {
       return { option: bundle.optionA, validation: aVal, score: aScore, picked: "A" };
     }
     return { option: bundle.optionA, validation: aVal, score: aScore, picked: "A" };
@@ -507,6 +605,18 @@ export function runComparativeEvaluation(cityId = "orlando") {
     holdout.push(row);
   }
 
+  const expansion = [];
+  let expIntel = 0;
+  let expBase = 0;
+  let expTies = 0;
+  for (const sc of EVAL_SCENARIOS_EXPANSION_V2) {
+    const row = evaluateScenario(sc, cityId);
+    if (row.winner === "intelligence") expIntel += 1;
+    else if (row.winner === "baseline") expBase += 1;
+    else expTies += 1;
+    expansion.push(row);
+  }
+
   const priorBiasNote = {
     priorReportedScore: "20-0",
     rootCause: [
@@ -533,13 +643,26 @@ export function runComparativeEvaluation(cityId = "orlando") {
       baselineWins: holdoutBase,
       ties: holdoutTies,
       rows: holdout,
+      note: "Holdout not used for tuning.",
     },
+    expansionV2: {
+      scenarioCount: EVAL_SCENARIOS_EXPANSION_V2.length,
+      intelligenceWins: expIntel,
+      baselineWins: expBase,
+      ties: expTies,
+      rows: expansion,
+      note: "Unseen customer-style questions; not mixed into core S01–S20 totals.",
+    },
+    // Strict bar: clear core win majority, not arithmetic on sparse holdout wins + ties.
     meaningfulImprovement:
-      intelWins > baselineWins && intelWins + holdoutIntel >= baselineWins + holdoutBase + 3,
+      intelWins >= 8 &&
+      intelWins > baselineWins + 3 &&
+      intelWins > ties / 2 &&
+      holdoutIntel >= holdoutBase,
     priorBiasNote,
     rows,
     rejectedCandidatesReconcile: null, // filled by caller / audit script
-    note: "Identical criteria for both engines. Discovery volume and outside-catalog flags are not win criteria.",
+    note: "Identical criteria for both engines. Discovery volume and outside-catalog flags are not win criteria. Superiority requires meaningfulImprovement evidence.",
     productionCutover: false,
   };
 

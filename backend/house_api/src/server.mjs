@@ -20,7 +20,30 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import OpenAI from "openai";
 import { buildSystemPrompt } from "./system_prompt.mjs";
+import {
+  detectUtteranceLocale,
+  diningInventRetryInstruction,
+  inventedNamedPlaces,
+  languageRetryInstruction,
+  localeMatchScore,
+  localizedDiningInventFallback,
+  localeLanguageName,
+  localizedPlaceInventFallback,
+  normalizeLocale,
+  replyMatchesLocale,
+} from "./concierge_locale.mjs";
+import {
+  adviceInventRetryInstruction,
+  conciergeAsksForRecommendations,
+  conciergeIntentInstruction,
+} from "./concierge_intent.mjs";
 import { enrichConciergeContextForDining } from "./luxora_intelligence/concierge_dining_intelligence.mjs";
+import { unsupportedDiningReplyClaims } from "./luxora_intelligence/dining_venue_facts.mjs";
+import {
+  filterCustomerHints,
+  unsupportedMaintenanceReplyClaims,
+} from "./luxora_intelligence/knowledge_maintenance.mjs";
+import { boundedOnDemandDiningResearch } from "./luxora_intelligence/on_demand_research.mjs";
 import {
   readLiveBundle,
   statusSnapshot,
@@ -41,6 +64,18 @@ import {
   suspendDestination,
 } from "./luxora_intelligence/destination_registry_store.mjs";
 import { discoverDestinationSources } from "./luxora_intelligence/destination_source_discovery.mjs";
+import {
+  enqueueRapidOnboarding,
+  onboardingStatusPayload,
+} from "./luxora_intelligence/destination_onboarding.mjs";
+import { assessDestinationReadiness } from "./luxora_intelligence/destination_readiness.mjs";
+import { auditConversionFunnel } from "./luxora_intelligence/conversion_audit.mjs";
+import {
+  createVerificationScheduler,
+  recordUnverifiedModelLead,
+  verificationThroughputReport,
+} from "./luxora_intelligence/verification_pass.mjs";
+import { isIntelligenceCycleInFlight } from "./luxora_intelligence/research_worker.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 import {
   buildDashboardPayload,
@@ -49,6 +84,7 @@ import {
   searchKnowledgeLibrary,
   buildDailyBriefing,
   buildSystemReport,
+  readLatestSystemReport,
   buildIntelligenceCenterBundle,
   buildKnowledgeGrowthReport,
   buildLifecycleReachReport,
@@ -69,15 +105,21 @@ import {
   todayViewProjection,
   listExperiences,
   persistPlacesOverlay,
+  persistPlacesOverlayAsync,
   loadPlacesOverlay,
   rollbackPlacesOverlay,
   buildVerifiedKnowledgeHints,
+  maintenanceStatus,
+  runKnowledgeMaintenancePass,
+  runKnowledgeMaintenanceForEligibleDestinations,
   backupIntelligenceStore,
   recordConciergeReachEvent,
   rebuildPhotographyInventory,
   runPhotographyPass,
   loadPhotoManifest,
   photographyCenterPayload,
+  photographyOperationsReport,
+  createPhotographyScheduler,
   founderPhotoAction,
   photographyRequestForMerchant,
 } from "./luxora_intelligence/index.mjs";
@@ -334,27 +376,51 @@ async function handleConcierge(req, res) {
     return json(req, res, 400, { error: "messages and context required" });
   }
 
+  const latestUserMsg = [...messages]
+    .reverse()
+    .find((m) => m?.role === "user" || !m?.role);
+  const userQuery = String(latestUserMsg?.content ?? "");
+  const appLocale = normalizeLocale(context.locale);
+  const replyLocale = detectUtteranceLocale(userQuery, appLocale);
+
   // Enrich context with verified Intelligence + live Savings (no fabricated venues/offers).
-  let enriched = { ...context };
+  let enriched = { ...context, locale: appLocale };
   let savingsPayload = null;
   try {
     const cityId = String(context.cityId || "orlando");
-    const latestUserMsg = [...messages]
-      .reverse()
-      .find((m) => m?.role === "user" || !m?.role);
-    const userQuery = String(latestUserMsg?.content ?? "");
     const itemTitles = Array.isArray(context.itineraryTitles)
       ? context.itineraryTitles
       : Array.isArray(context.agendaTitles)
         ? context.agendaTitles
         : [];
 
-    const diningEnrichment = enrichConciergeContextForDining({
+    let diningEnrichment = enrichConciergeContextForDining({
       cityId,
       messages,
       context,
       userQuery,
     });
+    let onDemandResearch = null;
+    if (diningEnrichment.applied && diningEnrichment.thinInventory) {
+      try {
+        onDemandResearch = await boundedOnDemandDiningResearch({ cityId });
+        if (onDemandResearch?.newlyReady?.length) {
+          diningEnrichment = enrichConciergeContextForDining({
+            cityId,
+            messages,
+            context,
+            userQuery,
+          });
+        }
+      } catch {
+        onDemandResearch = {
+          attempted: true,
+          newlyReady: [],
+          customerFacingBrowseClaim: false,
+          note: "Bounded on-demand corroboration failed; Concierge continues with existing verified knowledge.",
+        };
+      }
+    }
     if (diningEnrichment.applied) {
       enriched = {
         ...enriched,
@@ -362,6 +428,13 @@ async function handleConcierge(req, res) {
         verifiedIntelligencePlaces:
           diningEnrichment.verifiedIntelligencePlaces,
         diningGuidance: diningEnrichment.diningGuidance,
+        onDemandResearch: onDemandResearch
+          ? {
+              attempted: onDemandResearch.attempted === true,
+              newlyReady: onDemandResearch.newlyReady || [],
+              customerFacingBrowseClaim: false,
+            }
+          : null,
       };
       try {
         recordConciergeReachEvent({
@@ -373,13 +446,22 @@ async function handleConcierge(req, res) {
           sampleTitles: (diningEnrichment.places || [])
             .slice(0, 8)
             .map((p) => p.title),
+          intelTitles: (diningEnrichment.places || [])
+            .filter((p) => p.source === "intelligence_verified")
+            .map((p) => p.title),
+          intelCandidateN: (diningEnrichment.places || []).filter(
+            (p) => p.source === "intelligence_verified",
+          ).length,
           intent: diningEnrichment.intent,
         });
       } catch {
         /* reach metering optional */
       }
     } else {
-      const hints = buildVerifiedKnowledgeHints(cityId, { limit: 12 });
+      const hints = filterCustomerHints(
+        buildVerifiedKnowledgeHints(cityId, { limit: 12 }),
+        { cityId, query: userQuery },
+      );
       if (hints.length) {
         enriched = {
           ...enriched,
@@ -438,7 +520,9 @@ async function handleConcierge(req, res) {
 
   try {
     const openai = new OpenAI({ apiKey });
-    const system = buildSystemPrompt(enriched);
+    const system =
+      buildSystemPrompt(enriched) + "\n" + conciergeIntentInstruction(userQuery);
+    const wantsRecommendations = conciergeAsksForRecommendations(userQuery);
     const chatMessages = [
       { role: "system", content: system },
       ...messages.map((m) => ({
@@ -469,31 +553,36 @@ async function handleConcierge(req, res) {
     }
 
     function inventedBoldNames(reply) {
-      if (!diningApplied || allowedTitles.size === 0) return [];
-      const bold = [...String(reply).matchAll(/\*\*([^*]{2,80})\*\*/g)].map(
-        (m) => m[1].replace(/\s+/g, " ").trim(),
+      return inventedNamedPlaces(
+        reply,
+        allowedTitles,
+        enriched.cityName || context.cityName || context.cityId || "",
       );
-      const invented = [];
-      for (const name of bold) {
-        const lower = name.toLowerCase();
-        // Skip non-venue phrases
-        if (/^(orlando|dinner|lunch|breakfast|brunch|here|option)/i.test(name)) {
-          continue;
-        }
-        const hit = [...allowedTitles].some(
-          (t) => t === lower || lower.includes(t) || t.includes(lower),
-        );
-        if (!hit) invented.push(name);
-      }
-      return invented;
     }
 
+    function retainUnverifiedModelLeads(names) {
+      const cityId = String(context.cityId || "");
+      if (!cityId) return;
+      for (const name of names || []) {
+        try {
+          recordUnverifiedModelLead(cityId, name);
+        } catch {
+          /* lead retention must not affect customer reply honesty */
+        }
+      }
+    }
+
+    const locale = replyLocale;
     let reply = await completeOnce(chatMessages, diningApplied ? 0.55 : 0.72);
     if (!reply) {
       return json(req, res, 502, { error: "Empty model response" });
     }
+    if (diningApplied && wantsRecommendations && allowedTitles.size === 0) {
+      reply = localizedDiningInventFallback(locale, []);
+    }
     let invented = inventedBoldNames(reply);
     if (invented.length) {
+      retainUnverifiedModelLeads(invented);
       const unusedVerified = [...allowedTitles]
         .filter((t) => {
           const blob = chatMessages
@@ -508,20 +597,36 @@ async function handleConcierge(req, res) {
         { role: "assistant", content: reply },
         {
           role: "user",
-          content:
-            `Those recommendations included venues not in Luxora verified knowledge (${invented.join(", ")}). ` +
-            "Rewrite using ONLY restaurant titles from the Trusted catalog / Independently discovered lists in your system instructions. " +
-            (unusedVerified.length
-              ? `Prefer these unused verified titles when they fit: ${unusedVerified.join(", ")}. `
-              : "") +
-            "If unused verified options are scarce, say so honestly — never invent names.",
+          content: wantsRecommendations
+            ? diningInventRetryInstruction(
+                invented,
+                unusedVerified,
+                locale,
+              )
+            : adviceInventRetryInstruction(
+                invented,
+                localeLanguageName(locale),
+              ),
         },
       ];
       const retry = await completeOnce(retryMessages, 0.25);
       if (retry) reply = retry;
       invented = inventedBoldNames(reply);
-      // Hard fallback: do not ship invented venue names to the customer.
-      if (invented.length) {
+      // Place-list fallback is only honest when the traveler asked for places.
+      // Advice, comparisons, and follow-ups keep the answered question.
+      if (invented.length && !wantsRecommendations) {
+        const sentences = String(reply || "")
+          .split(/(?<=[.!?])\s+/)
+          .filter(
+            (sentence) =>
+              !invented.some((name) =>
+                sentence.toLowerCase().includes(String(name).toLowerCase()),
+              ),
+          );
+        const cleaned = sentences.join(" ").trim();
+        if (cleaned) reply = cleaned;
+      }
+      if (invented.length && wantsRecommendations) {
         const prior = chatMessages
           .filter((m) => m.role === "assistant")
           .map((m) => String(m.content || "").toLowerCase())
@@ -533,15 +638,108 @@ async function handleConcierge(req, res) {
           ),
         ].filter((t) => t && !prior.includes(t.toLowerCase()));
         const uniqueTitles = [...new Set(titles)].slice(0, 6);
-        if (uniqueTitles.length) {
-          reply =
-            "I stay with Luxora’s verified Orlando dining list rather than inventing new names. " +
-            `Strong options still in our knowledge: ${uniqueTitles.join(", ")}. ` +
-            "Tell me a cuisine, neighborhood, or mood and I’ll narrow from those.";
-        } else {
-          reply =
-            "My verified dining inventory for this destination is thinner than your ask right now, " +
-            "so I won’t invent restaurant names. Share a cuisine or area and I’ll work from what Luxora has confirmed.";
+        reply = diningApplied
+          ? localizedDiningInventFallback(locale, uniqueTitles)
+          : localizedPlaceInventFallback(locale, uniqueTitles);
+      }
+    }
+    if (!diningApplied && wantsRecommendations) {
+      invented = inventedBoldNames(reply);
+      if (invented.length) {
+        retainUnverifiedModelLeads(invented);
+        const uniqueTitles = [
+          ...new Set(
+            [
+              ...(enriched.places || []).map((p) => String(p.title || "").trim()),
+              ...(enriched.verifiedIntelligencePlaces || []).map((p) =>
+                String(p.title || "").trim(),
+              ),
+            ].filter(Boolean),
+          ),
+        ].slice(0, 6);
+        reply = localizedPlaceInventFallback(locale, uniqueTitles);
+      }
+    }
+    if (diningApplied && wantsRecommendations) {
+      const replyLower = String(reply || "").toLowerCase();
+      const namedVerified = [...allowedTitles].some((t) => t && replyLower.includes(t));
+      if (!namedVerified && allowedTitles.size > 0) {
+        const recommendRetry = await completeOnce(
+          [
+            ...chatMessages,
+            { role: "assistant", content: reply },
+            {
+              role: "user",
+              content:
+                "Recommend 2–3 restaurants from the verified dining lists already provided. Do not answer with only a clarifying question. Do not invent venues, cuisine, hours, or prices.",
+            },
+          ],
+          0.25,
+        );
+        if (recommendRetry) reply = recommendRetry;
+      }
+      const claimIssues = [
+        ...unsupportedDiningReplyClaims(reply),
+        ...unsupportedMaintenanceReplyClaims(reply, String(context.cityId || "orlando")),
+      ];
+      if (claimIssues.length) {
+        const claimRetry = await completeOnce(
+          [
+            ...chatMessages,
+            { role: "assistant", content: reply },
+            {
+              role: "user",
+              content:
+                "Rewrite the dining reply using only verified venue facts. Do not recommend closed or rebranded restaurants. Do not claim DOMU serves sushi or weekday breakfast. Do not invent cuisine, hours, or prices.",
+            },
+          ],
+          0.2,
+        );
+        if (
+          claimRetry &&
+          unsupportedDiningReplyClaims(claimRetry).length === 0 &&
+          unsupportedMaintenanceReplyClaims(
+            claimRetry,
+            String(context.cityId || "orlando"),
+          ).length === 0
+        ) {
+          reply = claimRetry;
+        }
+      }
+      invented = inventedBoldNames(reply);
+      if (invented.length) {
+        const uniqueTitles = [
+          ...new Set(
+            [
+              ...(enriched.places || []).map((p) => String(p.title || "").trim()),
+              ...(enriched.verifiedIntelligencePlaces || []).map((p) =>
+                String(p.title || "").trim(),
+              ),
+            ].filter(Boolean),
+          ),
+        ].slice(0, 6);
+        reply = localizedDiningInventFallback(locale, uniqueTitles);
+      }
+    }
+    if (!replyMatchesLocale(reply, locale)) {
+      const langRetry = await completeOnce(
+        [
+          ...chatMessages,
+          { role: "assistant", content: reply },
+          { role: "user", content: languageRetryInstruction(locale) },
+        ],
+        0.2,
+      );
+      if (langRetry) {
+        const retryInvented = inventedBoldNames(langRetry);
+        const retryMatches = replyMatchesLocale(langRetry, locale);
+        if (!retryInvented.length && retryMatches) {
+          reply = langRetry;
+        } else if (
+          !retryInvented.length &&
+          localeMatchScore(langRetry, locale) > localeMatchScore(reply, locale)
+        ) {
+          reply = langRetry;
         }
       }
     }
@@ -700,11 +898,7 @@ function handlePlaces(req, res) {
   }
   let intelOverlay = loadPlacesOverlay();
   if (!intelOverlay?.places?.length) {
-    try {
-      intelOverlay = persistPlacesOverlay().overlay;
-    } catch {
-      intelOverlay = { places: [] };
-    }
+    intelOverlay = { places: [] };
   }
   const intelPlaces = Array.isArray(intelOverlay?.places)
     ? intelOverlay.places
@@ -747,6 +941,13 @@ function handlePlaces(req, res) {
 const luxoraIntelligenceWorker = createLuxoraIntelligenceWorker({
   intervalMs: 45 * 60 * 1000,
 });
+const luxoraPhotographyScheduler = createPhotographyScheduler({
+  intervalMs: 4 * 60 * 1000,
+});
+const luxoraVerificationScheduler = createVerificationScheduler({
+  intervalMs: 4 * 60 * 1000,
+  isBusy: () => isIntelligenceCycleInFlight(),
+});
 
 function handleHealth(req, res) {
   const deals = statusSnapshot();
@@ -774,6 +975,7 @@ function handleHealth(req, res) {
       workerRunning: luxoraIntelligenceWorker.state?.running === true,
       lastCycleAtUtc: luxoraIntelligenceWorker.state?.lastCycleAtUtc || null,
       primaryValidationCityId: "orlando",
+      knowledgeMaintenance: true,
     },
     merchantResearchQueue: merchantQueue
       ? {
@@ -893,11 +1095,8 @@ const server = http.createServer(async (req, res) => {
       pathname === "/v1/photos/manifest.json") &&
     req.method === "GET"
   ) {
-    try {
-      rebuildPhotographyInventory();
-    } catch {
-      /* inventory best-effort */
-    }
+    // Serve the published manifest. Rebuilding the photography inventory on
+    // every app fetch blocked /health for several seconds.
     return json(req, res, 200, loadPhotoManifest());
   }
   if (
@@ -1091,6 +1290,23 @@ const server = http.createServer(async (req, res) => {
         ensureEnrollmentOnDisk();
         ensureCityEnrolled(record.destinationId);
         refreshSupportedCities();
+        try {
+          runKnowledgeMaintenancePass(record.destinationId);
+        } catch {
+          /* new destinations inherit maintenance on the next worker cycle */
+        }
+        let onboarding = null;
+        try {
+          onboarding = enqueueRapidOnboarding(record.destinationId, {
+            reason: "enrollment",
+            actor: "admin_enroll",
+          });
+        } catch (e) {
+          onboarding = {
+            ok: false,
+            reason: e instanceof Error ? e.message : String(e),
+          };
+        }
         let sourceDiscovery = null;
         try {
           sourceDiscovery = await discoverDestinationSources(record, {
@@ -1105,6 +1321,7 @@ const server = http.createServer(async (req, res) => {
         return json(req, res, 201, {
           ok: true,
           destination: record,
+          onboarding,
           sourceDiscovery: sourceDiscovery
             ? {
                 autoUseCount: sourceDiscovery.autoUseCount,
@@ -1223,10 +1440,124 @@ const server = http.createServer(async (req, res) => {
     }
   }
 
+  if (pathname === "/v1/intelligence/maintenance" && req.method === "GET") {
+    try {
+      const url = new URL(req.url || "/", "http://127.0.0.1");
+      const cityId = url.searchParams.get("cityId");
+      return json(req, res, 200, maintenanceStatus(cityId || null));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/maintenance/run" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" || ra === "::1" || ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw ? JSON.parse(raw) : {};
+      const result = body.cityId
+        ? runKnowledgeMaintenancePass(body.cityId)
+        : runKnowledgeMaintenanceForEligibleDestinations();
+      return json(req, res, 200, result);
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+
+  if (pathname === "/v1/intelligence/onboarding" && req.method === "GET") {
+    try {
+      return json(req, res, 200, onboardingStatusPayload());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname.startsWith("/v1/intelligence/readiness/") && req.method === "GET") {
+    try {
+      const cityId = decodeURIComponent(
+        pathname.slice("/v1/intelligence/readiness/".length),
+      );
+      return json(req, res, 200, assessDestinationReadiness(cityId));
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/conversion-audit" && req.method === "GET") {
+    try {
+      return json(req, res, 200, auditConversionFunnel());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/verification-throughput" && req.method === "GET") {
+    try {
+      return json(req, res, 200, verificationThroughputReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+
+  if (pathname === "/v1/intelligence/open-intel/status" && req.method === "GET") {
+    try {
+      const { openIntelStatus } = await import(
+        "./luxora_intelligence/open_intel_lifecycle.mjs"
+      );
+      return json(req, res, 200, openIntelStatus());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+  if (pathname === "/v1/intelligence/open-intel/refresh" && req.method === "POST") {
+    const ra = String(req.socket?.remoteAddress || "");
+    const loopback =
+      ra === "127.0.0.1" || ra === "::1" || ra === "::ffff:127.0.0.1";
+    if (!loopback && !authOk(req)) {
+      return json(req, res, 401, { error: "Unauthorized" });
+    }
+    try {
+      const chunks = [];
+      for await (const c of req) chunks.push(c);
+      const raw = Buffer.concat(chunks).toString("utf8");
+      const body = raw ? JSON.parse(raw) : {};
+      const { refreshOpenIntelForCity } = await import(
+        "./luxora_intelligence/open_intel_lifecycle.mjs"
+      );
+      const result = await refreshOpenIntelForCity(body.cityId || "orlando", {
+        force: body.force === true,
+        corroborateLimit: Number(body.corroborateLimit || 5),
+      });
+      return json(req, res, 200, result);
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
+
   // Destination Intelligence dashboard — public read on house (no secrets).
   if (pathname === "/v1/intelligence/places-overlay" && req.method === "GET") {
     try {
-      const overlay = loadPlacesOverlay() || persistPlacesOverlay().overlay;
+      const overlay =
+        loadPlacesOverlay() || (await persistPlacesOverlayAsync()).overlay;
       return json(req, res, 200, overlay);
     } catch (e) {
       return json(req, res, 500, {
@@ -1236,7 +1567,7 @@ const server = http.createServer(async (req, res) => {
   }
   if (pathname === "/v1/intelligence/places-overlay/refresh" && req.method === "POST") {
     try {
-      const { overlay } = persistPlacesOverlay();
+      const { overlay } = await persistPlacesOverlayAsync({ force: true });
       return json(req, res, 200, {
         ok: true,
         placeCount: overlay.placeCount,
@@ -1411,7 +1742,7 @@ const server = http.createServer(async (req, res) => {
     try {
       return json(req, res, 200, {
         ok: true,
-        coverage: rebuildPhotographyInventory(),
+        coverage: await rebuildPhotographyInventory(),
       });
     } catch (e) {
       return json(req, res, 500, {
@@ -1428,7 +1759,10 @@ const server = http.createServer(async (req, res) => {
         const body = await readBody(req);
         const result = await runPhotographyPass({
           cityId: body.cityId || null,
-          discoveryLimit: Math.min(12, Number(body.discoveryLimit) || 4),
+          discoveryLimit:
+            body.discoveryLimit == null
+              ? undefined
+              : Math.min(24, Math.max(0, Number(body.discoveryLimit) || 0)),
         });
         return json(req, res, 200, result);
       } catch (e) {
@@ -2083,6 +2417,21 @@ const server = http.createServer(async (req, res) => {
     })();
     return;
   }
+  // Sentinel-style: GET serves cached markdown instantly; POST rebuilds.
+  if (
+    pathname === "/v1/intelligence/center/system-report" &&
+    req.method === "GET"
+  ) {
+    try {
+      const cached = readLatestSystemReport();
+      if (cached?.available) return json(req, res, 200, cached);
+      return json(req, res, 200, buildSystemReport());
+    } catch (e) {
+      return json(req, res, 500, {
+        error: e instanceof Error ? e.message : String(e),
+      });
+    }
+  }
   if (
     pathname === "/v1/intelligence/center/system-report" &&
     req.method === "POST"
@@ -2403,6 +2752,8 @@ function gracefulShutdown(signal) {
   }
   try {
     luxoraIntelligenceWorker?.stop?.();
+    luxoraPhotographyScheduler?.stop?.();
+    luxoraVerificationScheduler?.stop?.();
   } catch {
     /* optional */
   }
@@ -2469,8 +2820,10 @@ server.listen(PORT, "127.0.0.1", () => {
   try {
     const enrollment = ensureEnrollmentOnDisk();
     luxoraIntelligenceWorker.schedule();
+    luxoraPhotographyScheduler.schedule();
+    luxoraVerificationScheduler.schedule();
     console.log(
-      `[luxora-intelligence] enrolled uiSupported=${enrollment.exactUiSupportedCount} pendingMap=${enrollment.pendingCount} primary=orlando worker=scheduled`,
+      `[luxora-intelligence] enrolled uiSupported=${enrollment.exactUiSupportedCount} pendingMap=${enrollment.pendingCount} primary=orlando worker=scheduled photography=scheduled verification=scheduled`,
     );
   } catch (e) {
     console.error(

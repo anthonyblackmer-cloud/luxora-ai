@@ -89,10 +89,13 @@
     <button type="button" data-tab="commercial">Commercial Intelligence</button>
     <button type="button" data-tab="briefing">Daily briefing</button>
   </div>
-  <div style="margin-bottom:0.85rem">
+  <div style="margin-bottom:0.85rem; display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center">
     <button type="button" class="ghost" id="refresh">Refresh</button>
     <button type="button" class="action" id="sysReport">Generate System Report</button>
+    <span class="muted" id="loadStatus">Loading overview…</span>
   </div>
+  <div id="reportHost"></div>
+  <p class="muted" id="systemBriefingStatus" style="margin-top:-0.35rem">Same pattern as Sentinel: open cached report instantly, rebuild only when you ask.</p>
 
   <section id="tab-overview"></section>
   <section id="tab-destinations" class="hidden"></section>
@@ -110,13 +113,20 @@
 
   <script>
     const $ = (id) => document.getElementById(id);
-    let bundle = null;
+    let destinationsCache = [];
     let reportMd = "";
+    const tabLoaded = Object.create(null);
+    let bootOverview = null;
 
     async function api(path, opts) {
-      const res = await fetch(path, opts);
+      const res = await fetch(path, { cache: "no-store", ...(opts || {}) });
       if (!res.ok) throw new Error(path + " → " + res.status);
       return res.json();
+    }
+
+    function setStatus(msg) {
+      const el = $("loadStatus");
+      if (el) el.textContent = msg || "";
     }
 
     function cards(obj) {
@@ -131,11 +141,63 @@
       );
       ["overview","destinations","knowledge","experiential","selfedu","effectiveness","growth","lifecycle","savings","photography","merchants","commercial","briefing"]
         .forEach((t) => $(`tab-${t}`).classList.toggle("hidden", t !== id));
+      ensureTab(id).catch((e) => {
+        setStatus("Tab failed: " + (e.message || e));
+      });
     }
 
     document.querySelectorAll(".tabs button").forEach((b) =>
       b.addEventListener("click", () => showTab(b.dataset.tab)),
     );
+
+    async function loadDestinationsList() {
+      try {
+        const dash = await api("/v1/intelligence/dashboard");
+        destinationsCache = dash.destinations || [];
+      } catch {
+        destinationsCache = destinationsCache || [];
+      }
+      return destinationsCache;
+    }
+
+    async function ensureTab(id, force) {
+      if (!force && tabLoaded[id]) return;
+      setStatus("Loading " + id + "…");
+      if (id === "overview") {
+        const o = bootOverview || await api("/v1/intelligence/center/overview");
+        bootOverview = o;
+        renderOverview(o);
+      } else if (id === "destinations") {
+        await renderDestinations(await loadDestinationsList());
+      } else if (id === "knowledge") {
+        await renderKnowledge();
+      } else if (id === "experiential") {
+        const b = await api("/v1/intelligence/center/bundle");
+        renderExperiential(b.experiential);
+      } else if (id === "selfedu") {
+        const b = await api("/v1/intelligence/center/bundle");
+        renderSelfEdu(b.selfEducation);
+      } else if (id === "effectiveness") {
+        const b = await api("/v1/intelligence/center/bundle");
+        renderEffectiveness(b.effectiveness);
+      } else if (id === "growth") {
+        renderGrowth(await api("/v1/intelligence/center/growth"));
+      } else if (id === "lifecycle") {
+        renderLifecycle(await api("/v1/intelligence/center/lifecycle"));
+      } else if (id === "savings") {
+        renderSavings(await api("/v1/intelligence/center/savings"));
+      } else if (id === "photography") {
+        renderPhotography(await api("/v1/intelligence/center/photography"));
+      } else if (id === "merchants") {
+        await renderMerchants();
+      } else if (id === "commercial") {
+        await renderCommercial();
+      } else if (id === "briefing") {
+        await renderBriefing();
+      }
+      tabLoaded[id] = true;
+      setStatus("Ready");
+    }
 
     function renderOverview(o) {
       const L = o.lifetime || {};
@@ -143,7 +205,9 @@
       $("tab-overview").innerHTML = `
         <div class="row">${cards({
           "Cycles (life)": L.researchCyclesCompleted,
-          "Sources": L.researchSourcesInvestigated,
+          "Registered sources": L.registeredSources,
+          "URLs acquired": L.uniqueUrlsSuccessfullyAcquired,
+          "Domains": L.uniqueDomainsInvestigated,
           "Destinations": L.destinationsEnrolled,
           "Pending map": L.destinationsPendingMap,
           "Cities researched": L.citiesTownsNeighborhoodsResearched,
@@ -154,6 +218,21 @@
           "Priorities": L.activeResearchPriorities,
           "Cycles today": D.researchCyclesCompleted,
         })}</div>
+        <div class="panel">
+          <h2>Honest research metrics</h2>
+          <div class="row">${cards({
+            "URLs attempted": L.uniqueUrlsAttempted,
+            "Repeat fetches": L.repeatFetches,
+            "Failed fetches": L.failedFetches,
+            "Independent candidates": L.independentlyDiscoveredCandidates,
+            "Hardcoded seeds": L.hardcodedSeeds,
+            "Verified non-seed": L.verifiedNonSeedDiscoveries,
+            "Published intel": L.publishedDiscoveries,
+            "Customer consumed": L.customerConsumedDiscoveries,
+            "Customer improvements": L.demonstratedCustomerImprovements,
+          })}</div>
+          <p class="muted">${L.honestMetrics?.note || "Registered sources and hardcoded seeds are not autonomous discovery."}</p>
+        </div>
         <div class="panel">
           <h2>Expenses</h2>
           <p class="muted">${o.expenses?.researchAndApiExpenses?.note || "—"}</p>
@@ -270,18 +349,18 @@
           });
           $("enrollMsg").textContent =
             `Enrolled ${res.destination?.destinationId} — research ${researchEnabled ? "on" : "off"}, not customer-published.`;
-          const b = await api("/v1/intelligence/center/bundle");
-          bundle = b;
-          renderDestinations(b.destinations);
+          tabLoaded.destinations = false;
+          await renderDestinations(await loadDestinationsList());
+          tabLoaded.destinations = true;
         } catch (e) {
           $("enrollMsg").textContent = "Enroll failed: " + (e.message || e);
         }
       });
 
       const reload = async () => {
-        const b = await api("/v1/intelligence/center/bundle");
-        bundle = b;
-        await renderDestinations(b.destinations);
+        tabLoaded.destinations = false;
+        await renderDestinations(await loadDestinationsList());
+        tabLoaded.destinations = true;
       };
 
       $("tab-destinations").querySelectorAll(".dest-research").forEach((btn) => {
@@ -370,7 +449,8 @@
       const data = await api(
         `/v1/intelligence/center/knowledge?q=${encodeURIComponent(q)}&status=${encodeURIComponent(status)}&cityId=${encodeURIComponent(cityId)}&limit=100`,
       );
-      const cities = [...new Set((bundle?.destinations || []).map((d) => d.cityId))];
+      if (!destinationsCache.length) await loadDestinationsList();
+      const cities = [...new Set((destinationsCache || []).map((d) => d.cityId))];
       $("tab-knowledge").innerHTML = `
         <div class="panel">
           <input id="knowQ" placeholder="Search knowledge…" value="${q.replace(/"/g, "&quot;")}" />
@@ -551,7 +631,7 @@
           <p class="muted">${(s?.researchEducation?.lessons || []).join(" · ") || "—"}</p>
           <ul class="muted">${(s?.researchEducation?.methodYield || []).slice(0,6).map((m) =>
             `<li>${m.method}: yield ${m.verifiedYield}% (${m.verified}/${m.trials})</li>`).join("") || "<li>—</li>"}</ul>
-          <p class="muted">${integ.note || ""} Prior inflated potential (research Δ): $${integ.inflatedPotentialPreviouslyReportedUsd ?? "—"} — not a customer claim.</p>
+          <p class="muted">${integ.note || ""} Prior inflated potential (research Δ): ${integ.inflatedPotentialPreviouslyReportedUsd ?? "—"} — not a customer claim.</p>
           <h3>Periods</h3>
           <p class="muted">Today ${periods.today?.offersTouched ?? "—"} · Week ${periods.week?.offersTouched ?? "—"} · Month ${periods.month?.offersTouched ?? "—"} · Customer-facing N ${periods.lifetime?.customerFacingN ?? "—"}</p>
           <h3>Verification throughput / maintenance</h3>
@@ -563,7 +643,7 @@
             <thead><tr><th>City</th><th>Lifetime</th><th>Verified</th><th>Unverified</th><th>Historical</th><th>CF $</th></tr></thead>
             <tbody>
               ${Object.entries(s?.byDestination || {}).map(([k,v]) =>
-                `<tr><td>${k}</td><td>${v.lifetimeDiscoveries ?? v.total ?? "—"}</td><td class="ok">${v.verifiedActive}</td><td class="pend">${v.unverifiedCandidates ?? v.awaiting ?? "—"}</td><td>${v.historical ?? 0}</td><td>$${v.verifiedCustomerFacingSavingsUsd ?? 0}</td></tr>`
+                `<tr><td>${k}</td><td>${v.lifetimeDiscoveries ?? v.total ?? "—"}</td><td class="ok">${v.verifiedActive}</td><td class="pend">${v.unverifiedCandidates ?? v.awaiting ?? "—"}</td><td>${v.historical ?? 0}</td><td>${v.verifiedCustomerFacingSavingsUsd ?? 0}</td></tr>`
               ).join("") || "<tr><td colspan=6>No deals published yet</td></tr>"}
             </tbody>
           </table>
@@ -607,7 +687,7 @@
       $("tab-photography").innerHTML = `
         <div class="panel">
           <h2>Photography Intelligence</h2>
-          <p class="muted">Unsplash API metadata only (hotlink + attribution). Merchant photos stay awaiting permission. No paid stock services. Public manifest: <code>/v1/photography/manifest</code></p>
+          <p class="muted">Licensed acquisition from Wikimedia Commons, Openverse, NPS, Unsplash, Smithsonian CC0 when credentialed, and Pexels when credentialed. Merchant photos stay awaiting permission. Public manifest: <code>/v1/photography/manifest</code></p>
           <div class="row">${cards({
             "Requiring photos": t.requiringPhotography,
             "Authentic": t.authenticPhotographs,
@@ -615,8 +695,16 @@
             "Missing": t.missingPhotographs,
             "Awaiting verify/permission": t.awaitingVerificationOrPermission,
             "Coverage %": t.coveragePct,
+            "Hero coverage %": p?.coverage?.destinationHeroCoverage?.coveragePct,
+            "Venue coverage %": p?.coverage?.venueCoverage?.coveragePct,
+            "Customer-visible %": p?.coverage?.customerVisibleCoverage?.coveragePct,
+            "Unmapped city": t.unmappedCityRecords,
+            "Acquired / hour": p?.operations?.acquisition?.perHour,
+            "Acquired / day": p?.operations?.acquisition?.perDay,
+            "Remaining inventory": p?.operations?.remainingInventory,
             "Manifest v": p?.manifestContentVersion,
             "Unsplash key": p?.unsplashConfigured ? "yes" : "no",
+            "Stall": p?.operations?.stallInvestigation?.stalled ? "yes" : "no",
           })}</div>
           <p>
             <button type="button" class="action" id="photo-rebuild">Rebuild inventory</button>
@@ -709,7 +797,7 @@
           <h3>Costs</h3>
           <p class="muted">${b.researchCosts?.researchAndApiExpenses?.note || "—"}</p>
           <h3>Commercial Intelligence</h3>
-          <p class="muted">Stage ${b.commercialIntelligence?.authority?.activeStage ?? 1} · Prospects ${b.commercialIntelligence?.pipeline?.prospects ?? 0} · Pending outreach ${b.commercialIntelligence?.pipeline?.pendingOutreachApprovals ?? 0} · Prospective $${b.commercialIntelligence?.revenue?.prospectivePipelineUsd ?? 0} · Contracted $${b.commercialIntelligence?.revenue?.contractedValueUsd ?? 0} · Collected $${b.commercialIntelligence?.revenue?.collectedRevenueUsd ?? 0} (prospective ≠ contracted ≠ collected)</p>
+          <p class="muted">Stage ${b.commercialIntelligence?.authority?.activeStage ?? 1} · Prospects ${b.commercialIntelligence?.pipeline?.prospects ?? 0} · Pending outreach ${b.commercialIntelligence?.pipeline?.pendingOutreachApprovals ?? 0} · Prospective ${b.commercialIntelligence?.revenue?.prospectivePipelineUsd ?? 0} · Contracted ${b.commercialIntelligence?.revenue?.contractedValueUsd ?? 0} · Collected ${b.commercialIntelligence?.revenue?.collectedRevenueUsd ?? 0} (prospective ≠ contracted ≠ collected)</p>
           <div id="reportBox"></div>
         </div>`;
     }
@@ -1045,48 +1133,88 @@
       });
     }
 
-    async function loadAll() {
-      bundle = await api("/v1/intelligence/center/bundle");
-      renderOverview(bundle.overview);
-      renderDestinations(bundle.destinations);
-      await renderKnowledge();
-      renderExperiential(bundle.experiential);
-      renderSelfEdu(bundle.selfEducation);
-      renderEffectiveness(bundle.effectiveness);
-      renderGrowth(bundle.knowledgeGrowth || await api("/v1/intelligence/center/growth"));
-      renderLifecycle(bundle.lifecycleReach || await api("/v1/intelligence/center/lifecycle"));
-      renderSavings(bundle.savingsIntelligence || await api("/v1/intelligence/center/savings"));
-      renderPhotography(bundle.photographyIntelligence || await api("/v1/intelligence/center/photography"));
-      await renderMerchants();
-      await renderCommercial();
-      await renderBriefing();
+    async function bootShell() {
+      // Sentinel pattern: paint shell + overview first; tabs load on demand.
+      Object.keys(tabLoaded).forEach((k) => { delete tabLoaded[k]; });
+      bootOverview = null;
+      setStatus("Loading overview…");
+      $("tab-overview").innerHTML = `<div class="panel muted">Loading overview…</div>`;
+      bootOverview = await api("/v1/intelligence/center/overview");
+      renderOverview(bootOverview);
+      tabLoaded.overview = true;
+      setStatus("Ready — open other tabs as needed");
     }
 
-    $("refresh").onclick = () => loadAll().catch((e) => alert(e.message));
-    $("sysReport").onclick = async () => {
-      try {
-        const out = await api("/v1/intelligence/center/system-report", { method: "POST" });
-        reportMd = out.markdown || "";
-        const box = $("reportBox") || $("tab-briefing");
-        const host = $("reportBox") || document.createElement("div");
-        if (!$("reportBox")) $("tab-briefing").appendChild(host);
-        host.id = "reportBox";
-        host.innerHTML = `
-          <h3>System report</h3>
-          <p class="muted">Saved under intelligence/briefings/ · copy below for GPT/Claude review</p>
-          <button type="button" class="ghost" id="copyReport">Copy markdown</button>
-          <pre class="report">${reportMd.replace(/</g, "&lt;")}</pre>`;
-        $("copyReport").onclick = async () => {
+    function presentSystemReport(out, rebuilt) {
+      reportMd = out.markdown || "";
+      const host = $("reportHost");
+      const when = out.generatedAtUtc || "";
+      host.innerHTML = `
+        <div class="panel" id="reportBox">
+        <h3>System report ${rebuilt ? "(rebuilt)" : "(cached)"}</h3>
+        <p class="muted">Generated ${when || "—"} · saved under intelligence/briefings/ · same founder workflow as Sentinel</p>
+        <button type="button" class="ghost" id="copyReport">Copy markdown</button>
+        <button type="button" class="ghost" id="downloadReport">Download .md</button>
+        <button type="button" class="ghost" id="rebuildReport">Rebuild from live state</button>
+        <pre class="report">${reportMd.replace(/</g, "&lt;")}</pre>
+        </div>`;
+      $("copyReport").onclick = async () => {
+        try {
           await navigator.clipboard.writeText(reportMd);
-          alert("Copied system report markdown");
-        };
-        showTab("briefing");
-      } catch (e) {
-        alert(e.message);
-      }
-    };
+          $("systemBriefingStatus").textContent = "Copied to clipboard — paste into GPT / Claude.";
+        } catch {
+          $("systemBriefingStatus").textContent = "Clipboard blocked — use Download.";
+        }
+      };
+      $("downloadReport").onclick = () => {
+        const stamp = (when || new Date().toISOString()).slice(0, 19).replace(/[:T]/g, "-");
+        const blob = new Blob([reportMd], { type: "text/markdown;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `luxora_system_briefing_${stamp}.md`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      };
+      $("rebuildReport").onclick = () => generateSystemReport(true);
+      host.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
 
-    loadAll().catch((e) => {
+    async function generateSystemReport(forceRebuild) {
+      const btn = $("sysReport");
+      const status = $("systemBriefingStatus");
+      if (btn) btn.disabled = true;
+      try {
+        if (!forceRebuild) {
+          if (status) status.textContent = "Opening cached system report…";
+          const cached = await api("/v1/intelligence/center/system-report");
+          if (cached.available !== false && cached.markdown) {
+            presentSystemReport(cached, false);
+            if (status) status.textContent = cached.cached
+              ? "Cached report ready (Sentinel-style). Click Rebuild for a fresh pass."
+              : "Report ready.";
+            return;
+          }
+        }
+        if (status) status.textContent = "Building briefing from live Luxora state…";
+        const out = await api("/v1/intelligence/center/system-report", { method: "POST" });
+        presentSystemReport(out, true);
+        if (status) status.textContent = "Rebuilt and saved — copy or download for GPT / Claude.";
+      } catch (e) {
+        if (status) status.textContent = "Report failed: " + (e.message || e);
+        alert(e.message || e);
+      } finally {
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    $("refresh").onclick = () => bootShell().catch((e) => alert(e.message));
+    $("sysReport").onclick = () => generateSystemReport(false);
+
+    bootShell().catch((e) => {
+      setStatus("Failed");
       document.body.insertAdjacentHTML(
         "afterbegin",
         `<p class="bad">Failed to load IC: ${e.message}. Use loopback or house API token.</p>`,

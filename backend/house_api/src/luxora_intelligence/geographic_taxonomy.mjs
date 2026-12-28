@@ -8,6 +8,8 @@
  * are merged into effective coverage and become new investigation priorities.
  */
 
+import { geographyLabelEligible } from "./destination_identity.mjs";
+
 export const GEO_CLASSES = Object.freeze([
   "primary_destination",
   "nearby_experience",
@@ -303,7 +305,7 @@ export function effectiveRegionMap(cityId, learned = null) {
   const nearby = new Set(base.nearbyCommunities || []);
   for (const a of emerg) {
     const label = typeof a === "string" ? a : a?.name;
-    if (label) nearby.add(label);
+    if (label && geographyLabelEligible(label, cityId)) nearby.add(label);
   }
   return {
     ...base,
@@ -335,6 +337,7 @@ export function discoverEmergentGeographicAreas(cityId, experiences = []) {
       // Skip pure city id / hub noise
       if (token === String(cityId).toLowerCase()) continue;
       if (token === "orlando" || token === "miami" || token === "downtown") continue;
+      if (!geographyLabelEligible(raw, cityId)) continue;
       const key = token;
       if (!found.has(key)) {
         found.set(key, {

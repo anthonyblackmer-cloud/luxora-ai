@@ -5,12 +5,20 @@
  */
 
 export const SOURCE_POLICY = {
-  schema: "luxora_intelligence_source_policy_v1",
+  schema: "luxora_intelligence_source_policy_v2",
   respectRobotsTxt: true,
   noAccessBypass: true,
   noFabricatedReviews: true,
   individualOpinionIsNotFact: true,
   preferPrimaryOperationalSources: true,
+  ssrfAndPrivateNetworkBlocked: true,
+  unsafeRedirectsBlocked: true,
+  dnsRebindingChecks: true,
+  retrievedContentUntrusted: true,
+  curatedSourcesAreStartingPoints: true,
+  staticAllowlistIsNotResearchBoundary: true,
+  wikipediaNotRequiredForOrdinaryLocalBusinesses: true,
+  hoursAndPricesRequireStrictVerification: true,
 };
 
 /**
@@ -31,7 +39,12 @@ export function genericSourcesForDestination({
   const wikiTitle = regionName
     ? `${cityName.replace(/\s+/g, "_")},_${regionName.replace(/\s+/g, "_")}`
     : cityName.replace(/\s+/g, "_");
-  const voyageTitle = cityName.replace(/\s+/g, "_");
+  const voyageTitle =
+    String(destinationId || "").toLowerCase() === "naples" && /florida/i.test(regionName)
+      ? "Southwest_Florida"
+      : regionName
+        ? `${cityName.replace(/\s+/g, "_")},_${regionName.replace(/\s+/g, "_")}`
+        : cityName.replace(/\s+/g, "_");
   const us = /united states|usa|u\.s\./i.test(String(country || ""));
   const out = [
     {
@@ -45,7 +58,7 @@ export function genericSourcesForDestination({
     {
       id: `wikivoyage_${destinationId || voyageTitle}`,
       name: `Wikivoyage — ${cityName}`,
-      url: `https://en.wikivoyage.org/wiki/${encodeURIComponent(voyageTitle)}`,
+      url: `https://en.wikivoyage.org/wiki/${encodeURIComponent(voyageTitle).replace(/%2C/g, ",")}`,
       kind: "travel_guide",
       use: ["attractions", "dining", "see", "do"],
       note: "Community travel guide — verify with primary sources",

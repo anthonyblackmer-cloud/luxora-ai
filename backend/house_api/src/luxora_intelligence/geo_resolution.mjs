@@ -9,7 +9,10 @@ import {
 } from "./verified_geo_anchors.mjs";
 import { upsertExperience, listExperiences } from "./knowledge_store.mjs";
 import { isChromeCandidate } from "./candidate_quality.mjs";
-import { researchEligibleCityIds } from "./destination_registry.mjs";
+import { destinationById, researchEligibleCityIds } from "./destination_registry.mjs";
+import { coordinatesBelongToDestination } from "./destination_identity.mjs";
+import { securePublicFetch } from "./secure_public_fetch.mjs";
+import { extractJsonLdFacts } from "./research_freedom.mjs";
 
 const WIKI_UA =
   "LuxoraIntelligenceGeo/1.0 (+https://luxoratravelapp.com; research; respectful)";
@@ -74,18 +77,10 @@ async function fetchWikipediaCoordinates(title) {
       format: "json",
       origin: "*",
     });
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 12000);
   try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        "User-Agent": WIKI_UA,
-        Accept: "application/json",
-      },
-    });
-    if (!res.ok) return { ok: false, reason: `http_${res.status}` };
-    const data = await res.json();
+    const res = await securePublicFetch(url, { timeoutMs: 12000 });
+    if (!res.ok) return { ok: false, reason: res.reason || `http_${res.status}` };
+    const data = JSON.parse(res.text);
     const pages = data?.query?.pages || {};
     for (const page of Object.values(pages)) {
       if (page.missing != null) continue;
@@ -115,9 +110,24 @@ async function fetchWikipediaCoordinates(title) {
       reason:
         e?.name === "AbortError" ? "timeout" : `error:${e?.message || e}`,
     };
-  } finally {
-    clearTimeout(t);
   }
+}
+
+function extractHtmlCoordinates(html) {
+  const text = String(html || "");
+  const patterns = [
+    /[?&](?:center|q|ll)=(-?\d{1,2}\.\d+)(?:%2C|,)(-?\d{1,3}\.\d+)/i,
+    /markers=[^"'&\s]*?(-?\d{1,2}\.\d+)(?:%2C|,)(-?\d{1,3}\.\d+)/i,
+    /data-lat(?:itude)?=["'](-?\d{1,2}\.\d+)["'][^>]*data-l(?:ng|on|ongitude)=["'](-?\d{1,3}\.\d+)["']/i,
+  ];
+  for (const re of patterns) {
+    const m = text.match(re);
+    if (!m) continue;
+    const lat = Number(m[1]);
+    const lng = Number(m[2]);
+    if (Number.isFinite(lat) && Number.isFinite(lng)) return { lat, lng };
+  }
+  return null;
 }
 
 function experienceHasCoords(exp) {
@@ -172,8 +182,16 @@ export async function resolveAndPersistExperienceGeo(exp, cityId) {
     return { ok: false, reason: "chrome_demoted", demoted: true };
   }
 
+  const dest = destinationById(cityId);
   const existing = experienceHasCoords(exp);
   if (existing) {
+    if (dest && !coordinatesBelongToDestination(existing.lat, existing.lng, dest, { slackMiles: 8 })) {
+      return {
+        ok: false,
+        reason: "off_destination_coordinates",
+        note: "Existing coordinates fall outside the canonical destination radius",
+      };
+    }
     return {
       ok: true,
       ...existing,
@@ -209,11 +227,57 @@ export async function resolveAndPersistExperienceGeo(exp, cityId) {
     }
   }
 
+  if (!resolved) {
+    const urls = [
+      exp.practical?.website,
+      exp.discoverySourceUrl,
+      ...((exp.evidence || []).map((e) => e.url) || []),
+    ]
+      .map((u) => String(u || "").trim())
+      .filter(
+        (u) =>
+          /^https?:\/\//i.test(u) &&
+          !/wikipedia\.org|wikivoyage\.org|wikidata\.org/i.test(u),
+      );
+    for (const website of [...new Set(urls)].slice(0, 4)) {
+      const fetched = await securePublicFetch(website, { timeoutMs: 12000 });
+      if (!fetched.ok) continue;
+      const fact = extractJsonLdFacts(fetched.text).find(
+        (row) => Number.isFinite(row.lat) && Number.isFinite(row.lng),
+      );
+      const htmlCoords = fact || extractHtmlCoordinates(fetched.text);
+      if (!htmlCoords) continue;
+      resolved = {
+        ok: true,
+        lat: htmlCoords.lat,
+        lng: htmlCoords.lng,
+        location: fact?.address || exp.name,
+        provenance: fact
+          ? "Operator JSON-LD coordinates"
+          : "Operator page map coordinates",
+        sourceUrl: website.split("?")[0],
+        coordSource: fact ? "operator_jsonld" : "operator_page_map",
+      };
+      break;
+    }
+  }
+
   if (!resolved?.ok && !resolved?.lat) {
     return {
       ok: false,
       reason: "coordinates_unavailable",
       note: "Held for enrichment — not fabricated",
+    };
+  }
+
+  if (
+    dest &&
+    !coordinatesBelongToDestination(resolved.lat, resolved.lng, dest, { slackMiles: 8 })
+  ) {
+    return {
+      ok: false,
+      reason: "off_destination_coordinates",
+      note: "Resolved coordinates fall outside the canonical destination radius — not persisted",
     };
   }
 

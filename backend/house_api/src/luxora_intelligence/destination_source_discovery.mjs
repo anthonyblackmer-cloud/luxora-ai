@@ -21,35 +21,18 @@ import {
   writeJson,
   readJson,
 } from "./knowledge_store.mjs";
+import { securePublicFetch } from "./secure_public_fetch.mjs";
+import { geographyLabelEligible } from "./destination_identity.mjs";
+import { isChromeCandidate } from "./candidate_quality.mjs";
 
 async function politeFetchText(url, { timeoutMs = 14000 } = {}) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        "User-Agent":
-          "LuxoraIntelligenceBot/1.0 (+https://luxoratravelapp.com; research; respectful)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-      redirect: "follow",
-    });
-    if (!res.ok) {
-      return { ok: false, status: res.status, reason: `http_${res.status}` };
-    }
-    return { ok: true, status: res.status, text: await res.text() };
-  } catch (e) {
-    return { ok: false, reason: String(e?.message || e).slice(0, 200) };
-  } finally {
-    clearTimeout(t);
-  }
+  return securePublicFetch(url, { timeoutMs });
 }
 
 const DISCOVERY_SCHEMA = "luxora_destination_discovered_sources_v1";
 const MAX_SEED_FETCHES = 3;
-const MAX_AUTO_USE = 12;
-const MAX_PROPOSALS = 10;
+const MAX_AUTO_USE = 18;
+const MAX_PROPOSALS = 16;
 const MAX_GEO_LABELS = 24;
 
 function discoveredPath(cityId) {
@@ -83,8 +66,10 @@ function extractHttpLinks(html) {
   return [...new Set(out)];
 }
 
-function extractGeoLabels(html, city) {
+function extractGeoLabels(html, dest) {
   if (!html) return [];
+  const city = dest?.city || dest?.cityName || dest;
+  const identity = dest && typeof dest === "object" ? dest : { city, destinationId: String(city || "").toLowerCase() };
   const plain = html
     .replace(/<script[\s\S]*?<\/script>/gi, " ")
     .replace(/<style[\s\S]*?<\/style>/gi, " ")
@@ -100,6 +85,9 @@ function extractGeoLabels(html, city) {
     const name = m[1].trim();
     if (name.length < 4 || name.length > 40) continue;
     if (name.toLowerCase() === cityLc) continue;
+    if (isChromeCandidate(name) || !geographyLabelEligible(name, identity)) {
+      continue;
+    }
     if (
       /^(January|February|March|April|May|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|United|States|America|Wikipedia|Wikivoyage|Jump|Contents|References)$/i.test(
         name,
@@ -131,6 +119,9 @@ export function classifyDiscoveredUrl(url, { city, region } = {}) {
     return null;
   }
   if (u.protocol !== "https:" && u.protocol !== "http:") return null;
+  if (/\.(css|js|mjs|png|jpe?g|gif|svg|ico|webp|woff2?|ttf|map)(\?|$)/i.test(u.pathname)) {
+    return null;
+  }
   const host = u.hostname.replace(/^www\./, "").toLowerCase();
   const pathLc = `${u.pathname}${u.search}`.toLowerCase();
   const full = `${host}${pathLc}`;
@@ -143,7 +134,8 @@ export function classifyDiscoveredUrl(url, { city, region } = {}) {
   ) {
     return null;
   }
-  // Skip social / app stores / trackers / archives / generic platforms
+  // Skip login-walled social platforms, app stores, trackers, archives, maps.
+  // Public community discussion hosts such as reddit remain eligible leads.
   if (
     /facebook\.com|instagram\.com|twitter\.com|x\.com|tiktok\.com|youtube\.com|youtu\.be|linkedin\.com|pinterest\.com|apps\.apple\.com|play\.google\.com|doubleclick|googletagmanager|google\.com\/maps|maps\.google|web\.archive\.org|archive\.org|census\.gov|loc\.gov/.test(
       host,
@@ -189,31 +181,41 @@ export function classifyDiscoveredUrl(url, { city, region } = {}) {
     use = ["attractions", "hours", "fees"];
     authority = 0.75;
     autoUse = relevance >= 0.5 && !isDoc;
-  } else if (/hotel|resort|inn|lodge|motel|vrbo|airbnb/.test(host)) {
+  } else if (/hotel|resort|inn|lodge|motel/.test(host)) {
     kind = "accommodation_operator";
     use = ["accommodations"];
     authority = 0.55;
-    autoUse = false; // propose only — commercial bias
+    autoUse = !isDoc; // research lead, not automatic lodging evidence
   } else if (/restaurant|dining|brewery|winery|cafe|bistro/.test(host + pathLc)) {
     kind = "dining_operator";
     use = ["dining"];
     authority = 0.5;
-    autoUse = false;
+    autoUse = !isDoc; // research lead, not automatic dining evidence
   } else if (/deal|coupon|promo|specials|ticket/.test(host + pathLc)) {
     kind = "savings_promotional";
     use = ["savings"];
     authority = 0.45;
-    autoUse = false;
-  } else if (relevance >= 0.6) {
+    autoUse = false; // prices/savings stay strictly verified elsewhere
+  } else if (
+    /news|times|weekly|magazine|tribune|herald|gazette|blog/.test(host) ||
+    /reddit\.com/.test(host)
+  ) {
+    kind = /reddit\.com/.test(host) ? "community_discussion" : "local_publication";
+    use = ["dining", "events", "context", "sentiment"];
+    authority = 0.42;
+    autoUse = relevance >= 0.2 && !isDoc;
+  } else if (relevance >= 0.35) {
     kind = "regional_web";
     use = ["context"];
     authority = 0.4;
-    autoUse = false;
+    autoUse = relevance >= 0.45 && !isDoc;
   } else {
     return null;
   }
 
-  if (relevance < 0.2) autoUse = false;
+  if (relevance < 0.15 && kind !== "municipal_official" && kind !== "tourism_authority") {
+    autoUse = false;
+  }
   if (isDoc) autoUse = false;
 
   return {
@@ -228,8 +230,8 @@ export function classifyDiscoveredUrl(url, { city, region } = {}) {
     policySatisfied: autoUse,
     discoveryOrigin: "wikipedia_wikivoyage_external_links",
     note: autoUse
-      ? "Autonomously registered under SOURCE_POLICY — polite GET only"
-      : "Queued proposal — awaiting higher confidence or founder approval",
+      ? "Autonomous research lead under SOURCE_POLICY — polite secure GET; not automatic evidence"
+      : "Queued for automated credibility and safety assessment",
   };
 }
 
@@ -261,7 +263,15 @@ export async function discoverDestinationSources(meta, { force = false } = {}) {
     existing?.atUtc &&
     Date.now() - Date.parse(existing.atUtc) < staleMs &&
     (existing.sources || []).length > 0 &&
-    (learnedNow.emergentAreas || []).length > 0
+    (learnedNow.emergentAreas || []).length > 0 &&
+    (learnedNow.emergentAreas || []).every((a) =>
+      geographyLabelEligible(typeof a === "string" ? a : a?.name, {
+        destinationId: cityId,
+        city,
+        region,
+        country,
+      }),
+    )
   ) {
     return { ...existing, skipped: true, reason: "fresh_cache" };
   }
@@ -290,7 +300,12 @@ export async function discoverDestinationSources(meta, { force = false } = {}) {
     for (const link of extractHttpLinks(fetched.text)) {
       if (!linkBag.has(link)) linkBag.set(link, src.id);
     }
-    for (const label of extractGeoLabels(fetched.text, city)) {
+    for (const label of extractGeoLabels(fetched.text, {
+      destinationId: cityId,
+      city,
+      region,
+      country,
+    })) {
       geoLabels.add(label);
     }
   }
@@ -358,7 +373,7 @@ export async function discoverDestinationSources(meta, { force = false } = {}) {
       ...geoLabels,
     ]),
   ]
-    .filter(Boolean)
+    .filter((name) => geographyLabelEligible(name, { destinationId: cityId, city, region, country }))
     .slice(0, MAX_GEO_LABELS);
   saveLearnedRegions(cityId, {
     emergentAreas: mergedLabels.map((name) => ({
@@ -396,10 +411,15 @@ export async function discoverDestinationSources(meta, { force = false } = {}) {
 }
 
 /**
- * Merge curated allowlist + autonomously discovered auto-use sources +
- * encyclopedia starters (last). Curated cities keep their allowlist first.
+ * Merge curated starting points + autonomously discovered leads +
+ * encyclopedia starters. Curated sources are useful, not a fetch monopoly.
  */
-export function researchSourcesForDestination(cityId, meta = {}, curated = []) {
+export function researchSourcesForDestination(
+  cityId,
+  meta = {},
+  curated = [],
+  extraLeads = [],
+) {
   const discovered = listAutoUseDiscoveredSources(cityId).map((s) => ({
     id: s.id,
     name: s.name,
@@ -407,6 +427,7 @@ export function researchSourcesForDestination(cityId, meta = {}, curated = []) {
     kind: s.kind,
     use: s.use || [],
     note: s.note,
+    discoveryOrigin: s.discoveryOrigin || "autonomous_discovery",
   }));
   const starters = genericSourcesForDestination({
     destinationId: cityId,
@@ -418,25 +439,22 @@ export function researchSourcesForDestination(cityId, meta = {}, curated = []) {
     discoveryStarterOnly: true,
   }));
 
-  if (curated.length) {
-    // Curated primary; still append discovered + starters for breadth.
-    const seen = new Set(curated.map((s) => s.url));
-    const extra = [];
-    for (const s of [...discovered, ...starters]) {
-      if (seen.has(s.url)) continue;
-      seen.add(s.url);
-      extra.push(s);
-    }
-    return [...curated, ...extra];
-  }
-
-  // Net-new destinations: discovered primary first, wiki starters last.
   const seen = new Set();
   const out = [];
-  for (const s of [...discovered, ...starters]) {
-    if (seen.has(s.url)) continue;
+  const push = (s) => {
+    if (!s?.url || seen.has(s.url)) return;
     seen.add(s.url);
     out.push(s);
+  };
+  // Interleave discovered/assessed leads with curated starters so newly
+  // found sources are actually fetched.
+  const leadPool = [...discovered, ...extraLeads];
+  const starterPool = [...curated];
+  const n = Math.max(leadPool.length, starterPool.length);
+  for (let i = 0; i < n; i++) {
+    if (leadPool[i]) push(leadPool[i]);
+    if (starterPool[i]) push(starterPool[i]);
   }
+  for (const s of starters) push(s);
   return out;
 }

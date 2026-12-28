@@ -16,7 +16,7 @@ import {
 } from "./destination_registry_store.mjs";
 
 export const LUXORA_INTELLIGENCE_AUTH =
-  "Founder 2026-12-14 — Luxora Autonomous Travel Intelligence";
+  "Founder 2026-12-15 — Broad Autonomous Research Freedom (P0–P7); curated sources are starting points, not boundaries";
 
 export const PRIMARY_VALIDATION_CITY_ID = "orlando";
 

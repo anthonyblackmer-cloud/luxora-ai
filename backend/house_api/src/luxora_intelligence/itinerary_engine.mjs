@@ -6,6 +6,7 @@
 import { listExperiences } from "./knowledge_store.mjs";
 import { loadCatalogTitles } from "./catalog_index.mjs";
 import { isChromeCandidate, looksLikePlaceName } from "./candidate_quality.mjs";
+import { isExcludedFromCustomerRecommendations } from "./knowledge_maintenance.mjs";
 
 export const ENGINE_SCHEMA = "luxora_intelligence_itinerary_engine_v2";
 
@@ -169,6 +170,7 @@ function dayBlock(title, items, rationale) {
 
 function isUsablePlace(e) {
   if (!e || e.rejected) return false;
+  if (isExcludedFromCustomerRecommendations(e.name, e.cityId, e)) return false;
   if (isChromeCandidate(e.name) || !looksLikePlaceName(e.name)) return false;
   if (/breaking news|win a trip|report a problem|interactive map/i.test(e.name || ""))
     return false;
@@ -186,8 +188,12 @@ function poolForCity(cityId, profile) {
         e.confidence === "itinerary_ready" ||
         e.lifecycle === "itinerary_eligible"),
   );
-  const catalog = ICONIC_NON_PARK_CATALOG.map((c) => ({ ...c }));
-  const parks = wantsParks(profile) ? ICONIC_PARK.map((p) => ({ ...p })) : [];
+  // Orlando catalog anchors are Orlando-only. Never inject Lake Eola or
+  // Magic Kingdom into Frankenmuth, Wisconsin Dells, Charleston, or other cities.
+  const catalog =
+    cityId === "orlando" ? ICONIC_NON_PARK_CATALOG.map((c) => ({ ...c })) : [];
+  const parks =
+    cityId === "orlando" && wantsParks(profile) ? ICONIC_PARK.map((p) => ({ ...p })) : [];
   return [...verified, ...catalog, ...parks];
 }
 
@@ -243,12 +249,24 @@ function pickScored(pool, profile, limit, { preferDiscovery = false, preferCatal
     if (isFar) farTripUsed = true;
     if (isPark) parkUsed = true;
   }
+  // Second pass may fill remaining slots but MUST keep park↔far-trip exclusion.
   if (picked.length < limit) {
     for (const row of scored) {
+      if (picked.length >= limit) break;
       if (usedNames.has(row.e.name)) continue;
+      const isFar =
+        row.gc === "extended_day_trip" || row.gc === "regional_excursion";
+      const isPark = PARK_RE.test(row.e.name || "");
+      const nameFar = /deleon|de leon|wekiwa|blue spring|kelly park|cocoa beach/i.test(
+        row.e.name || "",
+      );
+      if ((isFar || nameFar) && parkUsed) continue;
+      if (isPark && (farTripUsed || nameFar)) continue;
+      if ((isFar || nameFar) && farTripUsed) continue;
       picked.push(row.e);
       usedNames.add(row.e.name);
-      if (picked.length >= limit) break;
+      if (isFar || nameFar) farTripUsed = true;
+      if (isPark) parkUsed = true;
     }
   }
   return picked;
@@ -310,20 +328,28 @@ export function generateOptionAB(cityId, profile = {}, { days = 2, locks = [] } 
       usedA.add(it.name);
     }
 
+    // Thrill / park seekers: Option B may discover, but must not abandon parks entirely
+    // (that produced preference_fit losses vs catalog baseline in fair eval).
+    let bLocked = d === 1 ? lockedExps : [];
+    if (parksOn && d === 1 && !bLocked.length) {
+      bLocked = [ICONIC_PARK[0]];
+    } else if (parksOn && d === 2 && !bLocked.length) {
+      bLocked = [ICONIC_PARK[1] || ICONIC_PARK[0]];
+    }
     const bItems = pickScored(pool, profile, 3, {
-      preferDiscovery: true,
+      preferDiscovery: !parksOn,
       preferCatalog: false,
       excludeIds: usedB,
-      locked: d === 1 ? lockedExps : [],
+      locked: bLocked,
     });
-    // Ensure B diverges from A when possible
+    // Ensure B diverges from A when possible (without park+far stacking)
     const aNames = new Set(aItems.map((i) => i.name));
     let bFinal = bItems.filter((i) => !aNames.has(i.name));
     if (bFinal.length < 2) {
       bFinal = pickScored(pool, profile, 3, {
-        preferDiscovery: true,
+        preferDiscovery: !parksOn,
         excludeIds: new Set([...aNames, ...usedB]),
-        locked: d === 1 ? lockedExps : [],
+        locked: bLocked,
       });
     }
     if (!bFinal.length) bFinal = bItems;

@@ -46,8 +46,27 @@ export function loadCatalogTitles() {
     "lib/data/curated_places_dining.dart",
     "lib/data/curated_places_major_attractions.dart",
     "lib/data/curated_places_catalog.dart",
+    "lib/data/curated_places_lodging.dart",
+    "lib/data/curated_places_wellness.dart",
+    "lib/data/hotels_catalog.dart",
     "lib/data/feed_items.dart",
     "lib/data/gem_discoveries.dart",
+    "lib/data/miami/miami_curated_places.dart",
+    "lib/data/miami/miami_hotels_catalog.dart",
+    "lib/data/naples/naples_curated_places.dart",
+    "lib/data/naples/naples_hotels_catalog.dart",
+    "lib/data/destin_30a/destin_30a_curated_places.dart",
+    "lib/data/destin_30a/destin_30a_hotels_catalog.dart",
+    "lib/data/florida_keys/florida_keys_curated_places.dart",
+    "lib/data/florida_keys/florida_keys_hotels_catalog.dart",
+    "lib/data/tampa_bay/tampa_bay_curated_places.dart",
+    "lib/data/tampa_bay/tampa_bay_hotels_catalog.dart",
+    "lib/data/st_augustine/st_augustine_curated_places.dart",
+    "lib/data/st_augustine/st_augustine_hotels_catalog.dart",
+    "lib/data/nyc/nyc_curated_places.dart",
+    "lib/data/nyc/nyc_hotels_catalog.dart",
+    "lib/data/vegas/vegas_curated_places.dart",
+    "lib/data/vegas/vegas_hotels_catalog.dart",
   ]) {
     const fp = path.join(REPO, rel);
     if (!fs.existsSync(fp)) continue;
@@ -69,22 +88,62 @@ export function loadCatalogTitles() {
           unsplash,
           location,
           category,
+          source: "curated",
         });
       }
     }
     for (const m of t.matchAll(/title:\s*'([^']+)'/g)) remember(m[1]);
+    for (const b of t.split(/LuxHotel\(/).slice(1)) {
+      const id = b.match(/id:\s*'([^']+)'/)?.[1];
+      const title = b.match(/name:\s*'([^']+)'/)?.[1];
+      if (title) {
+        const cityHint = rel.includes("/miami/")
+          ? "Miami, FL"
+          : rel.includes("/naples/")
+            ? "Naples, FL"
+            : rel.includes("destin")
+              ? "Destin, FL"
+              : rel.includes("florida_keys")
+                ? "Florida Keys, FL"
+                : rel.includes("tampa")
+                  ? "Tampa, FL"
+                  : rel.includes("st_augustine")
+                    ? "St. Augustine, FL"
+                    : rel.includes("/nyc/")
+                      ? "New York, NY"
+                      : rel.includes("/vegas/")
+                        ? "Las Vegas, NV"
+                        : "Orlando, FL";
+        remember(title, { id, category: "hotel", source: "curated", location: cityHint });
+      }
+    }
   }
   const osmPath = path.join(REPO, "assets/places/osm_places.json");
   if (fs.existsSync(osmPath)) {
     const osm = JSON.parse(fs.readFileSync(osmPath, "utf8"));
     for (const p of osm) {
       if (!p?.title) continue;
+      const existing = byNorm.get(normalize(p.title));
+      if (existing?.source === "curated") {
+        remember(p.title, {
+          lat: existing.lat ?? p.latitude,
+          lng: existing.lng ?? p.longitude,
+          location: existing.location || p.location || null,
+          website: existing.website || p.website || null,
+          source: "curated",
+        });
+        continue;
+      }
       remember(p.title, {
         id: p.id || p.external_id,
         lat: p.latitude,
         lng: p.longitude,
         location: p.location,
         category: p.category,
+        unsplash: p.unsplash_photo_id || p.unsplashPhotoId || existing?.unsplash,
+        source: "osm",
+        website: p.website || null,
+        isActive: p.is_active !== false,
       });
     }
   }
@@ -109,6 +168,16 @@ export function resolveCatalogPlace(name) {
     if (tokens.every((tok) => key.includes(tok))) return row;
   }
   return null;
+}
+
+export function isInCuratedCatalog(name) {
+  const n = normalize(name);
+  if (!n) return false;
+  const curated = loadCatalogTitles();
+  // Curated Dart titles are remembered first; OSM titles are tagged source=osm.
+  const row = curated.byNorm.get(n);
+  if (row && row.source === "curated") return true;
+  return false;
 }
 
 export function isInExistingCatalog(name) {

@@ -32,6 +32,7 @@ export {
 export {
   buildVerifiedPlacesOverlay,
   persistPlacesOverlay,
+  persistPlacesOverlayAsync,
   loadPlacesOverlay,
   rollbackPlacesOverlay,
   buildVerifiedKnowledgeHints,
@@ -40,7 +41,14 @@ export {
 export {
   createLuxoraIntelligenceWorker,
   runLuxoraIntelligenceCycle,
+  persistWorkerState,
+  readPersistedWorkerState,
 } from "./research_worker.mjs";
+export {
+  canonicalDestination,
+  pageFitsDestination,
+  leadFitsDestination,
+} from "./destination_identity.mjs";
 export {
   rebuildPhotographyInventory,
   runPhotographyPass,
@@ -48,6 +56,8 @@ export {
   loadPhotoManifest,
   publishPhotoManifest,
   photographyCenterPayload,
+  photographyOperationsReport,
+  createPhotographyScheduler,
   founderPhotoAction,
   photographyRequestForMerchant,
   loadPhotographyRegistry,
@@ -102,6 +112,7 @@ export {
   searchKnowledgeLibrary,
   buildDailyBriefing,
   buildSystemReport,
+  readLatestSystemReport,
   buildIntelligenceCenterBundle,
   buildKnowledgeGrowthReport,
 } from "./intelligence_center.mjs";
@@ -119,3 +130,35 @@ export {
   resolveGeoAnchor,
 } from "./geo_resolution.mjs";
 export { buildLifecycleReachReport } from "./lifecycle_reach.mjs";
+export {
+  openIntelStatus,
+  refreshOpenIntelForCity,
+} from "./open_intel_lifecycle.mjs";
+export { registrationChecklist, keylessProviderIds } from "./open_intel_registry.mjs";
+export {
+  RESEARCH_MODES,
+  enqueueRapidOnboarding,
+  pickResearchCity,
+  researchModeForDestination,
+  onboardingStatusPayload,
+} from "./destination_onboarding.mjs";
+export {
+  READINESS_STATES,
+  assessDestinationReadiness,
+} from "./destination_readiness.mjs";
+export { auditConversionFunnel } from "./conversion_audit.mjs";
+export {
+  createVerificationScheduler,
+  runVerificationPass,
+  verificationThroughputReport,
+  recordUnverifiedModelLead,
+} from "./verification_pass.mjs";
+export { verificationDecision, isAuthoritativePrimary } from "./verification_policy.mjs";
+export {
+  runKnowledgeMaintenancePass,
+  runKnowledgeMaintenanceForEligibleDestinations,
+  maintenanceStatus,
+  evaluateCustomerEligibility,
+  inheritMaintenanceGatesForNewDestination,
+  inventoryDeficiencies,
+} from "./knowledge_maintenance.mjs";

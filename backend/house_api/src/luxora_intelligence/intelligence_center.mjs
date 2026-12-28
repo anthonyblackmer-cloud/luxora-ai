@@ -37,6 +37,8 @@ import { buildCommercialIntelligenceReport } from "../commercial_intelligence.mj
 import { loadDiscoveredSources } from "./destination_source_discovery.mjs";
 import { getDestination } from "./destination_registry_store.mjs";
 import { photographyCenterPayload } from "./photography_intelligence.mjs";
+import { buildMerchantRelationsReport } from "../merchant_relations.mjs";
+import { honestResearchMetrics } from "./research_freedom.mjs";
 
 const ROOT = INTELLIGENCE_ROOT;
 
@@ -86,6 +88,29 @@ function listAllExperiences() {
 function loadExperientialLedger() {
   const fp = path.join(ROOT, "experiential", "events.jsonl");
   return readJsonlTail(fp, 500);
+}
+
+/** Scraped site chrome / nav labels must not be reported as discoveries. */
+function isScrapeChromeName(name) {
+  const n = String(name || "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+  if (!n) return true;
+  if (
+    /^(wikipedia jump|navigation main|contents current|about wikipedia( contact)?|actions read edit view|interactive map|breaking news|parks & the environment|public safety|report a problem|things to do|win a trip|explore by interest|family fun|commerce skip|nights of lights|building & development|city council meeting)$/.test(
+      n,
+    )
+  ) {
+    return true;
+  }
+  return /wikipedia jump|navigation main|contents current/.test(n);
+}
+
+function isResearchDestination(d) {
+  const id = String(d?.cityId || "");
+  if (!id || id.startsWith("test-city")) return false;
+  return d.researchEligible === true;
 }
 
 function experientialSummary() {
@@ -178,7 +203,7 @@ export function buildKnowledgeGrowthReport() {
   const overlay = loadPlacesOverlay();
   const overlayPlaces = overlay?.places || [];
   const intelOverlayN = overlayPlaces.filter((p) =>
-    String(p.id || "").startsWith("intel-"),
+    String(p.external_id || p.id || "").startsWith("intel-"),
   ).length;
 
   let originallySeeded = 0;
@@ -386,16 +411,7 @@ export function buildIntelligenceOverview() {
   const cycles = readJsonlTail(path.join(ROOT, "cycles.jsonl"), 500);
   const today = todayUtc();
   const cyclesToday = cycles.filter((c) => dayKey(c.atUtc || c.finishedAtUtc) === today);
-  const sourcesInvestigated = new Set();
-  for (const c of cycles) {
-    for (const s of c.sourcesInvestigated || c.sources || []) {
-      sourcesInvestigated.add(typeof s === "string" ? s : s.id || s.url || JSON.stringify(s));
-    }
-  }
-  const srcReg = dash.sourceRegistry;
-  if (srcReg?.entries) {
-    for (const e of srcReg.entries) sourcesInvestigated.add(e.id || e.url || e.name);
-  }
+  const honest = honestResearchMetrics();
 
   const lessons = [];
   for (const d of dash.destinations) {
@@ -422,7 +438,20 @@ export function buildIntelligenceOverview() {
     isolation: dash.isolation,
     lifetime: {
       researchCyclesCompleted: cycles.length,
-      researchSourcesInvestigated: sourcesInvestigated.size || srcReg?.entryCount || 0,
+      researchSourcesInvestigated: honest.uniqueUrlsSuccessfullyAcquired,
+      registeredSources: honest.registeredSources,
+      uniqueUrlsAttempted: honest.uniqueUrlsAttempted,
+      uniqueUrlsSuccessfullyAcquired: honest.uniqueUrlsSuccessfullyAcquired,
+      uniqueDomainsInvestigated: honest.uniqueDomainsInvestigated,
+      repeatFetches: honest.repeatFetches,
+      failedFetches: honest.failedFetches,
+      independentlyDiscoveredCandidates: honest.independentlyDiscoveredCandidates,
+      hardcodedSeeds: honest.hardcodedSeeds,
+      verifiedNonSeedDiscoveries: honest.verifiedNonSeedDiscoveries,
+      publishedDiscoveries: honest.publishedDiscoveries,
+      customerConsumedDiscoveries: honest.customerConsumedDiscoveries,
+      demonstratedCustomerImprovements: honest.demonstratedCustomerImprovements,
+      honestMetrics: honest,
       destinationsEnrolled: dash.enrollment.uiSupportedCount,
       destinationsPendingMap: dash.enrollment.pendingMapCount,
       citiesTownsNeighborhoodsResearched: dash.destinations.filter(
@@ -459,6 +488,10 @@ export function buildIntelligenceOverview() {
       },
     },
     worker: dash.worker,
+    openIntel: {
+      availability: "measured",
+      note: "Keyless sources can run now. Key-gated sources stay inactive until founder credentials are stored server-side.",
+    },
     lessonsLearned: lessons.slice(0, 40),
     activePriorities: dash.destinations
       .filter((d) => d.nextPriority)
@@ -468,8 +501,7 @@ export function buildIntelligenceOverview() {
         priority: d.nextPriority,
         deficiency: d.outstandingDeficiency,
       })),
-    knowledgeGrowth: buildKnowledgeGrowthReport(),
-    lifecycleReach: buildLifecycleReachReport(),
+    // Heavy tab payloads stay on their own endpoints (Sentinel-style shell load).
     notSuccessMeasures: dash.notSuccessMeasures,
     successMeasures: dash.successMeasures,
   };
@@ -688,10 +720,16 @@ export function buildDailyBriefing() {
   );
   const library = searchKnowledgeLibrary({ limit: 200 });
   const learnedToday = library.entries.filter(
-    (e) => dayKey(e.learnedAtUtc || e.updatedAtUtc) === today,
+    (e) =>
+      dayKey(e.learnedAtUtc || e.updatedAtUtc) === today &&
+      !isScrapeChromeName(e.name),
   );
   const valuable = library.entries
-    .filter((e) => e.itineraryReady || e.outsideExistingCatalog)
+    .filter(
+      (e) =>
+        (e.itineraryReady || e.outsideExistingCatalog) &&
+        !isScrapeChromeName(e.name),
+    )
     .slice(0, 12);
   const corrections = library.entries
     .filter((e) => e.status === "rejected")
@@ -742,35 +780,68 @@ export function buildDailyBriefing() {
     researchCosts: overview.expenses,
     upcomingPriorities: overview.activePriorities,
     experientialLearning: experientialSummary(),
-    knowledgeGrowth: buildKnowledgeGrowthReport(),
-    savingsIntelligence: buildSavingsIntelligenceReport(),
-    photographyIntelligence: (() => {
-      try {
-        return photographyCenterPayload();
-      } catch {
-        return {
-          schema: "luxora_photography_center_v1",
-          available: false,
-        };
-      }
-    })(),
-    commercialIntelligence: (() => {
-      try {
-        return buildCommercialIntelligenceReport();
-      } catch {
-        return {
-          schema: "luxora_commercial_intelligence_report_v1",
-          available: false,
-        };
-      }
-    })(),
+    // Tab-specific intelligence is loaded on demand — do not nest full rebuilds here.
+    relatedEndpoints: {
+      knowledgeGrowth: "/v1/intelligence/center/growth",
+      savings: "/v1/intelligence/center/savings",
+      photography: "/v1/intelligence/center/photography",
+      commercial: "/v1/intelligence/center/commercial",
+    },
+  };
+}
+
+/**
+ * Sentinel-style: return the last saved briefing instantly when present.
+ * UI should GET this first; POST rebuilds.
+ */
+export function readLatestSystemReport() {
+  const mdPath = path.join(ROOT, "briefings", "system_report_latest.md");
+  const jsonPath = path.join(ROOT, "briefings", "system_report_latest.json");
+  if (!fs.existsSync(mdPath)) {
+    return {
+      schema: "luxora_intelligence_system_report_export_v1",
+      available: false,
+      note: "No cached system report yet — POST /v1/intelligence/center/system-report to build one.",
+    };
+  }
+  let summary = null;
+  let generatedAtUtc = null;
+  try {
+    if (fs.existsSync(jsonPath)) {
+      const j = JSON.parse(fs.readFileSync(jsonPath, "utf8"));
+      generatedAtUtc = j.generatedAtUtc || null;
+      summary = {
+        researchCycles: j.overview?.lifetime?.researchCyclesCompleted ?? null,
+        verifiedReady: j.overview?.lifetime?.recommendationReadyLocations ?? null,
+        researchDestinationsN: (j.destinationsSummary || []).length,
+        omittedDestinationsN: (j.omittedFromDestinationSnapshot || []).length,
+        photographyCoveragePct:
+          j.photographyIntelligence?.coverage?.totals?.coveragePct ?? null,
+      };
+    }
+  } catch {
+    /* ignore corrupt cache */
+  }
+  const st = fs.statSync(mdPath);
+  return {
+    schema: "luxora_intelligence_system_report_export_v1",
+    available: true,
+    cached: true,
+    generatedAtUtc:
+      generatedAtUtc ||
+      new Date(st.mtimeMs).toISOString(),
+    jsonPath,
+    markdownPath: mdPath,
+    markdown: fs.readFileSync(mdPath, "utf8"),
+    summary,
+    note: "Cached briefing (Sentinel-style). POST the same path to rebuild from live state.",
   };
 }
 
 export function buildSystemReport() {
+  // One dashboard pass (cached) — do not nest buildDailyBriefing (it used to rebuild everything).
   const overview = buildIntelligenceOverview();
   const dash = buildDashboardPayload();
-  const briefing = buildDailyBriefing();
   const selfEdu = selfEducationLifecycle();
   const experiential = experientialSummary();
   const effectiveness = effectivenessBlock(dash);
@@ -783,7 +854,27 @@ export function buildSystemReport() {
   } catch {
     commercial = { available: false };
   }
-  const primary = buildDestinationIntelligence(PRIMARY_VALIDATION_CITY_ID);
+  let photography = null;
+  try {
+    photography = photographyCenterPayload();
+  } catch {
+    photography = { available: false };
+  }
+  let merchants = null;
+  try {
+    merchants = buildMerchantRelationsReport();
+  } catch {
+    merchants = { available: false };
+  }
+  const researchDestinations = (dash.destinations || []).filter(isResearchDestination);
+  const omittedDestinations = (dash.destinations || [])
+    .filter((d) => !isResearchDestination(d))
+    .map((d) => ({
+      cityId: d.cityId,
+      cityName: d.cityName,
+      status: d.status,
+      researchEligible: d.researchEligible === true,
+    }));
 
   const report = {
     schema: "luxora_intelligence_system_report_v1",
@@ -793,7 +884,7 @@ export function buildSystemReport() {
       "Comprehensive founder briefing for independent review (GPT/Claude). Cite measured fields only.",
     overview,
     lifecycleReach,
-    destinationsSummary: dash.destinations.map((d) => ({
+    destinationsSummary: researchDestinations.map((d) => ({
       cityId: d.cityId,
       cityName: d.cityName,
       status: d.status,
@@ -803,15 +894,36 @@ export function buildSystemReport() {
       nextPriority: d.nextPriority,
       outstandingDeficiency: d.outstandingDeficiency,
     })),
-    primaryDestinationDetail: primary,
+    omittedFromDestinationSnapshot: omittedDestinations,
+    // Primary detail stays on disk JSON only when needed — keep HTTP export lean.
     knowledgeLibrarySample: searchKnowledgeLibrary({ limit: 40 }),
     selfEducationLifecycle: selfEdu,
     experientialLearning: experiential,
     intelligenceEffectiveness: effectiveness,
     knowledgeGrowth: growth,
     savingsIntelligence: savings,
+    photographyIntelligence: photography,
+    merchantRelations: merchants
+      ? {
+          schema: merchants.schema,
+          atUtc: merchants.atUtc,
+          counters: merchants.counters,
+          effectiveness: merchants.effectiveness,
+          mailbox: {
+            designatedAddress: merchants.mailbox?.designatedAddress,
+            sendAuthorized: merchants.effectiveness?.gmailSendAuthorized === true,
+          },
+        }
+      : merchants,
     commercialIntelligence: commercial,
-    dailyBriefing: briefing,
+    dailyBriefing: {
+      day: todayUtc(),
+      atUtc: new Date().toISOString(),
+      note: "Use /v1/intelligence/center/briefing for the live daily briefing tab. Embedded here as a pointer only (Sentinel-style — no nested full rebuild).",
+      cyclesToday: overview.daily?.researchCyclesCompleted ?? null,
+      citiesTouched: overview.daily?.citiesTouched || [],
+      activePriorities: overview.activePriorities || [],
+    },
     honesty: {
       doNotReportUnverifiedAsOperational: true,
       researchVolumeIsNotSuccess: true,
@@ -834,13 +946,27 @@ export function buildSystemReport() {
   fs.writeFileSync(path.join(outDir, "system_report_latest.json"), JSON.stringify(report, null, 2));
   fs.writeFileSync(path.join(outDir, "system_report_latest.md"), markdown);
 
+  // UI / GPT paste needs markdown. Full JSON stays on disk — do not ship huge
+  // destination dumps through the founder click path.
   return {
     schema: "luxora_intelligence_system_report_export_v1",
+    available: true,
+    cached: false,
     generatedAtUtc: report.generatedAtUtc,
     jsonPath,
     markdownPath: mdPath,
     markdown,
-    report,
+    summary: {
+      researchCycles: report.overview?.lifetime?.researchCyclesCompleted ?? null,
+      verifiedReady: report.overview?.lifetime?.recommendationReadyLocations ?? null,
+      overlayIntelPlaces:
+        report.lifecycleReach?.stages?.knowledgePublished?.overlayIntelPlacesN ??
+        null,
+      researchDestinationsN: (report.destinationsSummary || []).length,
+      omittedDestinationsN: (report.omittedFromDestinationSnapshot || []).length,
+      photographyCoveragePct:
+        report.photographyIntelligence?.coverage?.totals?.coveragePct ?? null,
+    },
   };
 }
 
@@ -854,7 +980,11 @@ function renderSystemReportMarkdown(report) {
     ``,
     `## Overview (lifetime)`,
     `- Research cycles: ${o.lifetime.researchCyclesCompleted}`,
-    `- Sources investigated: ${o.lifetime.researchSourcesInvestigated}`,
+    `- Registered sources: ${o.lifetime.registeredSources}`,
+    `- Unique URLs acquired: ${o.lifetime.uniqueUrlsSuccessfullyAcquired} (attempted ${o.lifetime.uniqueUrlsAttempted}; domains ${o.lifetime.uniqueDomainsInvestigated})`,
+    `- Repeat fetches: ${o.lifetime.repeatFetches}; failed fetches: ${o.lifetime.failedFetches}`,
+    `- Independently discovered candidates: ${o.lifetime.independentlyDiscoveredCandidates}; hardcoded seeds: ${o.lifetime.hardcodedSeeds}`,
+    `- Verified non-seed discoveries: ${o.lifetime.verifiedNonSeedDiscoveries}; published intel places: ${o.lifetime.publishedDiscoveries}`,
     `- Destinations enrolled (UI): ${o.lifetime.destinationsEnrolled} (pending map: ${o.lifetime.destinationsPendingMap})`,
     `- Cities with research activity: ${o.lifetime.citiesTownsNeighborhoodsResearched}`,
     `- New / awaiting discoveries: ${o.lifetime.newDiscoveries}`,
@@ -908,17 +1038,9 @@ function renderSystemReportMarkdown(report) {
     `- Active offers: ${report.savingsIntelligence?.periods?.lifetime?.activeN ?? "—"} (lifetime rows: ${report.savingsIntelligence?.periods?.lifetime?.offersN ?? "—"})`,
     `- Verified active lane: ${report.savingsIntelligence?.lanes?.verified_active ?? "—"}`,
     `- Awaiting verification: ${report.savingsIntelligence?.lanes?.awaiting_verification ?? "—"}`,
-    `- Potential savings identified (sum, estimated+verified): $${report.savingsIntelligence?.potentialCustomerSavingsIdentifiedUsd ?? "—"}`,
+    `- Potential savings identified (sum, estimated+verified): ${report.savingsIntelligence?.potentialCustomerSavingsIdentifiedUsd ?? "—"}`,
     `- Coverage gaps: ${(report.savingsIntelligence?.researchCoverageAndDeficiencies || []).length}`,
     `- Worker OK: ${report.savingsIntelligence?.workerHealth?.lastWorkerOk ?? "—"} · paid APIs: no`,
-    ``,
-    `## Commercial Intelligence`,
-    `- Authority stage: ${report.commercialIntelligence?.authority?.activeStage ?? 1} (2–4 not auto-activated)`,
-    `- Prospects: ${report.commercialIntelligence?.pipeline?.prospects ?? 0} · Qualified: ${report.commercialIntelligence?.pipeline?.qualifiedOpportunities ?? 0}`,
-    `- Pending outreach approvals: ${report.commercialIntelligence?.pipeline?.pendingOutreachApprovals ?? 0}`,
-    `- Prospective pipeline USD: ${report.commercialIntelligence?.revenue?.prospectivePipelineUsd ?? 0} (not contracted)`,
-    `- Contracted USD: ${report.commercialIntelligence?.revenue?.contractedValueUsd ?? 0} · Collected USD: ${report.commercialIntelligence?.revenue?.collectedRevenueUsd ?? 0}`,
-    `- Saleable products: ${report.commercialIntelligence?.catalog?.saleableN ?? 0} · sales@ send authorized: ${report.commercialIntelligence?.mailbox?.sendAuthorized ?? false}`,
     ``,
     `## Honesty constraints`,
     `- Do not report unverified capabilities as operational.`,
@@ -930,26 +1052,21 @@ function renderSystemReportMarkdown(report) {
   return lines.join("\n");
 }
 
+/**
+ * Compatibility bundle — prefer per-tab endpoints for the IC UI (Sentinel pattern).
+ * Still shares one dashboard pass via cache; no nested daily briefing rebuild.
+ */
 export function buildIntelligenceCenterBundle() {
+  const dash = buildDashboardPayload();
   return {
     schema: "luxora_intelligence_center_bundle_v1",
     atUtc: new Date().toISOString(),
     overview: buildIntelligenceOverview(),
-    destinations: buildDashboardPayload().destinations,
+    destinations: dash.destinations,
     selfEducation: selfEducationLifecycle(),
     experiential: experientialSummary(),
-    effectiveness: effectivenessBlock(buildDashboardPayload()),
-    knowledgeGrowth: buildKnowledgeGrowthReport(),
-    lifecycleReach: buildLifecycleReachReport(),
-    savingsIntelligence: buildSavingsIntelligenceReport(),
-    commercialIntelligence: (() => {
-      try {
-        return buildCommercialIntelligenceReport();
-      } catch {
-        return { available: false };
-      }
-    })(),
-    briefing: buildDailyBriefing(),
+    effectiveness: effectivenessBlock(dash),
+    note: "IC UI should load overview first, then tab endpoints on demand. Bundle remains for scripts.",
   };
 }
 

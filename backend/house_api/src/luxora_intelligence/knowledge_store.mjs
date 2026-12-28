@@ -5,6 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { appendJsonlWithRetention } from "./jsonl_retention.mjs";
 import {
   listIntelligenceEnrollment,
   PRIMARY_VALIDATION_CITY_ID,
@@ -34,9 +35,15 @@ function readJson(fp, fallback = null) {
   }
 }
 
-function appendJsonl(fp, row) {
+function appendJsonl(fp, row, retention = {}) {
   ensureDir(path.dirname(fp));
-  fs.appendFileSync(fp, JSON.stringify(row) + "\n");
+  appendJsonlWithRetention(fp, row, retention);
+}
+
+function experienceStableKey(row) {
+  const clone = { ...(row || {}) };
+  delete clone.updatedAtUtc;
+  return JSON.stringify(clone);
 }
 
 export function intelligenceRoot() {
@@ -77,6 +84,7 @@ export function ensureEnrollmentOnDisk() {
     ensureDir(path.join(dir, "research_queue"));
     ensureDir(path.join(dir, "sentiment"));
     ensureDir(path.join(dir, "deficiencies"));
+    ensureDir(path.join(dir, "maintenance"));
   }
   return enrollment;
 }
@@ -115,7 +123,12 @@ export function upsertExperience(cityId, experience) {
     cityId,
     updatedAtUtc: new Date().toISOString(),
   };
-  writeJson(path.join(cityDir(cityId), "experiences", `${id}.json`), row);
+  const fp = path.join(cityDir(cityId), "experiences", `${id}.json`);
+  const prev = readJson(fp, null);
+  if (prev && experienceStableKey(prev) === experienceStableKey(row)) {
+    return prev;
+  }
+  writeJson(fp, row);
   return row;
 }
 
@@ -149,12 +162,14 @@ export function pushResearchQuestion(cityId, question) {
 }
 
 export function recordCycle(summary) {
-  appendJsonl(path.join(ROOT, "cycles.jsonl"), summary);
+  appendJsonl(path.join(ROOT, "cycles.jsonl"), summary, { maxLines: 8_000 });
   writeJson(path.join(ROOT, "cycle_latest.json"), summary);
 }
 
-export function coverageForCity(cityId) {
-  const experiences = listExperiences(cityId);
+export function coverageForCity(cityId, experiencesOpt = null) {
+  const experiences = Array.isArray(experiencesOpt)
+    ? experiencesOpt
+    : listExperiences(cityId);
   const byCategory = {};
   const lanes = {
     discovered: [],
@@ -367,7 +382,23 @@ export function listResearchQuestionHistory(cityId, limit = 80) {
     .filter(Boolean);
 }
 
-export function buildDashboardPayload() {
+/** Short in-process cache — IC used to rebuild this 5–10× per page load. */
+let _dashboardCache = { atMs: 0, payload: null };
+const DASHBOARD_CACHE_TTL_MS = 8_000;
+
+export function invalidateDashboardPayloadCache() {
+  _dashboardCache = { atMs: 0, payload: null };
+}
+
+export function buildDashboardPayload({ bypassCache = false } = {}) {
+  const now = Date.now();
+  if (
+    !bypassCache &&
+    _dashboardCache.payload &&
+    now - _dashboardCache.atMs < DASHBOARD_CACHE_TTL_MS
+  ) {
+    return _dashboardCache.payload;
+  }
   const enrollment = ensureEnrollmentOnDisk();
   const cycle = readJson(path.join(ROOT, "cycle_latest.json"), null);
   const worker = readJson(path.join(ROOT, "worker_state.json"), null);
@@ -381,7 +412,9 @@ export function buildDashboardPayload() {
   );
   const destinations = enrollment.destinations.map((d) => {
     const meta = loadCityMeta(d.cityId) || {};
-    const coverage = coverageForCity(d.cityId);
+    // One disk walk per city — coverage + samples previously listed 3×.
+    const experiences = listExperiences(d.cityId);
+    const coverage = coverageForCity(d.cityId, experiences);
     const latestQ = readJson(
       path.join(cityDir(d.cityId), "research_queue", "latest_question.json"),
       null,
@@ -391,7 +424,7 @@ export function buildDashboardPayload() {
       null,
     );
     const samples = {
-      itineraryReady: listExperiences(d.cityId)
+      itineraryReady: experiences
         .filter((e) => e.itineraryReady)
         .slice(0, 6)
         .map((e) => ({
@@ -401,7 +434,7 @@ export function buildDashboardPayload() {
           whySpecial: e.whySpecial,
           usedInItineraryCount: e.usedInItineraryCount || 0,
         })),
-      rejected: listExperiences(d.cityId)
+      rejected: experiences
         .filter((e) => e.rejected)
         .slice(0, 6)
         .map((e) => ({ id: e.id, name: e.name, reason: e.rejectReason })),
@@ -453,7 +486,7 @@ export function buildDashboardPayload() {
     researchByDestination[id] = (researchByDestination[id] || 0) + 1;
   }
 
-  return {
+  const payload = {
     schema: "luxora_destination_intelligence_dashboard_v1",
     atUtc: new Date().toISOString(),
     authorization: LUXORA_INTELLIGENCE_AUTH,
@@ -543,6 +576,8 @@ export function buildDashboardPayload() {
     ],
     notSuccessMeasures: ["research_volume", "record_count"],
   };
+  _dashboardCache = { atMs: Date.now(), payload };
+  return payload;
 }
 
 /**
@@ -573,9 +608,17 @@ export function backupIntelligenceStore({ label = "manual" } = {}) {
   }
   const overlaySrc = path.join(ROOT, "overlays");
   if (fs.existsSync(overlaySrc)) {
-    fs.cpSync(overlaySrc, path.join(backupRoot, "overlays"), {
-      recursive: true,
-    });
+    const overlayDst = path.join(backupRoot, "overlays");
+    ensureDir(overlayDst);
+    // Copy the live overlay pair only. Historical timestamped copies are
+    // generated snapshots and must not be duplicated into every backup.
+    for (const name of [
+      "places_overlay_latest.json",
+      "places_overlay_previous.json",
+    ]) {
+      const src = path.join(overlaySrc, name);
+      if (fs.existsSync(src)) fs.copyFileSync(src, path.join(overlayDst, name));
+    }
   }
   const manifest = {
     schema: "luxora_intelligence_backup_v1",

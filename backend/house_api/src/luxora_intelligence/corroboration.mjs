@@ -4,6 +4,8 @@
  */
 import { isInExistingCatalog } from "./catalog_index.mjs";
 import { isChromeCandidate, looksLikePlaceName } from "./candidate_quality.mjs";
+import { isClosedOrStaleDiningName } from "./dining_venue_facts.mjs";
+import { isExcludedFromCustomerRecommendations } from "./knowledge_maintenance.mjs";
 import {
   emptyExperienceProfile,
   advanceLifecycle,
@@ -842,6 +844,32 @@ export async function corroborateHtmlCandidate(title, sourceMeta, fetchText) {
       evidence: [
         {
           kind: "rejected_chrome",
+          ...sourceMeta,
+          atUtc: new Date().toISOString(),
+        },
+      ],
+    };
+  }
+  if (
+    isClosedOrStaleDiningName(title) ||
+    isExcludedFromCustomerRecommendations(title, sourceMeta?.cityId, { title })
+  ) {
+    return {
+      name: title,
+      category: "discovery_candidate",
+      source: "discovery",
+      rejected: true,
+      status: "rejected",
+      rejectReason: isClosedOrStaleDiningName(title)
+        ? "closed_or_stale_dining_name"
+        : "maintenance_excluded",
+      recommendable: false,
+      retainedHistorically: true,
+      confidence: "rejected",
+      outsideExistingCatalog: !isInExistingCatalog(title),
+      evidence: [
+        {
+          kind: "rejected_closed_or_stale_dining",
           ...sourceMeta,
           atUtc: new Date().toISOString(),
         },

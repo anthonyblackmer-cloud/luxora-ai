@@ -112,7 +112,7 @@ export function buildSourceRegistry() {
     atUtc: new Date().toISOString(),
     policy: SOURCE_POLICY,
     autoUseRule:
-      "Newly discovered sources auto-use only when policySatisfied && autoUseAllowed; else queue for founder/approval",
+      "Curated registry entries are starting points. Newly discovered ordinary public leads are assessed automatically for safety and relevance; founder approval is not required for safe public research leads. Auto-use as a lead is not automatic evidence.",
     entries,
     entryCount: entries.length,
   };

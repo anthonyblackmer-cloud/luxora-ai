@@ -363,6 +363,9 @@ function normalizeRecord(input, { existing = null } = {}) {
       deficiencies: Array.isArray(readiness.deficiencies)
         ? readiness.deficiencies.map(String)
         : [],
+      state: readiness.state || existing?.readiness?.state || null,
+      evidenceBased: readiness.evidenceBased === true || existing?.readiness?.evidenceBased === true,
+      percentageIsNotPublicationCriterion: true,
     },
     accessTier,
     iap: {
@@ -514,6 +517,27 @@ export function packPayloadFor(destinationId) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
+  const overlayPlaces = (() => {
+    try {
+      const fp = path.join(ROOT, "overlays", "places_overlay_latest.json");
+      if (!fs.existsSync(fp)) return [];
+      const overlay = JSON.parse(fs.readFileSync(fp, "utf8"));
+      return (overlay.places || []).filter(
+        (p) => (p.city_pack_id || p.luxora_intelligence?.cityId) === d.destinationId,
+      );
+    } catch {
+      return [];
+    }
+  })();
+  const featuredRestaurants = overlayPlaces
+    .filter((p) => p.category === "dining")
+    .map((p) => p.external_id);
+  const featuredHotels = overlayPlaces
+    .filter((p) => p.category === "hotel")
+    .map((p) => p.external_id);
+  const featuredExperiences = overlayPlaces
+    .filter((p) => p.category !== "dining" && p.category !== "hotel")
+    .map((p) => p.external_id);
   return {
     cityId: d.destinationId,
     cityName: d.city,
@@ -525,9 +549,9 @@ export function packPayloadFor(destinationId) {
     mapCenterLng: d.geo.hubLng,
     hubLabel: [d.city, d.region].filter(Boolean).join(", "),
     supportedCategories: d.supportedCategories || DEFAULT_CATEGORIES,
-    featuredExperiences: [],
-    featuredHotels: [],
-    featuredRestaurants: [],
+    featuredExperiences,
+    featuredHotels,
+    featuredRestaurants,
     featuredTicketDeals: [],
     featuredHotelIntel: [],
     districts: [
