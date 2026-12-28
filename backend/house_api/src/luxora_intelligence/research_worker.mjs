@@ -45,10 +45,20 @@ import {
 } from "./knowledge_store.mjs";
 // writeJson used for autonomous question batches
 import {
+  canonicalDestination,
+  geographyLabelEligible,
+  pageFitsDestination,
+} from "./destination_identity.mjs";
+import {
   isChromeCandidate,
   looksLikePlaceName,
   classifyCandidateStatus,
 } from "./candidate_quality.mjs";
+import { isClosedOrStaleDiningName } from "./dining_venue_facts.mjs";
+import {
+  isExcludedFromCustomerRecommendations,
+  runKnowledgeMaintenancePass,
+} from "./knowledge_maintenance.mjs";
 import {
   ORLANDO_INVESTIGATION_SEEDS,
   CITY_INVESTIGATION_SEEDS,
@@ -73,6 +83,47 @@ import {
   discoverEmergentGeographicAreas,
 } from "./geographic_taxonomy.mjs";
 import { emptyExperienceProfile } from "./experience_profile.mjs";
+import { securePublicFetch, researchResourceSnapshot } from "./secure_public_fetch.mjs";
+import {
+  processProposalQueue,
+  loadApprovedResearchLeads,
+  adaptiveFetchBudget,
+  pickFairNextCity,
+  buildResearchPlan,
+  persistQuestionActions,
+  selectFollowLinks,
+  extractHttpLinks,
+  findCandidateEvidenceUrls,
+  corroborateDiscoveredCandidate,
+  extractNamedDiningCandidates,
+  shouldSkipFailedUrl,
+  recordMethodOutcome,
+  recordFetchEvent,
+  honestResearchMetrics,
+} from "./research_freedom.mjs";
+import {
+  shouldSkipFetchUrl,
+  recordFetchOutcome,
+} from "./fetch_reassessment.mjs";
+import {
+  RESEARCH_MODES,
+  conversionPriorityScore,
+  ensurePreviewCitiesOnboarding,
+  markOnboardingCycle,
+  pickResearchCity,
+  researchIntervalMs,
+  researchModeForDestination,
+  selectConversionCandidates,
+  syncDestinationImageryFromPhotography,
+} from "./destination_onboarding.mjs";
+import { persistReadinessAssessment } from "./destination_readiness.mjs";
+import { cachedPublicFetch, writeCachedSource } from "./source_cache.mjs";
+
+let intelligenceCycleInFlight = false;
+
+export function isIntelligenceCycleInFlight() {
+  return intelligenceCycleInFlight === true;
+}
 
 const DEFAULT_INTERVAL_MS = 45 * 60 * 1000;
 
@@ -80,48 +131,89 @@ function cityName(cityId) {
   return destinationById(cityId)?.city || cityId;
 }
 
-/** Weighted fair pick — Orlando prioritized, never exclusive. */
-export function pickNextCity(eligible, lastByCity = {}) {
-  if (!eligible.length) return null;
-  const now = Date.now();
-  const scored = eligible.map((id) => {
-    const last = lastByCity[id] ? Date.parse(lastByCity[id]) : 0;
-    const ageHrs = Number.isFinite(last) ? (now - last) / 3600000 : 999;
-    const primaryBoost = id === PRIMARY_VALIDATION_CITY_ID ? 2.5 : 1;
-    const coverage = coverageForCity(id);
-    const deficiencyBoost = coverage.verifiedOperationalFactsN < 3 ? 1.8 : 1;
-    return {
-      id,
-      score: ageHrs * primaryBoost * deficiencyBoost + Math.random() * 0.01,
-    };
-  });
-  scored.sort((a, b) => b.score - a.score);
-  return scored[0].id;
+/** Two-mode pick: rapid onboarding vs continuous maintenance. */
+export function pickNextCity(eligible, lastByCity = {}, opts = {}) {
+  return pickResearchCity(eligible, lastByCity, opts);
 }
 
-export async function politeFetchText(url, { timeoutMs = 14000 } = {}) {
-  const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), timeoutMs);
-  try {
-    const res = await fetch(url, {
-      signal: ctrl.signal,
-      headers: {
-        "User-Agent":
-          "LuxoraIntelligenceBot/1.0 (+https://luxoratravelapp.com; research; respectful)",
-        Accept: "text/html,application/xhtml+xml",
-      },
-      redirect: "follow",
-    });
-    if (!res.ok) {
-      return { ok: false, status: res.status, reason: `http_${res.status}` };
+export async function politeFetchText(url, { timeoutMs = 14000, cityId = null, method = "secure_get" } = {}) {
+  const skip = shouldSkipFetchUrl(url);
+  if (skip.skip) {
+    const blocked = {
+      ok: false,
+      reason: skip.reason || "url_failure_cooldown",
+      reassessmentSkip: true,
+      untilUtc: skip.untilUtc || null,
+      status: null,
+      robotsDenied: /robots|access_denied/i.test(String(skip.lastReason || "")),
+    };
+    try {
+      recordFetchEvent({
+        url,
+        cityId,
+        method,
+        ok: false,
+        status: null,
+        reason: blocked.reason,
+        robotsDenied: blocked.robotsDenied === true,
+        cacheHit: false,
+        reassessmentSkip: true,
+      });
+    } catch {
+      /* ledger optional */
     }
-    const text = await res.text();
-    return { ok: true, status: res.status, text };
-  } catch (e) {
-    return { ok: false, reason: String(e?.message || e).slice(0, 200) };
-  } finally {
-    clearTimeout(t);
+    return blocked;
   }
+
+  const fetched = await cachedPublicFetch(
+    url,
+    (freshUrl) => securePublicFetch(freshUrl, { timeoutMs }),
+    { cityId, kind: method },
+  );
+  try {
+    recordFetchEvent({
+      url,
+      cityId,
+      method,
+      ok: fetched.ok === true,
+      status: fetched.status || null,
+      reason: fetched.reason || (fetched.cacheHit ? "cache_hit" : null),
+      robotsDenied: fetched.robotsDenied === true,
+      cacheHit: fetched.cacheHit === true,
+    });
+  } catch {
+    /* ledger optional */
+  }
+  // Cache hits are productive freshness reuse — do not count as failure loops.
+  if (fetched.cacheHit !== true) {
+    try {
+      recordFetchOutcome(url, fetched, { cityId });
+    } catch {
+      /* reassessment optional */
+    }
+  }
+  if (fetched.ok && fetched.cacheHit !== true) {
+    try {
+      writeCachedSource(url, fetched, { cityId, kind: method });
+    } catch {
+      /* cache optional */
+    }
+  }
+  return fetched;
+}
+
+function decodeHtmlEntities(s) {
+  return String(s || "")
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&amp;/g, "&")
+    .replace(/&ndash;/g, "-")
+    .replace(/&nbsp;/g, " ");
+}
+
+function pageLooksOffDestination(html, dest = {}) {
+  const identity = canonicalDestination(dest.destinationId || dest.cityId || dest) || dest;
+  return pageFitsDestination(html, identity) !== true;
 }
 
 /** Extract candidate titles from HTML — filter chrome aggressively. */
@@ -130,11 +222,13 @@ function extractCandidateTitles(html, limit = 10) {
   const titles = [];
   const fromHeading = (re) =>
     [...html.matchAll(re)].map((m) =>
-      m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim(),
+      decodeHtmlEntities(m[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim(),
     );
+  const placeKeyword =
+    /\b(park|garden|museum|market|springs?|trail|theater|theatre|gallery|zoo|aquarium|pier|beach|village|district|tower|farm|orchard|winery|brewery|cafe|café|bakery|restaurant|bistro|hotel|inn|resort|tour|boat|kayak|spa|grill|kitchen|tavern|bar|kabab|kebab)\b/i;
   const fromLinks = [...html.matchAll(/<a[^>]+href=["'][^"']+["'][^>]*>(.*?)<\/a>/gis)]
-    .map((m) => m[1].replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim())
-    .filter((t) => looksLikePlaceName(t));
+    .map((m) => decodeHtmlEntities(m[1].replace(/<[^>]+>/g, "")).replace(/\s+/g, " ").trim())
+    .filter((t) => looksLikePlaceName(t) && (placeKeyword.test(t) || t.split(/\s+/).length >= 2));
 
   for (const t of [
     ...fromHeading(/<h2[^>]*>(.*?)<\/h2>/gis),
@@ -143,6 +237,7 @@ function extractCandidateTitles(html, limit = 10) {
   ]) {
     if (isChromeCandidate(t)) continue;
     if (!looksLikePlaceName(t)) continue;
+    if (!placeKeyword.test(t) && t.split(/\s+/).length < 2) continue;
     if (!titles.includes(t)) titles.push(t);
     if (titles.length >= limit) break;
   }
@@ -235,6 +330,15 @@ async function probeSentimentMentions(cityId, sources, sourceResults) {
   };
 }
 
+function sanitizeLearnedGeography(cityId, destMeta = {}) {
+  const prior = loadLearnedRegions(cityId);
+  const cleaned = (prior.emergentAreas || []).filter((a) =>
+    geographyLabelEligible(typeof a === "string" ? a : a?.name, destMeta),
+  );
+  saveLearnedRegions(cityId, { emergentAreas: cleaned });
+  return { before: (prior.emergentAreas || []).length, after: cleaned.length };
+}
+
 function purgeChromeExperiences(cityId) {
   const dir = path.join(cityDir(cityId), "experiences");
   if (!fs.existsSync(dir)) return { purged: 0 };
@@ -242,17 +346,34 @@ function purgeChromeExperiences(cityId) {
   for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".json"))) {
     try {
       const row = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8"));
-      if (isChromeCandidate(row.name) || row.rejectReason === "chrome_or_non_place_heading") {
-        // Keep as rejected record for audit, rewrite status
+      if (
+        isChromeCandidate(row.name) ||
+        !looksLikePlaceName(row.name) ||
+        row.rejectReason === "chrome_or_non_place_heading" ||
+        row.rejectReason === "off_destination_identity" ||
+        row.rejectReason === "closed_or_stale_dining_name" ||
+        isClosedOrStaleDiningName(row.name) ||
+        isExcludedFromCustomerRecommendations(row.name, cityId, row)
+      ) {
+        const closedOrStale =
+          row.rejectReason === "closed_or_stale_dining_name" ||
+          isClosedOrStaleDiningName(row.name) ||
+          ["closed", "relocated", "rebranded"].includes(row.operatingStatus);
         upsertExperience(cityId, {
           ...row,
           status: "rejected",
           rejected: true,
-          rejectReason: row.rejectReason || "chrome_or_non_place_heading",
+          recommendable: false,
+          retainedHistorically: true,
+          rejectReason: closedOrStale
+            ? row.rejectReason || "closed_or_stale_venue"
+            : row.rejectReason || "chrome_or_non_place_heading",
           confidence: "rejected",
           itineraryReady: false,
-          operationalFactsVerified: false,
-          note: "Rejected nav/chrome candidate — not an experience",
+          operationalFactsVerified: closedOrStale ? row.operationalFactsVerified : false,
+          note: closedOrStale
+            ? "Historically retained; excluded from customer recommendations"
+            : "Rejected nav/chrome candidate — not an experience",
         });
         purged += 1;
       }
@@ -312,24 +433,40 @@ async function researchCityOnce(cityId) {
   buildSourceRegistry();
   const catalog = loadCatalogTitles();
   const purge = purgeChromeExperiences(cityId);
+  let maintenance = null;
+  try {
+    maintenance = runKnowledgeMaintenancePass(cityId);
+  } catch (e) {
+    maintenance = { ok: false, reason: e instanceof Error ? e.message : String(e) };
+  }
   const destMeta = destinationById(cityId) || {};
+  sanitizeLearnedGeography(cityId, destMeta);
   const discoveryMeta = {
     destinationId: cityId,
     city: destMeta.city || cityName(cityId),
     region: destMeta.region,
     country: destMeta.country,
+    geo: destMeta.geo,
   };
+  const proposalAssessments = processProposalQueue();
   // Autonomous primary-source discovery (wiki as starter only).
   let sourceDiscovery = null;
   try {
-    // Refresh when empty or still encyclopedia-only (no auto-use primaries).
     const { loadDiscoveredSources } = await import(
       "./destination_source_discovery.mjs"
     );
     const priorDisc = loadDiscoveredSources(cityId);
+    const travelAuto = (priorDisc?.sources || []).filter(
+      (s) =>
+        s.autoUseAllowed &&
+        /tourism|travel|dining|restaurant|publication|chamber|attraction|park|community/.test(
+          `${s.kind || ""} ${s.url || ""}`,
+        ),
+    );
     const needsForce =
       !priorDisc ||
       !(priorDisc.autoUseCount > 0) ||
+      travelAuto.length < 2 ||
       (priorDisc.sources || []).every((s) =>
         /encyclopedia|travel_guide/.test(String(s.kind || "")),
       );
@@ -343,44 +480,96 @@ async function researchCityOnce(cityId) {
     };
   }
   const curated = DESTINATION_SOURCE_ALLOWLIST[cityId] || [];
+  const approvedLeads = loadApprovedResearchLeads(cityId);
   const sources = researchSourcesForDestination(
     cityId,
     discoveryMeta,
     curated,
+    approvedLeads,
   );
   const discoveries = [];
   const rejected = [];
   const corroborated = [];
   const trailIds = [];
   const sourceResults = [];
+  const fetchedPages = [];
   const trailAnchors = [];
   const existingNames = listExperiences(cityId).map((e) => e.name);
+  const priorExperiences = listExperiences(cityId);
+  const qgenEarly = generateAutonomousQuestions(
+    cityId,
+    cityName(cityId),
+    priorExperiences,
+  );
+  const plan = persistQuestionActions(
+    cityId,
+    buildResearchPlan({
+      cityId,
+      cityName: cityName(cityId),
+      questions: qgenEarly.questions,
+      sources,
+      leads: approvedLeads,
+    }),
+  );
+  const coverageNow = coverageForCity(cityId);
+  const researchMode = researchModeForDestination(cityId);
+  const onboarding = researchMode === RESEARCH_MODES.RAPID_ONBOARDING;
+  const budget = adaptiveFetchBudget({
+    cityId,
+    awaitingN: coverageNow.laneCounts?.awaiting_corroboration || 0,
+    readyN: coverageNow.laneCounts?.itinerary_ready || 0,
+  });
 
-  // Discovery pass — primary city still weighted; all eligible cities get meaningful fetch depth (not city-locked to seeds).
-  const fetchLimit = cityId === PRIMARY_VALIDATION_CITY_ID ? 6 : 5;
-  const orderedSources = [
-    ...sources.filter((s) =>
-      /local_publication|community_discussion|restaurant_publication/.test(
-        String(s.kind || ""),
-      ),
-    ),
-    ...sources.filter(
-      (s) =>
-        !/local_publication|community_discussion|restaurant_publication/.test(
-          String(s.kind || ""),
-        ),
-    ),
-  ];
+  const plannedUrls = new Set(
+    (plan.actionable || []).flatMap((a) => a.leadUrls || []),
+  );
+  const travelScore = (s) => {
+    const blob = `${s.kind || ""} ${s.url || ""} ${s.name || ""}`.toLowerCase();
+    if (/dhs\.|congress\.gov|federalregister|census\.gov|doi\.gov|noaa\.gov/.test(blob)) {
+      return 0;
+    }
+    if (/tourism|visit|travel|dining|restaurant|chamber|local_publication|community|attraction|park/.test(blob)) {
+      return 3;
+    }
+    if (plannedUrls.has(s.url)) return 2;
+    return 1;
+  };
+  const orderedSources = [...sources].sort((a, b) => travelScore(b) - travelScore(a));
   const seenSrc = new Set();
   const fetchSources = [];
   for (const s of orderedSources) {
-    if (seenSrc.has(s.id)) continue;
-    seenSrc.add(s.id);
+    const key = s.url || s.id;
+    if (seenSrc.has(key)) continue;
+    if (shouldSkipFailedUrl(s.url)) continue;
+    try {
+      const host = new URL(s.url).hostname.toLowerCase();
+      if (
+        /florida/i.test(String(destMeta?.region || "")) &&
+            /visitnaples\.eu|italia\.it|comune\.napoli|usembassy\.gov/i.test(host)
+      ) {
+        continue;
+      }
+    } catch {
+      continue;
+    }
+    seenSrc.add(key);
     fetchSources.push(s);
-    if (fetchSources.length >= fetchLimit) break;
+    if (fetchSources.length >= budget.sourceFetches) break;
   }
   for (const src of fetchSources) {
-    const fetched = await politeFetchText(src.url);
+    const fetched = await politeFetchText(src.url, {
+      cityId,
+      method: plannedUrls.has(src.url) ? "question_planned_lead" : "research_lead",
+    });
+    const useful = fetched.ok === true;
+    recordMethodOutcome({
+      method: plannedUrls.has(src.url) ? "question_planned_lead" : "research_lead",
+      url: src.url,
+      question: plan.actionable?.[0]?.question || null,
+      ok: useful,
+      useful: false,
+      cityId,
+    });
     sourceResults.push({
       sourceId: src.id,
       url: src.url,
@@ -388,9 +577,27 @@ async function researchCityOnce(cityId) {
       ok: fetched.ok === true,
       status: fetched.status || null,
       reason: fetched.reason || null,
+      discoveryOrigin: src.discoveryOrigin || (curated.some((c) => c.url === src.url) ? "curated_starter" : "research_lead"),
+      hardcodedSeed: false,
     });
     if (!fetched.ok) continue;
-    const titles = extractCandidateTitles(fetched.text, 8);
+    if (pageLooksOffDestination(fetched.text, destMeta)) {
+      sourceResults[sourceResults.length - 1].reason = "off_destination_page";
+      continue;
+    }
+    fetchedPages.push({
+      url: src.url,
+      html: fetched.text,
+      kind: src.kind,
+    });
+    const pauseNewLeads =
+      onboarding && (coverageNow.laneCounts?.awaiting_corroboration || 0) >= 40;
+    const titles = pauseNewLeads
+      ? []
+      : [
+          ...extractCandidateTitles(fetched.text, 10),
+          ...extractNamedDiningCandidates(fetched.text, 8),
+        ];
     for (const title of titles) {
       if (dedupeExperienceName(title, existingNames)) continue;
       const cand = await corroborateHtmlCandidate(
@@ -399,6 +606,9 @@ async function researchCityOnce(cityId) {
         politeFetchText,
       );
       cand.lifecycle = cand.rejected ? "rejected" : "discovered";
+      cand.discoveryOrigin = cand.discoveryOrigin || "html_public_discovery";
+      cand.discoverySourceUrl = src.url;
+      cand.sourceKind = src.kind;
       cand.profile = emptyExperienceProfile({
         ...cand,
         cityId,
@@ -409,21 +619,146 @@ async function researchCityOnce(cityId) {
       if (exp.rejected) rejected.push(exp.id);
       else discoveries.push(exp.id);
     }
+    const diningListingLinks = extractHttpLinks(fetched.text, src.url)
+      .filter((u) => /food-drink|food-and-drink|\/dining|restaurants?/i.test(u))
+      .slice(0, 2);
+    if (budget.linkFollows > 0) {
+      const follows = [
+        ...diningListingLinks.map((url) => ({
+          url,
+          kind: "local_publication_dining",
+          id: `dining_${url}`,
+          name: url,
+          discoveryOrigin: "followed_relevant_link",
+        })),
+        ...selectFollowLinks(fetched.text, src.url, {
+          city: discoveryMeta.city,
+          region: discoveryMeta.region,
+          limit: Math.min(2, budget.linkFollows),
+        }),
+      ];
+      for (const follow of follows) {
+        if (fetchSources.length >= budget.sourceFetches + budget.linkFollows) break;
+        if (seenSrc.has(follow.url) || shouldSkipFailedUrl(follow.url)) continue;
+        try {
+          const host = new URL(follow.url).hostname.toLowerCase();
+          if (/^(de|pt|es|fr|it)\./.test(host)) continue;
+          if (
+            /florida/i.test(String(destMeta?.region || "")) &&
+            /visitnaples\.eu|italia\.it|comune\.napoli|usembassy\.gov/i.test(host)
+          ) {
+            continue;
+          }
+        } catch {
+          continue;
+        }
+        seenSrc.add(follow.url);
+        const followed = await politeFetchText(follow.url, {
+          cityId,
+          method: "followed_relevant_link",
+        });
+        sourceResults.push({
+          sourceId: follow.id,
+          url: follow.url,
+          kind: follow.kind,
+          ok: followed.ok === true,
+          status: followed.status || null,
+          reason: followed.reason || null,
+          discoveryOrigin: "followed_relevant_link",
+          hardcodedSeed: false,
+        });
+        if (!followed.ok) continue;
+        fetchedPages.push({
+          url: follow.url,
+          html: followed.text,
+          kind: follow.kind,
+        });
+        if (/food-drink|food-and-drink|\/dining|restaurant/i.test(follow.url)) {
+          const articleLinks = extractHttpLinks(followed.text, follow.url)
+            .filter((u) => /tip-jar|restaurant-review|\/food-drink\/[a-z0-9-]+\/[a-z0-9-]+/i.test(u))
+            .filter((u) => !/\/category\/|\/page\/|\/feed\/|\/tag\//i.test(u))
+            .slice(0, 2);
+          for (const articleUrl of articleLinks) {
+            if (seenSrc.has(articleUrl) || shouldSkipFailedUrl(articleUrl)) continue;
+            seenSrc.add(articleUrl);
+            const article = await politeFetchText(articleUrl, {
+              cityId,
+              method: "followed_dining_article",
+            });
+            sourceResults.push({
+              sourceId: `article_${articleUrl}`,
+              url: articleUrl,
+              kind: "local_publication_dining_article",
+              ok: article.ok === true,
+              status: article.status || null,
+              reason: article.reason || null,
+              discoveryOrigin: "followed_relevant_link",
+              hardcodedSeed: false,
+            });
+            if (!article.ok) continue;
+            fetchedPages.push({
+              url: articleUrl,
+              html: article.text,
+              kind: "local_publication_dining_article",
+            });
+            for (const title of extractNamedDiningCandidates(article.text, 8)) {
+              if (dedupeExperienceName(title, existingNames)) continue;
+              const cand = await corroborateHtmlCandidate(
+                title,
+                { sourceId: "dining_article", url: articleUrl },
+                politeFetchText,
+              );
+              cand.discoveryOrigin = "followed_relevant_link";
+              cand.discoverySourceUrl = articleUrl;
+              cand.category = "restaurant";
+              const exp = upsertExperience(cityId, cand);
+              existingNames.push(exp.name);
+              if (exp.rejected) rejected.push(exp.id);
+              else discoveries.push(exp.id);
+            }
+          }
+        }
+        for (const title of [
+          ...extractCandidateTitles(followed.text, 6),
+          ...extractNamedDiningCandidates(followed.text, 6),
+        ]) {
+          if (dedupeExperienceName(title, existingNames)) continue;
+          const cand = await corroborateHtmlCandidate(
+            title,
+            { sourceId: follow.id, url: follow.url },
+            politeFetchText,
+          );
+          cand.discoveryOrigin = "followed_relevant_link";
+          cand.discoverySourceUrl = follow.url;
+          const exp = upsertExperience(cityId, cand);
+          existingNames.push(exp.name);
+          if (exp.rejected) rejected.push(exp.id);
+          else discoveries.push(exp.id);
+        }
+      }
+    }
   }
 
-  // Independent investigation seeds — Orlando depth model + multi-city seeds
-  const citySeeds =
+  // Starting-point investigation seeds — useful, never the discovery universe.
+  const citySeeds = (
     cityId === PRIMARY_VALIDATION_CITY_ID
       ? ORLANDO_INVESTIGATION_SEEDS
-      : CITY_INVESTIGATION_SEEDS[cityId] || [];
+      : CITY_INVESTIGATION_SEEDS[cityId] || []
+  ).slice(0, 2);
   for (const seed of citySeeds) {
-    const row = await corroborateSeed(seed, politeFetchText);
+    const row = await corroborateSeed(seed, (url) =>
+      politeFetchText(url, { cityId, method: "hardcoded_investigation_seed" }),
+    );
     const exp = upsertExperience(cityId, row);
     if (exp.itineraryReady || exp.operationalFactsVerified) {
       corroborated.push(exp.id);
       for (const src of seed.sources || []) {
-        const page = await politeFetchText(src.url);
+        const page = await politeFetchText(src.url, {
+          cityId,
+          method: "hardcoded_investigation_seed",
+        });
         if (!page.ok) continue;
+        fetchedPages.push({ url: src.url, html: page.text, kind: src.kind });
         const related = extractRelatedMentions(page.text, seed.name, 3);
         if (related.length) {
           trailAnchors.push({ name: seed.name, related, url: src.url });
@@ -437,68 +772,51 @@ async function researchCityOnce(cityId) {
     }
   }
 
-  // Investigate a bounded batch of pending / awaiting candidates (not only seeds)
-  const pending = listExperiences(cityId)
-    .filter(
-      (e) =>
-        !e.rejected &&
-        !e.itineraryReady &&
-        !e.operationalFactsVerified &&
-        e.status !== "rejected",
-    )
-    .slice(0, cityId === PRIMARY_VALIDATION_CITY_ID ? 8 : 6);
+  // Convert existing relevant discoveries before accumulating new leads.
+  const pending = selectConversionCandidates(cityId, {
+    limit: onboarding
+      ? Math.max(budget.corroborationFetches, 10)
+      : budget.corroborationFetches,
+    onboarding,
+  });
   for (const cand of pending) {
-    const wikiTitle = String(cand.name || "")
-      .replace(/\s+/g, "_")
-      .replace(/[^\w._()-]/g, "");
-    if (!wikiTitle || wikiTitle.length < 4) continue;
-    const wikiUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(wikiTitle)}`;
-    const fetched = await politeFetchText(wikiUrl);
-    sourceResults.push({
-      sourceId: `wiki_probe_${cand.id || wikiTitle}`,
-      url: wikiUrl,
-      kind: "public_encyclopedia",
-      ok: fetched.ok === true,
-      status: fetched.status || null,
-      reason: fetched.reason || null,
+    const extraUrls = [];
+    if (cand.practical?.website) extraUrls.push(cand.practical.website);
+    if (
+      cand.discoverySourceUrl &&
+      !/openstreetmap\.org|overturemaps|geoapify\.com|wikidata\.org/i.test(cand.discoverySourceUrl)
+    ) {
+      extraUrls.push(cand.discoverySourceUrl);
+    }
+    for (const page of fetchedPages) {
+      extraUrls.push(
+        ...findCandidateEvidenceUrls(page.html, page.url, cand.name, { limit: 2 }),
+      );
+    }
+    const assessed = await corroborateDiscoveredCandidate({
+      candidate: cand,
+      cityName: cityName(cityId),
+      cityId,
+      dest: destMeta,
+      fetchedPages,
+      fetchText: (url) =>
+        politeFetchText(url, { cityId, method: "pending_corroboration" }),
+      extraUrls: [...new Set(extraUrls)].slice(0, 4),
+      maxFetches: 4,
     });
-    if (!fetched.ok) continue;
-    const plain = fetched.text
-      .replace(/<script[\s\S]*?<\/script>/gi, " ")
-      .replace(/<[^>]+>/g, " ")
-      .toLowerCase();
-    const tokens = String(cand.name)
-      .toLowerCase()
-      .split(/\s+/)
-      .filter((t) => t.length > 2);
-    const hit = tokens.length && tokens.every((t) => plain.includes(t));
-    if (!hit) continue;
-    // Encyclopedia name-match is corroboration signal only — never invent
-    // itinerary_ready / operationalFactsVerified from Wikipedia alone.
-    const updated = upsertExperience(cityId, {
-      ...cand,
-      status: "awaiting_corroboration",
-      lifecycle: "awaiting_primary_source",
-      operationalFactsVerified: false,
-      sentimentVerified: false,
-      itineraryReady: false,
-      confidence: "encyclopedia_name_match_awaiting_primary",
-      geoClass: cand.geoClass || cand.geo?.class || null,
-      evidence: [
-        ...(cand.evidence || []),
-        {
-          kind: "encyclopedia_name_match",
-          sourceId: "wikipedia_pending_probe",
-          url: wikiUrl,
-          sourceKind: "public_encyclopedia",
-          ok: true,
-          atUtc: new Date().toISOString(),
-          note: "Name appears on Wikipedia — not sufficient for itinerary_ready; needs primary tourism/official source",
-        },
-      ],
-      note: "Encyclopedia name match only — awaiting primary tourism/official corroboration; not itinerary_ready",
+    assessed.lastCorroborationAttemptAtUtc = new Date().toISOString();
+    const exp = upsertExperience(cityId, assessed);
+    recordMethodOutcome({
+      method: "pending_corroboration",
+      url: cand.discoverySourceUrl || cand.name,
+      question: plan.actionable?.find((a) => a.method === "corroborate_pending")
+        ?.question,
+      ok: assessed.itineraryReady === true,
+      useful: assessed.itineraryReady === true,
+      cityId,
     });
-    corroborated.push(updated.id);
+    if (exp.itineraryReady || exp.operationalFactsVerified) corroborated.push(exp.id);
+    else if (exp.rejected) rejected.push(exp.id);
   }
 
   // Bounded trail expansion
@@ -550,7 +868,7 @@ async function researchCityOnce(cityId) {
       ]
         .map((a) => {
           const name = typeof a === "string" ? a : a?.name;
-          if (!name) return null;
+          if (!name || !geographyLabelEligible(name, destMeta)) return null;
           return [String(name).toLowerCase(), typeof a === "string" ? { name: a } : a];
         })
         .filter(Boolean),
@@ -692,6 +1010,7 @@ async function researchCityOnce(cityId) {
     lastRejectedCount: rejected.length,
     lastTrailCount: trailIds.length,
     chromePurgedN: purge.purged,
+    maintenance,
     geographicCoverageGaps: geoGaps.gaps?.length || 0,
     emergentGeographicAreasN: emergentAreas.length,
     surroundingCommunities: emergentAreas.slice(0, 12).map((a) => a.name),
@@ -712,7 +1031,11 @@ async function researchCityOnce(cityId) {
     sourceResults,
     sourceDiversity: sourceDiversityReport(sourceResults),
     nextQuestion: nextQuestion.question,
+    researchQuestionEnqueuedN: 1,
+    researchQuestionsConsideredN: qgen.questions.length,
     autonomousQuestionsN: qgen.questions.length,
+    researchBacklogMode: qgen.backlogMode === true,
+    awaitingExperiencesN: qgen.awaitingN ?? null,
     selfGeneratedQuestionsN: selfQuestions.length,
     geographicCoverage: geoGaps,
     emergentGeographicAreasN: emergentAreas.length,
@@ -736,30 +1059,97 @@ async function researchCityOnce(cityId) {
         }
       : null,
     researchNeverComplete: true,
-    mandate: "luxora_autonomous_destination_research_mandate_v1",
+    maintenance,
+    researchPlan: plan,
+    questionActions: {
+      actionableN: plan.actionable?.length || 0,
+      deferredN: plan.deferred?.length || 0,
+      deferred: plan.deferred || [],
+    },
+    adaptiveBudget: budget,
+    proposalAssessments: {
+      uniqueUrlsN: proposalAssessments.uniqueUrlsN,
+      approvedLeadN: proposalAssessments.approvedLeadN,
+      rejectedN: proposalAssessments.rejectedN,
+    },
+    honestMetrics: honestResearchMetrics(),
+    resource: researchResourceSnapshot(),
+    mandate: "luxora_autonomous_research_freedom_v1",
   };
+}
+
+export function readPersistedWorkerState() {
+  const statePath = path.join(INTELLIGENCE_ROOT, "worker_state.json");
+  try {
+    if (fs.existsSync(statePath)) {
+      return JSON.parse(fs.readFileSync(statePath, "utf8")) || {};
+    }
+  } catch {
+    /* ignore */
+  }
+  return {};
+}
+
+export function rebuildLastResearchByCityFromCycles() {
+  const last = {};
+  const fp = path.join(INTELLIGENCE_ROOT, "cycles.jsonl");
+  if (!fs.existsSync(fp)) return last;
+  for (const line of fs.readFileSync(fp, "utf8").split(/\r?\n/)) {
+    if (!line.trim()) continue;
+    try {
+      const row = JSON.parse(line);
+      if (row?.cityId && row?.atUtc) last[row.cityId] = row.atUtc;
+    } catch {
+      /* skip */
+    }
+  }
+  return last;
+}
+
+export function persistWorkerState(patch = {}) {
+  const prev = readPersistedWorkerState();
+  const next = {
+    schema: "luxora_intelligence_worker_state_v1",
+    ...prev,
+    ...patch,
+    lastResearchByCity: {
+      ...rebuildLastResearchByCityFromCycles(),
+      ...(prev.lastResearchByCity || {}),
+      ...(patch.lastResearchByCity || {}),
+    },
+    authorization: LUXORA_INTELLIGENCE_AUTH,
+  };
+  writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), next);
+  return next;
 }
 
 export async function runLuxoraIntelligenceCycle({
   forceCityId = null,
 } = {}) {
+  intelligenceCycleInFlight = true;
+  try {
+    return await runLuxoraIntelligenceCycleInner({ forceCityId });
+  } finally {
+    intelligenceCycleInFlight = false;
+  }
+}
+
+async function runLuxoraIntelligenceCycleInner({
+  forceCityId = null,
+} = {}) {
   ensureEnrollmentOnDisk();
   const eligible = researchEligibleCityIds();
-  const statePath = path.join(INTELLIGENCE_ROOT, "worker_state.json");
-  let workerPrev = {};
-  try {
-    if (fs.existsSync(statePath)) {
-      workerPrev = JSON.parse(fs.readFileSync(statePath, "utf8"));
-    }
-  } catch {
-    workerPrev = {};
-  }
-
-  const lastByCity = { ...(workerPrev.lastResearchByCity || {}) };
+  const workerPrev = readPersistedWorkerState();
+  const lastByCity = {
+    ...rebuildLastResearchByCityFromCycles(),
+    ...(workerPrev.lastResearchByCity || {}),
+  };
   const cityId =
     forceCityId && eligible.includes(forceCityId)
       ? forceCityId
-      : pickNextCity(eligible, lastByCity);
+      : pickNextCity(eligible, lastByCity, {
+          cyclesTotal: workerPrev.cyclesTotal || 0,
+        });
 
   if (!cityId) {
     return { ok: false, reason: "no_eligible_destinations" };
@@ -768,14 +1158,40 @@ export async function runLuxoraIntelligenceCycle({
   const result = await researchCityOnce(cityId);
   lastByCity[cityId] = new Date().toISOString();
 
+  const laneCounts = result.statusLaneCounts || {};
+  const awaitingBacklog = Number(laneCounts.awaiting_corroboration) || 0;
+  const readyBacklog = Number(laneCounts.itinerary_ready) || 0;
+  const researchBacklogMode =
+    awaitingBacklog > Math.max(60, readyBacklog * 2);
+
+  let openIntel = null;
+  try {
+    const { refreshOpenIntelForCity } = await import("./open_intel_lifecycle.mjs");
+    openIntel = await refreshOpenIntelForCity(cityId, {
+      corroborateLimit: researchBacklogMode
+        ? 12
+        : researchModeForDestination(cityId) === RESEARCH_MODES.RAPID_ONBOARDING
+          ? 8
+          : 4,
+      skipLeadDiscovery: researchBacklogMode,
+    });
+  } catch (e) {
+    openIntel = {
+      ok: false,
+      reason: e instanceof Error ? e.message : String(e),
+    };
+  }
+
   const cycle = {
     schema: "luxora_intelligence_cycle_v1",
     atUtc: new Date().toISOString(),
     authorization: LUXORA_INTELLIGENCE_AUTH,
     sourcePolicy: SOURCE_POLICY,
     cityId,
+    researchMode: researchModeForDestination(cityId),
     primaryValidationCityId: PRIMARY_VALIDATION_CITY_ID,
     ...result,
+    openIntel,
     fairSchedule: true,
     fabricatedReviews: false,
     liveMoney: false,
@@ -801,8 +1217,8 @@ export async function runLuxoraIntelligenceCycle({
   // Refresh Places overlay so verified+geo discoveries reach the app without a release.
   let overlayPublish = null;
   try {
-    const { persistPlacesOverlay } = await import("./knowledge_bridge.mjs");
-    const pub = persistPlacesOverlay();
+    const { persistPlacesOverlayAsync } = await import("./knowledge_bridge.mjs");
+    const pub = await persistPlacesOverlayAsync({ force: true });
     overlayPublish = {
       placeCount: pub.overlay?.placeCount ?? 0,
       atUtc: pub.overlay?.atUtc || null,
@@ -811,14 +1227,26 @@ export async function runLuxoraIntelligenceCycle({
     /* overlay optional */
   }
 
-  // Photography inventory + limited Unsplash discovery (authorized API only).
+  // Photography inventory refresh stays on the research cycle.
+  // Acquisition runs on the independent photography scheduler so destination
+  // research is not delayed by photo search or provider backoff.
   let photographyPass = null;
   try {
-    const { runPhotographyPass } = await import("./photography_intelligence.mjs");
-    photographyPass = await runPhotographyPass({
-      cityId,
-      discoveryLimit: 3,
-    });
+    const { rebuildPhotographyInventory, photographyOperationsReport } = await import(
+      "./photography_intelligence.mjs"
+    );
+    const coverage = await rebuildPhotographyInventory();
+    try {
+      syncDestinationImageryFromPhotography();
+    } catch {
+      /* imagery sync optional */
+    }
+    photographyPass = {
+      schema: "luxora_photography_inventory_refresh_v1",
+      delegatedAcquisition: true,
+      coverage: coverage.totals,
+      operations: photographyOperationsReport()?.acquisition || null,
+    };
   } catch (e) {
     photographyPass = {
       ok: false,
@@ -827,19 +1255,27 @@ export async function runLuxoraIntelligenceCycle({
   }
 
   cycle.geoResolution = geoResolution;
+  cycle.maintenance = result.maintenance || cycle.maintenance || null;
   cycle.overlayPublish = overlayPublish;
   cycle.photographyPass = photographyPass;
+  try {
+    cycle.readiness = persistReadinessAssessment(cityId);
+    markOnboardingCycle(cityId);
+  } catch (e) {
+    cycle.readiness = {
+      ok: false,
+      reason: e instanceof Error ? e.message : String(e),
+    };
+  }
   recordCycle(cycle);
 
-  writeJson(statePath, {
-    schema: "luxora_intelligence_worker_state_v1",
+  persistWorkerState({
     running: true,
     lastCycleAtUtc: cycle.atUtc,
     lastCityId: cityId,
     lastResearchByCity: lastByCity,
     cyclesTotal: (workerPrev.cyclesTotal || 0) + 1,
     intervalMs: workerPrev.intervalMs || DEFAULT_INTERVAL_MS,
-    authorization: LUXORA_INTELLIGENCE_AUTH,
   });
 
   return { ok: true, cycle };
@@ -858,9 +1294,35 @@ export function createLuxoraIntelligenceWorker({
     nextDueAtUtc: null,
     lastError: null,
     yieldCount: 0,
+    lastCityId: null,
+    lastResearchByCity: {},
     authorization: LUXORA_INTELLIGENCE_AUTH,
   };
   let timer = null;
+
+  function restoreFromDisk() {
+    const persisted = readPersistedWorkerState();
+    const rebuilt = rebuildLastResearchByCityFromCycles();
+    let cycleLines = 0;
+    const cyclePath = path.join(INTELLIGENCE_ROOT, "cycles.jsonl");
+    if (fs.existsSync(cyclePath)) {
+      cycleLines = fs.readFileSync(cyclePath, "utf8").split(/\r?\n/).filter(Boolean)
+        .length;
+    }
+    state.cyclesTotal = Math.max(Number(persisted.cyclesTotal) || 0, cycleLines);
+    state.lastCycleAtUtc = persisted.lastCycleAtUtc || state.lastCycleAtUtc;
+    state.lastError = persisted.lastError || null;
+    state.yieldCount = persisted.yieldCount || 0;
+    state.lastCityId = persisted.lastCityId || null;
+    state.lastResearchByCity = {
+      ...rebuilt,
+      ...(persisted.lastResearchByCity || {}),
+    };
+    const due = Date.parse(persisted.nextDueAtUtc || "");
+    if (Number.isFinite(due) && due > Date.now()) {
+      state.nextDueAtUtc = persisted.nextDueAtUtc;
+    }
+  }
 
   async function runOnce(force = false) {
     if (!force && state.nextDueAtUtc) {
@@ -872,38 +1334,54 @@ export function createLuxoraIntelligenceWorker({
     if (isBusy()) {
       state.yieldCount += 1;
       state.nextDueAtUtc = new Date(Date.now() + 60_000).toISOString();
-      writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), {
+      persistWorkerState({
         ...state,
       });
       return { ok: false, reason: "yield_busy" };
     }
     try {
       const result = await runLuxoraIntelligenceCycle();
-      state.cyclesTotal += 1;
-      state.lastCycleAtUtc = new Date().toISOString();
-      state.nextDueAtUtc = new Date(Date.now() + intervalMs).toISOString();
+      const persisted = readPersistedWorkerState();
+      state.cyclesTotal = persisted.cyclesTotal || state.cyclesTotal + 1;
+      state.lastCycleAtUtc = persisted.lastCycleAtUtc || new Date().toISOString();
+      const nextInterval = researchIntervalMs({ maintenanceIntervalMs: intervalMs });
+      state.nextDueAtUtc = new Date(Date.now() + nextInterval).toISOString();
       state.lastError = result.ok ? null : result.reason || null;
-      writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), {
+      state.lastCityId = result.cycle?.cityId || persisted.lastCityId || null;
+      state.lastResearchByCity = persisted.lastResearchByCity || state.lastResearchByCity;
+      persistWorkerState({
         ...state,
-        lastCityId: result.cycle?.cityId,
+        lastCityId: state.lastCityId,
       });
       return result;
     } catch (e) {
       state.lastError = String(e?.message || e);
       state.nextDueAtUtc = new Date(Date.now() + intervalMs).toISOString();
-      writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), state);
+      persistWorkerState(state);
       return { ok: false, error: state.lastError };
     }
   }
 
   function schedule() {
     ensureEnrollmentOnDisk();
+    try {
+      ensurePreviewCitiesOnboarding();
+    } catch {
+      /* onboarding queue optional at boot */
+    }
+    restoreFromDisk();
     state.running = true;
-    state.nextDueAtUtc = new Date(Date.now() + 12_000).toISOString();
-    writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), state);
+    if (!state.nextDueAtUtc) {
+      state.nextDueAtUtc = new Date(Date.now() + 12_000).toISOString();
+    }
+    persistWorkerState(state);
+    const due = Date.parse(state.nextDueAtUtc || "");
+    const delay = Number.isFinite(due)
+      ? Math.max(1_000, Math.min(due - Date.now(), 12_000))
+      : 12_000;
     setTimeout(() => {
-      runOnce(true).catch(() => {});
-    }, 12_000);
+      runOnce(false).catch(() => {});
+    }, delay);
     if (timer) clearInterval(timer);
     timer = setInterval(() => {
       runOnce(false).catch(() => {});
@@ -914,7 +1392,7 @@ export function createLuxoraIntelligenceWorker({
     state.running = false;
     if (timer) clearInterval(timer);
     timer = null;
-    writeJson(path.join(INTELLIGENCE_ROOT, "worker_state.json"), state);
+    persistWorkerState(state);
   }
 
   return {

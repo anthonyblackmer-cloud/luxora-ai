@@ -10,6 +10,19 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildVerifiedKnowledgeHints } from "./knowledge_bridge.mjs";
+import { isNationalChain } from "./open_intel_adapters.mjs";
+import { isChromeCandidate, looksLikePlaceName } from "./candidate_quality.mjs";
+import {
+  applyDiningVenueFacts,
+  diningFactsForPrompt,
+  isClosedOrStaleDiningName,
+  placeFitsDiningIntent,
+} from "./dining_venue_facts.mjs";
+import {
+  evaluateCustomerEligibility,
+  isExcludedFromCustomerRecommendations,
+  loadDestinationCatalog,
+} from "./knowledge_maintenance.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO = path.resolve(__dirname, "../../../..");
@@ -21,7 +34,8 @@ const ALTERNATIVES_RE =
   /\b(something else|alternatives?|another (?:option|place|spot)|different (?:restaurant|place|spot)|other (?:options?|places?|restaurants?)|not (?:that|the same)|besides (?:those|that)|fresh (?:ideas?|suggestions?)|more options|not .*again)\b/i;
 
 const MEAL_SLOT_RE = {
-  breakfast: /\b(breakfast|brunch|morning (?:meal|coffee))\b/i,
+  brunch: /\bbrunch\b/i,
+  breakfast: /\b(breakfast|morning (?:meal|coffee))\b/i,
   lunch: /\b(lunch|midday|noon)\b/i,
   dinner: /\b(dinner|evening meal|supper|date night|romantic)\b/i,
 };
@@ -37,7 +51,7 @@ const CUISINE_TAG = [
   [/spanish|tapas|jaleo/i, "spanish"],
   [/french|bistro/i, "french"],
   [/bbq|barbecue|barbakoa/i, "bbq"],
-  [/turkish/i, "turkish"],
+  [/mediterranean|greek|mezze/i, "mediterranean"],
 ];
 
 const FAMILY_RE = /\b(family|kids?|children|kid-friendly)\b/i;
@@ -53,51 +67,100 @@ const NON_RESTAURANT_TITLES = new Set([
   "sanford river walk",
   "lake eola",
   "winter park alley",
+  "disney springs",
+  "tampa riverwalk",
+  "the florida mall",
+  "the mall at millenia",
+  "orlando vineland premium outlets",
 ]);
 
 let _diningCache = null;
 
-function loadCuratedDiningFromDart() {
-  if (_diningCache) return _diningCache;
-  const dartPath = path.join(REPO, "lib", "data", "curated_places_dining.dart");
-  if (!fs.existsSync(dartPath)) {
-    _diningCache = [];
-    return _diningCache;
-  }
-  const src = fs.readFileSync(dartPath, "utf8");
+function dartField(block, field) {
+  const match = block.match(
+    new RegExp(
+      `\\b${field}:\\s*(?:'((?:\\\\'|[^'])*)'|"((?:\\\\"|[^"])*)")`,
+    ),
+  );
+  const raw = match?.[1] ?? match?.[2];
+  if (raw == null) return "";
+  return raw.replace(/\\'/g, "'").replace(/\\"/g, '"');
+}
+
+function parseDiningPlacesFromDart(src, cityId = "orlando") {
   const places = [];
   const blocks = src.split(/LuxPlace\(/).slice(1);
   for (const block of blocks) {
-    const id = block.match(/\bid:\s*'([^']+)'/)?.[1];
-    const title = block
-      .match(/\btitle:\s*'((?:\\'|[^'])*)'/)?.[1]
-      ?.replace(/\\'/g, "'");
-    const location = block
-      .match(/\blocation:\s*'((?:\\'|[^'])*)'/)?.[1]
-      ?.replace(/\\'/g, "'");
-    const description = block
-      .match(/\bdescription:\s*'((?:\\'|[^'])*)'/)?.[1]
-      ?.replace(/\\'/g, "'");
+    const id = dartField(block, "id");
+    const title = dartField(block, "title");
+    const location = dartField(block, "location");
+    const description = dartField(block, "description");
     const moodRaw = block.match(/\bmoodTags:\s*\[([^\]]*)\]/)?.[1] || "";
     const moodTags = [...moodRaw.matchAll(/'([^']+)'/g)].map((x) => x[1]);
     const lat = Number(block.match(/\blatitude:\s*([-0-9.]+)/)?.[1] || NaN);
     const lng = Number(block.match(/\blongitude:\s*([-0-9.]+)/)?.[1] || NaN);
+    const category = block.match(/\bcategory:\s*LuxPlaceCategory\.(\w+)/)?.[1] || "";
     if (!id || !title) continue;
-    places.push({
-      id,
-      title,
-      category: "dining",
-      location: location || "Orlando, FL",
-      description: description || "",
-      moodTags,
-      lat: Number.isFinite(lat) ? lat : null,
-      lng: Number.isFinite(lng) ? lng : null,
-      source: "trusted_catalog",
-      cityId: "orlando",
-    });
+    if (category && category !== "dining") continue;
+    if (isNonRestaurant(title)) continue;
+    places.push(
+      applyDiningVenueFacts({
+        id,
+        title,
+        category: "dining",
+        location: location || (cityId === "orlando" ? "Orlando, FL" : cityId),
+        description: description || "",
+        moodTags,
+        lat: Number.isFinite(lat) ? lat : null,
+        lng: Number.isFinite(lng) ? lng : null,
+        source: "trusted_catalog",
+        cityId,
+      }),
+    );
   }
-  _diningCache = places;
   return places;
+}
+
+function loadCuratedDiningFromDart(cityId = "orlando") {
+  const cacheKey = String(cityId || "orlando");
+  if (_diningCache?.cityId === cacheKey) return _diningCache.places;
+  const places = [];
+  const byId = new Map();
+  if (cacheKey === "orlando") {
+    const files = [
+      path.join(REPO, "lib", "data", "curated_places_dining.dart"),
+      path.join(REPO, "lib", "data", "curated_places_lodging.dart"),
+    ];
+    for (const dartPath of files) {
+      if (!fs.existsSync(dartPath)) continue;
+      const src = fs.readFileSync(dartPath, "utf8");
+      for (const place of parseDiningPlacesFromDart(src, "orlando")) {
+        const key = place.id || place.title.toLowerCase();
+        if (!byId.has(key)) byId.set(key, place);
+      }
+    }
+  } else {
+    for (const place of loadDestinationCatalog(cacheKey)) {
+      if (place.categoryFamily !== "dining" && place.category !== "dining") continue;
+      if (isNonRestaurant(place.title)) continue;
+      const key = place.id || place.title.toLowerCase();
+      if (!byId.has(key)) {
+        byId.set(
+          key,
+          applyDiningVenueFacts({
+            ...place,
+            category: "dining",
+            moodTags: [],
+            source: "trusted_catalog",
+            cityId: cacheKey,
+          }),
+        );
+      }
+    }
+  }
+  const loaded = [...byId.values()];
+  _diningCache = { cityId: cacheKey, places: loaded };
+  return loaded;
 }
 
 function conversationHasDiningContext(messages = []) {
@@ -175,6 +238,9 @@ function isNonRestaurant(title) {
   if (/\briverwalk\b|\briver walk\b/.test(t) && !/\brestaurant\b/.test(t)) {
     return true;
   }
+  if (/\b(mall|outlets|theme park|springs state park)\b/.test(t) && !/\brestaurant\b/.test(t)) {
+    return true;
+  }
   return false;
 }
 
@@ -199,21 +265,43 @@ function scoreDiningCandidate(place, intent, mentioned) {
   if (intent.local && (tags.includes("hidden") || tags.includes("trending"))) {
     score += 10;
   }
+  if (place.source === "intelligence_verified") {
+    score += intent.local || intent.wantAlternatives ? 22 : 8;
+  }
   if (intent.cuisines.length) {
     for (const c of intent.cuisines) {
-      if (blob.includes(c) || title.toLowerCase().includes(c)) score += 20;
+      if ((place.cuisines || []).includes(c) || blob.includes(c) || title.toLowerCase().includes(c)) {
+        score += 20;
+      }
     }
   }
-  if (intent.mealSlot === "breakfast" && /brunch|breakfast|coffee|morning/.test(blob)) {
-    score += 8;
+  if (intent.mealSlot === "breakfast" && (place.meals || []).includes("breakfast")) {
+    score += 16;
+  }
+  if (intent.mealSlot === "brunch" && ((place.meals || []).includes("brunch") || (place.meals || []).includes("breakfast"))) {
+    score += 14;
+  }
+  if (intent.mealSlot === "lunch" && (place.meals || []).includes("lunch")) {
+    score += 10;
   }
   if (intent.mealSlot === "dinner" && (tags.includes("romantic") || tags.includes("luxury"))) {
     score += 6;
   }
+  if (intent.budget && place.priceBand === "budget") score += 16;
+  if (intent.budget && place.priceBand === "moderate") score += 8;
+  if (intent.family && place.familyFriendly) score += 12;
+  if (intent.local && place.localFavorite) score += 12;
+  if (intent.romantic && place.romanticFit) score += 10;
   // Prefer real restaurants over markets/halls. East End Market was over-recommended
-  // for general dining; keep a soft preference only for explicit budget/breakfast.
-  if (/\bmarket\b|\bfood hall\b|east end market/.test(blob)) {
-    score -= intent.budget || intent.mealSlot === "breakfast" ? 12 : 40;
+  // for general dining; keep it only when the ask is breakfast, brunch, family, or budget.
+  if (place.foodHall || /\bmarket\b|\bfood hall\b|east end market/.test(blob)) {
+    const marketAsk =
+      intent.budget ||
+      intent.family ||
+      intent.local ||
+      intent.mealSlot === "breakfast" ||
+      intent.mealSlot === "brunch";
+    score -= marketAsk ? 8 : 50;
   }
   // Light diversity salt from title hash so ties don't always pick the same three.
   let h = 0;
@@ -227,7 +315,15 @@ function diningHintsFromIntelligence(cityId, limit = 24) {
   return hints.filter((h) => {
     const cat = String(h.category || "").toLowerCase();
     const title = String(h.title || "");
-    if (isNonRestaurant(title)) return false;
+    if (isNonRestaurant(title) || isClosedOrStaleDiningName(title)) return false;
+    if (isChromeCandidate(title) || !looksLikePlaceName(title)) return false;
+    if (
+      /\b(family|kid)-friendly\b/i.test(title) &&
+      /\brestaurants?\b/i.test(title)
+    ) {
+      return false;
+    }
+    if (isExcludedFromCustomerRecommendations(title, cityId, h)) return false;
     return (
       cat.includes("dining") ||
       cat.includes("restaurant") ||
@@ -249,50 +345,82 @@ export function enrichConciergeContextForDining({
   userQuery = "",
 } = {}) {
   const intent = detectDiningIntent(userQuery, messages);
-  if (!intent.isDining) {
+  // Dining words inside advice ("Should I book dinner ahead?") must not
+  // turn the turn into a restaurant-recommendation request.
+  const adviceOnly =
+    /\b(should i book|book (?:dinner|a table|ahead)|do i need (?:a )?reservation|dress code)\b/i.test(
+      String(userQuery || ""),
+    ) && !/\b(where|recommend|suggest|find)\b/i.test(String(userQuery || ""));
+  if (!intent.isDining || adviceOnly) {
     return { applied: false, intent };
   }
 
-  const curated =
-    cityId === "orlando" || !cityId
-      ? loadCuratedDiningFromDart()
-      : loadCuratedDiningFromDart().filter((p) => p.cityId === cityId);
-  const intelDining = diningHintsFromIntelligence(cityId, 30).map((h) => ({
-    id: h.id,
-    title: h.title,
-    category: "dining",
-    location: h.location,
-    description: "",
-    moodTags: h.moodTags || [],
-    source: h.source || "intelligence_verified",
-    cityId,
-  }));
+  const curated = loadCuratedDiningFromDart(cityId || "orlando");
+  const intelDining = diningHintsFromIntelligence(cityId, 30).map((h) =>
+    applyDiningVenueFacts({
+      id: h.id,
+      title: h.title,
+      category: "dining",
+      location: h.location,
+      description: h.description || "",
+      moodTags: h.moodTags || [],
+      source: h.source || "intelligence_verified",
+      cityId,
+    }),
+  );
 
-  // Keep any client dining places that aren't non-restaurants.
+  // Client places are trusted only when they already match catalog or verified intel.
+  const trustedDiningTitles = new Set(
+    [...curated, ...intelDining]
+      .map((p) => String(p.title || "").toLowerCase().trim())
+      .filter(Boolean),
+  );
   const clientDining = (context.places || [])
     .filter((p) => {
       const cat = String(p.category || "").toLowerCase();
       if (isNonRestaurant(p.title)) return false;
+      const title = String(p.title || "").toLowerCase().trim();
+      if (!trustedDiningTitles.has(title) && p.source !== "intelligence_verified") {
+        return false;
+      }
+      if (p.source === "intelligence_verified" && !trustedDiningTitles.has(title)) {
+        return false;
+      }
       return (
         cat.includes("dining") ||
         cat.includes("restaurant") ||
         (p.moodTags || []).some((t) => /foodie|dining/.test(String(t)))
       );
     })
-    .map((p) => ({
-      id: p.id,
-      title: p.title,
-      category: p.category || "dining",
-      location: p.location,
-      description: p.description || "",
-      moodTags: p.moodTags || [],
-      source: p.source || "trusted_catalog",
-      cityId,
-    }));
+    .map((p) =>
+      applyDiningVenueFacts({
+        id: p.id,
+        title: p.title,
+        category: p.category || "dining",
+        location: p.location,
+        description: p.description || "",
+        moodTags: p.moodTags || [],
+        source:
+          p.source === "intelligence_verified"
+            ? "intelligence_verified"
+            : "trusted_catalog",
+        cityId,
+      }),
+    );
 
   const byId = new Map();
   for (const p of [...curated, ...intelDining, ...clientDining]) {
-    if (!p?.title || isNonRestaurant(p.title)) continue;
+    if (!p?.title || isNonRestaurant(p.title) || isClosedOrStaleDiningName(p.title)) continue;
+    if (isExcludedFromCustomerRecommendations(p.title, cityId, p)) continue;
+    const eligibility = evaluateCustomerEligibility(p, {
+      cityId,
+      mealSlot: intent.mealSlot,
+      cuisines: intent.cuisines,
+      requestedCategory: "dining",
+    });
+    if (!eligibility.eligible) continue;
+    if (!placeFitsDiningIntent(p, intent)) continue;
+    if (intent.local && isNationalChain(p.title)) continue;
     const key = p.id || p.title.toLowerCase();
     if (!byId.has(key)) byId.set(key, p);
   }
@@ -311,20 +439,61 @@ export function enrichConciergeContextForDining({
 
   const unused = ranked.filter((r) => !mentioned.has(r.place.title));
   const used = ranked.filter((r) => mentioned.has(r.place.title));
-  // On "something else" / alternatives: surface unused verified titles first and
-  // omit already-discussed ones from the primary catalog so the model cannot
-  // re-loop Prato / East End when fresher verified options remain.
+  const pickDiverse = (rows, cap) => {
+    const selectedRows = [];
+    const seenLoc = new Set();
+    for (const r of rows) {
+      const loc = String(r.place.location || "").toLowerCase();
+      if (selectedRows.length >= cap) break;
+      if (seenLoc.has(loc) && selectedRows.length < Math.min(8, cap)) continue;
+      seenLoc.add(loc);
+      selectedRows.push(r.place);
+    }
+    for (const r of rows) {
+      if (selectedRows.length >= cap) break;
+      if (!selectedRows.includes(r.place)) selectedRows.push(r.place);
+    }
+    return selectedRows;
+  };
+  // Keep a catalog majority so a small intelligence overlay cannot crowd out
+  // trusted restaurants. Intel supplements; it does not replace the catalog.
+  const catalogRanked = ranked.filter(
+    (r) => r.place.source !== "intelligence_verified",
+  );
+  const intelRanked = ranked.filter(
+    (r) => r.place.source === "intelligence_verified",
+  );
+  const intelCap = intent.local || intent.wantAlternatives ? 8 : 6;
   let selected;
   if (intent.wantAlternatives && unused.length >= 3) {
-    selected = unused.slice(0, 22).map((r) => r.place);
-  } else {
-    selected = ranked.slice(0, Math.max(22, Math.min(pool.length, 22))).map(
-      (r) => r.place,
+    const unusedCatalog = unused.filter(
+      (r) => r.place.source !== "intelligence_verified",
     );
+    const unusedIntel = unused.filter(
+      (r) => r.place.source === "intelligence_verified",
+    );
+    selected = [
+      ...pickDiverse(unusedCatalog, 14),
+      ...pickDiverse(unusedIntel, intelCap),
+    ].slice(0, 22);
+  } else {
+    selected = [
+      ...pickDiverse(catalogRanked, 16),
+      ...pickDiverse(intelRanked, intelCap),
+    ].slice(0, 22);
   }
 
   const unusedCount = unused.length;
-  const thin = selected.length < 6 || (intent.wantAlternatives && unusedCount < 3);
+  const constrained =
+    Boolean(intent.mealSlot) ||
+    intent.cuisines.length > 0 ||
+    intent.budget ||
+    intent.family ||
+    intent.local ||
+    intent.romantic;
+  const thin =
+    selected.length < (constrained ? 2 : 6) ||
+    (intent.wantAlternatives && unusedCount < 3);
   const deprioritized = [...mentioned];
 
   return {
@@ -338,13 +507,13 @@ export function enrichConciergeContextForDining({
       title: p.title,
       category: "dining",
       location: p.location,
+      description: p.description || "",
       moodTags: p.moodTags || [],
-      source:
-        p.source === "intelligence_verified"
-          ? "trusted_catalog"
-          : p.source || "trusted_catalog",
+      source: p.source || "trusted_catalog",
+      ...diningFactsForPrompt(p),
     })),
     verifiedIntelligencePlaces: intelDining
+      .filter((p) => placeFitsDiningIntent(p, intent))
       .filter((p) => !(intent.wantAlternatives && mentioned.has(p.title)))
       .slice(0, 12)
       .map((p) => ({
@@ -352,8 +521,10 @@ export function enrichConciergeContextForDining({
         title: p.title,
         category: "dining",
         location: p.location,
+        description: p.description || "",
         moodTags: p.moodTags || [],
         source: "intelligence_verified",
+        ...diningFactsForPrompt(p),
       })),
     diningGuidance: {
       wantAlternatives: intent.wantAlternatives,
@@ -365,10 +536,11 @@ export function enrichConciergeContextForDining({
       cuisines: intent.cuisines,
       deprioritizedTitles: deprioritized,
       thinInventory: thin,
+      nearby: intent.nearby,
       note: thin
-        ? "Verified unused dining options are scarce for this thread; recommend only from the provided lists and state limitations honestly — never invent venues."
+        ? "Verified unused dining options are scarce for this thread; recommend only from the provided lists and state limitations honestly — never invent venues or cuisine claims."
         : intent.wantAlternatives
-          ? "Traveler asked for alternatives. Recommend ONLY from the Trusted catalog below. Do NOT re-recommend titles listed as already discussed. Do not invent venues. Do not recommend Sanford RiverWalk or districts as restaurants."
+          ? "Traveler asked for alternatives. Recommend ONLY from the Trusted catalog and Independently discovered verified lists below. Do NOT re-recommend titles listed as already discussed. Do not invent venues. Do not recommend Sanford RiverWalk or districts as restaurants."
           : "Prefer restaurants not already mentioned in this conversation. Do not recommend Sanford RiverWalk or other districts as a restaurant. Do not rotate irrelevant venues for variety.",
     },
   };
@@ -383,9 +555,23 @@ export function diningSystemPromptAddendum(diningGuidance) {
     "Never recommend Sanford RiverWalk, parks, or shopping districts as a restaurant. Those are areas, not dining venues.",
     "Previously recommended places in this conversation must be deprioritized when the traveler asks for fresh ideas, alternatives, or something else — unless they explicitly ask for that place again.",
     "Do not randomly rotate irrelevant businesses merely to create variety. Match cuisine, meal, budget, romantic/family, and local preference from the traveler's ask.",
-    "Offer 2–3 distinct restaurants with a one-line why for each. Vary geography within the destination when possible.",
+    "Recommend only venues whose listed cuisine, meal period, price band, and operating status fit the ask. If a venue is dinner-only, do not offer it for breakfast or lunch.",
+    "Never invent cuisine, hours, prices, atmosphere, or operating status. Use only the facts attached to each listed venue.",
+    "Do not recommend closed, relocated-under-an-old-name, or rebranded restaurants. Luma on Park, SOCO, DOVECOTE, and The Boheme are not current recommendable names.",
+    "East End Market is a food hall, not a restaurant. Use it only when breakfast, brunch, family, budget, or local grazing is the ask, and say it is a market.",
+    "If the traveler asks for nearby restaurants and no location is provided, do not claim proximity.",
+    "Offer 2–3 distinct restaurants with a one-line why for each. If fewer verified matches exist, recommend the verified matches and say the verified list is limited.",
+    "A dining recommendation ask should receive restaurant recommendations from the lists. Do not answer with only a clarifying question.",
+    "If a listed venue has limited days or meal periods, say so. Se7en Bites is closed Monday–Wednesday. DOMU is ramen with weekend brunch, not a sushi restaurant and not weekday breakfast. Homecomin', Ravenous Pig, Maxine's, and Osprey brunch is weekend or limited-day service.",
+    "Do not claim prices are cheap, affordable, or budget-friendly unless that price band is attached to the venue.",
+    "Independently discovered verified restaurants are eligible recommendations when they match the traveler's ask. Do not omit a verified restaurant solely because it is newly discovered.",
     "CRITICAL: Never invent restaurant names. If unused verified restaurants in the lists are scarce, say so honestly and refine by cuisine or neighborhood — do not fabricate venues.",
   ];
+  if (diningGuidance.nearby) {
+    lines.push(
+      "Nearby ask: traveler location was not provided. Recommend Orlando-area restaurants without claiming they are nearby.",
+    );
+  }
   if (diningGuidance.deprioritizedTitles?.length) {
     lines.push(
       `Already discussed this conversation (deprioritize unless re-requested): ${diningGuidance.deprioritizedTitles.join(", ")}.`,

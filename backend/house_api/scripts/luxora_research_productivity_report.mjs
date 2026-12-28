@@ -71,6 +71,7 @@ for (const w of windows) {
   const cycleAdds = wCycles.reduce(
     (acc, c) => {
       acc.discoveriesN += Number(c.discoveriesN) || 0;
+      acc.researchQuestionEnqueuedN += Number(c.researchQuestionEnqueuedN) || 0;
       acc.autonomousQuestionsN += Number(c.autonomousQuestionsN) || 0;
       const upserted = c.openIntel?.upsertedN;
       if (typeof upserted === "number") acc.openIntelUpsertedN += upserted;
@@ -80,6 +81,7 @@ for (const w of windows) {
     },
     {
       discoveriesN: 0,
+      researchQuestionEnqueuedN: 0,
       autonomousQuestionsN: 0,
       openIntelUpsertedN: 0,
       maintenanceChangesN: 0,

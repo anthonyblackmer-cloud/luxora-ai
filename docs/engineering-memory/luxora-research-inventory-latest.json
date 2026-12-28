@@ -1,0 +1,162 @@
+{
+  "at": "2026-12-28T18:47:49.225Z",
+  "storageGb": {
+    "localLuxoraServer": 3.205,
+    "intelligence": 3.184,
+    "sourceCache": 0.021,
+    "photography": 0.02,
+    "experiencesTree": 0.12
+  },
+  "storageFiles": {
+    "localLuxoraServer": 18607,
+    "intelligence": 17837,
+    "sourceCache": 281,
+    "photography": 6,
+    "experiencesTree": 4835
+  },
+  "knowledgeTotals": {
+    "experienceFiles": 4662,
+    "uniqueVenueNames": 3810,
+    "itineraryReady": 593,
+    "awaitingCorroboration": 3161,
+    "rejected": 908,
+    "missingCoords": 1095,
+    "openIntelLeads": 1281
+  },
+  "cities": {
+    "charleston": {
+      "experienceFiles": 338,
+      "uniqueNames": 338,
+      "itineraryReady": 38,
+      "awaitingCorroboration": 223,
+      "rejected": 77,
+      "missingCoords": 48,
+      "openIntelLeads": 128
+    },
+    "destin-30a": {
+      "experienceFiles": 230,
+      "uniqueNames": 228,
+      "itineraryReady": 30,
+      "awaitingCorroboration": 180,
+      "rejected": 20,
+      "missingCoords": 24,
+      "openIntelLeads": 75
+    },
+    "florida-keys": {
+      "experienceFiles": 618,
+      "uniqueNames": 618,
+      "itineraryReady": 115,
+      "awaitingCorroboration": 463,
+      "rejected": 40,
+      "missingCoords": 196,
+      "openIntelLeads": 72
+    },
+    "frankenmuth": {
+      "experienceFiles": 296,
+      "uniqueNames": 296,
+      "itineraryReady": 32,
+      "awaitingCorroboration": 197,
+      "rejected": 67,
+      "missingCoords": 75,
+      "openIntelLeads": 120
+    },
+    "miami": {
+      "experienceFiles": 462,
+      "uniqueNames": 462,
+      "itineraryReady": 20,
+      "awaitingCorroboration": 364,
+      "rejected": 78,
+      "missingCoords": 105,
+      "openIntelLeads": 127
+    },
+    "naples": {
+      "experienceFiles": 385,
+      "uniqueNames": 385,
+      "itineraryReady": 61,
+      "awaitingCorroboration": 222,
+      "rejected": 102,
+      "missingCoords": 76,
+      "openIntelLeads": 114
+    },
+    "nashville": {
+      "experienceFiles": 0,
+      "uniqueNames": 0,
+      "itineraryReady": 0,
+      "awaitingCorroboration": 0,
+      "rejected": 0,
+      "missingCoords": 0,
+      "openIntelLeads": 0
+    },
+    "nyc": {
+      "experienceFiles": 373,
+      "uniqueNames": 372,
+      "itineraryReady": 43,
+      "awaitingCorroboration": 268,
+      "rejected": 62,
+      "missingCoords": 96,
+      "openIntelLeads": 89
+    },
+    "orlando": {
+      "experienceFiles": 591,
+      "uniqueNames": 589,
+      "itineraryReady": 61,
+      "awaitingCorroboration": 346,
+      "rejected": 184,
+      "missingCoords": 210,
+      "openIntelLeads": 129
+    },
+    "paris": {
+      "experienceFiles": 0,
+      "uniqueNames": 0,
+      "itineraryReady": 0,
+      "awaitingCorroboration": 0,
+      "rejected": 0,
+      "missingCoords": 0,
+      "openIntelLeads": 0
+    },
+    "st-augustine": {
+      "experienceFiles": 334,
+      "uniqueNames": 333,
+      "itineraryReady": 35,
+      "awaitingCorroboration": 239,
+      "rejected": 60,
+      "missingCoords": 69,
+      "openIntelLeads": 102
+    },
+    "tampa-bay": {
+      "experienceFiles": 330,
+      "uniqueNames": 329,
+      "itineraryReady": 67,
+      "awaitingCorroboration": 204,
+      "rejected": 59,
+      "missingCoords": 41,
+      "openIntelLeads": 118
+    },
+    "vegas": {
+      "experienceFiles": 329,
+      "uniqueNames": 329,
+      "itineraryReady": 30,
+      "awaitingCorroboration": 258,
+      "rejected": 41,
+      "missingCoords": 61,
+      "openIntelLeads": 94
+    },
+    "wisconsin-dells": {
+      "experienceFiles": 376,
+      "uniqueNames": 375,
+      "itineraryReady": 61,
+      "awaitingCorroboration": 197,
+      "rejected": 118,
+      "missingCoords": 94,
+      "openIntelLeads": 113
+    }
+  },
+  "customerReach": {
+    "placesOverlayN": 0,
+    "overlayOutsideCatalogIntelN": 0,
+    "conciergeReachEvents7d": 0,
+    "conciergeReachEventsLifetime": 346,
+    "recentReachKinds": {}
+  },
+  "interpretation": "itineraryReady = concierge hint-eligible; overlay intel-* needs verified coords outside catalog; high awaiting:ready ratio = finish corroboration before new leads."
+}

@@ -6,6 +6,8 @@ import { geographicResearchPriorities } from "./geographic_taxonomy.mjs";
 import { EXPERIENCE_CATEGORIES } from "./experience_profile.mjs";
 import { seedResearchQuestions } from "./allowlisted_sources.mjs";
 import { loadLearnedRegions } from "./knowledge_store.mjs";
+import { inventoryDeficiencies } from "./knowledge_maintenance.mjs";
+import { enrichmentResearchQuestions } from "./actionable_enrichment.mjs";
 
 const CATEGORY_COVERAGE_TARGETS = [
   "restaurant",
@@ -31,6 +33,30 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     byLifecycle[life] = (byLifecycle[life] || 0) + 1;
   }
 
+  const awaitingN = experiences.filter(
+    (e) =>
+      !e.rejected &&
+      !e.itineraryReady &&
+      !e.operationalFactsVerified &&
+      (/await|discovered|investigated/i.test(String(e.status || e.lifecycle || "")) ||
+        e.status === "awaiting_corroboration"),
+  ).length;
+  const readyN = experiences.filter(
+    (e) => e.itineraryReady || e.operationalFactsVerified,
+  ).length;
+  // Finish corroboration + fact enrichment before expanding question catalogs.
+  const backlogMode = awaitingN > Math.max(50, readyN * 2);
+
+  // PRIMARY: enrich existing verified destinations with actionable traveler facts
+  try {
+    const enrich = enrichmentResearchQuestions(cityId, cityName, { limit: 8 });
+    for (const q of enrich.questions) {
+      questions.push({ ...q, priority: 1 });
+    }
+  } catch {
+    /* enrichment optional if store unavailable */
+  }
+
   const awaiting = experiences.filter(
     (e) =>
       e.status === "awaiting_corroboration" ||
@@ -47,15 +73,17 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     });
   }
 
-  for (const cat of CATEGORY_COVERAGE_TARGETS) {
-    if ((byCat[cat] || 0) < 2) {
-      questions.push({
-        question: `What ${cat.replace(/_/g, " ")} experiences in the ${cityName} region are underrepresented in our knowledge?`,
-        category: cat,
-        priority: 2,
-        status: "open",
-        origin: "category_coverage_gap",
-      });
+  if (!backlogMode) {
+    for (const cat of CATEGORY_COVERAGE_TARGETS) {
+      if ((byCat[cat] || 0) < 2) {
+        questions.push({
+          question: `What ${cat.replace(/_/g, " ")} experiences in the ${cityName} region are underrepresented in our knowledge?`,
+          category: cat,
+          priority: 2,
+          status: "open",
+          origin: "category_coverage_gap",
+        });
+      }
     }
   }
 
@@ -82,41 +110,57 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     });
   }
 
-  questions.push({
-    question: `Where do ${cityName} residents consistently recommend eating outside tourist corridors?`,
-    category: "dining",
-    priority: cityId === "orlando" ? 1 : 3,
-    status: "open",
-    origin: "standing_local_favorites",
-    generationKind: "self_generated",
-  });
+  if (!backlogMode) {
+    questions.push({
+      question: `Where do ${cityName} residents consistently recommend eating outside tourist corridors?`,
+      category: "dining",
+      priority: cityId === "orlando" ? 1 : 3,
+      status: "open",
+      origin: "standing_local_favorites",
+      generationKind: "self_generated",
+    });
+  }
 
-  questions.push({
-    question: `What small towns or historic districts near ${cityName} are worth a half-day or full-day excursion?`,
-    category: "regional_excursion",
-    priority: 2,
-    status: "open",
-    origin: "geographic_freedom",
-    generationKind: "self_generated",
-  });
+  try {
+    const deficiencies = inventoryDeficiencies(cityId);
+    for (const q of deficiencies.questions) {
+      questions.push({
+        ...q,
+        priority: 1,
+      });
+    }
+  } catch {
+    /* maintenance inventory optional during early enrollment */
+  }
 
-  questions.push({
-    question: `What newly opened or recently changed experiences in ${cityName} deserve investigation?`,
-    category: "newly_opened",
-    priority: 3,
-    status: "open",
-    origin: "freshness",
-    generationKind: "self_generated",
-  });
+  if (!backlogMode) {
+    questions.push({
+      question: `What small towns or historic districts near ${cityName} are worth a half-day or full-day excursion?`,
+      category: "regional_excursion",
+      priority: 2,
+      status: "open",
+      origin: "geographic_freedom",
+      generationKind: "self_generated",
+    });
 
-  questions.push({
-    question: `Which ${cityName} attractions are repeatedly described as overrated or poor value — and for whom?`,
-    category: "negative_intelligence",
-    priority: 2,
-    status: "open",
-    origin: "negative_destination_intelligence",
-    generationKind: "self_generated",
-  });
+    questions.push({
+      question: `What newly opened or recently changed experiences in ${cityName} deserve investigation?`,
+      category: "newly_opened",
+      priority: 3,
+      status: "open",
+      origin: "freshness",
+      generationKind: "self_generated",
+    });
+
+    questions.push({
+      question: `Which ${cityName} attractions are repeatedly described as overrated or poor value — and for whom?`,
+      category: "negative_intelligence",
+      priority: 2,
+      status: "open",
+      origin: "negative_destination_intelligence",
+      generationKind: "self_generated",
+    });
+  }
 
   // Tag earlier deficiency-driven questions as self-generated
   for (const q of questions) {
@@ -125,14 +169,15 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
 
   const learned = loadLearnedRegions(cityId);
   const geo = geographicResearchPriorities(cityId, experiences, learned);
-  // No hard cap that freezes geographic curiosity — keep a generous self-generated set
-  for (const q of geo.questions.slice(0, 12)) {
-    questions.push({
-      ...q,
-      status: "open",
-      origin: q.origin || "geographic_coverage",
-      generationKind: q.generationKind || "self_generated",
-    });
+  if (!backlogMode) {
+    for (const q of geo.questions.slice(0, 12)) {
+      questions.push({
+        ...q,
+        status: "open",
+        origin: q.origin || "geographic_coverage",
+        generationKind: q.generationKind || "self_generated",
+      });
+    }
   }
 
   // Blend a seed template occasionally for diversity (explicitly marked as seed)
@@ -167,6 +212,9 @@ export function generateAutonomousQuestions(cityId, cityName, experiences = []) 
     next: unique[0] || null,
     coverageHint: { byCat, byLifecycle },
     geographicCoverage: geo.coverage,
+    backlogMode,
+    awaitingN,
+    readyN,
   };
 }
 
