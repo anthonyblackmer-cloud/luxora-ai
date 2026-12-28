@@ -33,7 +33,7 @@ class ConciergeAiResult {
 
 /// Concierge chat — prefers house API, falls back to legacy Supabase Edge.
 abstract final class ConciergeAiService {
-  static const _timeout = Duration(seconds: 45);
+  static const _timeout = Duration(seconds: 70);
 
   static bool get isConfigured =>
       HouseApiConfig.isConfigured || SupabaseConfig.isConfigured;
@@ -80,19 +80,31 @@ abstract final class ConciergeAiService {
       throw ConciergeAiException.notConfigured();
     }
 
-    http.Response response;
-    try {
-      response = await http
-          .post(
-            _endpoint,
-            headers: _headers,
-            body: jsonEncode({
-              'messages': messages.map((m) => m.toJson()).toList(),
-              'context': context.toJson(),
-            }),
-          )
-          .timeout(_timeout);
-    } on Exception {
+    http.Response? response;
+    Object? lastNetworkError;
+    for (var attempt = 0; attempt < 2; attempt++) {
+      try {
+        response = await http
+            .post(
+              _endpoint,
+              headers: _headers,
+              body: jsonEncode({
+                'messages': messages.map((m) => m.toJson()).toList(),
+                'context': context.toJson(),
+              }),
+            )
+            .timeout(_timeout);
+        lastNetworkError = null;
+        break;
+      } on Exception catch (error) {
+        lastNetworkError = error;
+        if (attempt == 0) {
+          await Future<void>.delayed(const Duration(milliseconds: 1200));
+          continue;
+        }
+      }
+    }
+    if (response == null || lastNetworkError != null) {
       throw ConciergeAiException.network();
     }
 

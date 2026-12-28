@@ -58,13 +58,14 @@ abstract final class ConciergeItinerarySync {
     required String userMessage,
     TripProfile? profile,
     bool forceRebuild = false,
+    String? explicitCityId,
   }) async {
     final trimmed = userMessage.trim();
     if (trimmed.isEmpty) return null;
 
     final base = profile ?? TripProfileStore.instance.profile.value ?? const TripProfile();
     await ActiveTripPlanStore.instance.load();
-    final cityId = _resolveCityId(base);
+    final cityId = _resolveCityId(base, explicitCityId: explicitCityId);
     await RecommendationMemoryStore.instance.load();
     await RecommendationMemoryStore.instance.setActiveTrip(cityId: cityId);
 
@@ -342,10 +343,16 @@ abstract final class ConciergeItinerarySync {
     return '$prior · ${message.trim()}';
   }
 
-  static String _resolveCityId(TripProfile profile) {
+  static String _resolveCityId(
+    TripProfile profile, {
+    String? explicitCityId,
+  }) {
+    final explicit = explicitCityId?.trim() ?? '';
+    if (explicit.isNotEmpty) return explicit;
+    if (profile.cityId.isNotEmpty) return profile.cityId;
     final active = CityPackRegistry.instance.active.cityId;
     if (active.isNotEmpty) return active;
-    return profile.cityId.isNotEmpty ? profile.cityId : 'orlando';
+    return 'orlando';
   }
 
   static ConciergeMultiDayPlan? _buildMultiDay({

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "nyc",
-  "updatedAt": "2026-12-17T01:13:55.988Z",
+  "updatedAt": "2026-12-28T21:22:04.970Z",
   "deals": [
     {
       "id": "deal-nyc-met-visit",
@@ -23,13 +23,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-17T01:13:53.022Z",
-        "lastMaintainedAt": "2026-12-15T04:41:14.335Z",
+        "checkedAt": "2026-12-28T21:22:01.759Z",
+        "lastMaintainedAt": "2026-12-27T15:08:40.781Z",
         "termsFingerprint": "d59d1bd7e3d95386a414",
-        "nextMaintenanceDueAt": "2026-12-18T04:41:14.335Z",
+        "nextMaintenanceDueAt": "2026-12-30T15:08:40.781Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.759Z",
       "cityId": "nyc",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -47,7 +47,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.metmuseum.org/visit",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:53.022Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:22:01.759Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -77,17 +77,19 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-17T01:13:53.022Z",
+        "checkedAt": "2026-12-28T21:22:01.760Z",
         "offerKind": "eligibility_restricted_offer",
         "evidenceSnippet": "l parks! All National Park Service sites that charge an entrance fee will offer free admission to US citizens and residents (other fees, including timed entry or reservation fees, may apply). Mark your calendar for these",
-        "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented | QA repair: restore typed verified confidence",
+        "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented | QA repair: restore typed verified confidence | Maintenance detected source/term change — flagged for re-verification",
         "repairedAt": "2026-12-15T04:40:41.210Z",
-        "lastMaintainedAt": "2026-12-15T04:41:14.336Z",
-        "lastContentCheckedAt": "2026-12-15T04:41:14.336Z",
+        "lastMaintainedAt": "2026-12-27T15:08:40.783Z",
+        "lastContentCheckedAt": "2026-12-27T15:08:40.783Z",
         "lastContentCheckResult": "unchanged",
-        "contentBodyFingerprint": "627c7a58a94d294b0d44",
+        "contentBodyFingerprint": "9757969bb761dd547f15",
         "termsFingerprint": "4977076f89998641fdc5",
-        "nextMaintenanceDueAt": "2026-12-18T04:41:14.335Z"
+        "nextMaintenanceDueAt": "2026-12-30T15:08:40.781Z",
+        "priorContentBodyFingerprint": "627c7a58a94d294b0d44",
+        "needsReVerification": true
       },
       "itineraryTags": [
         "eligibility_discounts",
@@ -104,7 +106,7 @@
       "benefitSummary": "free admission",
       "offerDescription": "l parks! All National Park Service sites that charge an entrance fee will offer free admission to US citizens and residents (other fees, including timed entry or reservation fees, may apply). Mark your calendar for these",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.760Z",
       "cityId": "nyc",
       "_claimIndex": 0,
       "redemptionUrl": "https://www.nps.gov/stli/planyourvisit/fees.htm",
@@ -118,7 +120,7 @@
       "blackoutDates": null,
       "mandatoryFeesNote": null,
       "supportingSource": "Statue of Liberty NPS",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:53.022Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:22:01.760Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified"
     },
@@ -132,7 +134,7 @@
       "sourceName": "Official site",
       "sourceUrl": "https://www.nps.gov/stli/planyourvisit/fees.htm",
       "expiresInDays": 14,
-      "confidence": "estimated",
+      "confidence": "historical",
       "itineraryTags": [
         "attractions"
       ],
@@ -140,16 +142,19 @@
       "popularityScore": 45,
       "milesFromOrlando": 0,
       "verification": {
-        "status": "awaiting_verification",
-        "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "lastMaintainedAt": "2026-12-15T04:41:14.336Z",
-        "lastContentCheckedAt": "2026-12-15T04:41:14.336Z",
+        "status": "source_blocked_or_unavailable",
+        "note": "Seeded from ticket_price_sources — awaiting polite probe | Maintenance detected source/term change — flagged for re-verification",
+        "lastMaintainedAt": "2026-12-27T15:08:40.784Z",
+        "lastContentCheckedAt": "2026-12-27T15:08:40.784Z",
         "lastContentCheckResult": "unchanged",
-        "contentBodyFingerprint": "627c7a58a94d294b0d44",
+        "contentBodyFingerprint": "9757969bb761dd547f15",
         "termsFingerprint": "887086292e432b34f97c",
-        "nextMaintenanceDueAt": "2026-12-18T04:41:14.335Z"
+        "nextMaintenanceDueAt": "2026-12-30T15:08:40.781Z",
+        "priorContentBodyFingerprint": "627c7a58a94d294b0d44",
+        "needsReVerification": true,
+        "checkedAt": "2026-12-18T23:14:35.654Z"
       },
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.760Z",
       "cityId": "nyc",
       "sourceTitleRaw": "Statue of Liberty — NPS fees",
       "offerKind": "admission_or_experience",
@@ -168,9 +173,9 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.nps.gov/stli/planyourvisit/fees.htm",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": null,
-      "availabilityStatus": "awaiting_verification",
-      "verificationStatus": "awaiting_verification",
+      "lastVerifiedAtUtc": "2026-12-18T23:14:35.654Z",
+      "availabilityStatus": "source_blocked_or_unavailable",
+      "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
       "customerFacing": false
     },
@@ -194,14 +199,14 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe | Maintenance: source unavailable — scheduled sooner recheck",
-        "checkedAt": "2026-12-17T01:13:53.022Z",
-        "lastMaintainedAt": "2026-12-15T04:41:14.336Z",
+        "checkedAt": "2026-12-28T21:22:01.760Z",
+        "lastMaintainedAt": "2026-12-26T17:00:13.490Z",
         "lastContentCheckedAt": "2026-12-15T04:41:14.336Z",
         "lastContentCheckResult": "source_unavailable",
         "termsFingerprint": "8e3d1be9cbdff5836313",
-        "nextMaintenanceDueAt": "2026-12-20T04:41:14.335Z"
+        "nextMaintenanceDueAt": "2026-12-29T17:00:13.490Z"
       },
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.760Z",
       "cityId": "nyc",
       "sourceTitleRaw": "Central Park — Visitor information",
       "offerKind": "admission_or_experience",
@@ -220,7 +225,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.centralparknyc.org/",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:53.022Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:22:01.760Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -239,12 +244,14 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-17T01:13:53.022Z",
+        "checkedAt": "2026-12-28T21:22:01.760Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
-        "lastMaintainedAt": "2026-12-15T04:41:22.774Z",
+        "lastMaintainedAt": "2026-12-27T15:08:40.784Z",
         "termsFingerprint": "03857ab092b19859d94e",
-        "nextMaintenanceDueAt": "2026-12-18T04:41:22.774Z",
-        "lastContentCheckResult": "deferred_no_fetch"
+        "nextMaintenanceDueAt": "2026-12-30T15:08:40.781Z",
+        "lastContentCheckResult": "unchanged",
+        "lastContentCheckedAt": "2026-12-27T15:08:40.784Z",
+        "contentBodyFingerprint": "9757969bb761dd547f15"
       },
       "itineraryTags": [
         "transport_parking",
@@ -256,7 +263,7 @@
       "fabricated": false,
       "cityId": "nyc",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.760Z",
       "sourceTitleRaw": "Fees for ferries, parking, special tours or special permits are not covered by America the Beautiful",
       "merchant": "nps_statue_liberty_fees",
       "location": "nyc",
@@ -273,7 +280,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.nps.gov/stli/planyourvisit/fees.htm",
       "supportingSource": "nps_statue_liberty_fees",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:53.022Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:22:01.760Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "customerFacing": false
@@ -291,12 +298,14 @@
       "confidence": "estimated",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-17T01:13:53.022Z",
+        "checkedAt": "2026-12-28T21:22:01.760Z",
         "note": "Promotional language detected on allowlisted page — no price fabricated",
-        "lastMaintainedAt": "2026-12-16T19:13:28.980Z",
+        "lastMaintainedAt": "2026-12-26T01:37:41.189Z",
         "termsFingerprint": "55e3af330599bdc190e0",
-        "nextMaintenanceDueAt": "2026-12-19T19:13:28.980Z",
-        "lastContentCheckResult": "deferred_no_fetch"
+        "nextMaintenanceDueAt": "2026-12-29T01:37:41.189Z",
+        "lastContentCheckResult": "unchanged",
+        "lastContentCheckedAt": "2026-12-26T01:37:41.189Z",
+        "contentBodyFingerprint": "9757969bb761dd547f15"
       },
       "itineraryTags": [
         "attractions",
@@ -308,7 +317,7 @@
       "fabricated": false,
       "cityId": "nyc",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-31T01:13:53.022Z",
+      "expiresAt": "2027-01-11T21:22:01.760Z",
       "sourceTitleRaw": "ational Parks Come experience the national parks! All National Park Service sites that charge an ent",
       "merchant": "nps_statue_liberty_fees",
       "location": "nyc",
@@ -325,7 +334,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.nps.gov/stli/planyourvisit/fees.htm",
       "supportingSource": "nps_statue_liberty_fees",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:53.022Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:22:01.760Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "customerFacing": false
@@ -342,8 +351,8 @@
   },
   "intelligence": {
     "reason": "startup",
-    "startedAt": "2026-12-17T01:11:27.809Z",
-    "finishedAt": "2026-12-17T01:13:55.988Z",
+    "startedAt": "2026-12-28T21:20:02.799Z",
+    "finishedAt": "2026-12-28T21:22:04.970Z",
     "probes": [
       {
         "dealId": "deal-nyc-met-visit",
@@ -419,7 +428,7 @@
             "confidence": "verified",
             "verification": {
               "status": "verified_active",
-              "checkedAt": "2026-12-17T01:13:08.204Z",
+              "checkedAt": "2026-12-28T21:21:12.468Z",
               "offerKind": "eligibility_restricted_offer",
               "evidenceSnippet": "l parks! All National Park Service sites that charge an entrance fee will offer free admission to everyone (other fees, including timed entry or reservation fees, may apply). Mark your calendar for these entrance fee-fre",
               "note": "Promotional terms verified on official/allowlisted page — monetary $ not invented"
@@ -439,7 +448,7 @@
             "benefitSummary": "free admission",
             "offerDescription": "l parks! All National Park Service sites that charge an entrance fee will offer free admission to everyone (other fees, including timed entry or reservation fees, may apply). Mark your calendar for these entrance fee-fre",
             "expiresInDays": 14,
-            "expiresAt": "2026-12-31T01:13:08.204Z",
+            "expiresAt": "2027-01-11T21:21:12.468Z",
             "cityId": "nyc",
             "_claimIndex": 0
           }

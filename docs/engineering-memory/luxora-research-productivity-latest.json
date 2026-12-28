@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T18:27:51.855Z",
+  "at": "2026-12-28T21:23:12.099Z",
   "intelligenceRoot": "D:\\Beta build\\luxora_ai\\.local-luxora-server\\intelligence",
   "enrolledCitiesSeenInSnapshots": [
     "charleston",
@@ -17,8 +17,8 @@
   ],
   "windows": {
     "7d": {
-      "growthSnapshots": 1482,
-      "researchCycles": 1439,
+      "growthSnapshots": 1480,
+      "researchCycles": 1437,
       "citiesTouched": [
         "charleston",
         "destin-30a",
@@ -33,42 +33,57 @@
         "vegas",
         "wisconsin-dells"
       ],
-      "maxIndependentlyDiscoveredKnowledgeN": 618,
-      "maxItineraryReadyN": 115,
+      "maxIndependentlyDiscoveredKnowledgeN": 628,
+      "maxItineraryReadyN": 117,
       "newGeographicAreasMentioned": [
-        "Destin & 30A",
+        "Hank's Seafood Restaurant",
+        "Loch Haven Park",
+        "DeLand area (~1 hour north)",
+        "Audubon Park / Mills 50",
         "Wisconsin Dells",
         "S2545 County Hwy BD",
         "S3214 County Road Bd",
         "N4210 County Rd M",
         "S2263 WI-23",
-        "Hank's Seafood Restaurant",
+        "Florida Keys",
+        "[object Object]",
+        "Tampa Bay",
+        "Destin & 30A",
         "New York City",
         "Manhattan",
         "Brooklyn",
         "St. Augustine",
         "Las Vegas",
         "Parks & Facilities",
-        "Parkview Dental",
-        "Loch Haven Park",
-        "DeLand area (~1 hour north)",
-        "Audubon Park / Mills 50",
-        "Florida Keys",
-        "[object Object]",
-        "Tampa Bay"
+        "Parkview Dental"
       ],
       "cycleTotals": {
-        "discoveriesN": 270,
-        "autonomousQuestionsN": 68623,
-        "openIntelUpsertedN": 54135,
+        "discoveriesN": 280,
+        "researchQuestionEnqueuedN": 3,
+        "autonomousQuestionsN": 68477,
+        "openIntelUpsertedN": 53907,
         "maintenanceChangesN": 0
+      },
+      "peakIndependentlyDiscoveredByCity": {
+        "miami": 459,
+        "charleston": 338,
+        "frankenmuth": 296,
+        "orlando": 539,
+        "wisconsin-dells": 357,
+        "florida-keys": 628,
+        "tampa-bay": 331,
+        "destin-30a": 227,
+        "nyc": 370,
+        "st-augustine": 334,
+        "naples": 385,
+        "vegas": 329
       },
       "conciergeReachEvents": 8,
       "stagnationSignal": null
     },
     "14d": {
-      "growthSnapshots": 2914,
-      "researchCycles": 2822,
+      "growthSnapshots": 2936,
+      "researchCycles": 2840,
       "citiesTouched": [
         "charleston",
         "destin-30a",
@@ -83,8 +98,8 @@
         "vegas",
         "wisconsin-dells"
       ],
-      "maxIndependentlyDiscoveredKnowledgeN": 618,
-      "maxItineraryReadyN": 115,
+      "maxIndependentlyDiscoveredKnowledgeN": 628,
+      "maxItineraryReadyN": 117,
       "newGeographicAreasMentioned": [
         "Loch Haven Park",
         "DeLand area (~1 hour north)",
@@ -108,17 +123,32 @@
         "621 S 21st Ave"
       ],
       "cycleTotals": {
-        "discoveriesN": 2978,
-        "autonomousQuestionsN": 127241,
-        "openIntelUpsertedN": 103458,
+        "discoveriesN": 2980,
+        "researchQuestionEnqueuedN": 3,
+        "autonomousQuestionsN": 128171,
+        "openIntelUpsertedN": 104143,
         "maintenanceChangesN": 0
+      },
+      "peakIndependentlyDiscoveredByCity": {
+        "orlando": 539,
+        "frankenmuth": 296,
+        "wisconsin-dells": 357,
+        "charleston": 338,
+        "miami": 459,
+        "florida-keys": 628,
+        "tampa-bay": 331,
+        "st-augustine": 334,
+        "naples": 385,
+        "destin-30a": 227,
+        "vegas": 329,
+        "nyc": 370
       },
       "conciergeReachEvents": 346,
       "stagnationSignal": null
     },
     "30d": {
-      "growthSnapshots": 2914,
-      "researchCycles": 2867,
+      "growthSnapshots": 2936,
+      "researchCycles": 2889,
       "citiesTouched": [
         "charleston",
         "destin-30a",
@@ -133,8 +163,8 @@
         "vegas",
         "wisconsin-dells"
       ],
-      "maxIndependentlyDiscoveredKnowledgeN": 618,
-      "maxItineraryReadyN": 115,
+      "maxIndependentlyDiscoveredKnowledgeN": 628,
+      "maxItineraryReadyN": 117,
       "newGeographicAreasMentioned": [
         "Loch Haven Park",
         "DeLand area (~1 hour north)",
@@ -158,24 +188,39 @@
         "621 S 21st Ave"
       ],
       "cycleTotals": {
-        "discoveriesN": 3309,
-        "autonomousQuestionsN": 127975,
-        "openIntelUpsertedN": 103458,
+        "discoveriesN": 3320,
+        "researchQuestionEnqueuedN": 3,
+        "autonomousQuestionsN": 128977,
+        "openIntelUpsertedN": 104143,
         "maintenanceChangesN": 0
+      },
+      "peakIndependentlyDiscoveredByCity": {
+        "orlando": 539,
+        "frankenmuth": 296,
+        "wisconsin-dells": 357,
+        "charleston": 338,
+        "miami": 459,
+        "florida-keys": 628,
+        "tampa-bay": 331,
+        "st-augustine": 334,
+        "naples": 385,
+        "destin-30a": 227,
+        "vegas": 329,
+        "nyc": 370
       },
       "conciergeReachEvents": 346,
       "stagnationSignal": null
     }
   },
   "latestSnapshot": {
-    "atUtc": "2026-12-28T18:13:18.285Z",
-    "cityId": "frankenmuth",
-    "independentlyDiscoveredKnowledgeN": 296,
+    "atUtc": "2026-12-28T21:14:39.915Z",
+    "cityId": "charleston",
+    "independentlyDiscoveredKnowledgeN": 338,
     "verifiedConciergeImprovements": {
-      "itineraryReadyN": 32,
-      "outsideCatalogReadyN": 32,
+      "itineraryReadyN": 38,
+      "outsideCatalogReadyN": 38,
       "overlayIntelPlacesN": 0,
-      "overlayPlacesN": 366,
+      "overlayPlacesN": 368,
       "usedInItineraryLaneN": 0,
       "note": "Verified ready + overlay intel-* rows are customer-reachable; chat hints inject on /v1/concierge/chat"
     }

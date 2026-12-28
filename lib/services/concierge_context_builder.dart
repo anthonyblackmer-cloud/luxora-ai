@@ -10,6 +10,7 @@ import 'package:luxora_ai/services/discover_radius_controller.dart';
 import 'package:luxora_ai/services/onboarding_preference_mapper.dart';
 import 'package:luxora_ai/services/places_repository.dart';
 import 'package:luxora_ai/services/trip_name_generator.dart';
+import 'package:luxora_ai/util/concierge_explicit_location.dart';
 import 'package:luxora_ai/util/traveler_name.dart';
 
 /// Assembles trip + catalog context for the live concierge backend.
@@ -20,11 +21,15 @@ abstract final class ConciergeContextBuilder {
     TripProfile? profile,
     List<String> stylePrefs = const [],
     required String localeCode,
+    String? userMessage,
   }) {
     final p = profile ?? const TripProfile();
-    final cityId = p.cityId.isNotEmpty
-        ? p.cityId
-        : CityPackRegistry.instance.active.cityId;
+    final explicitCity =
+        userMessage == null ? null : ConciergeExplicitLocation.cityIdFromUserMessage(userMessage);
+    final cityId = explicitCity ??
+        (p.cityId.isNotEmpty
+            ? p.cityId
+            : CityPackRegistry.instance.active.cityId);
     final offer = PaywallCatalog.isSupported(cityId)
         ? PaywallCatalog.offerFor(cityId)
         : PaywallCatalog.offerFor(CityPackRegistry.instance.active.cityId);

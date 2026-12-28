@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "cityId": "wisconsin-dells",
+  "updatedAt": "2026-12-28T21:22:04.982Z",
+  "deals": [],
+  "savingsIntelligence": {
+    "schema": "luxora_savings_bundle_meta_v2",
+    "activeCustomerOfferN": 0,
+    "promoCandidatesN": 0,
+    "merchantCandidatesN": 0,
+    "merchantsNamedN": 0,
+    "deepDiscoveryThisCycle": true,
+    "researchNeverComplete": true
+  },
+  "intelligence": {
+    "reason": "startup",
+    "startedAt": "2026-12-28T21:20:02.799Z",
+    "finishedAt": "2026-12-28T21:22:04.982Z",
+    "probes": [],
+    "savingsPromoDiscovery": {
+      "candidates": 0,
+      "merchantCandidates": 0,
+      "merchantsNamed": [],
+      "deepDiscovery": true,
+      "note": "Allowlisted tourism + derived specials paths — no fabricated prices/codes"
+    }
+  },
+  "publishedBy": "ticket_price_worker+savings_intelligence"
+}

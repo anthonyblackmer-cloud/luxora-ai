@@ -1773,7 +1773,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      'प्राकृतिक लक्सोरा के सर्वरों के माध्यम से एक यथार्थवादी OpenAI आवाज़ का उपयोग करता है। डिवाइस पर उपयोग करता है जो आपकी फोन पर स्थापित आवाज़ें हैं (ऑफलाइन काम करता है)।';
+      'OpenAI कॉन्सियर्ज की आवाज़ है। फ़ोन की आवाज़ तब तक बंद रहती है जब तक आप उसे चालू न करें। केवल एक आवाज़ बोलती है।';
 
   @override
   String get conciergeVoiceRateLabel => 'बोलने की गति';
@@ -2040,6 +2040,9 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get conciergeAiError =>
       'मैं अभी लक्सोरा नहीं पहुँच सका। अपना कनेक्शन जांचें और पुनः प्रयास करें।';
+
+  @override
+  String get conciergeTryAgain => 'फिर से कोशिश करें';
 
   @override
   String get conciergeAiErrorVoice =>

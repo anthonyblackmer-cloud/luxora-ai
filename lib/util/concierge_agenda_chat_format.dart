@@ -1,4 +1,5 @@
 import 'package:luxora_ai/models/trip_plan.dart';
+import 'package:luxora_ai/services/concierge_request_intent.dart';
 import 'package:luxora_ai/services/concierge_trip_save_sync.dart';
 
 /// When false, Concierge keeps chat warm and brief — full stops live on Map/Timeline.
@@ -110,6 +111,22 @@ abstract final class ConciergeAgendaChatFormat {
     return false;
   }
 
+  /// Text for TTS after the turn completes (recommendations stay verbose).
+  static String spokenDeliveryText({
+    required String assistantReply,
+    required bool agendaSynced,
+    required bool userAuthorizedAgenda,
+    String? editConfirmation,
+  }) {
+    if (editConfirmation != null && editConfirmation.trim().isNotEmpty) {
+      return editConfirmation.trim();
+    }
+    if (agendaSynced && userAuthorizedAgenda) {
+      return assistantReply.trim();
+    }
+    return assistantReply.trim();
+  }
+
   /// Best user text to feed the itinerary engine for this exchange.
   static String resolvePlanningMessage({
     required String currentUserMessage,
@@ -118,6 +135,9 @@ abstract final class ConciergeAgendaChatFormat {
     String? lastSyncedPlanningMessage,
     String? tripFeel,
   }) {
+    if (ConciergeRequestIntent.isRecommendationOrExploration(currentUserMessage)) {
+      return currentUserMessage;
+    }
     if (ConciergeTripSaveSync.shouldRebuildItinerary(currentUserMessage)) {
       return currentUserMessage;
     }

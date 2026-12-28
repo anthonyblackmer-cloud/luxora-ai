@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:latlong2/latlong.dart';
 import 'package:luxora_ai/models/discover_radius.dart';
 import 'package:luxora_ai/models/lux_place.dart';
@@ -9,6 +11,7 @@ import 'package:luxora_ai/services/city_pack_registry.dart';
 import 'package:luxora_ai/services/concierge_multi_day_planner.dart';
 import 'package:luxora_ai/services/day_flow_planner.dart';
 import 'package:luxora_ai/services/discover_radius_controller.dart';
+import 'package:luxora_ai/services/experiential_learning_service.dart';
 import 'package:luxora_ai/services/home_base_store.dart';
 import 'package:luxora_ai/services/itinerary_edit_history_store.dart';
 import 'package:luxora_ai/services/itinerary_option_ab_service.dart';
@@ -620,6 +623,19 @@ abstract final class ConciergeConversationalItineraryControl {
     await RecommendationMemoryStore.instance.recordRecommendations([
       (placeId: pick.id, title: pick.title),
     ]);
+    unawaited(
+      ExperientialLearningService.itineraryModified(
+        cityId: cityId,
+        category: 'meal_swap',
+        note: 'different_meal',
+      ),
+    );
+    unawaited(
+      ExperientialLearningService.alternativeRequested(
+        cityId: cityId,
+        category: 'dining',
+      ),
+    );
     return ItineraryEditResult(
       ok: true,
       kind: ItineraryEditKind.differentMeal,

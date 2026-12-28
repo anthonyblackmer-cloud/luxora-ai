@@ -71,6 +71,15 @@ const KNOWN = [
   "DOVECOTE",
   "Reyes Mezcalería",
   "The Boheme",
+  "Libra",
+  "Eddie V's",
+  "Narcoossee",
+  "Se7en Bites",
+  "Hawkers",
+  "Homecomin",
+  "Black Rooster",
+  "Ravenous Pig",
+  "Toothsome",
   "Maxine's on Shine",
   "Pig Floyd",
   "DOMU",
@@ -210,7 +219,7 @@ async function main() {
     "docs",
     "engineering-memory",
     "work",
-    "concierge-dining-acceptance-2026-12-15.json",
+    "concierge-dining-quality-acceptance-2026-12-15.json",
   );
   fs.mkdirSync(path.dirname(outPath), { recursive: true });
   fs.writeFileSync(outPath, `${JSON.stringify(summary, null, 2)}\n`);

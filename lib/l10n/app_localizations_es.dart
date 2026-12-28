@@ -1785,7 +1785,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Natural utiliza una voz realista de OpenAI a través de los servidores de Luxora. En el dispositivo utiliza voces instaladas en tu teléfono (funciona sin conexión).';
+      'OpenAI es la voz del Concierge. La voz del teléfono permanece apagada hasta que la actives. Solo habla una voz.';
 
   @override
   String get conciergeVoiceRateLabel => 'ritmo de conversación';
@@ -2053,6 +2053,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get conciergeAiError =>
       'No pude comunicarme con Luxora en este momento. Comprueba tu conexión y vuelve a intentarlo.';
+
+  @override
+  String get conciergeTryAgain => 'Intentar de nuevo';
 
   @override
   String get conciergeAiErrorVoice =>

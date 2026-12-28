@@ -1693,7 +1693,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      '自然使用通过 Luxora 服务器提供的真实 OpenAI 声音。设备上的声音使用安装在你手机上的声音（离线工作）。';
+      'OpenAI 是礼宾声音。手机声音在你打开之前保持关闭。只有一个声音会说话。';
 
   @override
   String get conciergeVoiceRateLabel => '说话节奏';
@@ -1946,6 +1946,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get conciergeAiError => '我现在无法联系卢克索拉。检查您的连接并重试。';
+
+  @override
+  String get conciergeTryAgain => '重试';
 
   @override
   String get conciergeAiErrorVoice => '抱歉，我刚才无法联系 Luxora 的礼宾部。';
@@ -6922,7 +6925,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get conciergeVoiceEngineHint =>
-      '自然使用通過 Luxora 伺服器提供的真實 OpenAI 聲音。設備上的聲音使用安裝在你手機上的聲音（離線工作）。';
+      'OpenAI 是禮賓聲音。手機聲音在你打開之前保持關閉。只有一個聲音會說話。';
 
   @override
   String get conciergeVoiceRateLabel => '說話節奏';
@@ -7175,6 +7178,9 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get conciergeAiError => '我現在無法聯繫 Luxora。檢查您的連接並重試。';
+
+  @override
+  String get conciergeTryAgain => '重試';
 
   @override
   String get conciergeAiErrorVoice => '抱歉，我剛才無法聯繫 Luxora 的禮賓部。';

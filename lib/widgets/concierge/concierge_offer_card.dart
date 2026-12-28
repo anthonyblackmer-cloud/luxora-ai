@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:luxora_ai/models/ticket_deal.dart';
+import 'package:luxora_ai/services/experiential_learning_service.dart';
 import 'package:luxora_ai/services/my_savings_store.dart';
 import 'package:luxora_ai/services/savings_wallet_service.dart';
 import 'package:luxora_ai/services/ticket_deal_source_links.dart';
@@ -139,6 +140,12 @@ class _ConciergeOfferCardState extends State<ConciergeOfferCard> {
                   icon: Icons.playlist_add,
                   onTap: () async {
                     await widget.onAddToItinerary!(deal);
+                    unawaited(
+                      ExperientialLearningService.recommendationAccepted(
+                        cityId: deal.cityId,
+                        category: 'savings_offer',
+                      ),
+                    );
                     if (!context.mounted) return;
                     LuxSnackBar.show(
                       context,
@@ -156,6 +163,12 @@ class _ConciergeOfferCardState extends State<ConciergeOfferCard> {
                   } else {
                     await MySavingsStore.instance.save(deal);
                     if (mounted) setState(() => _saved = true);
+                    unawaited(
+                      ExperientialLearningService.recommendationAccepted(
+                        cityId: deal.cityId,
+                        category: 'savings_offer',
+                      ),
+                    );
                   }
                 },
               ),

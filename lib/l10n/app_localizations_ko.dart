@@ -1739,7 +1739,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      '자연스러운 음성은 Luxora의 서버를 통해 현실적인 OpenAI 음성을 사용합니다. 기기 내 음성은 전화에 설치된 음성을 사용합니다 (오프라인 작동).';
+      'OpenAI가 컨시어지 음성입니다. 휴대전화 음성은 켜기 전까지 꺼져 있습니다. 한 가지 음성만 말합니다.';
 
   @override
   String get conciergeVoiceRateLabel => '말하는 속도';
@@ -1999,6 +1999,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get conciergeAiError => '지금은 Luxora에 연결할 수 없습니다. 연결을 확인하고 다시 시도하세요.';
+
+  @override
+  String get conciergeTryAgain => '다시 시도';
 
   @override
   String get conciergeAiErrorVoice => '죄송합니다. 지금은 Luxora의 컨시어지에 연결할 수 없습니다.';

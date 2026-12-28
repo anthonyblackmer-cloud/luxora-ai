@@ -3199,7 +3199,7 @@ abstract class AppLocalizations {
   /// No description provided for @conciergeVoiceEngineHint.
   ///
   /// In en, this message translates to:
-  /// **'Natural uses a realistic OpenAI voice through Luxora’s servers. On-device uses voices installed on your phone (works offline).'**
+  /// **'OpenAI is the Concierge voice. The phone voice stays off until you turn it on. Only one voice speaks.'**
   String get conciergeVoiceEngineHint;
 
   /// No description provided for @conciergeVoiceRateLabel.
@@ -3650,6 +3650,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'I couldn\'t reach Luxora right now. Check your connection and try again.'**
   String get conciergeAiError;
+
+  /// No description provided for @conciergeTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get conciergeTryAgain;
 
   /// No description provided for @conciergeAiErrorVoice.
   ///

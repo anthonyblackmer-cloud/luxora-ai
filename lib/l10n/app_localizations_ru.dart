@@ -1785,7 +1785,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Естественный использует реалистичный голос OpenAI через серверы Luxora. На устройстве используются голоса, установленные на вашем телефоне (работает в оффлайне).';
+      'OpenAI — голос консьержа. Голос телефона выключен, пока вы его не включите. Говорит только один голос.';
 
   @override
   String get conciergeVoiceRateLabel => 'Темп речи';
@@ -2053,6 +2053,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get conciergeAiError =>
       'Я не мог связаться с Луксорой прямо сейчас. Проверьте подключение и повторите попытку.';
+
+  @override
+  String get conciergeTryAgain => 'Повторить';
 
   @override
   String get conciergeAiErrorVoice =>

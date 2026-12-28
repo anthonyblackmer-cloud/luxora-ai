@@ -1,7 +1,7 @@
 {
   "version": 1,
   "cityId": "destin-30a",
-  "updatedAt": "2026-12-17T01:13:50.288Z",
+  "updatedAt": "2026-12-28T21:21:58.940Z",
   "deals": [
     {
       "id": "deal-destin-gulfarium",
@@ -23,13 +23,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-17T01:13:49.367Z",
-        "lastMaintainedAt": "2026-12-15T04:40:52.701Z",
+        "checkedAt": "2026-12-28T21:21:43.893Z",
+        "lastMaintainedAt": "2026-12-27T15:08:19.291Z",
         "termsFingerprint": "0e20d7a457801c51dfae",
-        "nextMaintenanceDueAt": "2026-12-18T04:40:52.701Z",
+        "nextMaintenanceDueAt": "2026-12-30T15:08:19.291Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-31T01:13:49.367Z",
+      "expiresAt": "2027-01-11T21:21:43.893Z",
       "cityId": "destin-30a",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -47,7 +47,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.gulfarium.com/tickets/",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:49.367Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:21:43.893Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -74,13 +74,13 @@
       "verification": {
         "status": "source_blocked_or_unavailable",
         "note": "Seeded from ticket_price_sources — awaiting polite probe",
-        "checkedAt": "2026-12-17T01:13:49.367Z",
-        "lastMaintainedAt": "2026-12-15T04:40:52.701Z",
+        "checkedAt": "2026-12-28T21:21:43.893Z",
+        "lastMaintainedAt": "2026-12-27T15:08:19.291Z",
         "termsFingerprint": "327b598fa524145583ef",
-        "nextMaintenanceDueAt": "2026-12-18T04:40:52.701Z",
+        "nextMaintenanceDueAt": "2026-12-30T15:08:19.291Z",
         "lastContentCheckResult": "deferred_no_fetch"
       },
-      "expiresAt": "2026-12-31T01:13:49.367Z",
+      "expiresAt": "2027-01-11T21:21:43.893Z",
       "cityId": "destin-30a",
       "offerKind": "admission_or_experience",
       "merchant": "Official site",
@@ -98,7 +98,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.floridastateparks.org/parks-and-trails/grayton-beach-state-park",
       "supportingSource": "Official site",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:49.367Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:21:43.893Z",
       "availabilityStatus": "source_blocked_or_unavailable",
       "verificationStatus": "source_blocked_or_unavailable",
       "fabricated": false,
@@ -127,16 +127,18 @@
       "confidence": "historical",
       "verification": {
         "status": "estimated_not_live_verified",
-        "checkedAt": "2026-12-17T01:13:49.368Z",
+        "checkedAt": "2026-12-28T21:21:43.893Z",
         "offerKind": "verified_percentage_discount",
         "evidenceSnippet": "nods to a legendary soap opera Shopping Zenni winter sale: Save up to 50% on 500+ frame styles Thinning hair? This FDA-cleared laser device takes 8 minut",
-        "note": "Rejected — third-party newspaper ad inventory, not Destin destination savings",
-        "lastMaintainedAt": "2026-12-15T04:40:52.702Z",
-        "lastContentCheckedAt": "2026-12-15T04:40:52.702Z",
+        "note": "Rejected — third-party newspaper ad inventory, not Destin destination savings | Maintenance detected source/term change — flagged for re-verification | Maintenance detected source/term change — flagged for re-verification",
+        "lastMaintainedAt": "2026-12-27T15:08:19.292Z",
+        "lastContentCheckedAt": "2026-12-27T15:08:19.292Z",
         "lastContentCheckResult": "unchanged",
-        "contentBodyFingerprint": "dcdb749f7da936025fde",
+        "contentBodyFingerprint": "374194165e101afbf955",
         "termsFingerprint": "0182fa8036a6e4d1fa56",
-        "nextMaintenanceDueAt": "2026-12-18T04:40:52.701Z"
+        "nextMaintenanceDueAt": "2026-12-30T15:08:19.291Z",
+        "priorContentBodyFingerprint": "d07f6379cbe35bd12dd9",
+        "needsReVerification": true
       },
       "itineraryTags": [
         "shopping",
@@ -154,7 +156,7 @@
       "benefitSummary": "up to 50% off",
       "offerDescription": "nods to a legendary soap opera Shopping Zenni winter sale: Save up to 50% on 500+ frame styles Thinning hair? This FDA-cleared laser device takes 8 minut",
       "expiresInDays": 14,
-      "expiresAt": "2026-12-31T01:13:49.368Z",
+      "expiresAt": "2027-01-11T21:21:43.893Z",
       "cityId": "destin-30a",
       "_claimIndex": 0,
       "location": "destin-30a",
@@ -168,7 +170,7 @@
       "mandatoryFeesNote": null,
       "redemptionUrl": "https://www.nwfdailynews.com/",
       "supportingSource": "nwfdailynews",
-      "lastVerifiedAtUtc": "2026-12-17T01:13:49.368Z",
+      "lastVerifiedAtUtc": "2026-12-28T21:21:43.893Z",
       "availabilityStatus": "estimated_not_live_verified",
       "verificationStatus": "estimated_not_live_verified",
       "sourceTitleRaw": "up to 50% off — nods to a legendary soap opera Shopping Zenni winter sale: Save up to "
@@ -185,8 +187,8 @@
   },
   "intelligence": {
     "reason": "startup",
-    "startedAt": "2026-12-17T01:11:27.809Z",
-    "finishedAt": "2026-12-17T01:13:50.288Z",
+    "startedAt": "2026-12-28T21:20:02.799Z",
+    "finishedAt": "2026-12-28T21:21:58.940Z",
     "probes": [
       {
         "dealId": "deal-destin-gulfarium",

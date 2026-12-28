@@ -1781,7 +1781,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      'Doğal, Luxora\'nın sunucuları aracılığıyla gerçekçi bir OpenAI sesi kullanır. Cihaz içi, telefonunuza yüklü sesleri kullanır (çevrimdışı çalışır).';
+      'Concierge sesi OpenAI’dir. Telefon sesi siz açana kadar kapalı kalır. Yalnızca bir ses konuşur.';
 
   @override
   String get conciergeVoiceRateLabel => 'Konuşma temposu';
@@ -2047,6 +2047,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get conciergeAiError =>
       'Şu anda Luxora\'ya ulaşamadım. Bağlantınızı kontrol edip tekrar deneyin.';
+
+  @override
+  String get conciergeTryAgain => 'Yeniden dene';
 
   @override
   String get conciergeAiErrorVoice =>

@@ -1724,7 +1724,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get conciergeVoiceEngineHint =>
-      '自然はLuxoraのサーバーを通じてリアルなOpenAIの声を使用します。デバイス内はあなたの電話にインストールされた声を使用します（オフラインで動作します）。';
+      'コンシェルジュの声はOpenAIです。電話の声は、オンにするまでオフのままです。話すのは一つの声だけです。';
 
   @override
   String get conciergeVoiceRateLabel => '話すペース';
@@ -1985,6 +1985,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get conciergeAiError => '今はルクソラに行けません。接続を確認して、もう一度試してください。';
+
+  @override
+  String get conciergeTryAgain => 'もう一度試す';
 
   @override
   String get conciergeAiErrorVoice => '申し訳ありませんが、今 Luxora のコンシェルジュに接続できませんでした。';

@@ -50,6 +50,29 @@ void main() {
     expect(remaining.first.messages.first.text, 'First');
   });
 
+  test('clearing the current thread leaves trips, favorites, and allowance keys', () async {
+    SharedPreferences.setMockInitialValues({
+      'luxora_saved_trips_v1': '[{"id":"trip-1"}]',
+      'luxora_freemium_concierge_user_msgs': 2,
+      'luxora_saved_place_ids': '["prato"]',
+      'luxora_unlocked_city_pack_ids': '["orlando"]',
+    });
+    final archive = ConciergeConversationArchive.instance;
+    await archive.saveCurrent(
+      messages: [(user: true, text: 'What should I wear tonight?')],
+      apiHistory: const [
+        ConciergeChatMessage(role: 'user', content: 'What should I wear tonight?'),
+      ],
+    );
+    await archive.saveCurrent(messages: const [], apiHistory: const []);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('luxora_saved_trips_v1'), '[{"id":"trip-1"}]');
+    expect(prefs.getInt('luxora_freemium_concierge_user_msgs'), 2);
+    expect(prefs.getString('luxora_saved_place_ids'), '["prato"]');
+    expect(prefs.getString('luxora_unlocked_city_pack_ids'), '["orlando"]');
+    expect(await archive.loadCurrent(), isNull);
+  });
+
   test('current thread save and clear does not touch archive', () async {
     final archive = ConciergeConversationArchive.instance;
     await archive.archiveThread(
