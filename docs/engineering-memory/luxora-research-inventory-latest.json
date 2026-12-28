@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-28T18:47:49.225Z",
+  "at": "2026-12-28T18:48:16.636Z",
   "storageGb": {
     "localLuxoraServer": 3.205,
     "intelligence": 3.184,
@@ -152,11 +152,15 @@
     }
   },
   "customerReach": {
-    "placesOverlayN": 0,
+    "placesOverlayN": 366,
     "overlayOutsideCatalogIntelN": 0,
-    "conciergeReachEvents7d": 0,
+    "conciergeReachEvents7d": 8,
     "conciergeReachEventsLifetime": 346,
-    "recentReachKinds": {}
+    "recentReachKinds": {
+      "places_overlay_served": 4,
+      "concierge_dining_enrichment": 3,
+      "concierge_chat_hints": 1
+    }
   },
   "interpretation": "itineraryReady = concierge hint-eligible; overlay intel-* needs verified coords outside catalog; high awaiting:ready ratio = finish corroboration before new leads."
 }

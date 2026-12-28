@@ -133,7 +133,7 @@ totals.uniqueVenueNames = globalNames.size;
 let overlayPlaces = 0;
 let overlayIntel = 0;
 try {
-  const ovPath = path.join(intel, "places_overlay.json");
+  const ovPath = path.join(intel, "overlays", "places_overlay_latest.json");
   if (fs.existsSync(ovPath)) {
     const ov = JSON.parse(fs.readFileSync(ovPath, "utf8"));
     const places = ov.places || [];
