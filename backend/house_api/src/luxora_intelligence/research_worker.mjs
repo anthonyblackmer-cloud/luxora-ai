@@ -512,12 +512,15 @@ async function researchCityOnce(cityId) {
     }),
   );
   const coverageNow = coverageForCity(cityId);
+  const { globalVerificationBacklogMode } = await import("./conversion_audit.mjs");
+  const networkBacklog = globalVerificationBacklogMode();
   const researchMode = researchModeForDestination(cityId);
   const onboarding = researchMode === RESEARCH_MODES.RAPID_ONBOARDING;
   const budget = adaptiveFetchBudget({
     cityId,
     awaitingN: coverageNow.laneCounts?.awaiting_corroboration || 0,
     readyN: coverageNow.laneCounts?.itinerary_ready || 0,
+    globalBacklogMode: networkBacklog.active,
   });
 
   const plannedUrls = new Set(
@@ -1161,8 +1164,12 @@ async function runLuxoraIntelligenceCycleInner({
   const laneCounts = result.statusLaneCounts || {};
   const awaitingBacklog = Number(laneCounts.awaiting_corroboration) || 0;
   const readyBacklog = Number(laneCounts.itinerary_ready) || 0;
+  const { globalVerificationBacklogMode: globalBkFn } = await import(
+    "./conversion_audit.mjs"
+  );
+  const globalBk = globalBkFn();
   const researchBacklogMode =
-    awaitingBacklog > Math.max(60, readyBacklog * 2);
+    globalBk.active || awaitingBacklog > Math.max(60, readyBacklog * 2);
 
   let openIntel = null;
   try {

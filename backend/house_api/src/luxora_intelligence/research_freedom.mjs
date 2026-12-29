@@ -27,6 +27,7 @@ import {
 } from "./knowledge_maintenance.mjs";
 import { researchEligibleCityIds, destinationById } from "./destination_registry.mjs";
 import {
+  canonicalDestination,
   coordinatesBelongToDestination,
   pageFitsDestination,
 } from "./destination_identity.mjs";
@@ -39,11 +40,15 @@ import {
 } from "./alternative_sources.mjs";
 import {
   isAuthoritativePrimary,
+  isAuthoritativeListingPrimary,
+  isAuthorizedBusinessListingUrl,
   isGenericBrandHubUrl,
+  hasRecoverableNewEvidence,
   isGenericChainVenueName,
   nameMatchesHost,
   officialWebsiteHost,
   verificationDecision,
+  verifiedFactLedger,
 } from "./verification_policy.mjs";
 import { fetchReassessmentSnapshot } from "./fetch_reassessment.mjs";
 
@@ -305,8 +310,23 @@ export function shouldSkipFailedUrl(url, { freshnessDays = 14 } = {}) {
   return true;
 }
 
-export function adaptiveFetchBudget({ cityId, awaitingN = 0, readyN = 0 } = {}) {
+export function adaptiveFetchBudget({
+  cityId,
+  awaitingN = 0,
+  readyN = 0,
+  globalBacklogMode = false,
+} = {}) {
   const snap = researchResourceSnapshot();
+  if (globalBacklogMode) {
+    return {
+      sourceFetches: 2,
+      corroborationFetches: Math.max(12, Math.min(16, 8 + Math.ceil(awaitingN / 12))),
+      linkFollows: snap.rssMb > 900 ? 2 : 4,
+      conversionFirst: true,
+      globalBacklogMode: true,
+      resource: snap,
+    };
+  }
   let budget = 8;
   if (awaitingN >= 12) budget += 3;
   if (readyN < 3) budget += 2;
@@ -729,8 +749,331 @@ export async function corroborateDiscoveredCandidate({
 
   const evidence = [...(candidate.evidence || [])];
   const pages = [...fetchedPages].filter((p) => !pageLooksUnusableEvidence(p.html));
+  for (const ev of candidate.evidence || []) {
+    if (ev?.ok !== true || !ev.url) continue;
+    if (pages.some((p) => p.url === ev.url)) continue;
+    if (isLeadOnlyVerificationUrl(ev.url) || isCurrentlyInaccessibleUrl(ev.url)) continue;
+    const { readCachedSource } = await import("./source_cache.mjs");
+    const cached = readCachedSource(ev.url, { ttlMs: 8 * 24 * 60 * 60 * 1000 });
+    if (cached?.text && !pageLooksUnusableEvidence(cached.text)) {
+      pages.push({
+        url: ev.url,
+        html: cached.text,
+        kind: ev.kind || "stored_evidence_replay",
+        cacheHit: true,
+      });
+    }
+  }
+  if (candidate.verificationIsolated === true) {
+    if (!hasRecoverableNewEvidence(candidate)) {
+      return {
+        ...candidate,
+        name,
+        corroborationFetches: 0,
+        note:
+          candidate.note ||
+          "Isolated from verification queue after repeated unresolved attempts.",
+      };
+    }
+    candidate.verificationIsolated = false;
+    candidate.verificationReopenedAtUtc = new Date().toISOString();
+    candidate.verificationAttempts = Math.min(Number(candidate.verificationAttempts) || 6, 3);
+    candidate.note = `${candidate.note || ""} Reopened for verification after new evidence.`;
+  }
+  const priorAttempts = Number(candidate.verificationAttempts) || 0;
+  const openDataOnly =
+    isLeadOnlyVerificationUrl(candidate.discoverySourceUrl || "") &&
+    !officialWebsiteHost(candidate);
+  if (openDataOnly && priorAttempts >= 5) {
+    return {
+      ...candidate,
+      name,
+      rejected: true,
+      status: "rejected",
+      rejectReason: "open_data_lead_unresolved",
+      verificationIsolated: true,
+      retainedHistorically: true,
+      itineraryReady: false,
+      operationalFactsVerified: false,
+      recommendable: false,
+      corroborationFetches: 0,
+      evidence,
+    };
+  }
+
   let fetches = 0;
   const attemptedUrls = new Set(pages.map((p) => p.url).filter(Boolean));
+  const identity =
+    canonicalDestination(dest) || (cityId ? destinationById(cityId) : null);
+
+  function buildCandidateOutcome(pageList) {
+    const mentions = [];
+    let primary = null;
+    let signals = null;
+    const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    for (const page of pageList) {
+      if (identity && pageFitsDestination(page.html, identity) !== true) continue;
+      if (!pageMentionsName(page.html, name)) continue;
+      const host = hostOf(page.url);
+      const encyclopedia = /wikipedia\.org|wikivoyage\.org|wikidata\.org|wikiquote\.org/.test(host);
+      const sig = operationalSignals(page.html, name);
+      const title =
+        String(page.html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
+      const identityMatch =
+        Boolean(sig.namedJsonLd) ||
+        pageMentionsName(title, name) ||
+        (slug.length >= 5 && String(page.url || "").toLowerCase().includes(slug));
+      const destOnPage = identity ? pageMentionsDestination(page.html, identity) : true;
+      const locationSignal = Boolean(sig.hasAddress || sig.geo || destOnPage);
+      mentions.push({
+        url: page.url,
+        host,
+        encyclopedia,
+        kind: page.kind || null,
+        identityMatch,
+        operatingSignal: sig.operatingSignal === true,
+      });
+      if (!encyclopedia && identityMatch && sig.operatingSignal && !primary) {
+        primary = page;
+        signals = sig;
+      } else if (
+        !primary &&
+        isAuthorizedBusinessListingUrl(page.url) &&
+        identityMatch &&
+        locationSignal
+      ) {
+        primary = page;
+        signals = sig;
+      } else if (!signals) {
+        signals = sig;
+      }
+    }
+
+    const independentHosts = [
+      ...new Set(mentions.filter((m) => !m.encyclopedia).map((m) => m.host)),
+    ];
+    const independentPair =
+      mentions.filter((m) => !m.encyclopedia).length >= 2 &&
+      mentions.some((a, i) =>
+        mentions
+          .slice(i + 1)
+          .some(
+            (b) =>
+              !a.encyclopedia && !b.encyclopedia && hostIndependent(a.url, b.url),
+          ),
+      );
+
+    const primaryTitle =
+      String(primary?.html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
+    const primaryIdentityMatch = Boolean(
+      primary &&
+        (operationalSignals(primary.html, name).namedJsonLd ||
+          pageMentionsName(primaryTitle, name) ||
+          (slug.length >= 5 && String(primary.url || "").toLowerCase().includes(slug))),
+    );
+    const primaryHost = hostOf(primary?.url);
+    const officialH = officialWebsiteHost(candidate);
+    const isOfficialPage = Boolean(
+      officialH &&
+        primaryHost &&
+        (primaryHost === officialH || primaryHost.endsWith(`.${officialH}`)),
+    );
+    const listingPage = primary && isAuthorizedBusinessListingUrl(primary.url);
+    const destinationMentioned = Boolean(
+      identity && pageList.some((page) => pageMentionsDestination(page.html, identity)),
+    );
+    const officialHostMatch = Boolean(
+      primary &&
+        (nameMatchesHost(name, primaryHost) ||
+          (officialH &&
+            (primaryHost === officialH || primaryHost.endsWith(`.${officialH}`)))),
+    );
+    const locationSignal = Boolean(
+      signals?.hasAddress ||
+        signals?.geo ||
+        destinationMentioned ||
+        officialHostMatch ||
+        (candidate.geo?.lat != null && candidate.geo?.lng != null),
+    );
+    const primaryOk = Boolean(
+      primary &&
+        (signals?.operatingSignal ||
+          (primaryIdentityMatch && isOfficialPage) ||
+          (listingPage && primaryIdentityMatch && locationSignal)),
+    );
+    const authoritativePrimary = isAuthoritativePrimary({
+      url: primary?.url,
+      name,
+      candidate,
+      sourceKind: candidate.sourceKind || primary?.kind,
+      identityMatch: primaryIdentityMatch,
+      operatingSignal: signals?.operatingSignal === true,
+    });
+    const authoritativeListing = isAuthoritativeListingPrimary({
+      url: primary?.url,
+      name,
+      identityMatch: primaryIdentityMatch,
+      locationSignal,
+    });
+    const geoOnDestination =
+      !identity ||
+      (signals?.geo?.lat != null &&
+        signals?.geo?.lng != null &&
+        coordinatesBelongToDestination(signals.geo.lat, signals.geo.lng, identity, {
+          slackMiles: 8,
+        })) ||
+      ((signals?.geo?.lat == null || signals?.geo?.lng == null) &&
+        (destinationMentioned || officialHostMatch || listingPage));
+    const pageBlob = pageList.map((p) => String(p.html || "")).join("\n");
+    const closureSignal = detectOperatingSignals(pageBlob, name);
+    if (
+      closureSignal.status === "closed" ||
+      closureSignal.status === "relocated" ||
+      closureSignal.status === "rebranded"
+    ) {
+      return { kind: "closure", closureSignal, mentions, primary, signals, evidence };
+    }
+    const decision = verificationDecision({
+      primaryOk,
+      authoritativePrimary,
+      authoritativeListing,
+      independentPair,
+      independentHostCount: independentHosts.length,
+      geoOnDestination,
+      locationSignal,
+    });
+    return {
+      kind: "verdict",
+      decision,
+      verified: decision.verified === true,
+      mentions,
+      primary,
+      signals,
+      independentHosts,
+      geoOnDestination,
+      locationSignal,
+      authoritativePrimary,
+      authoritativeListing,
+    };
+  }
+
+  function materializeOutcome(outcome) {
+    const decision = outcome.decision;
+    const verified = outcome.verified === true;
+    const awaiting = outcome.mentions.length >= 1 && !verified;
+    const category = classifyExperienceCategory({
+      name,
+      category: candidate.category,
+      sourceKind: candidate.sourceKind || candidate.category,
+      jsonLd: outcome.signals?.jsonLd || [],
+      html: outcome.primary?.html || "",
+      website: outcome.primary?.url || candidate.practical?.website || "",
+      lodgingLead: candidate.category === "lodging" || candidate.category === "hotel",
+    });
+    const factLedger = verifiedFactLedger({
+      identityVerified: decision.identityVerified === true,
+      locationVerified: decision.locationVerified === true,
+    });
+    return {
+      ...candidate,
+      name,
+      category,
+      status: verified
+        ? "itinerary_ready"
+        : awaiting
+          ? "awaiting_corroboration"
+          : candidate.status || "discovered",
+      lifecycle: verified ? "itinerary_eligible" : awaiting ? "investigated" : "discovered",
+      operationalFactsVerified: verified,
+      itineraryReady: verified,
+      recommendable: verified ? true : candidate.recommendable,
+      sentimentVerified: false,
+      hoursVerified: false,
+      pricesVerified: false,
+      wikipediaRequired: false,
+      confidence: verified
+        ? decision.standard
+        : awaiting
+          ? "awaiting_independent_corroboration"
+          : "candidate_unverified",
+      verificationStandard: decision.standard,
+      verifiedFacts: factLedger,
+      geo: outcome.signals?.geo
+        ? { ...(candidate.geo || {}), ...outcome.signals.geo }
+        : candidate.geo || null,
+      practical: {
+        ...(candidate.practical || {}),
+        website:
+          (outcome.authoritativePrimary || outcome.authoritativeListing
+            ? outcome.primary?.url
+            : null) ||
+          candidate.practical?.website ||
+          null,
+        hoursSnippet: null,
+        feeSnippet: null,
+        hoursVerified: false,
+        pricesVerified: false,
+      },
+      evidence: [
+        ...evidence,
+        {
+          kind: "discovered_candidate_corroboration",
+          mentions: outcome.mentions,
+          independentHosts: outcome.independentHosts,
+          primaryUrl: outcome.primary?.url || null,
+          wikipediaRequired: false,
+          atUtc: new Date().toISOString(),
+          authoritativePrimary: outcome.authoritativePrimary,
+          authoritativeListing: outcome.authoritativeListing,
+          verificationStandard: decision.standard,
+          note: verified ? decision.note : decision.note,
+        },
+      ],
+      note: verified
+        ? `Verified for recommendations (${decision.standard}). Hours, menu, pricing, and sentiment are unknown — not fabricated.`
+        : decision.standard === "geo_mismatch"
+          ? `Geo mismatch for ${name}; not recommendation-ready.`
+          : `Awaiting corroboration for ${name}. Prior evidence reused when sufficient.`,
+    };
+  }
+
+  let early = buildCandidateOutcome(pages);
+  if (early?.kind === "closure") {
+    const closureSignal = early.closureSignal;
+    if (cityId) {
+      try {
+        upsertMaintenanceFact(cityId, {
+          canonicalTitle: name,
+          status: closureSignal.status,
+          recommendable: false,
+          successorTitle: closureSignal.successorTitle || null,
+          evidence: closureSignal.evidence,
+          checkedAt: new Date().toISOString().slice(0, 10),
+          source: "corroboration_evidence",
+          retainedHistorically: true,
+        });
+      } catch {
+        /* optional */
+      }
+    }
+    return {
+      ...candidate,
+      name,
+      rejected: true,
+      status: "rejected",
+      rejectReason: `operating_status_${closureSignal.status}`,
+      operatingStatus: closureSignal.status,
+      recommendable: false,
+      retainedHistorically: true,
+      itineraryReady: false,
+      operationalFactsVerified: false,
+      evidence,
+      corroborationFetches: 0,
+    };
+  }
+  if (early?.kind === "verdict" && early.verified === true) {
+    return { ...materializeOutcome(early), corroborationFetches: 0 };
+  }
 
   async function fetchCorroborationUrl(url, kind) {
     if (!url || fetches >= maxFetches) return null;
@@ -851,82 +1194,9 @@ export async function corroborateDiscoveredCandidate({
     }
   }
 
-  const identity = dest || (cityId ? destinationById(cityId) : null);
-  const mentions = [];
-  let primary = null;
-  let signals = null;
-  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  for (const page of pages) {
-    if (identity && pageFitsDestination(page.html, identity) !== true) continue;
-    if (!pageMentionsName(page.html, name)) continue;
-    const host = hostOf(page.url);
-    const encyclopedia = /wikipedia\.org|wikivoyage\.org|wikidata\.org|wikiquote\.org/.test(host);
-    mentions.push({ url: page.url, host, encyclopedia, kind: page.kind || null });
-    const sig = operationalSignals(page.html, name);
-    const title = String(page.html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
-    const identityMatch =
-      Boolean(sig.namedJsonLd) ||
-      pageMentionsName(title, name) ||
-      (slug.length >= 5 && String(page.url || "").toLowerCase().includes(slug));
-    if (!encyclopedia && identityMatch && sig.operatingSignal && !primary) {
-      primary = page;
-      signals = sig;
-    } else if (!signals) {
-      signals = sig;
-    }
-    mentions[mentions.length - 1].identityMatch = identityMatch;
-    mentions[mentions.length - 1].operatingSignal = sig.operatingSignal === true;
-  }
-
-  const independentHosts = [
-    ...new Set(mentions.filter((m) => !m.encyclopedia).map((m) => m.host)),
-  ];
-  const independentPair =
-    mentions.filter((m) => !m.encyclopedia).length >= 2 &&
-    mentions.some((a, i) =>
-      mentions.slice(i + 1).some((b) => !a.encyclopedia && !b.encyclopedia && hostIndependent(a.url, b.url)),
-    );
-
-  const primaryOk = Boolean(primary && signals?.operatingSignal);
-  const primaryTitle =
-    String(primary?.html || "").match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "";
-  const primaryIdentityMatch = Boolean(
-    primary &&
-      (operationalSignals(primary.html, name).namedJsonLd ||
-        pageMentionsName(primaryTitle, name) ||
-        (slug.length >= 5 && String(primary.url || "").toLowerCase().includes(slug))),
-  );
-  const authoritativePrimary = isAuthoritativePrimary({
-    url: primary?.url,
-    name,
-    candidate,
-    sourceKind: candidate.sourceKind || primary?.kind,
-    identityMatch: primaryIdentityMatch,
-    operatingSignal: signals?.operatingSignal === true,
-  });
-  const primaryHost = hostOf(primary?.url);
-  const officialHostMatch = Boolean(
-    primary &&
-      (nameMatchesHost(name, primaryHost) ||
-        (officialWebsiteHost(candidate) &&
-          (primaryHost === officialWebsiteHost(candidate) ||
-            primaryHost.endsWith(`.${officialWebsiteHost(candidate)}`)))),
-  );
-  const destinationMentioned = Boolean(
-    identity && pages.some((page) => pageMentionsDestination(page.html, identity)),
-  );
-  const geoOnDestination =
-    !identity ||
-    (signals?.geo?.lat != null &&
-      signals?.geo?.lng != null &&
-      coordinatesBelongToDestination(signals.geo.lat, signals.geo.lng, identity, {
-        slackMiles: 8,
-      })) ||
-    ((signals?.geo?.lat == null || signals?.geo?.lng == null) &&
-      (destinationMentioned || officialHostMatch));
-  const pageBlob = pages.map((p) => String(p.html || "")).join("\n");
-  const closureSignal = detectOperatingSignals(pageBlob, name);
-  if (closureSignal.status === "closed" || closureSignal.status === "relocated" || closureSignal.status === "rebranded") {
+  const outcome = buildCandidateOutcome(pages);
+  if (outcome?.kind === "closure") {
+    const closureSignal = outcome.closureSignal;
     if (cityId) {
       try {
         upsertMaintenanceFact(cityId, {
@@ -940,7 +1210,7 @@ export async function corroborateDiscoveredCandidate({
           retainedHistorically: true,
         });
       } catch {
-        /* maintenance persistence is best-effort during corroboration */
+        /* optional */
       }
     }
     return {
@@ -955,77 +1225,10 @@ export async function corroborateDiscoveredCandidate({
       itineraryReady: false,
       operationalFactsVerified: false,
       evidence,
+      corroborationFetches: fetches,
     };
   }
-
-  const decision = verificationDecision({
-    primaryOk,
-    authoritativePrimary,
-    independentPair,
-    independentHostCount: independentHosts.length,
-    geoOnDestination,
-  });
-  const verified = decision.verified === true;
-  const awaiting = mentions.length >= 1 && !verified;
-
-  const category = classifyExperienceCategory({
-    name,
-    category: candidate.category,
-    sourceKind: candidate.sourceKind || candidate.category,
-    jsonLd: signals?.jsonLd || [],
-    html: primary?.html || "",
-    website: primary?.url || candidate.practical?.website || "",
-    lodgingLead: candidate.category === "lodging" || candidate.category === "hotel",
-  });
-
-  return {
-    ...candidate,
-    name,
-    category,
-    status: verified ? "itinerary_ready" : awaiting ? "awaiting_corroboration" : candidate.status || "discovered",
-    lifecycle: verified ? "itinerary_eligible" : awaiting ? "investigated" : "discovered",
-    operationalFactsVerified: verified,
-    itineraryReady: verified,
-    sentimentVerified: false,
-    hoursVerified: false,
-    pricesVerified: false,
-    wikipediaRequired: false,
-    confidence: verified
-      ? decision.standard
-      : awaiting
-        ? "awaiting_independent_corroboration"
-        : "candidate_unverified",
-    verificationStandard: decision.standard,
-    geo: signals?.geo
-      ? { ...(candidate.geo || {}), ...signals.geo }
-      : candidate.geo || null,
-    practical: {
-      ...(candidate.practical || {}),
-      website: primary?.url || candidate.practical?.website || null,
-      hoursSnippet: null,
-      feeSnippet: null,
-      hoursVerified: false,
-      pricesVerified: false,
-    },
-    evidence: [
-      ...evidence,
-      {
-        kind: "discovered_candidate_corroboration",
-        mentions,
-        independentHosts,
-        primaryUrl: primary?.url || null,
-        wikipediaRequired: false,
-        atUtc: new Date().toISOString(),
-        authoritativePrimary,
-        verificationStandard: decision.standard,
-        note: verified ? decision.note : "Insufficient independent corroboration — not recommendation-ready.",
-      },
-    ],
-    note: verified
-      ? `Verified as an operating ${category} in ${cityName} via ${decision.standard}. Hours and prices are not treated as verified.`
-      : `Awaiting independent corroboration for ${name}. Wikipedia coverage is not required.`,
-    corroborationFetches: fetches,
-  };
+  return { ...materializeOutcome(outcome), corroborationFetches: fetches };
 }
 
 function normTitle(value) {

@@ -113,6 +113,70 @@ export function isEditorialOrListingUrl(url) {
   return EDITORIAL_OR_LISTING_HOST.test(hostOf(url));
 }
 
+/** Venue-specific pages on major authorized business listings (not search/home). */
+export function isAuthorizedBusinessListingUrl(url) {
+  try {
+    const u = new URL(url);
+    const host = u.hostname.toLowerCase().replace(/^www\./, "");
+    const p = u.pathname;
+    if (/yelp\.com$/.test(host) && /\/biz\/[^/]+/.test(p)) return true;
+    if (/opentable\.com$/.test(host) && /\/r\//.test(p)) return true;
+    if (/tripadvisor\.(com|ca|co\.uk)$/.test(host) && /_(Review|Details)-g\d+/i.test(p)) return true;
+    if (/google\.com$/.test(host) && /\/maps\/place\//i.test(p)) return true;
+    if (/facebook\.com$/.test(host) && /\/(pages\/|p\/|place\/)/i.test(p)) return true;
+    return false;
+  } catch {
+    return false;
+  }
+}
+
+export function isAuthoritativeListingPrimary({
+  url,
+  name,
+  identityMatch = false,
+  locationSignal = false,
+} = {}) {
+  if (!url || !identityMatch || !locationSignal) return false;
+  if (!isAuthorizedBusinessListingUrl(url)) return false;
+  if (isEncyclopediaUrl(url) || isOpenDataUrl(url)) return false;
+  if (isGenericBrandHubUrl(url, name) || isGenericChainVenueName(name)) return false;
+  if (isBrandHomepageUrl(url) && isNationalDiningChain(name)) return false;
+  return true;
+}
+
+/** Per-fact states for customer-facing honesty (never fabricate). */
+/** Isolated venues re-enter the queue when corroboration evidence arrives after isolation. */
+export function hasRecoverableNewEvidence(candidate) {
+  if (candidate?.verificationIsolated !== true) return false;
+  const since = Date.parse(candidate.verificationIsolatedAtUtc || "");
+  if (!Number.isFinite(since)) return false;
+  return (candidate.evidence || []).some((ev) => {
+    if (!ev?.atUtc) return false;
+    const at = Date.parse(ev.atUtc);
+    if (!Number.isFinite(at) || at <= since) return false;
+    if (ev.ok === true && ev.url) return true;
+    if (ev.kind === "allowlisted_page_heading" && ev.url) return true;
+    return false;
+  });
+}
+
+export function verifiedFactLedger({
+  identityVerified = false,
+  locationVerified = false,
+} = {}) {
+  const unknown = "unknown";
+  return {
+    identity: identityVerified ? "verified" : unknown,
+    location: locationVerified ? "verified" : unknown,
+    hours: unknown,
+    pricing: unknown,
+    menu: unknown,
+    sentiment: unknown,
+    quality: unknown,
+    note: "Only identity/location may be verified here; other fields stay unknown until independently corroborated.",
+  };
+}
+
 export function isNationalDiningChain(name) {
   return DINING_CHAIN_RE.test(String(name || ""));
 }
@@ -162,9 +226,11 @@ export function isAuthoritativePrimary({
 export function verificationDecision({
   primaryOk = false,
   authoritativePrimary = false,
+  authoritativeListing = false,
   independentPair = false,
   independentHostCount = 0,
   geoOnDestination = true,
+  locationSignal = false,
 } = {}) {
   if (!geoOnDestination) {
     return {
@@ -180,6 +246,18 @@ export function verificationDecision({
       standard: "authoritative_primary_existence",
       requiresIndependentSources: false,
       note: "Named venue existence established by an authoritative primary source. Hours, prices, quality, and sentiment remain unverified.",
+      identityVerified: true,
+      locationVerified: locationSignal,
+    };
+  }
+  if (primaryOk && authoritativeListing) {
+    return {
+      verified: true,
+      standard: "authorized_listing_identity",
+      requiresIndependentSources: false,
+      note: "Venue identity and location established from an authorized business listing consistent with the destination. Hours, menu, pricing, and sentiment remain unknown.",
+      identityVerified: true,
+      locationVerified: locationSignal,
     };
   }
   if (primaryOk && (independentPair || independentHostCount >= 2)) {
@@ -188,6 +266,8 @@ export function verificationDecision({
       standard: "primary_plus_independent_corroboration",
       requiresIndependentSources: true,
       note: "Primary operating evidence plus an independent public mention. Hours, prices, quality, and sentiment remain unverified.",
+      identityVerified: true,
+      locationVerified: locationSignal,
     };
   }
   return {

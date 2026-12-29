@@ -30,7 +30,7 @@ import { isChromeCandidate } from "./candidate_quality.mjs";
 import { recategorizeKnowledgeLibraryAsync } from "./experience_category.mjs";
 import { securePublicFetch } from "./secure_public_fetch.mjs";
 import { recordFetchEvent } from "./research_freedom.mjs";
-import { auditConversionFunnel } from "./conversion_audit.mjs";
+import { auditConversionFunnel, globalVerificationBacklogMode } from "./conversion_audit.mjs";
 import {
   shouldSkipFetchUrl,
   recordFetchOutcome,
@@ -85,6 +85,7 @@ async function verificationFetch(url, cityId) {
 
 const PASS_INTERVAL_MS = 4 * 60 * 1000;
 const ATTEMPT_COOLDOWN_MS = 3 * 60 * 60 * 1000;
+const ATTEMPT_COOLDOWN_PARTIAL_MS = 45 * 60 * 1000;
 
 function throughputPath() {
   return path.join(intelligenceRoot(), "verification", "throughput_latest.json");
@@ -110,15 +111,24 @@ function appendJsonl(fp, row) {
 
 export function verificationCapacitySnapshot() {
   const snap = researchResourceSnapshot();
+  const backlog = globalVerificationBacklogMode();
   const constrained = snap.rssMb > 900 || snap.heapUsedMb > 550;
   const parallel = !constrained && snap.globalInflight < 2 ? 2 : 1;
+  const boost = backlog.severe && !constrained;
   return {
     ...snap,
     constrained,
     parallel,
-    candidateLimit: constrained ? 3 : 6,
-    maxFetches: constrained ? 3 : 4,
-    intervalMs: constrained ? 8 * 60 * 1000 : PASS_INTERVAL_MS,
+    candidateLimit: constrained ? 3 : boost ? 10 : backlog.active ? 8 : 6,
+    maxFetches: constrained ? 3 : boost ? 5 : 4,
+    intervalMs: constrained
+      ? 8 * 60 * 1000
+      : backlog.severe
+        ? 2 * 60 * 1000
+        : backlog.active
+          ? 3 * 60 * 1000
+          : PASS_INTERVAL_MS,
+    backlogMode: backlog,
   };
 }
 
@@ -152,10 +162,13 @@ function pickVerificationCity() {
   return scored[0]?.cityId || null;
 }
 
-function dueForAttempt(exp) {
+function dueForAttempt(exp, { backlogActive = false } = {}) {
   const last = Date.parse(exp.lastCorroborationAttemptAtUtc || "");
   if (!Number.isFinite(last)) return true;
-  return Date.now() - last >= ATTEMPT_COOLDOWN_MS;
+  const okEvidenceN = (exp?.evidence || []).filter((e) => e?.ok === true).length;
+  const cooldown =
+    backlogActive && okEvidenceN >= 1 ? ATTEMPT_COOLDOWN_PARTIAL_MS : ATTEMPT_COOLDOWN_MS;
+  return Date.now() - last >= cooldown;
 }
 
 async function mapPool(items, limit, worker) {
@@ -179,7 +192,8 @@ export async function runVerificationPass({
 } = {}) {
   const started = Date.now();
   const capacity = verificationCapacitySnapshot();
-  if (researchBusy) {
+  const backlog = capacity.backlogMode || globalVerificationBacklogMode();
+  if (researchBusy && !backlog.severe) {
     return {
       ok: false,
       reason: "yield_research_cycle",
@@ -229,7 +243,7 @@ export async function runVerificationPass({
     limit: capacity.candidateLimit * 2,
     onboarding,
   })
-    .filter(dueForAttempt)
+    .filter((e) => dueForAttempt(e, { backlogActive: backlog.active }))
     .slice(0, capacity.candidateLimit);
 
   const cachedPages = cachedPagesForCity(targetCity, { limit: 6 });
@@ -270,6 +284,19 @@ export async function runVerificationPass({
       maxFetches: capacity.maxFetches,
     });
     assessed.lastCorroborationAttemptAtUtc = new Date().toISOString();
+    assessed.verificationAttempts = (cand.verificationAttempts || 0) + 1;
+    if (
+      !assessed.itineraryReady &&
+      !assessed.rejected &&
+      assessed.verificationAttempts >= 6 &&
+      assessed.verificationStandard === "insufficient_corroboration"
+    ) {
+      assessed.verificationIsolated = true;
+      assessed.verificationIsolatedAtUtc = new Date().toISOString();
+      assessed.note =
+        (assessed.note || "") +
+        " Isolated from active verification queue after repeated insufficient corroboration.";
+    }
     const exp = upsertExperience(targetCity, assessed);
     return {
       name: exp.name,
@@ -349,10 +376,28 @@ export function verificationThroughputReport() {
   } catch {
     /* ledger optional */
   }
-  const windowMs = 24 * 60 * 60 * 1000;
-  const recent = rows.filter((r) => Date.now() - Date.parse(r.atUtc || 0) < windowMs);
+  const allRows = [];
+  try {
+    const raw = fs.readFileSync(ledgerPath(), "utf8").split(/\r?\n/).filter(Boolean);
+    for (const line of raw) {
+      try {
+        allRows.push(JSON.parse(line));
+      } catch {
+        /* skip */
+      }
+    }
+  } catch {
+    /* ledger optional */
+  }
+  const window24 = 24 * 60 * 60 * 1000;
+  const window7 = 7 * 24 * 60 * 60 * 1000;
+  const recent = allRows.filter((r) => Date.now() - Date.parse(r.atUtc || 0) < window24);
+  const recent7 = allRows.filter((r) => Date.now() - Date.parse(r.atUtc || 0) < window7);
   const verified24h = recent.reduce((s, r) => s + (r.verified || 0), 0);
   const attempted24h = recent.reduce((s, r) => s + (r.attempted || 0), 0);
+  const verified7d = recent7.reduce((s, r) => s + (r.verified || 0), 0);
+  const attempted7d = recent7.reduce((s, r) => s + (r.attempted || 0), 0);
+  const passes7d = recent7.length;
   const hours =
     recent.length >= 2
       ? Math.max(
@@ -368,7 +413,11 @@ export function verificationThroughputReport() {
     verifiedEntitiesPerHour:
       hours != null ? Math.round((verified24h / hours) * 100) / 100 : audit.effectiveness.verifiedUsableKnowledgePerHour,
     verifiedEntitiesPerDay: verified24h,
+    verified7d,
     attempted24h,
+    attempted7d,
+    passes7d,
+    backlogMode: globalVerificationBacklogMode(),
     verificationSuccessRate:
       attempted24h > 0 ? Math.round((1000 * verified24h) / attempted24h) / 10 : null,
     averageVerificationProcessingMs: latest?.avgProcessingMs ?? null,

@@ -8,7 +8,7 @@ import { researchEligibleCityIds } from "../src/luxora_intelligence/destination_
 const atStart = new Date().toISOString();
 const geo = await resolveMissingGeoForEligibleCities({ limitPerCity: 35 });
 const verification = [];
-for (const cityId of researchEligibleCityIds().slice(0, 5)) {
+for (const cityId of researchEligibleCityIds()) {
   verification.push({
     cityId,
     result: await runVerificationPass({ cityId, researchBusy: false }),

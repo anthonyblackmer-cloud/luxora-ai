@@ -19,6 +19,7 @@ import {
   isGenericChainVenueName,
   isNationalDiningChain,
   verificationDecision,
+  hasRecoverableNewEvidence,
 } from "../src/luxora_intelligence/verification_policy.mjs";
 import {
   alternativeAuthorizedUrls,
@@ -85,6 +86,53 @@ describe("verification standards", () => {
     assert.equal(row.hoursVerified, false);
     assert.equal(row.pricesVerified, false);
     assert.equal(row.sentimentVerified, false);
+  });
+
+  it("verifies identity from an authorized business listing page", async () => {
+    const html = `<html><head><title>The Palmetto Hotel - Yelp</title></head>
+      <body>The Palmetto Hotel 2 Market St Charleston SC 29401</body></html>`;
+    const row = await corroborateDiscoveredCandidate({
+      candidate: { name: "The Palmetto Hotel", category: "lodging" },
+      cityName: "Charleston",
+      cityId: "charleston",
+      dest: { city: "Charleston", region: "SC", lat: 32.78, lng: -79.93 },
+      fetchedPages: [
+        {
+          url: "https://www.yelp.com/biz/the-palmetto-hotel-charleston",
+          html,
+          kind: "listing",
+        },
+      ],
+      fetchText: async () => ({ ok: false, reason: "not_used" }),
+    });
+    assert.equal(row.itineraryReady, true);
+    assert.equal(row.verificationStandard, "authorized_listing_identity");
+    assert.equal(row.verifiedFacts?.hours, "unknown");
+    assert.equal(row.corroborationFetches, 0);
+  });
+
+  it("reopens isolated venues when newer evidence arrives", () => {
+    const iso = "2026-12-01T00:00:00.000Z";
+    assert.equal(
+      hasRecoverableNewEvidence({
+        verificationIsolated: true,
+        verificationIsolatedAtUtc: iso,
+        evidence: [
+          { ok: true, url: "https://example.com/a", atUtc: "2026-11-30T00:00:00.000Z" },
+        ],
+      }),
+      false,
+    );
+    assert.equal(
+      hasRecoverableNewEvidence({
+        verificationIsolated: true,
+        verificationIsolatedAtUtc: iso,
+        evidence: [
+          { ok: true, url: "https://example.com/b", atUtc: "2026-12-02T00:00:00.000Z" },
+        ],
+      }),
+      true,
+    );
   });
 
   it("still requires independent corroboration for a non-authoritative listing mention", async () => {

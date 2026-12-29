@@ -22,6 +22,7 @@ import {
 } from "./destination_readiness.mjs";
 import { isChromeCandidate, looksLikePlaceName } from "./candidate_quality.mjs";
 import { isExcludedFromCustomerRecommendations } from "./knowledge_maintenance.mjs";
+import { hasRecoverableNewEvidence } from "./verification_policy.mjs";
 
 export const RESEARCH_MODES = Object.freeze({
   RAPID_ONBOARDING: "rapid_destination_onboarding",
@@ -225,6 +226,8 @@ export function conversionPriorityScore(exp, { onboarding = false } = {}) {
   }
   if (exp?.discoveryOrigin === "open_intelligence") score += 1;
   if (looksLikePlaceName(exp?.name) && !isChromeCandidate(exp?.name)) score += 2;
+  const okEvidenceN = (exp?.evidence || []).filter((e) => e?.ok === true && e?.url).length;
+  score += Math.min(10, okEvidenceN * 3);
   const lastAttempt = Date.parse(exp?.lastCorroborationAttemptAtUtc || "");
   if (!Number.isFinite(lastAttempt)) score += 6;
   else {
@@ -240,6 +243,7 @@ export function selectConversionCandidates(cityId, { limit = 8, onboarding = fal
     .filter(
       (e) =>
         !e.rejected &&
+        (!e.verificationIsolated || hasRecoverableNewEvidence(e)) &&
         !e.itineraryReady &&
         !e.operationalFactsVerified &&
         e.status !== "rejected" &&

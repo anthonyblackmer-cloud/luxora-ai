@@ -47,6 +47,27 @@ function classifyAwaiting(exp) {
   return "processing_backlog";
 }
 
+/** Network-wide backlog gate for verification-first scheduling (does not weaken standards). */
+export function globalVerificationBacklogMode() {
+  const audit = auditConversionFunnel();
+  const t = audit.totals;
+  const pipelineBacklog =
+    (t.processingBacklog || 0) +
+    (t.awaitingOpenDataLead || 0) +
+    (t.awaitingNoSource || 0);
+  const awaitingTotal = t.awaiting || 0;
+  return {
+    active: pipelineBacklog >= 500 || awaitingTotal >= 1200,
+    severe: pipelineBacklog >= 1200 || awaitingTotal >= 2500,
+    pipelineBacklog,
+    awaitingTotal,
+    verified: t.verified,
+    published: t.published,
+    processingBacklog: t.processingBacklog,
+    atUtc: new Date().toISOString(),
+  };
+}
+
 export function auditConversionFunnel() {
   const overlay = (() => {
     try {

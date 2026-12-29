@@ -76,6 +76,7 @@ import {
   verificationThroughputReport,
 } from "./luxora_intelligence/verification_pass.mjs";
 import { isIntelligenceCycleInFlight } from "./luxora_intelligence/research_worker.mjs";
+import { globalVerificationBacklogMode } from "./luxora_intelligence/conversion_audit.mjs";
 import { scheduleTicketPriceWorker } from "./ticket_price_worker.mjs";
 import {
   buildDashboardPayload,
@@ -946,7 +947,11 @@ const luxoraPhotographyScheduler = createPhotographyScheduler({
 });
 const luxoraVerificationScheduler = createVerificationScheduler({
   intervalMs: 4 * 60 * 1000,
-  isBusy: () => isIntelligenceCycleInFlight(),
+  isBusy: () => {
+    const bk = globalVerificationBacklogMode();
+    if (bk.severe) return false;
+    return isIntelligenceCycleInFlight();
+  },
 });
 
 function handleHealth(req, res) {

@@ -1,25 +1,25 @@
 {
-  "at": "2026-12-28T21:16:15.541Z",
+  "at": "2026-12-29T02:56:01.892Z",
   "storageGb": {
-    "localLuxoraServer": 3.207,
-    "intelligence": 3.186,
-    "sourceCache": 0.021,
+    "localLuxoraServer": 3.178,
+    "intelligence": 3.157,
+    "sourceCache": 0.022,
     "photography": 0.02,
-    "experiencesTree": 0.12
+    "experiencesTree": 0.124
   },
   "storageFiles": {
-    "localLuxoraServer": 18627,
-    "intelligence": 17857,
+    "localLuxoraServer": 18633,
+    "intelligence": 17863,
     "sourceCache": 281,
     "photography": 6,
-    "experiencesTree": 4852
+    "experiencesTree": 4857
   },
   "knowledgeTotals": {
-    "experienceFiles": 4675,
-    "uniqueVenueNames": 3822,
-    "itineraryReady": 595,
-    "awaitingCorroboration": 3170,
-    "rejected": 910,
+    "experienceFiles": 4680,
+    "uniqueVenueNames": 3826,
+    "itineraryReady": 611,
+    "awaitingCorroboration": 3154,
+    "rejected": 915,
     "missingCoords": 1101,
     "openIntelLeads": 1281
   },
@@ -34,10 +34,10 @@
       "openIntelLeads": 128
     },
     "destin-30a": {
-      "experienceFiles": 230,
-      "uniqueNames": 228,
-      "itineraryReady": 30,
-      "awaitingCorroboration": 180,
+      "experienceFiles": 231,
+      "uniqueNames": 229,
+      "itineraryReady": 35,
+      "awaitingCorroboration": 176,
       "rejected": 20,
       "missingCoords": 24,
       "openIntelLeads": 75
@@ -45,10 +45,10 @@
     "florida-keys": {
       "experienceFiles": 628,
       "uniqueNames": 628,
-      "itineraryReady": 117,
-      "awaitingCorroboration": 471,
+      "itineraryReady": 121,
+      "awaitingCorroboration": 467,
       "rejected": 40,
-      "missingCoords": 200,
+      "missingCoords": 196,
       "openIntelLeads": 72
     },
     "frankenmuth": {
@@ -63,8 +63,8 @@
     "miami": {
       "experienceFiles": 462,
       "uniqueNames": 462,
-      "itineraryReady": 20,
-      "awaitingCorroboration": 364,
+      "itineraryReady": 22,
+      "awaitingCorroboration": 362,
       "rejected": 78,
       "missingCoords": 105,
       "openIntelLeads": 127
@@ -72,8 +72,8 @@
     "naples": {
       "experienceFiles": 385,
       "uniqueNames": 385,
-      "itineraryReady": 61,
-      "awaitingCorroboration": 222,
+      "itineraryReady": 62,
+      "awaitingCorroboration": 221,
       "rejected": 102,
       "missingCoords": 76,
       "openIntelLeads": 114
@@ -90,8 +90,8 @@
     "nyc": {
       "experienceFiles": 373,
       "uniqueNames": 372,
-      "itineraryReady": 43,
-      "awaitingCorroboration": 268,
+      "itineraryReady": 44,
+      "awaitingCorroboration": 267,
       "rejected": 62,
       "missingCoords": 96,
       "openIntelLeads": 89
@@ -117,8 +117,8 @@
     "st-augustine": {
       "experienceFiles": 334,
       "uniqueNames": 333,
-      "itineraryReady": 35,
-      "awaitingCorroboration": 239,
+      "itineraryReady": 36,
+      "awaitingCorroboration": 238,
       "rejected": 60,
       "missingCoords": 69,
       "openIntelLeads": 102
@@ -135,31 +135,31 @@
     "vegas": {
       "experienceFiles": 329,
       "uniqueNames": 329,
-      "itineraryReady": 30,
-      "awaitingCorroboration": 258,
-      "rejected": 41,
+      "itineraryReady": 31,
+      "awaitingCorroboration": 256,
+      "rejected": 42,
       "missingCoords": 61,
       "openIntelLeads": 94
     },
     "wisconsin-dells": {
-      "experienceFiles": 378,
-      "uniqueNames": 377,
-      "itineraryReady": 61,
-      "awaitingCorroboration": 197,
-      "rejected": 120,
-      "missingCoords": 96,
+      "experienceFiles": 382,
+      "uniqueNames": 381,
+      "itineraryReady": 62,
+      "awaitingCorroboration": 196,
+      "rejected": 124,
+      "missingCoords": 100,
       "openIntelLeads": 113
     }
   },
   "customerReach": {
-    "placesOverlayN": 368,
+    "placesOverlayN": 374,
     "overlayOutsideCatalogIntelN": 0,
-    "conciergeReachEvents7d": 8,
-    "conciergeReachEventsLifetime": 346,
+    "conciergeReachEvents7d": 13,
+    "conciergeReachEventsLifetime": 351,
     "recentReachKinds": {
-      "places_overlay_served": 4,
-      "concierge_dining_enrichment": 3,
-      "concierge_chat_hints": 1
+      "places_overlay_served": 6,
+      "concierge_dining_enrichment": 5,
+      "concierge_chat_hints": 2
     }
   },
   "interpretation": "itineraryReady = concierge hint-eligible; overlay intel-* needs verified coords outside catalog; high awaiting:ready ratio = finish corroboration before new leads."
