@@ -212,7 +212,7 @@ class _WeatherMapPanelState extends State<WeatherMapPanel> {
           children: [
             TileLayer(
               urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'com.luxora.luxora_ai',
+              userAgentPackageName: 'com.luxoraai.app',
             ),
             if (_showsRadar && _activeRadarFrame != null)
               TileLayer(

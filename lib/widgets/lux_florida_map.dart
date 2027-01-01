@@ -412,7 +412,7 @@ class _LuxFloridaMapState extends State<LuxFloridaMap>
                     minZoom: MapTileConfig.minZoom,
                     maxZoom: MapTileConfig.maxZoom,
                     maxNativeZoom: MapTileConfig.maxNativeZoom,
-                    userAgentPackageName: 'com.luxora.luxora_ai',
+                    userAgentPackageName: 'com.luxoraai.app',
                     keepBuffer: 4,
                     panBuffer: 2,
                     retinaMode: false,

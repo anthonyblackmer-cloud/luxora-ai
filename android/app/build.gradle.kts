@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.luxora.luxora_ai"
+        applicationId = "com.luxoraai.app"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

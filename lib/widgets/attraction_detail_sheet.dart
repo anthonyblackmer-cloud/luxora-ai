@@ -684,7 +684,7 @@ class _MiniMap extends StatelessWidget {
                 TileLayer(
                   urlTemplate:
                       'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                  userAgentPackageName: 'com.luxora.luxora_ai',
+                  userAgentPackageName: 'com.luxoraai.app',
                 ),
                 MarkerLayer(
                   markers: [
