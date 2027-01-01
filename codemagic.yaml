@@ -163,7 +163,7 @@ workflows:
 
       android_signing:
 
-        - keystore_reference
+        - Luxora
 
       groups:
 
