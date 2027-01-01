@@ -64,7 +64,7 @@ workflows:
 
         APP_BUILD_NAME: "1.13.1"
 
-        APP_BUILD_NUMBER: "2025"
+        APP_BUILD_NUMBER: "2026"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
@@ -159,7 +159,9 @@ workflows:
 
     environment:
 
-      flutter: stable
+      # Flutter 3.50 stable requires Gradle 9.3.1 + AGP 9.1.1. Pin 3.47.9 so
+      # AGP 8.11.1 stays valid; Gradle 9.1.0 covers Codemagic Java 25.
+      flutter: 3.47.9
 
       android_signing:
 
@@ -178,7 +180,7 @@ workflows:
 
         APP_BUILD_NAME: "1.13.1"
 
-        APP_BUILD_NUMBER: "2025"
+        APP_BUILD_NUMBER: "2026"
 
         LUXORA_HOUSE_API_BASE: "https://luxora-api.disciplineaiapi.com"
 
