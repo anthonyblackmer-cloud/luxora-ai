@@ -1,7 +1,7 @@
 name: luxora_ai
 description: Luxora AI — emotionally intelligent Florida travel concierge (iOS & Android).
 publish_to: "none"
-version: 1.13.1+2027
+version: 1.13.1+2028
 
 environment:
   sdk: ^3.11.5
@@ -24,7 +24,10 @@ dependencies:
   share_plus: ^13.1.0
   flutter_tts: ^4.2.5
   speech_to_text: ^7.4.0
-  in_app_purchase: ^3.2.3
+  # Play requires Billing Library 8+ for new apps and updates.
+  # 0.5.0 ships Billing 8.0.0 and stays compatible with Codemagic Flutter 3.47.9.
+  in_app_purchase: ^3.3.0
+  in_app_purchase_android: 0.5.0
   in_app_review: ^2.0.10
   audioplayers: ^6.7.1
   path_provider: ^2.1.6
